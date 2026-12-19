@@ -7821,7 +7821,7 @@ function loadEntitlement(user,force){
           if(stillMe()&&res&&!res.error&&res.data)applyCounters(res.data);
         }).catch(function(){}));
       if(!gotEntitlement){
-        jobs.push(supabaseClient.from("subscriptions").select("*").eq("user_id",user.id)
+        jobs.push(supabaseClient.from("subscriptions_safe").select("*").eq("user_id",user.id)
           .order("created_at",{ascending:false}).limit(1).maybeSingle()
           .then(function(res){
             if(stillMe()&&res&&!res.error&&res.data)applyEntitlementRow(res.data,true);
@@ -8531,8 +8531,8 @@ function loadDevData(force){
     return Promise.resolve();
   }
   devLoading=true;
-  var jobs=[["profiles","profiles","*"],["subscriptions","subscriptions","*"],
-    ["payments","payments","*"],
+  var jobs=[["profiles","profiles","*"],["subscriptions","subscriptions_safe","*"],
+    ["payments","payments_safe","*"],
     ["templates","templates","id,name,category,is_pro,use_count,active,created_at"],
     ["usage","usage_counters","*"]];
   var data={errors:{}};
