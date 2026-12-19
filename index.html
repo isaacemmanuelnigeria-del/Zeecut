@@ -562,6 +562,24 @@ input[type=range]{accent-color:var(--lime);height:36px;cursor:pointer}
 }
 .export-bar{height:10px;background:var(--panel3);border-radius:99px;overflow:hidden;margin:16px 0 8px;display:none}
 .export-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7C3AED,#EC4899);border-radius:99px;transition:width .2s}
+.export-name-field input{font-size:17px!important;font-weight:800;padding:14px!important;border-color:#45306E!important}
+.export-name-field input:focus{border-color:var(--lime)!important;outline:2px solid rgba(139,92,246,.45)}
+.export-name-field input[disabled]{opacity:.55}
+.filename-preview{color:var(--mut);font-size:12.5px;line-height:1.55;margin:8px 2px 0}
+.filename-preview b{color:var(--lime);font-family:"JetBrains Mono",monospace;font-size:12.5px;word-break:break-all}
+.watermark-preview{position:relative;height:96px;border-radius:14px;overflow:hidden;margin:4px 0 6px;
+  border:1px solid var(--line);
+  background:linear-gradient(135deg,#3B1470,#7C3AED 45%,#EC4899 82%,#831843)}
+.watermark-preview::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(180px 110px at 22% 18%,rgba(255,255,255,.35),transparent 62%),radial-gradient(200px 130px at 82% 88%,rgba(34,211,238,.35),transparent 62%)}
+.watermark-preview .wm-scene{position:absolute;left:14px;top:12px;color:rgba(255,255,255,.85);
+  font-weight:800;font-size:12px;letter-spacing:.4px;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.watermark-mark{position:absolute;right:12px;bottom:12px;text-align:right;background:rgba(6,3,13,.58);
+  border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:7px 10px 6px;line-height:1.15}
+.watermark-mark .wm-main{display:block;color:#fff;font-weight:900;font-size:16px;letter-spacing:1.2px}
+.watermark-mark .wm-sub{display:block;color:#C4B5FD;font-weight:700;font-size:9.5px;letter-spacing:1.6px;margin-top:2px}
+.watermark-note{color:var(--mut);font-size:12.5px;line-height:1.55;margin:0 2px 10px}
+.watermark-note b{color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   transform:translate(-50%,80px);background:#fff;color:#111;font-weight:700;font-size:14px;
   padding:13px 20px;border-radius:13px;z-index:120;transition:transform .3s;max-width:92vw;text-align:center;
@@ -1482,7 +1500,7 @@ body[data-view="editor"] .editor-wrap{height:100%;margin:0;padding:0;max-width:n
 <section class="section" id="pricing">
   <h2>Free forever. Pro for <span class="hl">₦5,000/month</span>.</h2>
   <p class="lede">Start free (no card needed for a Free account), or try <b style="color:var(--ink)">Pro free for 7 days</b> — <b style="color:var(--ink)">card required. We charge ₦50 today to verify your card and refund it immediately.</b> After 7 days, your chosen plan is deducted automatically unless you cancel before the trial ends. Pro is ₦1,500 weekly (auto-renews every 7 days), ₦5,000 monthly (auto-renews every month), or ₦50,000 yearly (auto-renews every year) — yearly saves ₦10,000 versus paying monthly (12 × ₦5,000 = ₦60,000). Every plan auto-renews unless you cancel before the renewal date.
-  Free users get their first 10 exports with no watermark, plus <b style="color:var(--ink)">5 free AI Edit trials</b> (prompt edits and TikTok/Instagram link copy included) and <b style="color:var(--ink)">5 free uses each of AutoCut, AI generator and AI clipper</b>, each with its own counter. After those free uses, each tool needs Pro; Remove background and AI photo editor are Pro-only; after the 10 clean exports, free exports carry a small watermark and Pro removes it for good.</p>
+  Free users get their first 10 exports with no watermark, plus <b style="color:var(--ink)">5 free AI Edit trials</b> (prompt edits and TikTok/Instagram link copy included) and <b style="color:var(--ink)">5 free uses each of AutoCut, AI generator and AI clipper</b>, each with its own counter. After those free uses, each tool needs Pro; Remove background and AI photo editor are Pro-only; after the 10 clean exports, free exports carry a small ZEECUT / FREE PLAN watermark in the bottom-right corner and Pro removes it for good.</p>
 
   <div class="billing-toggle">
     <span>Billing:</span>
@@ -1554,7 +1572,7 @@ body[data-view="editor"] .editor-wrap{height:100%;margin:0;padding:0;max-width:n
         <tr><td>Templates</td><td class="yes">Free set + daily trending</td><td class="yes">All + monthly drops</td></tr>
         <tr><td>AI Edit (prompt + link copy)</td><td class="yes">5 free trials</td><td class="yes">✓ No trial limit (credits apply)</td></tr>
         <tr><td>Export quality</td><td>720p</td><td class="yes">1080p</td></tr>
-        <tr><td>Watermark</td><td>None on first 10 exports, then watermark</td><td class="yes">None, ever</td></tr>
+        <tr><td>Watermark</td><td>None on first 10 exports, then ZEECUT / FREE PLAN, bottom-right</td><td class="yes">None, ever</td></tr>
         <tr><td>Yearly cost</td><td class="yes">₦0</td><td class="yes">₦50,000/year — save ₦10,000 vs monthly (12 × ₦5,000 = ₦60,000)</td></tr>
       </tbody>
     </table>
@@ -9040,14 +9058,28 @@ function render(now){
     }
   }
   if(exporting&&exportWatermark){
-    ctx.save();ctx.textAlign="right";
-    ctx.font="900 "+Math.round(U*.045)+"px Archivo, sans-serif";
-    ctx.shadowColor="rgba(0,0,0,.6)";ctx.shadowBlur=10;
-    ctx.fillStyle="rgba(255,255,255,.92)";
-    ctx.fillText("ZEECUT",W*.95,H*.92);
-    ctx.font="700 "+Math.round(U*.026)+"px Archivo, sans-serif";
-    ctx.fillStyle="rgba(196,181,253,.95)";
-    ctx.fillText("FREE PLAN",W*.95,H*.92+Math.min(U*.04,H*.055));
+    /* The free-plan watermark, exactly as previewed in the export
+       sheet: "ZEECUT" over "FREE PLAN", bottom-right corner, on a
+       soft dark pill so it stays readable on bright footage. */
+    ctx.save();
+    var wmPad=Math.max(14,U*.032),wmMain=Math.round(U*.042),wmSub=Math.round(U*.024);
+    ctx.font="900 "+wmMain+"px Archivo, sans-serif";
+    var wmW1=ctx.measureText("ZEECUT").width;
+    ctx.font="700 "+wmSub+"px Archivo, sans-serif";
+    var wmW2=ctx.measureText("FREE PLAN").width;
+    var wmBoxW=Math.max(wmW1,wmW2)+wmPad*1.1,wmBoxH=wmMain+wmSub+wmPad*1.05;
+    var wmX=W-wmPad-wmBoxW,wmY=H-wmPad-wmBoxH;
+    ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(wmX,wmY,wmBoxW,wmBoxH,Math.max(8,U*.018));else ctx.rect(wmX,wmY,wmBoxW,wmBoxH);
+    ctx.fillStyle="rgba(6,3,13,.58)";ctx.fill();
+    ctx.strokeStyle="rgba(255,255,255,.28)";ctx.lineWidth=Math.max(1,U*.002);ctx.stroke();
+    ctx.textAlign="right";
+    ctx.font="900 "+wmMain+"px Archivo, sans-serif";
+    ctx.fillStyle="rgba(255,255,255,.96)";
+    ctx.fillText("ZEECUT",W-wmPad-wmPad*.55,wmY+wmPad*.55+wmMain*.82);
+    ctx.font="700 "+wmSub+"px Archivo, sans-serif";
+    ctx.fillStyle="rgba(196,181,253,.97)";
+    ctx.fillText("FREE PLAN",W-wmPad-wmPad*.55,wmY+wmBoxH-wmPad*.5);
     ctx.restore();
   }
 }
@@ -9340,6 +9372,38 @@ $("billingSeg").addEventListener("click",function(e){
 
 /* ---------- export ---------- */
 var exporting=false,recorder=null,recChunks=[],exportWatermark=false,exportCancelled=false;
+var exportTitle="",exportFileBase="";
+/* "Wedding Video" -> "wedding-video": the name typed in the export
+   sheet becomes the downloaded/shared file name, made safe for
+   phones and computers (no slashes, colons or other illegal bits). */
+function sanitizeFileBase(title){
+  var base=String(title||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/['\u2019]/g,"")
+    .replace(/[\\/:*?"<>|#%&{}$!'@+=`~^;,[\]()]+/g," ")
+    .replace(/[^\w\- ]+/g," ").trim().replace(/[\s_]+/g,"-")
+    .replace(/-+/g,"-").replace(/^-+|-+$/g,"").toLowerCase().slice(0,80).replace(/-+$/,"");
+  return base||"zeecut-video";
+}
+function exportExtGuess(){
+  try{
+    if(typeof MediaRecorder!=="undefined"&&
+      (MediaRecorder.isTypeSupported("video/mp4;codecs=avc1,mp4a.40.2")||MediaRecorder.isTypeSupported("video/mp4")))
+      return "mp4";
+  }catch(e){}
+  return "webm";
+}
+/* Commit the export-sheet name as the project title everywhere it
+   shows: the editor header, the Projects/continue card and history. */
+function commitExportName(){
+  var inp=$("exportProjectName");
+  var title=((inp?inp.value:"")||"").trim().replace(/\s+/g," ")||
+    ($("projectName").value||"").trim()||"Untitled project";
+  title=title.slice(0,80);
+  $("projectName").value=title;
+  if(inp)inp.value=title;
+  if(typeof updateHomeCard==="function")updateHomeCard();
+  if(typeof syncDesk==="function")syncDesk();
+  return title;
+}
 function openExportModal(){
   if(!clips.some(function(c){return c.type!=="empty"})){
     toast("Add your photo or video first — then export");
@@ -9348,7 +9412,10 @@ function openExportModal(){
   openModal(
    '<h3>Export video</h3>'+
    '<p class="sub">Renders your timeline in real time ('+fmt(totalDur())+') with filters, per-cut transitions, effect blocks, text and captions baked in.'+
-   (state.pro?' Pro exports render at 1080p high quality by default and never carry a watermark.':watermarkOnExport()?' Free exports render at 720p. Your 10 free clean exports are used up, so this free export will carry a watermark — Pro removes it and unlocks 1080p.':' Free exports render at 720p; 1080p high quality is Pro. This uses 1 of your '+cleanExportsLeft()+' remaining free no-watermark exports. The watermark starts on export 11, once those run out, if you stay on Free.')+'</p>'+
+   (state.pro?' Pro exports render at 1080p high quality by default and never carry a watermark.':watermarkOnExport()?' Free exports render at 720p. Your 10 free clean exports are used up, so this free export will carry the <b style="color:var(--ink)">ZEECUT</b> watermark shown below — Pro removes it and unlocks 1080p.':' Free exports render at 720p; 1080p high quality is Pro. This uses 1 of your '+cleanExportsLeft()+' remaining free no-watermark exports, so this one is clean. From export 11, once those run out, free exports carry the <b style="color:var(--ink)">ZEECUT</b> watermark shown below.')+'</p>'+
+   '<div class="field export-name-field"><label for="exportProjectName">Project name</label>'+
+   '<input type="text" id="exportProjectName" maxlength="80" autocomplete="off" placeholder="e.g. Wedding Video" value="'+esc(($("projectName").value||"").trim()||"Untitled project")+'">'+
+   '<p class="filename-preview">Name it here — a wedding video, a birthday, anything. It saves as your project title and the file downloads as <b id="exportFilePreview">'+sanitizeFileBase($("projectName").value)+'.'+exportExtGuess()+'</b></p></div>'+
    '<div class="field"><label>Platform preset</label><div class="chips" id="presetChips">'+
    '<button class="chip'+(state.aspect==="9:16"?" on":"")+'" data-preset="9:16">TikTok / Reels 9:16</button>'+
    '<button class="chip'+(state.aspect==="16:9"?" on":"")+'" data-preset="16:9">YouTube 16:9</button>'+
@@ -9360,13 +9427,38 @@ function openExportModal(){
    '<div class="pay-row"><span>Format</span><b>'+state.aspect+'</b></div>'+
    '<div class="pay-row"><span>Dimensions</span><b id="exportDimsVal">'+exportDims(state.aspect).join(" × ")+'</b></div>'+
    '<div class="pay-row"><span>Length</span><b>'+fmt(totalDur())+'</b></div>'+
-   '<div class="pay-row"><span>Watermark</span><b style="color:'+(watermarkOnExport()?'var(--gold)':'var(--lime)')+'">'+(watermarkOnExport()?'Included (free plan)':'None')+'</b></div>'+
+   '<div class="pay-row"><span>Watermark</span><b style="color:'+(watermarkOnExport()?'var(--gold)':'var(--lime)')+'">'+(watermarkOnExport()?'ZEECUT · bottom-right corner':'None on this export')+'</b></div>'+
+   (state.pro?'':
+   '<div class="watermark-preview" role="img" aria-label="Watermark preview: ZEECUT over FREE PLAN in the bottom-right corner of the video">'+
+   '<span class="wm-scene">'+(watermarkOnExport()?'This export':'After your 10 clean exports')+'</span>'+
+   '<span class="watermark-mark"><span class="wm-main">ZEECUT</span><span class="wm-sub">FREE PLAN</span></span></div>'+
+   '<p class="watermark-note">'+(watermarkOnExport()
+     ?'That is the exact mark on this video: <b>ZEECUT</b> over <b>FREE PLAN</b>, small in the <b>bottom-right corner</b>. Pro removes it for good.'
+     :'That is the exact mark free exports get from export 11: <b>ZEECUT</b> over <b>FREE PLAN</b>, small in the <b>bottom-right corner</b>. This export is still clean.')+'</p>')+
    (state.pro?'':'<div class="pay-row"><span>Free clean exports left</span><b>'+cleanExportsLeft()+' / 10</b></div>')+
    '<div class="pay-row"><span>AI Edit trials</span><b>'+(state.pro?"Included with Pro ★":aiTrialsLeft()+" / "+AI_TRIALS_TOTAL+" free left")+'</b></div>'+
    '<div class="export-bar" id="exportBar"><i id="exportFill"></i></div>'+
    '<p class="fine" id="exportStatus"></p>'+
    '<button class="btn btn-lime" id="startExport">Render &amp; download</button>'+
    '<button class="btn" id="cancelExport">Cancel</button>');
+  var nameInp=$("exportProjectName");
+  if(nameInp){
+    nameInp.addEventListener("input",function(){
+      if(exporting)return;
+      var v=nameInp.value.trim().replace(/\s+/g," ");
+      if(v)$("projectName").value=v.slice(0,80);
+      var fp=$("exportFilePreview");
+      if(fp)fp.textContent=sanitizeFileBase(nameInp.value)+"."+exportExtGuess();
+      if(typeof updateHomeCard==="function")updateHomeCard();
+      if(typeof syncDesk==="function")syncDesk();
+    });
+    nameInp.addEventListener("change",function(){if(!exporting)commitExportName()});
+    /* Land ready to type on desktop; on phones, don't pop the
+       keyboard over the sheet before the user taps the field. */
+    if(window.matchMedia&&window.matchMedia("(min-width:900px)").matches){
+      nameInp.focus();nameInp.select();
+    }
+  }
   $("resChips").addEventListener("click",function(e){
     if(exporting)return;
     var b=e.target.closest("[data-res]");if(!b)return;
@@ -9378,6 +9470,7 @@ function openExportModal(){
   $("presetChips").addEventListener("click",function(e){
     if(exporting)return;
     var b=e.target.closest("[data-preset]");if(!b)return;
+    commitExportName();
     setAspect(b.dataset.preset);openExportModal();
     toast("Format set to "+b.dataset.preset);
   });
@@ -9400,6 +9493,11 @@ function startExport(){
   /* Lock the format before resizing the canvas, so a resize event in
      between cannot reset it to preview size (see setAspect). */
   exporting=true;exportCancelled=false;exportWatermark=watermarkOnExport();
+  /* The name typed in the sheet is the project title and, sanitized,
+     the file name — captured now so it cannot drift mid-render. */
+  exportTitle=commitExportName();
+  exportFileBase=sanitizeFileBase(exportTitle);
+  var nameField=$("exportProjectName");if(nameField)nameField.disabled=true;
   canvas.width=dims[0];
   canvas.height=dims[1];
   var stream=canvas.captureStream(30);
@@ -9429,11 +9527,13 @@ function startExport(){
   }catch(e){
     /* Never leave the preview stuck at export size with the format locked. */
     exporting=false;canvas.width=oldW;canvas.height=oldH;setAspect(state.aspect);
+    var nf0=$("exportProjectName");if(nf0)nf0.disabled=false;
     toast("Export is not supported in this browser — try Chrome");return;
   }
   recorder.ondataavailable=function(e){if(e.data.size)recChunks.push(e.data)};
   recorder.onerror=function(){
     exporting=false;canvas.width=oldW;canvas.height=oldH;setAspect(state.aspect);
+    var nf1=$("exportProjectName");if(nf1)nf1.disabled=false;
     var st=$("exportStatus"),bar=$("exportBar"),btn=$("startExport"),cx=$("cancelExport");
     if(bar)bar.style.display="none";
     if(st)st.textContent="Render failed in this browser — no clean export was used. Try again, or use Chrome.";
@@ -9443,6 +9543,7 @@ function startExport(){
   };
   recorder.onstop=function(){
     canvas.width=oldW;canvas.height=oldH;setAspect(state.aspect);
+    var nf2=$("exportProjectName");if(nf2)nf2.disabled=false;
     var st=$("exportStatus"),bar=$("exportBar"),btn=$("startExport"),cx=$("cancelExport");
     if(bar)bar.style.display="none";
     if(cx)cx.textContent="Cancel";
@@ -9464,11 +9565,11 @@ function startExport(){
       return;
     }
     var url=URL.createObjectURL(blob);
-    var name=($("projectName").value||"my-editor").replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-").toLowerCase()||"my-editor";
+    var name=exportFileBase||sanitizeFileBase(exportTitle||$("projectName").value);
     /* The counter only moves once a real, downloadable file exists. */
     if(!state.pro){state.freeExportsUsed++;updateExportBadge()}
-    logHistory("Export finished",($("projectName").value||"Untitled")+" · "+exportAspect+" · "+dims.join(" × ")+" · "+(blob.size/1048576).toFixed(1)+" MB"+(exportWatermark?" · watermark (free plan)":" · no watermark"));
-    if(st)st.innerHTML='Done — '+(blob.size/1048576).toFixed(1)+' MB '+ext.toUpperCase()+' · '+exportAspect+' · '+dims.join(" × ")+(exportWatermark?', with watermark (free plan)':', no watermark')+'.'+
+    logHistory("Export finished",(exportTitle||$("projectName").value||"Untitled")+" · "+name+"."+ext+" · "+exportAspect+" · "+dims.join(" × ")+" · "+(blob.size/1048576).toFixed(1)+" MB"+(exportWatermark?" · ZEECUT watermark (free plan)":" · no watermark"));
+    if(st)st.innerHTML='Done — <b>'+esc(exportTitle||name)+'</b> · '+(blob.size/1048576).toFixed(1)+' MB '+ext.toUpperCase()+' · '+exportAspect+' · '+dims.join(" × ")+(exportWatermark?', with the ZEECUT / FREE PLAN watermark in the bottom-right corner':', no watermark')+'.'+
       (state.pro?'':'<br><b>'+cleanExportsLeft()+' / 10</b> free clean exports left'+(cleanExportsLeft()>0?' — watermark starts after those run out.':' — free exports now carry a watermark.'))+'<br><br>'+
       '<a class="btn btn-lime" style="width:100%;text-decoration:none" href="'+url+'" download="'+name+'.'+ext+'">Download '+name+'.'+ext+'</a>'+
       '<button class="btn" id="shareExport" style="width:100%">Save / share video</button>';
@@ -9479,7 +9580,7 @@ function startExport(){
       var file=null;
       try{file=new File([blob],name+"."+ext,{type:type})}catch(e){}
       if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
-        navigator.share({files:[file],title:name}).catch(function(){});
+        navigator.share({files:[file],title:exportTitle||name}).catch(function(){});
       }else{
         var a=document.createElement("a");a.href=url;a.download=name+"."+ext;
         document.body.appendChild(a);a.click();a.remove();
@@ -9496,7 +9597,7 @@ function startExport(){
   if(bar)bar.style.display="block";
   if(btn){btn.disabled=true;btn.textContent="Rendering…"}
   if(cx)cx.textContent="Cancel render";
-  if(st)st.textContent="Rendering in real time — keep this tab open and on screen.";
+  if(st)st.textContent="Rendering “"+exportTitle+"” in real time — keep this tab open and on screen.";
   state.time=0;syncMedia(true);
   recorder.start(250);
   setPlaying(true);
@@ -11236,20 +11337,37 @@ function exportPhotoPng(){
   var g=out.getContext("2d");
   g.drawImage(canvas,0,0,dims[0],dims[1]);
   if(watermarkOnExport()){
-    g.font="700 "+Math.round(dims[0]*.045)+"px Archivo, sans-serif";
-    g.fillStyle="rgba(255,255,255,.85)";g.textAlign="right";
-    g.fillText("Zeecut",dims[0]-24,dims[1]-24);
+    /* Same mark as video: ZEECUT over FREE PLAN, bottom-right. */
+    var U=Math.min(dims[0],dims[1]*.75),pad=Math.max(14,U*.032);
+    var main=Math.round(U*.042),sub=Math.round(U*.024);
+    g.font="900 "+main+"px Archivo, sans-serif";
+    var w1=g.measureText("ZEECUT").width;
+    g.font="700 "+sub+"px Archivo, sans-serif";
+    var w2=g.measureText("FREE PLAN").width;
+    var bw=Math.max(w1,w2)+pad*1.1,bh=main+sub+pad*1.05;
+    var bx=dims[0]-pad-bw,by=dims[1]-pad-bh;
+    g.beginPath();
+    if(g.roundRect)g.roundRect(bx,by,bw,bh,Math.max(8,U*.018));else g.rect(bx,by,bw,bh);
+    g.fillStyle="rgba(6,3,13,.58)";g.fill();
+    g.strokeStyle="rgba(255,255,255,.28)";g.lineWidth=Math.max(1,U*.002);g.stroke();
+    g.textAlign="right";
+    g.font="900 "+main+"px Archivo, sans-serif";g.fillStyle="rgba(255,255,255,.96)";
+    g.fillText("ZEECUT",dims[0]-pad-pad*.55,by+pad*.55+main*.82);
+    g.font="700 "+sub+"px Archivo, sans-serif";g.fillStyle="rgba(196,181,253,.97)";
+    g.fillText("FREE PLAN",dims[0]-pad-pad*.55,by+bh-pad*.5);
   }
+  var photoTitle=($("projectName").value||"").trim()||"Untitled project";
+  var photoFile=sanitizeFileBase(photoTitle)+".png";
   out.toBlob(function(blob){
     if(!blob){toast("Photo export failed in this browser — try the video export instead");return}
     var a=document.createElement("a");a.href=URL.createObjectURL(blob);
-    a.download="my-editor-photo-"+dims[0]+"x"+dims[1]+".png";
+    a.download=photoFile;
     document.body.appendChild(a);a.click();a.remove();
     setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
     if(!state.pro&&state.freeExportsUsed<10)state.freeExportsUsed++;
     updateExportBadge();
-    logHistory("Photo exported",dims[0]+"×"+dims[1]+" PNG"+(state.pro?" · Pro":" · "+cleanExportsLeft()+" clean exports left"));
-    toast("Photo exported — "+dims[0]+" × "+dims[1]+" PNG downloaded"+(state.pro?"":" · "+cleanExportsLeft()+" clean exports left"));
+    logHistory("Photo exported",photoTitle+" · "+photoFile+" · "+dims[0]+"×"+dims[1]+" PNG"+(state.pro?" · Pro":" · "+cleanExportsLeft()+" clean exports left"));
+    toast("Photo exported — "+photoFile+" downloaded"+(state.pro?"":" · "+cleanExportsLeft()+" clean exports left"));
   },"image/png");
 }
 function photoToolButtons(){
