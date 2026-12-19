@@ -321,14 +321,20 @@ input[type=range]{accent-color:var(--lime);height:36px;cursor:pointer}
   padding:0;text-align:center;cursor:pointer}
 .trans-thumb{position:relative;display:block;aspect-ratio:1/1.04;border-radius:11px;overflow:hidden;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
-.trans-thumb::before{content:"";position:absolute;inset:0;
-  background:radial-gradient(120% 70% at 78% 8%,rgba(255,255,255,.5),transparent 55%),
-             linear-gradient(180deg,transparent 52%,rgba(0,0,0,.42))}
-.trans-thumb::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-4%;height:46%;
-  background:rgba(6,3,13,.55);clip-path:polygon(0 100%,26% 34%,44% 62%,63% 18%,82% 55%,100% 30%,100% 100%)}
-.trans-glyph{position:absolute;inset:0;display:grid;place-items:center;z-index:1;
-  font-size:clamp(20px,5.4vw,30px);font-weight:900;color:rgba(255,255,255,.92);
-  text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.trans-thumb canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.trans-thumb::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,transparent 68%,rgba(0,0,0,.38))}
+.trans-glyph{position:absolute;right:5px;bottom:5px;z-index:2;display:grid;place-items:center;
+  width:22px;height:22px;border-radius:50%;background:rgba(6,3,13,.68);
+  font-size:12px;font-weight:900;color:rgba(255,255,255,.95);
+  text-shadow:0 1px 5px rgba(0,0,0,.7)}
+/* effect + filter tiles carry a sample scene too, never a blank card */
+.fx-card.has-thumb{padding:0;overflow:hidden}
+.fx-thumb{position:relative;display:block;aspect-ratio:16/9.5;background:#1B1033;overflow:hidden}
+.fx-thumb canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fx-card-body{display:block;padding:10px 12px 12px}
+.filter-card .thumb{position:relative;overflow:hidden}
+.filter-card .thumb canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .trans-pro{position:absolute;top:5px;right:6px;z-index:2;color:#22D3EE;font-size:13px;line-height:1;
   text-shadow:0 1px 5px rgba(0,0,0,.7)}
 .trans-none-mark{position:absolute;inset:0;display:grid;place-items:center;z-index:1;
@@ -1120,6 +1126,23 @@ body[data-view="editor"] .editor-wrap{height:100%;margin:0;padding:0;max-width:n
 .rail-chip .new-badge{position:absolute;top:-7px;right:-3px;background:#f59e0b;color:#241a02;
   font-size:8px;font-weight:900;padding:2px 5px;border-radius:99px;letter-spacing:.4px}
 .tl-tracks{min-width:0;position:relative}
+/* Timeline zoom stretches ONLY this inner strip (clips, ruler, playhead)
+   sideways inside its own scroller — the preview frame never scales. */
+.tl-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;touch-action:none;overscroll-behavior-x:contain}
+.tl-scroll::-webkit-scrollbar{display:none}
+.tl-inner{position:relative;min-width:100%}
+.tl-zoom{display:flex;align-items:center;gap:3px;margin-left:auto;flex:none;
+  padding:2px 4px;color:var(--mut)}
+.tl-zoom button{flex:none;width:30px;height:32px;border:0;background:transparent;color:var(--mut);
+  border-radius:8px;font-size:17px;font-weight:900;display:grid;place-items:center;padding:0}
+.tl-zoom button:hover,.tl-zoom button:active{color:#fff;background:var(--panel2)}
+.tl-zoom button.tl-fit{width:auto;padding:0 7px;font-size:11px;letter-spacing:.3px}
+.tl-zoom input[type=range]{width:82px;flex:none;accent-color:#7C3AED}
+.tl-zoom .tl-zoom-lbl{flex:none;min-width:34px;font-size:11px;font-weight:800;color:var(--ink);
+  font-family:"JetBrains Mono",monospace}
+.tl-tools .zoom-wrap{margin-left:2px}
+@media (max-width:760px){.tl-zoom input[type=range]{width:64px}}
 .ruler{margin:0 50px 2px 0;height:18px}
 .ruler span{font-size:10px}
 .ruler span::after{top:12px}
@@ -1339,6 +1362,14 @@ body[data-view="editor"] .editor-wrap{height:100%;margin:0;padding:0;max-width:n
         <button class="tl-act" id="rightBtn" aria-label="Move clip right" title="Move right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5L16 12l-6.5 7"/></svg>Move</button>
         <button class="tl-act" id="transBtn" aria-label="Open transitions" title="Transition"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13M13.5 4L17 8l-3.5 4M20 16H7M10.5 12L7 16l3.5 4"/></svg>Transition</button>
         <button class="tl-act" id="demoBtn" aria-label="Add demo clip" title="Demo clip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 9v6M9 12h6"/></svg>Demo</button>
+        <div class="tl-zoom" role="group" aria-label="Timeline zoom, clips only">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8M11 8v6M8 11h6"/></svg>
+          <button id="tlZoomOut" aria-label="Zoom timeline clips out" title="Zoom clips out">−</button>
+          <input type="range" id="tlZoomRange" min="0" max="1000" step="1" value="0" aria-label="Timeline zoom — stretches the clips only, for tiny cuts">
+          <button id="tlZoomIn" aria-label="Zoom timeline clips in" title="Zoom clips in for tiny cuts">+</button>
+          <span class="tl-zoom-lbl" id="tlZoomLbl">1×</span>
+          <button class="tl-fit" id="tlZoomFit" aria-label="Fit whole timeline" title="Fit whole timeline">Fit</button>
+        </div>
         <div class="zoom-wrap">Speed
           <div class="seg" id="speedSeg">
             <button data-speed="0.5">0.5×</button><button data-speed="1" class="on">1×</button>
@@ -1353,6 +1384,8 @@ body[data-view="editor"] .editor-wrap{height:100%;margin:0;padding:0;max-width:n
           <button class="rail-chip" id="coverBtn" aria-label="Save current frame as cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg>Cover</button>
         </div>
         <div class="tl-tracks">
+         <div class="tl-scroll" id="tlScroll" aria-label="Timeline tracks. Pinch, double-tap, or hold Ctrl and scroll, to zoom the clips only.">
+          <div class="tl-inner" id="tlInner">
           <div class="ruler" id="ruler"></div>
           <div class="track" id="fxTrack"><div class="fx-lane" id="fxLane"></div></div>
           <div class="track"><div class="track-lane" id="videoLane"></div></div>
@@ -1361,9 +1394,11 @@ body[data-view="editor"] .editor-wrap{height:100%;margin:0;padding:0;max-width:n
           <div class="playhead-zone" id="playheadZone">
             <div class="playhead" id="playhead"></div>
           </div>
+          </div>
+         </div>
         </div>
       </div>
-      <p class="tl-hint" id="tlHint">Hold a clip, then drag it sideways to move it. Tap the ⇄ marker between two clips to change that cut's transition. Drag on the ruler to scrub.</p>
+      <p class="tl-hint" id="tlHint">Hold a clip, then drag it sideways to move it. Pinch the timeline (or use the zoom slider) to stretch the clips only for tiny cuts — the preview stays put. Tap the ⇄ marker between two clips to change that cut's transition. Drag on the ruler to scrub.</p>
     </div>
 
     <nav class="toolbar" id="toolbar" aria-label="Editing tools"></nav>
@@ -1644,7 +1679,7 @@ function logHistory(title,detail){
 logHistory("Project opened","My first project — demo scenes, "+state.aspect);
 var audioEl=null;
 
-function clipLen(c){return Math.max(.2,c.trimEnd-c.trimStart)}
+function clipLen(c){return Math.max(.02,c.trimEnd-c.trimStart)}
 function totalDur(){return clips.reduce(function(s,c){return s+clipLen(c)},0)}
 /* Zero clips is a real, allowed state: the user can delete right down to
    an empty timeline. Preview and timeline then show a clean empty state
@@ -1792,11 +1827,14 @@ function transGlyph(mode){return TRANS_GLYPHS[mode]||"✦"}
 function transTileHTML(t){
   var sel=t.id===currentTransType();
   var h=t.hue,h2=(h+55)%360;
-  var thumb=t.id==="none"
-    ?'<span class="trans-thumb" style="background:#26262e"><span class="trans-none-mark">⊘</span></span>'
-    :'<span class="trans-thumb" style="background:linear-gradient(150deg,hsl('+h+',72%,52%),hsl('+h2+',78%,30%))">'+
-      '<span class="trans-glyph" aria-hidden="true">'+transGlyph(t.mode)+'</span>'+
-      (t.pro?'<span class="trans-pro" title="Pro">◆</span>':"")+'</span>';
+  /* Every tile is a sample scene: clip A turning into clip B with this
+     transition on it, so you see what your video will look like before
+     you tap. Painted lazily by registerPickerThumbs; the gradient is
+     only the backdrop while its photo decodes. */
+  var thumb='<span class="trans-thumb" style="background:linear-gradient(150deg,hsl('+h+',72%,52%),hsl('+h2+',78%,30%))">'+
+    '<canvas data-picker-thumb="trans" data-trans-thumb="'+t.id+'" width="160" height="166" aria-hidden="true"></canvas>'+
+    '<span class="trans-glyph" aria-hidden="true">'+transGlyph(t.mode)+'</span>'+
+    (t.pro?'<span class="trans-pro" title="Pro">◆</span>':"")+'</span>';
   return '<div class="trans-tile'+(sel?" sel":"")+'" data-tile="'+t.id+'">'+
    '<button class="trans-tile-main" data-trans="'+t.id+'" data-pro="'+(t.pro?1:0)+'" '+
      'aria-label="'+esc(t.name)+' transition'+(t.pro?", Pro":"")+(sel?", selected":"")+'">'+
@@ -1806,6 +1844,616 @@ function transTileHTML(t){
      'title="Bookmark"><svg viewBox="0 0 24 24" fill="'+(transBookmarks[t.id]?"currentColor":"none")+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>'+
    '</div>';
 }
+
+/* ---------- picker sample previews (transitions, effects, filters) ----------
+   No blank tiles: each one shows a real sample scene with the look
+   applied — transitions mid-way from clip A to clip B — drawn from the
+   same embedded template photos, varied per tile. Canvases paint only
+   when they scroll into view, and only the hovered / tapped / focused
+   tile animates, so a 200-tile category stays light. */
+var PICKER_SCENES=["man-a","woman-a","dance-a","birthday-a","travel-a","couple-a",
+  "gym-a","wedding-a","house-a","car-a","friends-a","grad-a","woman-fit-a",
+  "man-fit-a","party-a","church-a","food-a","travel-b","woman-b","man-b",
+  "dance-b","birthday-b","couple-b","school-a","product-a","gym-b"];
+function pickerHash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function pickerRand(seed){var t=seed>>>0;return function(){t+=0x6D2B79F5;var r=Math.imul(t^t>>>15,1|t);r^=r+Math.imul(r^r>>>7,61|r);return((r^r>>>14)>>>0)/4294967296}}
+function pickerScenesFor(seedStr){
+  var h=pickerHash(seedStr),n=PICKER_SCENES.length;
+  var a=h%n,b=(h>>>5)%n;if(b===a)b=(b+7)%n;
+  return[PICKER_SCENES[a],PICKER_SCENES[b]];
+}
+function pickerPhoto(name){
+  if(typeof tplPhotos==="undefined")return null;
+  var im=tplPhotos[name];
+  if(!im&&typeof tplLoadPhoto==="function"){tplLoadPhoto(name);im=tplPhotos[name]}
+  return(im&&im.complete&&im.naturalWidth)?im:null;
+}
+function drawPickerScene(g,W,H,name,hue,o){
+  o=o||{};
+  var im=pickerPhoto(name);
+  g.save();
+  if(o.alpha!=null)g.globalAlpha=o.alpha;
+  if(o.filter&&typeof ctxFilterOK!=="undefined"&&ctxFilterOK){try{g.filter=o.filter}catch(e){}}
+  g.translate(W/2+(o.dx||0),H/2+(o.dy||0));
+  if(o.rot)g.rotate(o.rot);
+  var s=o.scale||1;
+  g.scale((o.flip?-s:s)*(o.sx||1),s*(o.sy||1));
+  g.translate(-W/2,-H/2);
+  if(im){
+    var sc=Math.max(W/im.naturalWidth,H/im.naturalHeight)*1.04;
+    var dw=im.naturalWidth*sc,dh=im.naturalHeight*sc;
+    g.drawImage(im,(W-dw)/2,(H-dh)*.36,dw,dh);
+  }else{
+    /* scenic fallback while the photo decodes — still a picture */
+    var gr=g.createLinearGradient(0,0,0,H);
+    gr.addColorStop(0,"hsl("+hue+",72%,58%)");gr.addColorStop(1,"hsl("+((hue+55)%360)+",78%,30%)");
+    g.fillStyle=gr;g.fillRect(-W*.2,-H*.2,W*1.4,H*1.4);
+    g.fillStyle="rgba(255,240,200,.9)";
+    g.beginPath();g.arc(W*.76,H*.22,W*.11,0,6.29);g.fill();
+    g.fillStyle="rgba(6,3,13,.5)";
+    g.beginPath();g.moveTo(0,H);g.lineTo(0,H*.72);g.lineTo(W*.3,H*.5);g.lineTo(W*.52,H*.68);
+    g.lineTo(W*.74,H*.46);g.lineTo(W,H*.66);g.lineTo(W,H);g.closePath();g.fill();
+    g.fillStyle="rgba(10,6,20,.85)";
+    g.beginPath();g.arc(W*.5,H*.56,W*.09,0,6.29);g.fill();
+    g.beginPath();g.ellipse(W*.5,H*.86,W*.15,H*.24,0,0,6.29);g.fill();
+  }
+  try{g.filter="none"}catch(e){}
+  g.restore();
+  return !!im;
+}
+function pickerClipRect(g,x,y,w,h){g.beginPath();g.rect(x,y,w,h);g.clip()}
+function pickerShapePath(g,W,H,mode,r){
+  var cx=W/2,cy=H/2,i,a;
+  g.beginPath();
+  if(mode==="iris"||mode==="portal"||mode==="spotlight"){g.arc(cx,cy,r,0,6.29)}
+  else if(mode==="diamond"){g.moveTo(cx,cy-r);g.lineTo(cx+r,cy);g.lineTo(cx,cy+r);g.lineTo(cx-r,cy);g.closePath()}
+  else if(mode==="triangle"){g.moveTo(cx,cy-r);g.lineTo(cx+r*.9,cy+r*.75);g.lineTo(cx-r*.9,cy+r*.75);g.closePath()}
+  else if(mode==="cross"){
+    var t=r*.38;g.moveTo(cx-t,cy-r);g.lineTo(cx+t,cy-r);g.lineTo(cx+t,cy-t);g.lineTo(cx+r,cy-t);
+    g.lineTo(cx+r,cy+t);g.lineTo(cx+t,cy+t);g.lineTo(cx+t,cy+r);g.lineTo(cx-t,cy+r);
+    g.lineTo(cx-t,cy+t);g.lineTo(cx-r,cy+t);g.lineTo(cx-r,cy-t);g.lineTo(cx-t,cy-t);g.closePath();
+  }
+  else{ /* star / hexagon */
+    var pts=mode==="star"?10:6;
+    for(i=0;i<pts;i++){a=-Math.PI/2+i*Math.PI*2/pts;
+      var rr=(mode==="star"&&i%2)?r*.48:r;
+      var x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr;
+      if(i===0)g.moveTo(x,y);else g.lineTo(x,y)}
+    g.closePath();
+  }
+}
+function pickerHeart(g,x,y,s){
+  g.beginPath();g.moveTo(x,y+s*.9);
+  g.bezierCurveTo(x-s*1.3,y+s*.1,x-s*.7,y-s*.9,x,y-s*.25);
+  g.bezierCurveTo(x+s*.7,y-s*.9,x+s*1.3,y+s*.1,x,y+s*.9);g.fill();
+}
+function pickerSparkle(g,x,y,s){
+  g.beginPath();g.moveTo(x,y-s);g.quadraticCurveTo(x,y,x+s,y);
+  g.quadraticCurveTo(x,y,x,y+s);g.quadraticCurveTo(x,y,x-s,y);
+  g.quadraticCurveTo(x,y,x,y-s);g.fill();
+}
+function drawTransThumb(g,W,H,t,p){
+  var scenes=pickerScenesFor(t.id+"|"+t.mode),A=scenes[0],B=scenes[1];
+  var mode=t.mode,dir=t.dir||1,hue=t.hue||265;
+  var e=p<0?0:p>1?1:p;e=e*e*(3-2*e);
+  var ready=true,i,rnd=pickerRand(pickerHash(t.id));
+  g.save();g.fillStyle="#120A24";g.fillRect(0,0,W,H);g.restore();
+  function drawA(o){o=o||{};if(o.scale==null)o.scale=1.05;ready=drawPickerScene(g,W,H,A,hue,o)&&ready}
+  function drawB(o){o=o||{};if(o.scale==null)o.scale=1.05;
+    ready=drawPickerScene(g,W,H,B,(hue+70)%360,o)&&ready}
+  function overlay(col,a){if(a<=0)return;g.save();g.globalAlpha=Math.min(1,a);
+    g.fillStyle=col;g.fillRect(0,0,W,H);g.restore()}
+  function revealB(clipFn,o){
+    g.save();clipFn();drawB(o);g.restore();
+  }
+  if(mode==="none"){
+    g.save();pickerClipRect(g,0,0,W/2,H);drawA();g.restore();
+    g.save();pickerClipRect(g,W/2,0,W/2,H);drawB();g.restore();
+    g.fillStyle="#fff";g.fillRect(W/2-1.5,0,3,H);
+  }else if(mode==="slide"||mode==="push"||mode==="pull"||mode==="diagSlide"||
+      mode==="fly"||mode==="snapAway"||mode==="flick"||mode==="shakeSlide"){
+    if(mode==="push")drawA({dx:-dir*e*W*.6});
+    else if(mode==="pull")drawA({scale:1.05-.22*e,alpha:1-.35*e});
+    else drawA();
+    var shake=mode==="shakeSlide"?Math.sin(p*36)*W*.02*(1-e):0;
+    drawB({dx:dir*(1-e)*W+shake,dy:mode==="diagSlide"?(1-e)*H*.45:0,
+      rot:(mode==="fly"||mode==="snapAway")?(1-e)*dir*.35:0,
+      scale:mode==="fly"?.8+.25*e:1.05});
+  }else if(mode==="slideY"||mode==="pushY"||mode==="lensY"||mode==="flashSlide"){
+    if(mode==="pushY")drawA({dy:-dir*e*H*.6});else drawA();
+    drawB({dy:dir*(1-e)*H});
+    if(mode==="flashSlide")overlay("#ffffff",Math.sin(p*Math.PI)*.55);
+  }else if(mode==="wipe"||mode==="wipeY"||mode==="wipeGlow"||mode==="brush"||
+      mode==="diagWipe"||mode==="door"||mode==="cutout"||mode==="cutoutV"||mode==="cutoutH"||
+      mode==="layered"||mode==="ripped"||mode==="peel"||mode==="glass"||mode==="jaws"||
+      mode==="blinds"||mode==="blindsY"||mode==="quarter"||mode==="window"||mode==="frame"){
+    drawA();
+    if(mode==="layered"){
+      g.save();g.globalAlpha=.45;g.fillStyle="hsl("+hue+",85%,60%)";
+      g.fillRect(dir>0?0:W*(1-e)-W*.1,0,W*e+W*.1,H);g.restore();
+    }
+    revealB(function(){
+      if(mode==="wipe"||mode==="wipeGlow"||mode==="layered")
+        pickerClipRect(g,dir>0?0:W*(1-e),0,W*e,H);
+      else if(mode==="wipeY")pickerClipRect(g,0,dir>0?0:H*(1-e),W,H*e);
+      else if(mode==="brush"){
+        g.beginPath();g.rect(0,0,W*e,H);
+        for(i=0;i<9;i++){var by=H*(i+.5)/9;g.moveTo(W*e+W*.09,by);g.arc(W*e,by,W*.09,0,6.29)}
+        g.clip();
+      }
+      else if(mode==="diagWipe"||mode==="ripped"||mode==="peel"||mode==="glass"){
+        var x=W*(e*1.5-.25);g.beginPath();g.moveTo(0,0);g.lineTo(x,0);
+        if(mode==="ripped"){for(i=1;i<=6;i++)g.lineTo(x-W*.28+(rnd()-.5)*W*.09,H*i/6)}
+        else g.lineTo(x-W*.34,H);
+        g.lineTo(0,H);g.closePath();g.clip();
+      }
+      else if(mode==="door"){
+        g.beginPath();g.rect(0,0,W*e/2,H);g.rect(W-W*e/2,0,W*e/2,H);g.clip();
+      }
+      else if(mode==="jaws"){
+        g.beginPath();g.rect(0,0,W,H*e/2);g.rect(0,H-H*e/2,W,H*e/2);g.clip();
+      }
+      else if(mode==="blinds"||mode==="blindsY"){
+        g.beginPath();
+        for(i=0;i<6;i++){
+          if(mode==="blinds")g.rect(W*i/6,0,W/6*e,H);
+          else g.rect(0,H*i/6,W,H/6*e);
+        }
+        g.clip();
+      }
+      else if(mode==="quarter"){
+        g.beginPath();var qw=W*e/2,qh=H*e/2;
+        g.rect(W/2-qw,0,qw,qh);g.rect(W/2,H/2-qh,qw,qh);
+        g.rect(W/2-qw,H-qh,qw,qh);g.rect(W/2,H/2,qw,qh);g.clip();
+      }
+      else{ /* cutout / window / frame: growing centred window */
+        var ww=W*(.18+.82*e),hh=mode==="cutoutH"?H*(.2+.8*e):mode==="cutoutV"?H:e>=1?H:H*(.3+.7*e);
+        if(mode==="cutoutV")ww=W*(.2+.8*e);
+        g.beginPath();
+        if(g.roundRect)g.roundRect((W-ww)/2,(H-hh)/2,ww,hh,10);else g.rect((W-ww)/2,(H-hh)/2,ww,hh);
+        g.clip();
+      }
+    });
+    if(mode==="wipeGlow"){
+      g.save();g.shadowColor="hsl("+hue+",95%,65%)";g.shadowBlur=16;
+      g.fillStyle="#fff";g.fillRect((dir>0?W*e:W*(1-e))-2,0,4,H);g.restore();
+    }
+    if(mode==="frame"||mode==="window"){
+      var fw=W*(.18+.82*e),fh=H*(.3+.7*e);
+      g.strokeStyle="rgba(255,255,255,.92)";g.lineWidth=4;
+      g.strokeRect((W-fw)/2,(H-fh)/2,fw,fh);
+    }
+    if(mode==="peel"){
+      g.save();g.fillStyle="rgba(255,255,255,.75)";
+      var px=W*(e*1.5-.25);g.beginPath();g.moveTo(px,0);g.lineTo(px-W*.3,H*.4);
+      g.lineTo(px-W*.05,H*.42);g.closePath();g.fill();g.restore();
+    }
+    if(mode==="glass"){
+      g.strokeStyle="rgba(255,255,255,.55)";g.lineWidth=1.6;
+      for(i=0;i<5;i++){g.beginPath();g.moveTo(W*rnd(),0);g.lineTo(W*rnd(),H);g.stroke()}
+    }
+  }else if(mode==="iris"||mode==="diamond"||mode==="star"||mode==="hexagon"||
+      mode==="triangle"||mode==="cross"||mode==="portal"||mode==="spotlight"){
+    drawA();
+    revealB(function(){pickerShapePath(g,W,H,mode,Math.max(W,H)*(.12+.62*e));g.clip()},
+      {scale:1.18-.13*e});
+    g.save();pickerShapePath(g,W,H,mode,Math.max(W,H)*(.12+.62*e));
+    g.strokeStyle="rgba(255,255,255,.85)";g.lineWidth=3;g.stroke();g.restore();
+  }else if(mode==="zoomIn"||mode==="zoomOut"||mode==="pulse"||mode==="bounce"||
+      mode==="elastic"||mode==="pop"||mode==="card"||mode==="stack"||mode==="carousel"||
+      mode==="polaroid"||mode==="phone"||mode==="impact"){
+    drawA({scale:1.05+.1*e});
+    var sc;
+    if(mode==="zoomIn")sc=.55+.55*e;
+    else if(mode==="zoomOut")sc=1.65-.6*e;
+    else if(mode==="bounce"||mode==="elastic")sc=.6+.45*e+Math.sin(e*Math.PI)*.14;
+    else if(mode==="pulse")sc=.92+.16*e+Math.sin(p*Math.PI*2)*.04;
+    else sc=.72+.36*e;
+    if(mode==="card"||mode==="stack"||mode==="carousel"||mode==="polaroid"||mode==="phone"){
+      g.save();
+      var cw=W*(mode==="phone"?.52:.78)*(.7+.3*e),ch=H*(mode==="phone"?.92:.82)*(.7+.3*e);
+      g.translate(W/2,H/2);g.rotate((1-e)*dir*.14);
+      g.shadowColor="rgba(0,0,0,.6)";g.shadowBlur=18;
+      g.fillStyle="#fff";g.fillRect(-cw/2-5,-ch/2-5,cw+10,ch+10+(mode==="polaroid"?16:0));
+      g.shadowBlur=0;g.beginPath();g.rect(-cw/2,-ch/2,cw,ch);g.clip();
+      g.translate(-W/2,-H/2);drawB({scale:1.12});g.restore();
+    }else{
+      drawB({scale:sc,alpha:mode==="zoomOut"?1:.35+.65*e,
+        rot:mode==="pop"?(1-e)*dir*.18:0});
+    }
+    if(mode==="impact")overlay("#ffffff",Math.sin(p*Math.PI)*.4);
+  }else if(mode==="spin"||mode==="roll"||mode==="flipX"||mode==="flipY"||
+      mode==="cube"||mode==="cubeY"||mode==="tilt"||mode==="tiltGlow"||
+      mode==="spinGlow"||mode==="spinDark"){
+    drawA({alpha:1-.55*e,rot:-e*.25*dir,scale:1.05-.12*e});
+    var flip=Math.abs(Math.cos((1-e)*Math.PI/2));
+    drawB({alpha:.3+.7*e,rot:(mode==="spin"||mode==="roll"||mode.indexOf("spin")===0)?(1-e)*dir*1.1:(1-e)*dir*.22,
+      scale:.78+.3*e,sx:(mode==="flipX"||mode==="cube")?Math.max(.14,flip):1,
+      sy:(mode==="flipY"||mode==="cubeY")?Math.max(.14,flip):1,
+      dx:mode==="tilt"||mode==="tiltGlow"?(1-e)*dir*W*.35:0});
+    if(mode.indexOf("Glow")>0)overlay("hsl("+hue+",90%,62%)",Math.sin(p*Math.PI)*.32);
+    if(mode==="spinDark")overlay("#000000",Math.sin(p*Math.PI)*.45);
+  }else if(mode.indexOf("blur")===0||mode==="stretchBlur"||mode==="stretchBlurY"||mode==="monoSmear"){
+    drawA({filter:"blur("+(e*3).toFixed(1)+"px)"});
+    drawB({alpha:.25+.75*e,filter:"blur("+((1-e)*7).toFixed(1)+"px)"+(mode==="monoSmear"?" grayscale(.7)":""),
+      scale:mode==="blurZoom"?1.35-.3*e:1.05,
+      dx:mode==="blurSlide"||mode==="stretchBlur"?(1-e)*dir*W*.5:0,
+      dy:mode==="stretchBlurY"?(1-e)*dir*H*.5:0,
+      rot:mode==="blurTilt"?(1-e)*dir*.2:0,
+      sx:mode==="stretchBlur"?1+(1-e)*.7:1,sy:mode==="stretchBlurY"?1+(1-e)*.7:1});
+  }else if(mode==="glitch"||mode==="rgb"||mode==="slices"||mode==="stripsV"||
+      mode==="stripsH"||mode==="stripsFlip"||mode==="tiles"||mode==="tilesFlip"||
+      mode==="pixel"||mode==="noise"||mode==="scanlines"||mode==="shake"||mode==="jaws"){
+    drawA();
+    var amp=(1-e)*W*.16+W*.015;
+    if(mode==="tiles"||mode==="tilesFlip"||mode==="pixel"){
+      var cols=mode==="pixel"?7:4,rows=mode==="pixel"?7:5;
+      for(var ty=0;ty<rows;ty++)for(var tx=0;tx<cols;tx++){
+        if(rnd()>e+.18)continue;
+        g.save();pickerClipRect(g,W*tx/cols,H*ty/rows,W/cols+1,H/rows+1);
+        drawB({dx:(rnd()-.5)*amp,scale:mode==="tilesFlip"?1.12:1.05,
+          sx:mode==="tilesFlip"?(rnd()>.5?-1:1):1});g.restore();
+      }
+    }else if(mode==="stripsH"||mode==="scanlines"){
+      for(i=0;i<9;i++){g.save();pickerClipRect(g,0,H*i/9,W,H/9+1);
+        drawB({dx:(rnd()-.5)*amp*1.6});g.restore()}
+    }else{
+      for(i=0;i<8;i++){g.save();pickerClipRect(g,W*i/8,0,W/8+1,H);
+        drawB({dy:(rnd()-.5)*amp,dx:mode==="shake"?Math.sin(p*40+i)*amp*.5:(rnd()-.5)*amp*.6});
+        g.restore()}
+    }
+    if(mode==="glitch"||mode==="rgb"){
+      overlay("rgba(255,0,90,.20)",.5);g.save();g.globalAlpha=.22;
+      g.fillStyle="#00E5FF";g.fillRect(0,H*.52,W,H*.48);g.restore();
+    }
+    if(mode==="scanlines"){
+      g.fillStyle="rgba(0,0,0,.34)";
+      for(i=0;i<H;i+=5)g.fillRect(0,i,W,2);
+    }
+    if(mode==="noise"){
+      for(i=0;i<260;i++){g.fillStyle=rnd()>.5?"rgba(255,255,255,.5)":"rgba(0,0,0,.5)";
+        g.fillRect(rnd()*W,rnd()*H,2.4,2.4)}
+    }
+  }else if(mode==="stretch"||mode==="squash"||mode==="warp"||mode==="wave"||
+      mode==="swirl"||mode==="fisheye2"||mode==="melt"){
+    drawA({alpha:1-.6*e});
+    if(mode==="warp"||mode==="wave"||mode==="melt"){
+      for(i=0;i<12;i++){g.save();pickerClipRect(g,0,H*i/12,W,H/12+1);
+        drawB({dx:Math.sin(p*9+i*.9)*W*.06*(1.15-e),
+          dy:mode==="melt"?((i*37)%5)*H*.035*e:0});g.restore()}
+    }else{
+      drawB({alpha:.35+.65*e,
+        sx:mode==="stretch"?1+(1-e)*1.1:mode==="squash"?.55+.5*e:1,
+        sy:mode==="squash"?1+(1-e)*.9:1,
+        scale:mode==="fisheye2"?1.45-.4*e:mode==="swirl"?.7+.4*e:1.05,
+        rot:mode==="swirl"?(1-e)*dir*1.4:0});
+      if(mode==="fisheye2"){
+        g.strokeStyle="rgba(255,255,255,.4)";g.lineWidth=2;
+        [0.3,0.55,0.8].forEach(function(f){
+          g.beginPath();g.arc(W/2,H/2,Math.min(W,H)*f,0,6.29);g.stroke()});
+      }
+    }
+  }else if(mode==="mirror"||mode==="split"||mode==="kaleido"){
+    drawA({alpha:1-.5*e});
+    g.save();pickerClipRect(g,0,0,W/2,H);drawB({dx:W*.16*e});g.restore();
+    g.save();pickerClipRect(g,W/2,0,W/2,H);drawB({dx:-W*.16*e,flip:true});g.restore();
+    if(mode==="kaleido"){
+      g.save();pickerClipRect(g,0,H/2,W,H/2);g.globalAlpha=.55;
+      drawB({flip:true,sy:-1});g.restore();
+    }
+    g.fillStyle="rgba(255,255,255,.85)";g.fillRect(W/2-1,0,2,H);
+  }else if(mode==="negative"||mode==="mono"||mode==="hueBurst"||mode==="contrast"){
+    drawA();
+    var filt=mode==="negative"?"invert(1)":mode==="mono"?"grayscale(1)":
+      mode==="hueBurst"?"hue-rotate("+(hue%180)+"deg) saturate(1.9)":"contrast(1.65) saturate(1.5)";
+    revealB(function(){pickerClipRect(g,0,0,W*(.2+.8*e),H)},{filter:filt,scale:1.08});
+  }else if(mode==="dipBlack"||mode==="dipWhite"||mode==="flashColor"||
+      mode==="flashDark"||mode==="flash"||mode==="strobe"||mode==="shakeFlash"){
+    drawA({alpha:1-e,dx:mode==="shakeFlash"?Math.sin(p*44)*W*.03:0});
+    drawB({alpha:e});
+    var col=mode==="dipBlack"||mode==="flashDark"?"#000000":
+      mode==="flashColor"?"hsl("+hue+",92%,58%)":"#ffffff";
+    var a=mode==="strobe"?(Math.floor(p*6)%2?.75:.08):Math.sin(p*Math.PI)*.88;
+    overlay(col,a);
+  }else{ /* fade, ghost, veil, glow, leak, particles, dots, bubbles,
+            hearts, fire, laser, beam, disco, burn and anything new */
+    drawA();
+    drawB({alpha:mode==="ghost"?.25+.75*e:e,
+      dx:mode==="ghost"?(1-e)*W*.14:0,scale:mode==="ghost"?1.16-.11*e:1.05});
+    if(mode==="veil"||mode==="glow")overlay("hsl("+hue+",90%,70%)",Math.sin(p*Math.PI)*.34);
+    if(mode==="leak"||mode==="burn"){
+      var lg=g.createLinearGradient(W*(e-.4),0,W*(e+.35),H);
+      lg.addColorStop(0,"rgba(255,180,80,0)");
+      lg.addColorStop(.5,"rgba(255,170,70,"+(.55*Math.sin(p*Math.PI)+.12).toFixed(2)+")");
+      lg.addColorStop(1,"rgba(255,90,60,0)");
+      g.fillStyle=lg;g.fillRect(0,0,W,H);
+    }
+    if(mode==="laser"||mode==="beam"||mode==="laserRain"){
+      g.save();g.shadowColor="hsl("+hue+",95%,65%)";g.shadowBlur=14;
+      g.fillStyle="#fff";
+      if(mode==="laserRain"){for(i=0;i<7;i++)g.fillRect(W*(i+.5)/7-1.5,-H*.1+H*e*(0.4+rnd()*.7),3,H*.5)}
+      else g.fillRect(0,H*e-2,W,4);
+      g.restore();
+    }
+    if(mode==="particles"||mode==="dots"||mode==="bubbles"||mode==="hearts"||
+        mode==="fire"||mode==="disco"){
+      for(i=0;i<26;i++){
+        var px=rnd()*W,py=H-((rnd()+p*.55)%1)*H,ps=3+rnd()*7;
+        g.fillStyle="hsla("+((hue+i*47)%360)+",92%,66%,.9)";
+        if(mode==="hearts")pickerHeart(g,px,py,ps*.8);
+        else if(mode==="bubbles"){
+          g.strokeStyle="rgba(255,255,255,.8)";g.lineWidth=1.6;
+          g.beginPath();g.arc(px,py,ps,0,6.29);g.stroke();
+        }else if(mode==="fire"){
+          g.fillStyle="hsla("+(18+rnd()*34)+",96%,58%,.85)";
+          g.beginPath();g.ellipse(px,H*.94-rnd()*H*.3*e,ps*.8,ps*1.7,0,0,6.29);g.fill();
+        }else{g.beginPath();g.arc(px,py,ps*.55,0,6.29);g.fill()}
+      }
+    }
+  }
+  var vg=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.42,W/2,H/2,Math.max(W,H)*.82);
+  vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.34)");
+  g.fillStyle=vg;g.fillRect(0,0,W,H);
+  return ready;
+}
+function fxThumbHTML(key){
+  return '<span class="fx-thumb"><canvas data-picker-thumb="fx" data-fx-thumb="'+key+
+    '" width="320" height="190" aria-hidden="true"></canvas></span>';
+}
+function drawFxThumb(g,W,H,key,p){
+  var scenes=pickerScenesFor("fx|"+key),A=scenes[0],B=scenes[1];
+  var hue=pickerHash(key)%360,rnd=pickerRand(pickerHash(key)),i;
+  var ready=true;
+  g.save();g.fillStyle="#14092B";g.fillRect(0,0,W,H);g.restore();
+  function scene(o,name){o=o||{};if(o.scale==null)o.scale=1.05;
+    ready=drawPickerScene(g,W,H,name||A,hue,o)&&ready}
+  function dark(a){g.save();g.globalAlpha=a;g.fillStyle="#000";g.fillRect(0,0,W,H);g.restore()}
+  function bigText(txt,col,fs,rot,glow){
+    g.save();g.translate(W/2,H/2);g.rotate(rot||0);
+    g.font="900 "+Math.round(fs)+"px Archivo, sans-serif";
+    g.textAlign="center";g.textBaseline="middle";
+    if(glow){g.shadowColor=col;g.shadowBlur=26}
+    g.lineWidth=Math.max(3,fs*.08);g.strokeStyle="rgba(8,3,18,.65)";
+    g.strokeText(txt,0,0);g.fillStyle=col;g.fillText(txt,0,0);g.restore();
+  }
+  switch(key){
+    case "kenburns":scene({scale:1.02+.3*p});break;
+    case "vignette":scene();
+      var vg=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.72);
+      vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.78)");
+      g.fillStyle=vg;g.fillRect(0,0,W,H);break;
+    case "grain":scene();
+      for(i=0;i<520;i++){g.fillStyle=rnd()>.5?"rgba(255,255,255,.4)":"rgba(0,0,0,.4)";
+        g.fillRect(rnd()*W,rnd()*H,1.8,1.8)}break;
+    case "letterbox":scene();g.fillStyle="#000";
+      g.fillRect(0,0,W,H*.15);g.fillRect(0,H*.85,W,H*.15);break;
+    case "removeBg":
+      var bg=g.createLinearGradient(0,0,W,H);
+      bg.addColorStop(0,"#7C3AED");bg.addColorStop(1,"#EC4899");
+      g.fillStyle=bg;g.fillRect(0,0,W,H);
+      g.save();g.shadowColor="rgba(0,0,0,.55)";g.shadowBlur=22;
+      g.beginPath();
+      if(g.roundRect)g.roundRect(W*.27,H*.07,W*.46,H*.86,16);else g.rect(W*.27,H*.07,W*.46,H*.86);
+      g.clip();scene({scale:1.25});g.restore();
+      g.fillStyle="rgba(255,255,255,.9)";
+      pickerSparkle(g,W*.16,H*.24,11);pickerSparkle(g,W*.86,H*.7,9);break;
+    case "halo":scene();
+      g.save();g.shadowColor="#FACC15";g.shadowBlur=22;
+      g.strokeStyle="#FDE68A";g.lineWidth=6;
+      g.beginPath();g.ellipse(W/2,H*.42,W*.2,H*.3,0,0,6.29);g.stroke();g.restore();break;
+    case "spotlight":scene();
+      var sg=g.createRadialGradient(W/2,H*.45,10,W/2,H*.45,Math.max(W,H)*.62);
+      sg.addColorStop(0,"rgba(0,0,0,0)");sg.addColorStop(.55,"rgba(0,0,0,.18)");
+      sg.addColorStop(1,"rgba(0,0,0,.82)");g.fillStyle=sg;g.fillRect(0,0,W,H);break;
+    case "outline":scene();
+      g.save();g.shadowColor="#22D3EE";g.shadowBlur=18;
+      g.strokeStyle="#22D3EE";g.lineWidth=5;
+      g.beginPath();
+      if(g.roundRect)g.roundRect(W*.3,H*.1,W*.4,H*.8,26);else g.rect(W*.3,H*.1,W*.4,H*.8);
+      g.stroke();g.restore();break;
+    case "pulse":scene({scale:1.04+Math.sin(p*Math.PI*2)*.07});
+      g.strokeStyle="rgba(236,72,153,.85)";g.lineWidth=5;
+      g.beginPath();g.arc(W/2,H/2,Math.min(W,H)*(.3+.14*p),0,6.29);g.stroke();break;
+    case "particles":scene();
+      for(i=0;i<44;i++){g.save();g.translate(rnd()*W,((rnd()+p*.4)%1)*H);
+        g.rotate(rnd()*3);g.fillStyle="hsl("+((i*53)%360)+",92%,64%)";
+        g.fillRect(-5,-2.5,10,5);g.restore()}break;
+    case "sparkles":scene();
+      g.fillStyle="rgba(255,246,200,.95)";
+      for(i=0;i<18;i++)pickerSparkle(g,rnd()*W,rnd()*H,4+rnd()*9);break;
+    case "glow":scene({filter:"saturate(1.5) brightness(1.12)"});
+      var gl=g.createRadialGradient(W/2,H/2,8,W/2,H/2,Math.max(W,H)*.7);
+      gl.addColorStop(0,"rgba(255,220,170,.42)");gl.addColorStop(1,"rgba(255,180,120,0)");
+      g.fillStyle=gl;g.fillRect(0,0,W,H);break;
+    case "shake":scene({dx:Math.sin(p*46)*W*.025,dy:Math.cos(p*39)*H*.03,rot:Math.sin(p*31)*.03});break;
+    case "rgb":
+      scene({dx:-7,alpha:.55,filter:"hue-rotate(-55deg) saturate(2)"});
+      scene({dx:7,alpha:.55,filter:"hue-rotate(120deg) saturate(2)"});
+      scene({alpha:.72});break;
+    case "textslam":scene({scale:1.12});bigText("WORK","#E10600",H*.52,-.05,false);break;
+    case "thermal":scene({filter:"invert(1) hue-rotate(150deg) saturate(2.2)"});break;
+    case "fisheye":scene({scale:1.42});
+      g.strokeStyle="rgba(255,255,255,.45)";g.lineWidth=2.5;
+      [.32,.58,.84].forEach(function(f){g.beginPath();
+        g.arc(W/2,H/2,Math.min(W,H)*f,0,6.29);g.stroke()});break;
+    case "splitclone":
+      g.save();pickerClipRect(g,0,0,W/2,H);scene({dx:W*.14});g.restore();
+      g.save();pickerClipRect(g,W/2,0,W/2,H);scene({dx:-W*.14,flip:true});g.restore();
+      g.fillStyle="#fff";g.fillRect(W/2-1.5,0,3,H);break;
+    case "pippop":scene({alpha:.55,filter:"blur(2px) brightness(.75)"});
+      g.save();g.shadowColor="rgba(0,0,0,.65)";g.shadowBlur=20;
+      g.fillStyle="#fff";g.fillRect(W*.24,H*.12,W*.52,H*.76);g.shadowBlur=0;
+      g.beginPath();g.rect(W*.27,H*.16,W*.46,H*.68);g.clip();scene({scale:1.2});g.restore();break;
+    case "posterize":scene({filter:"contrast(1.8) saturate(2.4) hue-rotate(-18deg)"});
+      g.save();g.globalAlpha=.28;g.fillStyle="#FACC15";g.fillRect(0,0,W,H*.5);
+      g.fillStyle="#E10600";g.fillRect(0,H*.5,W,H*.5);g.restore();break;
+    case "splitwipe":
+      g.save();pickerClipRect(g,0,0,W*.42,H);scene(null,B);g.restore();
+      g.save();pickerClipRect(g,W*.42,0,W*.16,H);scene();g.restore();
+      g.save();pickerClipRect(g,W*.58,0,W*.42,H);scene({flip:true},B);g.restore();break;
+    case "blackflash":scene();dark(.42+.3*Math.sin(p*Math.PI));
+      g.fillStyle="rgba(255,255,255,.9)";g.fillRect(0,H*.48,W,3);break;
+    case "monoflash":
+      g.save();pickerClipRect(g,0,0,W/2,H);scene({filter:"grayscale(1) contrast(1.2)"});g.restore();
+      g.save();pickerClipRect(g,W/2,0,W/2,H);scene({filter:"saturate(1.6)"});g.restore();break;
+    case "outlineclone":scene();
+      scene({dx:W*.07,alpha:.5,filter:"invert(1) grayscale(1) contrast(1.6)"});
+      g.strokeStyle="rgba(255,255,255,.9)";g.lineWidth=3.5;
+      g.beginPath();g.ellipse(W*.57,H*.46,W*.17,H*.34,0,0,6.29);g.stroke();break;
+    case "textmask":
+      g.fillStyle="#050208";g.fillRect(0,0,W,H);
+      var off=document.createElement("canvas");off.width=W;off.height=H;
+      var og=off.getContext("2d");
+      ready=drawPickerScene(og,W,H,A,hue,{scale:1.15})&&ready;
+      og.globalCompositeOperation="destination-in";
+      og.font="900 "+Math.round(H*.62)+"px Archivo, sans-serif";
+      og.textAlign="center";og.textBaseline="middle";og.fillText("WORK",W/2,H/2);
+      g.drawImage(off,0,0);break;
+    case "handcover":scene();
+      g.save();g.fillStyle="#8A5A3B";g.shadowColor="rgba(0,0,0,.5)";g.shadowBlur=18;
+      g.beginPath();g.ellipse(W*.72,H*.72,W*.2,H*.3,-.5,0,6.29);g.fill();
+      for(i=0;i<4;i++){g.beginPath();
+        g.ellipse(W*(.56+i*.09),H*.46,W*.035,H*.17,-.3+i*.17,0,6.29);g.fill()}
+      g.restore();break;
+    case "bubblepop":scene();
+      g.save();g.font="900 "+Math.round(H*.4)+"px Archivo, sans-serif";
+      g.textAlign="center";g.textBaseline="middle";
+      g.lineWidth=H*.11;g.strokeStyle="#fff";g.strokeText("POP!",W/2,H*.52);
+      g.fillStyle="#EC4899";g.fillText("POP!",W/2,H*.52);g.restore();break;
+    case "ghostfade":scene();scene({dx:W*.1,alpha:.45,scale:1.14},B);break;
+    case "lightstreak":scene();
+      var ls=g.createLinearGradient(0,H*.42,W,H*.58);
+      ls.addColorStop(0,"rgba(255,255,255,0)");ls.addColorStop(.5,"rgba(255,240,200,.9)");
+      ls.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=ls;g.fillRect(0,H*.4,W,H*.2);break;
+    case "rotatepop":dark(1);scene({rot:-.32,scale:.92});break;
+    case "colorwash":scene();
+      g.save();g.globalAlpha=.42;g.fillStyle="#E10600";g.fillRect(0,0,W/2,H);
+      g.fillStyle="#16A34A";g.fillRect(W/2,0,W/2,H);g.restore();break;
+    case "monocolor":
+      g.save();pickerClipRect(g,0,0,W*(1-p*.7),H);scene({filter:"grayscale(1)"});g.restore();
+      g.save();pickerClipRect(g,W*(1-p*.7),0,W,H);scene({filter:"saturate(1.55)"});g.restore();break;
+    case "glowtitle":g.fillStyle="#050208";g.fillRect(0,0,W,H);
+      bigText("WORK","#F9A8D4",H*.44,0,true);break;
+    case "framezoom":scene({scale:1.18});
+      g.save();g.shadowColor="#FACC15";g.shadowBlur=16;
+      g.strokeStyle="#EAB308";g.lineWidth=9;g.strokeRect(W*.14,H*.1,W*.72,H*.8);
+      g.strokeStyle="#FEF08A";g.lineWidth=3;g.strokeRect(W*.19,H*.16,W*.62,H*.68);g.restore();break;
+    case "lyricpop":scene();
+      g.save();g.fillStyle="rgba(0,0,0,.78)";
+      g.beginPath();
+      if(g.roundRect)g.roundRect(W*.2,H*.74,W*.6,H*.17,14);else g.rect(W*.2,H*.74,W*.6,H*.17);
+      g.fill();g.font="800 "+Math.round(H*.11)+"px Archivo, sans-serif";
+      g.textAlign="center";g.textBaseline="middle";g.fillStyle="#FDE047";
+      g.fillText("lyric line pops",W/2,H*.825);g.restore();break;
+    case "whitewipe":scene();
+      g.fillStyle="rgba(255,255,255,.94)";
+      g.beginPath();g.moveTo(W*.55,0);g.lineTo(W,0);g.lineTo(W,H);g.lineTo(W*.38,H);
+      g.closePath();g.fill();break;
+    case "cameradrop":scene({dy:H*.1,rot:.07,scale:1.14});
+      g.strokeStyle="rgba(255,255,255,.65)";g.lineWidth=3;g.lineCap="round";
+      for(i=0;i<5;i++){g.beginPath();g.moveTo(W*(.12+i*.19),H*.06);
+        g.lineTo(W*(.12+i*.19),H*.2);g.stroke()}break;
+    case "rgblight":scene();
+      var rb=g.createLinearGradient(0,0,W,H);
+      rb.addColorStop(0,"rgba(255,0,90,.45)");rb.addColorStop(.5,"rgba(250,204,21,.32)");
+      rb.addColorStop(1,"rgba(34,211,238,.45)");g.fillStyle=rb;g.fillRect(0,0,W,H);break;
+    default:scene();
+      g.fillStyle="rgba(255,255,255,.9)";pickerSparkle(g,W*.82,H*.22,12);break;
+  }
+  return ready;
+}
+function drawPickerThumb(cv,p){
+  var g=cv.getContext("2d");if(!g)return true;
+  var kind=cv.dataset.pickerThumb,ready=true;
+  if(kind==="trans"){
+    var t=transPickerEntry(cv.dataset.transThumb);
+    if(t)ready=drawTransThumb(g,cv.width,cv.height,t,p==null?.58:p);
+  }else if(kind==="fx"){
+    ready=drawFxThumb(g,cv.width,cv.height,cv.dataset.fxThumb,p==null?.55:p);
+  }else{ /* filter: the sample scene, graded by the canvas CSS filter */
+    var scenes=pickerScenesFor("filter|"+(cv.dataset.filterThumb||""));
+    ready=drawPickerScene(g,cv.width,cv.height,scenes[0],265,
+      {scale:1.06+(p==null?0:p*.12)});
+  }
+  if(ready)cv.dataset.painted="1";
+  return ready;
+}
+var pickerThumbObserver=null;
+function registerPickerThumbs(){
+  var pending=document.querySelectorAll("canvas[data-picker-thumb]:not([data-painted])");
+  if(!pending.length)return;
+  if(!("IntersectionObserver" in window)){
+    pending.forEach(function(cv){drawPickerThumb(cv)});return;
+  }
+  if(!pickerThumbObserver){
+    pickerThumbObserver=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting)return;
+        pickerThumbObserver.unobserve(en.target);
+        if(!drawPickerThumb(en.target)){
+          /* photo still decoding: repaint once it lands */
+          var tries=parseInt(en.target.dataset.try||"0",10);
+          if(tries<12){en.target.dataset.try=tries+1;
+            setTimeout(function(){
+              if(document.contains(en.target)&&!en.target.dataset.painted)
+                pickerThumbObserver.observe(en.target);
+            },450)}
+        }
+      });
+    },{rootMargin:"240px"});
+  }
+  /* Rebuilt panels replace their canvases; drop detached ones so the
+     observer never accumulates dead tiles. */
+  pickerThumbObserver.disconnect();
+  pending.forEach(function(cv){pickerThumbObserver.observe(cv)});
+}
+/* Hover / focus / tap animates just that one sample, A into B. */
+var pickerThumbReduced=!!(window.matchMedia&&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+function startPickerThumbAnim(cv){
+  if(!cv||pickerThumbReduced||cv._thumbRaf)return;
+  drawPickerThumb(cv);
+  var start=performance.now();
+  function frame(now){
+    if(!document.contains(cv)){cv._thumbRaf=0;return}
+    var phase=((now-start)%1500)/1500;
+    var p=phase<.72?phase/.72:1;
+    drawPickerThumb(cv,p);
+    cv._thumbRaf=requestAnimationFrame(frame);
+  }
+  cv._thumbRaf=requestAnimationFrame(frame);
+}
+function stopPickerThumbAnim(cv){
+  if(!cv)return;
+  if(cv._thumbRaf)cancelAnimationFrame(cv._thumbRaf);
+  cv._thumbRaf=0;
+  if(document.contains(cv))drawPickerThumb(cv);
+}
+function pickerThumbIn(el){
+  var host=el&&el.closest?el.closest(".trans-tile,.fx-card,.filter-card"):null;
+  return host?host.querySelector("canvas[data-picker-thumb]"):null;
+}
+document.addEventListener("pointerover",function(e){
+  var cv=pickerThumbIn(e.target);if(!cv)return;
+  if(e.relatedTarget&&cv.closest(".trans-tile,.fx-card,.filter-card")&&
+     cv.closest(".trans-tile,.fx-card,.filter-card").contains(e.relatedTarget))return;
+  startPickerThumbAnim(cv);
+});
+document.addEventListener("pointerout",function(e){
+  var cv=pickerThumbIn(e.target);if(!cv)return;
+  var host=cv.closest(".trans-tile,.fx-card,.filter-card");
+  if(e.relatedTarget&&host&&host.contains(e.relatedTarget))return;
+  stopPickerThumbAnim(cv);
+});
+document.addEventListener("focusin",function(e){startPickerThumbAnim(pickerThumbIn(e.target))});
+document.addEventListener("focusout",function(e){stopPickerThumbAnim(pickerThumbIn(e.target))});
+document.addEventListener("pointerdown",function(e){
+  var cv=pickerThumbIn(e.target);if(!cv)return;
+  startPickerThumbAnim(cv);
+  clearTimeout(cv._thumbStop);
+  cv._thumbStop=setTimeout(function(){stopPickerThumbAnim(cv)},1600);
+},true);
+
 function transVisibleEntries(){
   var q=(state.transSearch||"").trim().toLowerCase();
   if(q)return TRANS_PICKER.filter(function(t){return t.name.toLowerCase().indexOf(q)>=0});
@@ -1892,6 +2540,7 @@ function transPickerHTML(){
 function refreshTransGrid(){
   var grid=$("transGrid");if(!grid)return;
   grid.innerHTML=transGridHTML();
+  registerPickerThumbs();
   var count=$("transCount");if(count)count.textContent=transCountText();
   document.querySelectorAll("[data-tcat]").forEach(function(b){
     b.classList.toggle("on",b.dataset.tcat===state.transCat&&!state.transSaved);
@@ -5847,7 +6496,7 @@ function buildPanels(){
    '<p class="sub">One-tap colour grades. Six free, the two loudest are Pro.</p><div class="filter-grid">'+
    FILTERS.map(function(f){
      return '<button class="filter-card'+(f[0]===state.filter?" on":"")+'" data-filter="'+f[0]+'">'+
-      '<div class="thumb" style="filter:'+(f[2]==="none"?"none":f[2])+'"></div>'+
+      '<div class="thumb"><canvas data-picker-thumb="filter" data-filter-thumb="'+f[0]+'" width="320" height="112" aria-hidden="true" style="filter:'+(f[2]==="none"?"none":f[2])+'"></canvas></div>'+
       '<div class="fname">'+f[1]+(f[3]?'<span class="pro-pill">PRO</span>':'<span class="free-pill">FREE</span>')+'</div></button>'}).join("")+
    '</div></div>';
   /* EFFECTS + TRANSITIONS */
@@ -5886,10 +6535,11 @@ function buildPanels(){
      '<div class="field"><div class="fx-grid">'+
      EFFECT_DEFS.filter(function(f){return f[4]===state.fxCat}).map(function(f){
        var n=fxBlocks.filter(function(b){return b.key===f[0]}).length;
-       return '<button class="fx-card'+(n?" on":"")+'" draggable="true" data-addfx="'+f[0]+'" data-pro="'+(f[3]?1:0)+'">'+
-        '<div class="fx-n">'+f[1]+(f[3]?'<span class="pro-pill">PRO</span>':'<span class="free-pill">FREE</span>')+'</div>'+
-        '<div class="fx-d">'+f[2]+'</div>'+
-        '<div class="fx-state">'+(n?"● ON TIMELINE ×"+n+" · TAP TO ADD ANOTHER":"+ ADD AT PLAYHEAD")+'</div></button>'}).join("")+
+       return '<button class="fx-card has-thumb'+(n?" on":"")+'" draggable="true" data-addfx="'+f[0]+'" data-pro="'+(f[3]?1:0)+'" aria-label="'+esc(f[1])+' effect — sample preview on the tile">'+
+        fxThumbHTML(f[0])+
+        '<span class="fx-card-body"><span class="fx-n">'+f[1]+(f[3]?'<span class="pro-pill">PRO</span>':'<span class="free-pill">FREE</span>')+'</span>'+
+        '<span class="fx-d" style="display:block">'+f[2]+'</span>'+
+        '<span class="fx-state" style="display:block">'+(n?"● ON TIMELINE ×"+n+" · TAP TO ADD ANOTHER":"+ ADD AT PLAYHEAD")+'</span></span></button>'}).join("")+
      '</div></div>'+
      toggleRow("beatSyncToggle","Beat sync","Preview pulses on the music beat, whole video.",state.beatSync,false);
   }
@@ -6039,6 +6689,7 @@ function buildPanels(){
   $("props").scrollTop=keepScroll;
   wirePanels();
   registerTemplatePreviews();
+  registerPickerThumbs();
 }
 
 function wireRange(id,key,unit,after){
@@ -7103,11 +7754,21 @@ function renderFxLane(){
    frames you see on the timeline are the frames you are cutting. A
    separate muted element seeks through the clip's trim range and paints
    small frames; results cache per clip + trim range. */
-function stripKey(c){return c.trimStart.toFixed(2)+"-"+c.trimEnd.toFixed(2)}
+/* Frame count follows the clip's on-screen width, so zooming the
+   timeline in samples more frames instead of stretching three. */
+function stripFrameCount(c){
+  var pxW=clipLen(c)*(typeof tlCurPPS==="function"?tlCurPPS():40);
+  return Math.max(3,Math.min(28,Math.max(Math.round(clipLen(c)*1.2),Math.round(pxW/64))));
+}
+function stripKey(c){
+  return c.trimStart.toFixed(2)+"-"+c.trimEnd.toFixed(2)+"|"+stripFrameCount(c);
+}
 function paintStrip(el,c){
   var strip=el.querySelector(".filmstrip");if(!strip)return;
   if(c.type==="image"&&c.src){
-    strip.innerHTML='<img alt="" src="'+c.src+'"><img alt="" src="'+c.src+'"><img alt="" src="'+c.src+'">';
+    var reps=Math.min(16,stripFrameCount(c)),imgs="";
+    for(var ri=0;ri<reps;ri++)imgs+='<img alt="" src="'+c.src+'">';
+    strip.innerHTML=imgs;
     return;
   }
   if(c.type!=="video"||!c.src)return;
@@ -7115,10 +7776,13 @@ function paintStrip(el,c){
     strip.innerHTML=c._strip.map(function(u){return '<img alt="" src="'+u+'">'}).join("");
     return;
   }
+  /* keep the old frames up while denser ones sample for the new zoom */
+  if(c._strip)strip.innerHTML=c._strip.map(function(u){
+    return '<img alt="" src="'+u+'">'}).join("");
   if(c._stripBusy)return;
   c._stripBusy=true;
   var key=stripKey(c),len=clipLen(c);
-  var n=Math.max(3,Math.min(10,Math.round(len*1.6)));
+  var n=stripFrameCount(c);
   var v=document.createElement("video");
   v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";
   var frames=[],i=0,done=false;
@@ -7127,6 +7791,12 @@ function paintStrip(el,c){
     try{v.removeAttribute("src");v.load()}catch(e){}
     if(frames.length&&stripKey(c)===key){
       c._strip=frames;c._stripKey=key;
+      document.querySelectorAll('[data-clip]').forEach(function(el2){
+        var cc=clips[parseInt(el2.dataset.clip,10)];
+        if(cc===c)paintStrip(el2,c);
+      });
+    }else if(frames.length){
+      /* zoom/trim moved on mid-sample: resample at the new density */
       document.querySelectorAll('[data-clip]').forEach(function(el2){
         var cc=clips[parseInt(el2.dataset.clip,10)];
         if(cc===c)paintStrip(el2,c);
@@ -7153,8 +7823,86 @@ function paintStrip(el,c){
   v.addEventListener("error",function(){clearTimeout(guard);finish()});
   v.src=c.src;if(v.load)v.load();
 }
+/* ---------- timeline zoom: clips only ----------
+   Zoom is a pixels-per-second scale on the timeline strip alone. The
+   strip (ruler, effect blocks, clips, playhead) grows sideways inside
+   its own scroller; the preview frame, toolbar and page never scale.
+   tlPPS=null means "fit the whole timeline"; pinch, Ctrl+wheel, the
+   slider and +/− set an absolute px/sec so you can stretch a clip
+   wide enough to split off a sliver, anchored on the playhead or on
+   the point between your fingers. */
+var tlPPS=null,tlZoomRefreshTimer=0;
+function tlFitPPS(){
+  var sc=$("tlScroll"),tot=totalDur();
+  if(!sc||tot<=0||!sc.clientWidth)return 40;
+  return Math.max(3,(sc.clientWidth-50)/tot);
+}
+function tlMaxPPS(){
+  var tot=Math.max(.1,totalDur());
+  return Math.max(tlFitPPS()*1.01,Math.min(1200,90000/tot));
+}
+function tlCurPPS(){
+  var fit=tlFitPPS();
+  if(tlPPS==null)return fit;
+  return Math.max(fit,Math.min(tlMaxPPS(),tlPPS));
+}
+function tlZoomFactor(){return tlCurPPS()/tlFitPPS()}
+function applyTlZoom(){
+  var sc=$("tlScroll"),inner=$("tlInner");
+  if(!sc||!inner)return;
+  var tot=totalDur(),fit=tlFitPPS();
+  if(tlPPS!=null&&tlPPS<=fit*1.001)tlPPS=null;
+  var pps=tlCurPPS();
+  inner.style.width=(tot>0&&sc.clientWidth)
+    ?Math.max(sc.clientWidth,Math.round(tot*pps+50))+"px":"";
+  var f=tlZoomFactor(),lbl=$("tlZoomLbl"),range=$("tlZoomRange");
+  if(lbl)lbl.textContent=(f<10?f.toFixed(1).replace(/\.0$/,""):Math.round(f))+"×";
+  if(range){
+    var mx=tlMaxPPS();
+    if(document.activeElement!==range)
+      range.value=mx>fit?Math.round(1000*Math.log(pps/fit)/Math.log(mx/fit)):0;
+    range.setAttribute("aria-valuetext",
+      (f<10?f.toFixed(1):Math.round(f))+" times — clips only, preview unchanged");
+    range.disabled=tot<=0;
+  }
+  ["tlZoomIn","tlZoomOut","tlZoomFit"].forEach(function(id){
+    var b=$(id);if(b)b.disabled=tot<=0;
+  });
+}
+function scheduleTlZoomRefresh(){
+  clearTimeout(tlZoomRefreshTimer);
+  /* Ruler density + filmstrip frames catch up once the gesture settles;
+     during the gesture only the strip width/scroll move, so it is smooth. */
+  tlZoomRefreshTimer=setTimeout(function(){renderTimeline()},190);
+}
+function setTlZoomPPS(pps,anchorClientX){
+  var sc=$("tlScroll");if(!sc||totalDur()<=0)return;
+  var rect=sc.getBoundingClientRect();
+  var anchorX;
+  if(anchorClientX!=null)anchorX=anchorClientX-rect.left;
+  else{
+    var px=state.time*tlCurPPS();
+    anchorX=(px>=sc.scrollLeft&&px<=sc.scrollLeft+rect.width)
+      ?px-sc.scrollLeft:rect.width/2;
+  }
+  var anchorTime=(sc.scrollLeft+anchorX)/tlCurPPS();
+  var fit=tlFitPPS();
+  tlPPS=Math.max(fit,Math.min(tlMaxPPS(),pps));
+  if(tlPPS<=fit*1.001)tlPPS=null;
+  applyTlZoom();
+  sc.scrollLeft=Math.max(0,anchorTime*tlCurPPS()-anchorX);
+  scheduleTlZoomRefresh();
+}
+function zoomTlBy(factor,anchorClientX){
+  setTlZoomPPS(tlCurPPS()*factor,anchorClientX);
+}
+function fitTlZoom(){
+  tlPPS=null;applyTlZoom();
+  var sc=$("tlScroll");if(sc)sc.scrollLeft=0;
+  renderTimeline();
+}
 function renderTimeline(){
-  ensureJunctions();materializeLegacyFx();
+  ensureJunctions();materializeLegacyFx();applyTlZoom();
   var lane=$("videoLane"),tot0=Math.max(.1,totalDur());
   if(!clips.length){
     lane.innerHTML='<label class="empty-lane" for="mediaInput">+ Add media <span>— timeline is empty</span></label>';
@@ -7192,9 +7940,17 @@ function renderTimeline(){
   if(rb)rb.disabled=!(typeof redoStack!=="undefined"&&redoStack&&redoStack.length);
   renderFxLane();
   var tot=totalDur(),ruler=$("ruler"),marks="";
-  var step=tot>40?10:tot>18?5:tot>7?2:1;
-  for(var s=0;s<=tot;s+=step){var mm=Math.floor(s/60),ss=s%60;
-    marks+='<span style="left:'+(tot?s/tot*100:0)+'%'+(s===0?';transform:none':'')+'">'+(mm<10?"0":"")+mm+":"+(ss<10?"0":"")+ss+'</span>';}
+  /* Tick density follows the clip zoom: zoomed in, the ruler reads in
+     tenths of a second so a tiny cut point is easy to place. */
+  var ppsNow=tlCurPPS(),step=120,stepFound=false;
+  [0.1,0.25,0.5,1,2,5,10,15,30,60,120].forEach(function(st){
+    if(!stepFound&&st*ppsNow>=54){step=st;stepFound=true}
+  });
+  for(var si=0;si*step<=tot+1e-6;si++){var s=si*step;
+    var mm=Math.floor(s/60),ss=s-mm*60;
+    var ssTxt=step<1?(ss<10?"0":"")+ss.toFixed(step<0.25?2:1)
+      :(ss<10?"0":"")+Math.round(ss);
+    marks+='<span style="left:'+(tot?s/tot*100:0)+'%'+(s===0?';transform:none':'')+'">'+(mm<10?"0":"")+mm+":"+ssTxt+'</span>';}
   if(state.beatSync&&TRACK_BPM[state.audioTrack]){
     var beat=60/TRACK_BPM[state.audioTrack];
     for(var bt=beat;bt<tot;bt+=beat)marks+='<i class="beat" style="left:'+(bt/tot*100)+'%"></i>';
@@ -7227,6 +7983,16 @@ function renderLanes(){
 function updatePlayhead(){
   var tot=totalDur(),pct=tot?state.time/tot*100:0;
   $("playhead").style.left=pct+"%";
+  /* Zoomed in and playing: the strip pages along so the playhead —
+     and the exact frame you are about to cut — stays in view. */
+  if(state.playing&&!window.__tlPinching){
+    var sc=$("tlScroll");
+    if(sc&&sc.clientWidth&&sc.scrollWidth>sc.clientWidth+4){
+      var px=state.time*tlCurPPS();
+      if(px<sc.scrollLeft+6||px>sc.scrollLeft+sc.clientWidth-56)
+        sc.scrollLeft=Math.max(0,px-sc.clientWidth*.18);
+    }
+  }
   $("curTime").textContent=fmt(state.time);
   if(document.activeElement!==$("scrub"))$("scrub").value=tot?Math.round(state.time/tot*1000):0;
 }
@@ -7304,7 +8070,7 @@ $("transBtn").onclick=function(){openTransitions(state.selTrans)};
 $("splitBtn").onclick=function(){
   var acc=0,idx=-1,local=0;
   for(var i=0;i<clips.length;i++){var L=clipLen(clips[i]);
-    if(state.time>acc+.15&&state.time<acc+L-.15){idx=i;local=state.time-acc;break}acc+=L;}
+    if(state.time>acc+.02&&state.time<acc+L-.02){idx=i;local=state.time-acc;break}acc+=L;}
   if(idx<0){toast("Move the playhead inside a clip, then split");return}
   pushHistory();
   var c=clips[idx],cut=c.trimStart+local;
@@ -8734,11 +9500,11 @@ function seekToFraction(frac){
     var pps=laneW/Math.max(.1,totalDur());
     if(drag.mode==="trim-l"){
       if(!drag.historyPushed){pushHistory();drag.historyPushed=true}
-      c.trimStart=Math.max(0,Math.min(drag.origEnd-.2,drag.origStart+dx/pps));
+      c.trimStart=Math.max(0,Math.min(drag.origEnd-.05,drag.origStart+dx/pps));
       renderTimeline();
     }else if(drag.mode==="trim-r"){
       if(!drag.historyPushed){pushHistory();drag.historyPushed=true}
-      c.trimEnd=Math.min(c.duration,Math.max(drag.origStart+.2,drag.origEnd+dx/pps));
+      c.trimEnd=Math.min(c.duration,Math.max(drag.origStart+.05,drag.origEnd+dx/pps));
       renderTimeline();
     }else{
       drag.el.style.transform="translateX("+dx+"px) scale(1.06)";
@@ -8780,6 +9546,137 @@ function seekToFraction(frac){
   window.addEventListener("pointercancel",endDrag);
 })();
 
+
+/* ---------- timeline zoom gestures: pinch + Ctrl-wheel + controls ----------
+   Two fingers on the timeline stretch the CLIPS only — the page and
+   preview frame are never pinch-zoomed from here. One finger keeps its
+   old jobs (scrub the ruler, hold-drag a clip, trim); dragging empty
+   lane space pans the zoomed strip sideways. */
+(function(){
+  var sc=$("tlScroll");if(!sc)return;
+  var pointers={},pinch=null,pan=null,suppressClickUntil=0,prePinchTime=null;
+
+  var range=$("tlZoomRange");
+  if(range)range.addEventListener("input",function(){
+    var fit=tlFitPPS(),mx=tlMaxPPS();
+    setTlZoomPPS(fit*Math.pow(mx/fit,parseFloat(range.value)/1000));
+  });
+  var zin=$("tlZoomIn"),zout=$("tlZoomOut"),zfit=$("tlZoomFit");
+  if(zin)zin.onclick=function(){zoomTlBy(1.6)};
+  if(zout)zout.onclick=function(){zoomTlBy(1/1.6)};
+  if(zfit)zfit.onclick=function(){fitTlZoom();toast("Timeline fitted — whole project in view")};
+
+  sc.addEventListener("wheel",function(e){
+    if(totalDur()<=0)return;
+    if(e.ctrlKey||e.metaKey){
+      /* trackpad pinch arrives as Ctrl+wheel: zoom the clips, anchored
+         under the cursor, and stop the browser zooming the page */
+      e.preventDefault();
+      zoomTlBy(Math.exp(-e.deltaY*.0016),e.clientX);
+    }else if(sc.scrollWidth>sc.clientWidth+4){
+      e.preventDefault();
+      sc.scrollLeft+=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY);
+    }
+  },{passive:false});
+  /* Safari's own pinch gesture must not scale the whole frame either */
+  ["gesturestart","gesturechange"].forEach(function(ev){
+    sc.addEventListener(ev,function(e){e.preventDefault()},{passive:false});
+  });
+
+  function pointerList(){return Object.keys(pointers).map(function(k){return pointers[k]})}
+  sc.addEventListener("pointerdown",function(e){
+    if(e.pointerType==="mouse"&&e.button!==0)return;
+    if(!Object.keys(pointers).length)prePinchTime=state.time;
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    var pts=pointerList();
+    if(pts.length===2&&totalDur()>0){
+      pinch={dist:Math.max(10,Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y)),
+        pps:tlCurPPS()};
+      pan=null;
+      window.__tlPinching=true;
+      /* the first finger may have started a ruler scrub; undo that jump */
+      if(prePinchTime!=null&&Math.abs(state.time-prePinchTime)>0){
+        state.time=prePinchTime;updatePlayhead();syncMedia(true);
+      }
+      e.stopPropagation();e.preventDefault();
+      return;
+    }
+    /* one finger on empty lane space pans the zoomed strip; clips, the
+       ruler, effect blocks and markers keep their existing gestures */
+    if(pts.length===1&&sc.scrollWidth>sc.clientWidth+4&&
+       !e.target.closest("[data-clip],[data-fxblock],[data-trans-marker],#ruler,.add-clip-btn")){
+      pan={id:e.pointerId,startX:e.clientX,startScroll:sc.scrollLeft,moved:false};
+    }
+  },true);
+  sc.addEventListener("pointermove",function(e){
+    if(!pointers[e.pointerId])return;
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    var pts=pointerList();
+    if(pinch&&pts.length>=2){
+      var dist=Math.max(10,Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y));
+      var midX=(pts[0].x+pts[1].x)/2;
+      setTlZoomPPS(pinch.pps*dist/pinch.dist,midX);
+      e.stopPropagation();e.preventDefault();
+      return;
+    }
+    if(pan&&e.pointerId===pan.id){
+      var dx=e.clientX-pan.startX;
+      if(Math.abs(dx)>5)pan.moved=true;
+      if(pan.moved){
+        sc.scrollLeft=pan.startScroll-dx;
+        e.stopPropagation();e.preventDefault();
+      }
+      return;
+    }
+    /* dragging a clip/trim/scrub to the edge pages the strip along */
+    if(pts.length===1&&sc.scrollWidth>sc.clientWidth+4){
+      var rect=sc.getBoundingClientRect();
+      if(e.clientX<rect.left+26)sc.scrollLeft-=14;
+      else if(e.clientX>rect.right-26)sc.scrollLeft+=14;
+    }
+  },true);
+  function endPointer(e){
+    var wasPinch=!!pinch;
+    delete pointers[e.pointerId];
+    if(pan&&e.pointerId===pan.id){
+      if(pan.moved)suppressClickUntil=Date.now()+400;
+      pan=null;
+    }
+    if(wasPinch&&Object.keys(pointers).length<2){
+      pinch=null;window.__tlPinching=false;
+      suppressClickUntil=Date.now()+450;
+      window.__suppressClipClick=true;
+      window.__suppressFxClick=true;
+      scheduleTlZoomRefresh();
+    }
+    if(!Object.keys(pointers).length)prePinchTime=null;
+  }
+  sc.addEventListener("pointerup",endPointer,true);
+  sc.addEventListener("pointercancel",endPointer,true);
+  /* a pinch or pan must not end as a tap on a clip/marker/lane */
+  sc.addEventListener("click",function(e){
+    if(Date.now()<suppressClickUntil){
+      e.stopPropagation();e.preventDefault();
+    }
+  },true);
+
+  /* double-tap / double-click the clips: zoom in there, again to fit */
+  sc.addEventListener("dblclick",function(e){
+    if(totalDur()<=0||e.target.closest("[data-trans-marker],.add-clip-btn"))return;
+    e.preventDefault();
+    if(tlZoomFactor()>8)fitTlZoom();
+    else zoomTlBy(2.6,e.clientX);
+  });
+
+  var resizeTimer=0;
+  window.addEventListener("resize",function(){
+    clearTimeout(resizeTimer);
+    resizeTimer=setTimeout(function(){
+      if(document.body.dataset.view==="editor")applyTlZoom();
+    },140);
+  });
+})();
+
 /* keyboard transport */
 document.addEventListener("keydown",function(e){
   if(typeof exporting!=="undefined"&&exporting)return; /* transport keys would stall/corrupt a render */
@@ -8804,7 +9701,7 @@ function showView(name){
     b.classList.toggle("on",v===name||(v==="edit"&&(name==="home"||name==="editor"||name==="tools")))});
   document.body.dataset.view=name;
   window.scrollTo(0,0);
-  if(name==="editor"){setAspect(state.aspect);requestAnimationFrame(function(){setAspect(state.aspect)});if(typeof updatePlayhead==="function")updatePlayhead()}
+  if(name==="editor"){setAspect(state.aspect);requestAnimationFrame(function(){setAspect(state.aspect);if(typeof applyTlZoom==="function")applyTlZoom()});if(typeof updatePlayhead==="function")updatePlayhead()}
   if(name==="me"&&typeof renderMe==="function")renderMe();
   if(name==="library"&&typeof renderLibrary==="function")renderLibrary();
 }
