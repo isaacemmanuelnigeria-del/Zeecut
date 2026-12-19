@@ -1370,11 +1370,10 @@ button.logo{background:none;border:0;color:var(--ink);text-align:left;padding:0}
     Owner access is restricted to Isaac's verified Google account.</p>
     <details class="gate-help" id="gateHelp">
       <summary>Having trouble signing in?</summary>
-      <p>Google sign-in opens in a separate tab so Zeecut stays open here. Finish signing in there, then come
-      back to this tab — Zeecut signs you in automatically.</p>
-      <p>If Google finishes but doesn't bring you back to Zeecut, this exact return address must be allowed in
-      Supabase under <b style="color:var(--ink)">Authentication → URL Configuration → Redirect URLs</b>:</p>
-      <code id="gateReturnUrl"></code>
+      <p>Tap Continue with Google, pick your Google account, and Google brings you straight back to Zeecut
+      signed in — the app opens by itself.</p>
+      <p>If Google finishes but doesn't bring you back to Zeecut, the Zeecut web address must be allowed in
+      Supabase under <b style="color:var(--ink)">Authentication → URL Configuration → Redirect URLs</b>.</p>
     </details>
    </div>
    <div id="gateDone" hidden>
@@ -1385,6 +1384,7 @@ button.logo{background:none;border:0;color:var(--ink);text-align:left;padding:0}
     <p class="sub" id="gateDoneMsg">Return to Zeecut — it will already be signed in there. This tab closes
     itself; if it doesn't, close it and go back. If Zeecut still asks you to sign in, tap Continue with Google
     there once more.</p>
+    <button class="g-btn" id="gateOpenBtn" type="button">Open Zeecut here</button>
     <button class="g-btn" id="gateCloseBtn" type="button">Close this tab</button>
    </div>
   </div>
@@ -7579,17 +7579,39 @@ var SUPABASE_PUBLISHABLE_KEY="sb_publishable_6yxcpmo8VetQe4jxp4OfKQ_G0TsJbGn";
    via is_owner / role="owner" in get_entitlement or profiles. */
 var OWNER_EMAIL_SHA256="81ce7702991819750c24f515d418bdae7d97096ee86bac536343f5a770179f92";
 var supabaseClient=null, authUserId="", entitlementLoadedFor="";
-/* Zeecut runs embedded (inside the Muse space), so Google sign-in must
-   NOT navigate this frame away — Google refuses to load inside it and
-   the space shows "can't load this space". Instead OAuth opens in a
-   separate tab/popup and this tab watches for the session to land in
-   shared storage. The return address is this page's own URL; it must
-   be allowlisted in Supabase (Authentication -> URL Configuration ->
-   Redirect URLs) or Supabase sends the popup to its Site URL instead. */
+/* Two homes, two sign-in routes:
+   - Real hosted origin (GitHub Pages, top-level tab): normal full-page
+     Google redirect in THIS tab. Google/Supabase send the tab back to
+     this same URL with the session in the hash/code, we detect it on
+     load, hide the gate and show the app. (The old always-popup route
+     stranded the session in the popup tab on the live site: it said
+     "You're signed in" but the main tab stayed on the gate.)
+   - Embedded frame (inside the Muse space): this frame must NOT
+     navigate away — Google refuses to load inside it and the space
+     shows "can't load this space". Only there does OAuth open in a
+     separate tab/popup while this tab watches for the session to land
+     in shared storage.
+   The return address is this page's own URL; it must be allowlisted in
+   Supabase (Authentication -> URL Configuration -> Redirect URLs) or
+   Supabase sends the browser to its Site URL instead. */
 function authReturnUrl(){return window.location.origin+window.location.pathname}
+var isEmbeddedFrame=false;
+try{isEmbeddedFrame=window.self!==window.top}catch(e){isEmbeddedFrame=true}
 var authParamsInUrl=/access_token|refresh_token|[?&#]code=|error/.test(
   (window.location.hash||"")+(window.location.search||""));
-var isAuthPopupReturn=!!(window.opener&&window.opener!==window&&authParamsInUrl);
+/* Set just before a full-page redirect leaves for Google, so the return
+   landing is never mistaken for a popup return (a tab opened from a
+   chat/link can still carry window.opener after navigating back). */
+var authRedirectReturn=false;
+try{authRedirectReturn=window.sessionStorage.getItem("zeecut-auth-redirect")==="1"}catch(e){}
+/* A real sign-in popup was opened by a same-origin Zeecut tab. An
+   opener we cannot read is some other page/app that linked here. */
+var openerIsZeecut=false;
+try{
+  openerIsZeecut=!!(window.opener&&window.opener!==window&&
+    window.opener.location.origin===window.location.origin);
+}catch(e){openerIsZeecut=false}
+var isAuthPopupReturn=!!(openerIsZeecut&&authParamsInUrl&&!authRedirectReturn);
 var authPopup=null,authPollTimer=null,authWaiting=false,
     authWaitStarted=0,authPopupClosedAt=0,adoptingSession=false;
 try{
@@ -7755,21 +7777,25 @@ function handleSession(session){
   authPopup=null;
   if(authUserId===u.id&&state.user)return; /* getSession + listener both fire */
   authUserId=u.id;
+  try{window.sessionStorage.removeItem("zeecut-auth-redirect")}catch(e){}
   resetPlanForSignIn();
   state.user=userFromSupabase(u);
   if(isAuthPopupReturn){
-    /* This tab is the Google sign-in popup landing back on Zeecut:
-       tell the Zeecut tab that opened us, then close. */
+    /* This tab is the Google sign-in popup landing back on Zeecut
+       (embedded-space route only): tell the Zeecut tab that opened
+       us, then close. Owner/entitlement still load below, so
+       "Open Zeecut here" works if this tab refuses to close. */
     notifyAuthOpener("zeecut-auth-complete","");
     showAuthDone("You're signed in.",
       "Return to Zeecut \u2014 it will already be signed in there. This tab closes itself; "+
-      "if it doesn't, close it and go back. If Zeecut still asks you to sign in, tap "+
-      "Continue with Google there once more.");
+      "if it doesn't, tap \u201cOpen Zeecut here\u201d to use the app in this tab instead.");
     setTimeout(function(){try{window.close()}catch(e){}},1200);
-    return;
+  }else{
+    /* Normal landing (full-page redirect return, or a session already
+       stored): the gate goes away and the app interface shows. */
+    hideGate();setGateStatus("");
+    showView("home");refreshAccountUI();
   }
-  hideGate();setGateStatus("");
-  showView("home");refreshAccountUI();
   var me=state.user;
   checkOwnerEmail(me.email).then(function(isOwnerAccount){
     if(state.user!==me)return null;
@@ -7895,6 +7921,36 @@ function signInWithGoogle(){
     setGateStatus("Sign-in couldn't load. Check your connection, then refresh Zeecut and try again.",true);
     return;
   }
+  if(!isEmbeddedFrame){
+    /* Real hosted origin: normal full-page redirect in this tab.
+       Google returns here with the session in the URL hash/code;
+       initAuth() detects it, hides the gate and shows the app. */
+    if(btn)btn.disabled=true;
+    if(link)link.hidden=true;
+    setGateStatus("Opening Google sign-in\u2026");
+    try{window.sessionStorage.setItem("zeecut-auth-redirect","1")}catch(e){}
+    supabaseClient.auth.signInWithOAuth({
+      provider:"google",
+      options:{
+        redirectTo:authReturnUrl(),
+        queryParams:{prompt:"select_account"}
+      }
+    }).then(function(res){
+      /* On success the browser is already navigating to Google and
+         this never runs; it only runs if starting sign-in failed. */
+      if(res&&res.error){
+        try{window.sessionStorage.removeItem("zeecut-auth-redirect")}catch(e){}
+        if(btn)btn.disabled=false;
+        setGateStatus("Google sign-in couldn't start: "+res.error.message+
+          " Tap Continue with Google to try again.",true);
+      }
+    }).catch(function(){
+      try{window.sessionStorage.removeItem("zeecut-auth-redirect")}catch(e){}
+      if(btn)btn.disabled=false;
+      setGateStatus("Google sign-in couldn't start. Tap Continue with Google to try again.",true);
+    });
+    return;
+  }
   if(authPopup&&!authPopup.closed){
     try{authPopup.focus()}catch(e){}
     setGateStatus("Google sign-in is already open in a separate tab \u2014 finish there, "+
@@ -7942,7 +7998,7 @@ function signInWithGoogle(){
       return;
     }
     if(popup&&!popup.closed){
-      try{popup.location.replace(url)}catch(e){popup.location.href=url}
+      try{popup.location.replace(url)}catch(e){}
       try{popup.focus()}catch(e){}
       startAuthWait(popup);
     }else{
@@ -7965,6 +8021,11 @@ $("gmailLink").addEventListener("click",function(){
   startAuthWait(null,"Google sign-in is open in a separate tab. Finish there, then come "+
     "back here \u2014 Zeecut will sign you in automatically.");
 });
+$("gateOpenBtn").onclick=function(){
+  /* Signed in but this tab didn't close: use the app right here. */
+  if(state.user){hideGate();setGateStatus("");showView("home");refreshAccountUI()}
+  else adoptStoredSession();
+};
 $("gateCloseBtn").onclick=function(){
   try{window.close()}catch(e){}
   setTimeout(function(){
@@ -7989,9 +8050,32 @@ function authErrorFromUrl(){
            fromHash.get("error")||fromQuery.get("error")||"";
   }catch(e){return ""}
 }
+/* Belt-and-braces for the full-page redirect return: if the session
+   is sitting in this URL (hash tokens, or a ?code= to exchange) and
+   the client hasn't picked it up by itself, adopt it directly so the
+   gate always gives way to the app after Google sign-in. */
+function sessionFromUrl(){
+  if(!supabaseClient)return Promise.resolve(null);
+  try{
+    var hash=new URLSearchParams((window.location.hash||"").replace(/^#/,""));
+    var query=new URLSearchParams(window.location.search||"");
+    var access=hash.get("access_token"),refresh=hash.get("refresh_token");
+    if(access&&refresh){
+      return supabaseClient.auth.setSession({access_token:access,refresh_token:refresh})
+        .then(function(r){return r&&r.data?r.data.session:null})
+        .catch(function(){return null});
+    }
+    var code=query.get("code");
+    if(code&&supabaseClient.auth.exchangeCodeForSession){
+      return supabaseClient.auth.exchangeCodeForSession(code)
+        .then(function(r){return r&&r.data?r.data.session:null})
+        .catch(function(){return null});
+    }
+  }catch(e){}
+  return Promise.resolve(null);
+}
 (function initAuth(){
   var btn=$("gmailBtn");
-  var returnEl=$("gateReturnUrl");if(returnEl)returnEl.textContent=authReturnUrl();
   /* The sign-in popup lands back on this same URL and stores the
      session; adopt it here via storage/message/focus signals, with
      the poll in startAuthWait() as backstop. */
@@ -8031,9 +8115,7 @@ function authErrorFromUrl(){
     if(event==="SIGNED_OUT"){handleSignedOut();return}
     if(session&&session.user){cleanAuthUrl();handleSession(session)}
   });
-  supabaseClient.auth.getSession().then(function(res){
-    var session=res&&res.data?res.data.session:null;
-    if(session&&session.user){cleanAuthUrl();handleSession(session);return}
+  function noSession(){
     showGate();
     if(btn)btn.disabled=false;
     if(urlError&&isAuthPopupReturn){
@@ -8042,9 +8124,29 @@ function authErrorFromUrl(){
         "Google sign-in didn't finish: "+urlError.replace(/\+/g," ")+
         ". Close this tab, return to Zeecut, and tap Continue with Google to try again.");
     }
-    else if(urlError)setGateStatus("Google sign-in didn't finish: "+urlError.replace(/\+/g," "),true);
+    else if(urlError)setGateStatus("Google sign-in didn't finish: "+urlError.replace(/\+/g," ")+
+      " Tap Continue with Google to try again.",true);
+    else if(authRedirectReturn)setGateStatus(
+      "Google brought you back, but no session arrived with you. "+
+      "Tap Continue with Google to sign in again.",true);
     else setGateStatus("");
+    try{window.sessionStorage.removeItem("zeecut-auth-redirect")}catch(e){}
     cleanAuthUrl();
+  }
+  supabaseClient.auth.getSession().then(function(res){
+    var session=res&&res.data?res.data.session:null;
+    if(session&&session.user){cleanAuthUrl();handleSession(session);return null}
+    if(authParamsInUrl&&!urlError){
+      /* Just landed back from Google: take the session from the URL
+         itself if the client hasn't stored it yet. */
+      return sessionFromUrl().then(function(urlSession){
+        if(urlSession&&urlSession.user){cleanAuthUrl();handleSession(urlSession)}
+        else if(state.user){cleanAuthUrl()}
+        else noSession();
+      });
+    }
+    noSession();
+    return null;
   }).catch(function(){
     showGate();
     if(btn)btn.disabled=false;
