@@ -7898,7 +7898,7 @@ function handleSignedOut(){
   var link=$("gmailLink");if(link)link.hidden=true;
   var wasSignedIn=!!state.user;
   authUserId="";entitlementLoadedFor="";
-  resetPlanForSignIn();state.user=null;closeModal();
+  resetPlanForSignIn();state.user=null;devData=null;devOpen=false;closeModal();
   refreshAccountUI();showView("home");showGate();setGateStatus("");
   var btn=$("gmailBtn");if(btn)btn.disabled=false;
   if(wasSignedIn)toast("Signed out of Zeecut \u2014 sign in with Google to keep editing");
@@ -8356,7 +8356,7 @@ function renderMe(){
   /* menu */
   html+='<div class="me-card"><div class="me-menu">'+
    (isOwner()?'<button class="me-item" id="meMenuDev">'+meIcon('<path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/>')+
-   '<span><span class="mi-t">Developer dashboard <span class="owner-pill">OWNER ONLY</span></span><span class="mi-d" style="display:block">Users, Pro subscribers, trials, revenue, exports, templates and pricing — demo figures for now. Normal users never see this.</span></span><span class="mi-chev">›</span></button>':"")+
+   '<span><span class="mi-t">Developer dashboard <span class="owner-pill">OWNER ONLY</span></span><span class="mi-d" style="display:block">Your real users, Pro subscribers, trials, revenue, exports, templates and pricing, live from your backend. Normal users never see this.</span></span><span class="mi-chev">›</span></button>':"")+
    '<button class="me-item" id="meMenuPlans">'+meIcon('<path d="M12 3l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 15.9 6.9 18.7 8 13 3.7 9l5.8-.7z"/>')+
    '<span><span class="mi-t">Plans &amp; pricing</span><span class="mi-d" style="display:block">7 days free. Card required. ₦50 card verification today, refunded immediately; plan deducted after 7 days unless cancelled — then ₦1,500/week · ₦5,000/month · ₦50,000/year (save ₦10,000)</span></span><span class="mi-chev">›</span></button>'+
    '<button class="me-item" id="meMenuHelp">'+meIcon('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V14M12 17.2h.01"/>')+
@@ -8409,55 +8409,233 @@ function renderMe(){
 }
 
 /* ---------- Developer dashboard (Owner only) ----------
-   Normal users never see any entry point to this. All figures are DEMO
-   data until the backend connects real accounts, Paystack payments and
-   AI usage; Owner mode is granted only to Isaac's verified
-   Google account. Template count is real (this build's library). */
+   Normal users never see any entry point to this, and openDevDashboard
+   refuses anyone who is not the Owner. Every figure is read live from
+   the real Supabase backend with Isaac's signed-in session (Owner RLS
+   reads all rows): profiles, subscriptions, payments, templates and
+   usage_counters. Small numbers and real zeros are shown as they are;
+   nothing here is sample data. A table that cannot be read shows its
+   own error instead of a made-up figure. */
 var devTab="overview", devAddedTemplates=[], devUserQuery="";
-var DEV_DEMO_USERS=[
- ["ada.creates","Free","10 clean exports · 5 AI trials"],
- ["tunde.edits","Pro monthly","₦5,000/month · renews monthly"],
- ["zainab.films","7-day trial","Card verified (₦50 refunded) · first charge after day 7"],
- ["chidi.motion","Pro weekly","₦1,500/week · renews every 7 days"],
- ["funmi.reels","Free","3 clean exports left · 2 AI trials left"],
- ["ibrahim.shoots","Pro yearly","₦50,000/year · renews yearly"],
- ["ngozi.clips","7-day trial","Card verified (₦50 refunded) · first charge after day 7"],
- ["seun.visuals","Free","10 clean exports · 5 AI trials"]];
+var devData=null, devLoading=false, devOpen=false, devFetchedAt=0;
 function devCard(num,lab){return '<div class="dev-card"><div class="dv-num">'+num+'</div><div class="dv-lab">'+lab+'</div></div>'}
-function openDevDashboard(){
+function devNum(n){return Number(n||0).toLocaleString("en-NG")}
+function devNaira(n){
+  var v=Number(n||0);
+  return "₦"+v.toLocaleString("en-NG",{minimumFractionDigits:(v%1?2:0),maximumFractionDigits:2});
+}
+function devDate(v){
+  if(!v)return "—";
+  var t=Date.parse(v);
+  return isFinite(t)?fmtDate(t):"—";
+}
+function devRowTime(r){
+  var v=r&&(r.created_at||r.inserted_at||r.paid_at||r.updated_at);
+  var t=v?Date.parse(v):0;
+  return isFinite(t)?t:0;
+}
+function devSortDesc(rows){
+  return (rows||[]).slice().sort(function(a,b){return devRowTime(b)-devRowTime(a)});
+}
+function devPlanOf(r){
+  var p=String((r&&(r.plan||r.plan_name||r.tier||r.subscription_plan))||"").toLowerCase();
+  if(p.indexOf("week")>-1)return "weekly";
+  if(p.indexOf("year")>-1||p.indexOf("annual")>-1)return "yearly";
+  if(p.indexOf("month")>-1)return "monthly";
+  return p||"monthly";
+}
+function devStatusOf(r){return String((r&&(r.status||r.subscription_status))||"").toLowerCase()}
+function devSubEnd(r){
+  var v=r&&(r.current_period_end||r.pro_until||r.renews_at||r.renewal_date||r.trial_end||r.trial_ends_at);
+  var t=v?Date.parse(v):0;
+  return isFinite(t)?t:0;
+}
+function devSubIsTrial(r){
+  var s=devStatusOf(r);
+  if(s==="trial"||s==="trialing")return true;
+  var te=r&&(r.trial_end||r.trial_ends_at)?Date.parse(r.trial_end||r.trial_ends_at):0;
+  return !!(te&&isFinite(te)&&te>Date.now()&&!(r&&r.current_period_end));
+}
+function devSubIsActive(r){
+  var s=devStatusOf(r);
+  if(s==="cancelled"||s==="canceled"||s==="expired"||s==="failed"||s==="inactive"||s==="past_due")return false;
+  var end=devSubEnd(r);
+  if(end&&end<=Date.now())return false;
+  if(s==="active"||s==="trial"||s==="trialing"||s==="non-renewing"||s==="attention"||s==="paid")return true;
+  return !s&&!!end;
+}
+/* Latest subscription row per user, so a renewed or cancelled old row
+   never double-counts a subscriber. */
+function devLatestSubs(subs){
+  var byUser={},out=[];
+  devSortDesc(subs).forEach(function(r){
+    var key=r.user_id||r.profile_id||r.id||("row-"+out.length);
+    if(byUser[key])return;
+    byUser[key]=r;out.push(r);
+  });
+  return out;
+}
+function devPaymentNaira(r){
+  if(!r)return 0;
+  if(r.amount_kobo!=null&&isFinite(Number(r.amount_kobo)))return Number(r.amount_kobo)/100;
+  if(r.amount_ngn!=null&&isFinite(Number(r.amount_ngn)))return Number(r.amount_ngn);
+  if(r.amount_in_naira!=null&&isFinite(Number(r.amount_in_naira)))return Number(r.amount_in_naira);
+  var a=Number(r.amount);
+  if(!isFinite(a))return 0;
+  /* Bare amounts: Paystack speaks kobo, but Zeecut's dearest plan is
+     ₦50,000, so anything above that can only be kobo. */
+  return a>50000?a/100:a;
+}
+function devPaymentOk(r){
+  var s=devStatusOf(r);
+  return !s||s==="success"||s==="successful"||s==="paid"||s==="completed"||s==="complete";
+}
+function devUsageTotals(rows){
+  var totals={exports:0,ai:0,autocut:0,clipper:0,aigen:0,seen:false};
+  var fields=[["exports",["clean_exports_used","free_exports_used","exports_used"]],
+    ["ai",["ai_trials_used","ai_edit_used","ai_used"]],
+    ["autocut",["autocut_used"]],
+    ["clipper",["ai_clipper_used","clipper_used"]],
+    ["aigen",["ai_generator_used","aigen_used"]]];
+  var usageKeys={clean_export:"exports",ai_edit:"ai",autocut:"autocut",ai_clipper:"clipper",ai_generator:"aigen"};
+  (rows||[]).forEach(function(r){
+    if(!r)return;
+    fields.forEach(function(pair){
+      for(var i=0;i<pair[1].length;i++){
+        var n=Number(r[pair[1][i]]);
+        if(r[pair[1][i]]!=null&&isFinite(n)){totals[pair[0]]+=n;totals.seen=true;break}
+      }
+    });
+    if(r.usage&&typeof r.usage==="object"){
+      Object.keys(usageKeys).forEach(function(k){
+        var u=r.usage[k],n=u?Number(u.used):NaN;
+        if(isFinite(n)){totals[usageKeys[k]]+=n;totals.seen=true}
+      });
+    }
+  });
+  return totals;
+}
+function devQuery(table,cols){
+  return supabaseClient.from(table).select(cols||"*").limit(1000).then(function(res){
+    if(res&&res.error)throw new Error(res.error.message||("Could not read "+table));
+    return (res&&res.data)||[];
+  });
+}
+function loadDevData(force){
+  if(!isOwner())return Promise.resolve();
+  if(devLoading)return Promise.resolve();
+  if(devData&&!force)return Promise.resolve();
+  if(!supabaseClient){
+    devData={errors:{backend:"Sign-in is not ready yet. Refresh and try again."}};
+    devFetchedAt=Date.now();
+    return Promise.resolve();
+  }
+  devLoading=true;
+  var jobs=[["profiles","profiles","*"],["subscriptions","subscriptions","*"],
+    ["payments","payments","*"],
+    ["templates","templates","id,name,category,is_pro,use_count,active,created_at"],
+    ["usage","usage_counters","*"]];
+  var data={errors:{}};
+  return Promise.all(jobs.map(function(j){
+    return devQuery(j[1],j[2]).then(function(rows){data[j[0]]=rows})
+      .catch(function(err){data[j[0]]=null;data.errors[j[0]]=(err&&err.message)||"Could not load"});
+  })).then(function(){
+    devData=data;devLoading=false;devFetchedAt=Date.now();
+    if(devOpen&&isOwner()&&document.getElementById("devClose"))openDevDashboard(true);
+  }).catch(function(){
+    devLoading=false;
+    if(devOpen&&isOwner()&&document.getElementById("devClose"))openDevDashboard(true);
+  });
+}
+function devErrRow(label,msg){
+  return '<div class="pay-row"><span>'+esc(label)+'</span><b style="color:var(--bad)">Could not load — '+esc(msg)+'</b></div>';
+}
+function openDevDashboard(fromLoad){
   if(!isOwner()){toast("Developer dashboard is Owner-only");return}
-  var tplCount=TEMPLATES.filter(function(t){return t.video}).length+devAddedTemplates.length;
+  devOpen=true;
+  if(!devData&&!devLoading)loadDevData(false);
+  var d=devData||{};
+  var profiles=d.profiles||null, subs=d.subscriptions||null,
+      payments=d.payments||null, tplRows=d.templates||null, usageRows=d.usage||null;
+  var errors=d.errors||{};
+  var localTplCount=TEMPLATES.filter(function(t){return t.video}).length;
+  var tplCount=(tplRows?tplRows.length:localTplCount)+devAddedTemplates.length;
+  var latest=subs?devLatestSubs(subs):[];
+  var activeSubs=latest.filter(devSubIsActive);
+  var trialSubs=activeSubs.filter(devSubIsTrial);
+  var paidSubs=activeSubs.filter(function(r){return !devSubIsTrial(r)});
+  var planMix={weekly:0,monthly:0,yearly:0};
+  activeSubs.forEach(function(r){var p=devPlanOf(r);if(planMix[p]!=null)planMix[p]++});
+  var revenue=payments?payments.filter(devPaymentOk).reduce(function(s,r){return s+devPaymentNaira(r)},0):0;
+  var usage=usageRows?devUsageTotals(usageRows):null;
+  var totalUsers=profiles?profiles.length:null;
+  var freeUsers=(totalUsers!=null&&subs)?Math.max(0,totalUsers-activeSubs.length-
+    profiles.filter(function(p){return p.is_owner===true||String(p.role||"").toLowerCase()==="owner"}).length):null;
+  var dash="—";
   var tabs=[["overview","Overview"],["templates","Templates ("+tplCount+")"],["users","Users & plans"],["pricing","Pricing"]];
-  var html='<span class="owner-pill">OWNER ONLY</span> <span class="free-pill">DEMO DATA</span>'+
+  var html='<span class="owner-pill">OWNER ONLY</span> <span class="pro-pill">LIVE DATA</span>'+
    '<h3 style="margin-top:12px">Developer dashboard</h3>'+
    '<p class="sub" style="margin-bottom:6px">Welcome back, Isaac. This is your control room — normal users never see it. '+
-   'Figures below are <b style="color:var(--ink)">demo data</b> until the backend connects real accounts, Paystack payments and AI usage. '+
-   'When it does, the Owner role stays restricted to <b style="color:var(--ink)">your verified Google account only</b>, and you keep Lifetime Pro at ₦0.</p>'+
+   'These are your <b style="color:var(--ink)">real numbers</b>, read live from your Zeecut backend with your Owner account. '+
+   'Small numbers are real too: this is exactly where Zeecut stands today, and you keep Lifetime Pro at ₦0.</p>'+
    '<div class="dev-tabs">'+tabs.map(function(t){
-     return '<button class="chip'+(devTab===t[0]?" on":"")+'" data-dev-tab="'+t[0]+'">'+t[1]+'</button>'}).join("")+'</div>';
-  if(devTab==="overview"){
+     return '<button class="chip'+(devTab===t[0]?" on":"")+'" data-dev-tab="'+t[0]+'">'+t[1]+'</button>'}).join("")+
+   '<button class="chip" id="devRefresh">'+(devLoading?"Refreshing…":"↻ Refresh")+'</button></div>';
+  if(devLoading&&!devData){
+    html+='<p class="sub" style="margin:14px 0 0">Loading your real numbers from the backend…</p>'+
+     '<div class="dev-grid">'+devCard(dash,"Total users")+devCard(dash,"Pro subscribers")+
+     devCard(dash,"Active 7-day trials")+devCard(dash,"Revenue recorded")+
+     devCard(dash,"Templates in the library")+devCard(dash,"Clean exports used")+'</div>';
+  }else if(devTab==="overview"){
     html+='<div class="dev-grid">'+
-     devCard("12,480","Total users (demo)")+
-     devCard("1,036","Pro subscribers (demo)")+
-     devCard("214","Active 7-day trials — ₦50 card check refunded (demo)")+
-     devCard("₦4,286,500","Revenue, last 30 days (demo)")+
-     devCard("96,320","Exports, last 30 days (demo)")+
-     devCard(String(tplCount),"Templates in the library (real count, this build)")+
-     '</div>'+
-     '<div class="pay-row"><span>Your Owner plan</span><b>Lifetime Pro ★ — ₦0 forever</b></div>'+
-     '<div class="pay-row"><span>Pro mix (demo)</span><b>Weekly 412 · Monthly 529 · Yearly 95</b></div>'+
-     '<div class="pay-row"><span>Trial → paid conversion (demo)</span><b>38%</b></div>'+
-     '<h4 class="dev-h">Recent activity</h4>'+
-     (historyLog.length?historyLog.slice(0,5).map(function(h){
-        return '<div class="pay-row"><span>'+esc(h.title)+(h.detail?' — '+esc(h.detail):"")+'</span><b>this session</b></div>'}).join(""):"")+
-     '<div class="pay-row"><span>New Pro yearly subscriber (demo)</span><b>₦50,000</b></div>'+
-     '<div class="pay-row"><span>7-day trial started, card verified (demo)</span><b>₦50 · refunded</b></div>'+
-     '<div class="pay-row"><span>Template “Flash Fit Check” used 1,204 times today (demo)</span><b>trending</b></div>'+
-     '<div class="pay-row"><span>AI Edit runs today (demo)</span><b>3,912</b></div>'+
-     '<p class="fine">Demo figures for testing the layout. Real users, subscribers, trials, revenue and exports appear here once backend accounts and Paystack are connected.</p>';
+     devCard(totalUsers!=null?devNum(totalUsers):dash,"Total users — real accounts")+
+     devCard(subs?devNum(paidSubs.length):dash,"Pro subscribers (paid, active)")+
+     devCard(subs?devNum(trialSubs.length):dash,"Active 7-day trials")+
+     devCard(payments?devNaira(revenue):dash,"Revenue recorded — successful payments (Paystack test mode for now)")+
+     devCard(tplRows?devNum(tplCount):dash,"Templates in the library")+
+     devCard(usage?devNum(usage.exports):dash,"Clean exports used (all users)")+
+     '</div>';
+    if(errors.backend)html+=devErrRow("Backend",errors.backend);
+    if(errors.profiles)html+=devErrRow("Users",errors.profiles);
+    if(errors.subscriptions)html+=devErrRow("Subscriptions",errors.subscriptions);
+    if(errors.payments)html+=devErrRow("Payments",errors.payments);
+    if(errors.templates)html+=devErrRow("Templates",errors.templates);
+    if(errors.usage)html+=devErrRow("Usage counters",errors.usage);
+    html+='<div class="pay-row"><span>Your Owner plan</span><b>Lifetime Pro ★ — ₦0 forever</b></div>'+
+     (subs?'<div class="pay-row"><span>Plan mix (active Pro + trials)</span><b>Weekly '+planMix.weekly+' · Monthly '+planMix.monthly+' · Yearly '+planMix.yearly+'</b></div>':"")+
+     (freeUsers!=null?'<div class="pay-row"><span>Free users</span><b>'+devNum(freeUsers)+'</b></div>':"")+
+     (usage?'<div class="pay-row"><span>AI Edit trials used (all users)</span><b>'+devNum(usage.ai)+'</b></div>'+
+       '<div class="pay-row"><span>AutoCut / AI clipper / AI generator uses</span><b>'+devNum(usage.autocut)+' · '+devNum(usage.clipper)+' · '+devNum(usage.aigen)+'</b></div>':"")+
+     '<h4 class="dev-h">Recent payments</h4>';
+    if(payments&&payments.length){
+      html+=devSortDesc(payments).slice(0,5).map(function(r){
+        var who=r.email||r.user_email||r.plan||r.purpose||r.type||"Payment";
+        var st=devStatusOf(r)||"recorded";
+        return '<div class="pay-row"><span>'+esc(who)+'<br><small style="color:var(--mut)">'+
+          esc(devDate(r.created_at||r.paid_at))+' · '+esc(st)+'</small></span><b>'+devNaira(devPaymentNaira(r))+'</b></div>';
+      }).join("");
+    }else if(payments){
+      html+='<p class="sub">No payments yet — revenue is ₦0 so far. The first Pro payment will appear here.</p>';
+    }
+    html+='<h4 class="dev-h">Latest sign-ups</h4>';
+    if(profiles&&profiles.length){
+      html+=devSortDesc(profiles).slice(0,5).map(function(p){
+        var name=p.display_name||p.full_name||p.name||p.email||"Creator";
+        return '<div class="pay-row"><span>'+esc(name)+
+          (p.email&&name!==p.email?'<br><small style="color:var(--mut)">'+esc(p.email)+'</small>':"")+
+          '</span><b>'+esc(devDate(p.created_at))+'</b></div>';
+      }).join("");
+    }else if(profiles){
+      html+='<p class="sub">No user accounts yet.</p>';
+    }
+    html+='<p class="fine">Read live from your backend'+(devFetchedAt?" · updated "+new Date(devFetchedAt).toLocaleTimeString("en-GB",{hour:"numeric",minute:"2-digit"}):"")+
+     '. Tap Refresh for the newest figures.</p>';
   }else if(devTab==="templates"){
     html+='<h4 class="dev-h">Manage templates — '+tplCount+' in the library</h4>'+
-     '<p class="sub" style="margin-bottom:6px">Add a template entry here; it joins this session\'s list straight away. Publishing it to every user\'s Templates page switches on with the backend.</p>'+
+     '<p class="sub" style="margin-bottom:6px">'+(tplRows
+       ?"This list is your real template library from the backend. Add a template entry below and it joins this session's list straight away; publishing it to every user comes with the template-publishing step."
+       :"Your template library could not be read from the backend just now, so this shows the templates built into this version of the app.")+'</p>'+
+     (errors.templates?devErrRow("Templates",errors.templates):"")+
      '<div class="field"><label for="devTplName">New template name</label>'+
      '<input type="text" id="devTplName" placeholder="e.g. December Party Dump" style="width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:11px 12px;font-size:14px;min-height:42px"></div>'+
      '<div class="field"><label for="devTplCat">Category</label>'+
@@ -8465,19 +8643,48 @@ function openDevDashboard(){
      '<button class="btn btn-lime" id="devAddTpl">＋ Add template</button>'+
      '<button class="btn" id="devOpenTpl">Open the Templates page users see</button>'+
      devAddedTemplates.map(function(t){
-       return '<div class="pay-row"><span>'+esc(t.name)+' · '+esc(t.cat)+' <span class="free-pill">ADDED THIS SESSION · DEMO</span></span><b>draft</b></div>'}).join("")+
-     TEMPLATES.filter(function(t){return t.video}).map(function(t){
-       return '<div class="pay-row"><span>'+esc(t.name)+' · '+esc(t.cat||"")+'</span><b>'+(t.pro?"Pro ★":"Free")+'</b></div>'}).join("");
+       return '<div class="pay-row"><span>'+esc(t.name)+' · '+esc(t.cat)+' <span class="free-pill">ADDED THIS SESSION · NOT PUBLISHED YET</span></span><b>draft</b></div>'}).join("")+
+     (tplRows
+       ?tplRows.slice().sort(function(a,b){return String(a.name||"").localeCompare(String(b.name||""))}).map(function(t){
+          return '<div class="pay-row"><span>'+esc(t.name||"Template")+' · '+esc(t.category||"")+
+           (t.active===false?' <span class="free-pill">INACTIVE</span>':"")+
+           '<br><small style="color:var(--mut)">Used '+devNum(t.use_count||0)+' times</small></span><b>'+(t.is_pro?"Pro ★":"Free")+'</b></div>'}).join("")
+       :TEMPLATES.filter(function(t){return t.video}).map(function(t){
+          return '<div class="pay-row"><span>'+esc(t.name)+' · '+esc(t.cat||"")+'</span><b>'+(t.pro?"Pro ★":"Free")+'</b></div>'}).join(""));
   }else if(devTab==="users"){
+    var subByUser={};
+    latest.forEach(function(r){if(r.user_id)subByUser[r.user_id]=r});
+    function planLabel(p){
+      var role=String(p.role||"").toLowerCase();
+      if(p.is_owner===true||role==="owner"||role==="developer")return "Owner ★ Lifetime Pro";
+      var s=subByUser[p.id];
+      if(s&&devSubIsActive(s)){
+        var plan=devPlanOf(s);
+        return devSubIsTrial(s)?"7-day trial ("+plan+")":"Pro "+plan;
+      }
+      return "Free";
+    }
     var q=devUserQuery.trim().toLowerCase();
-    var rows=DEV_DEMO_USERS.filter(function(u){return !q||(u[0]+" "+u[1]).toLowerCase().indexOf(q)>=0});
-    html+='<h4 class="dev-h">Users &amp; plans (demo)</h4>'+
-     '<p class="sub" style="margin-bottom:6px">12,480 users in this demo view — 11,230 Free · 1,036 Pro · 214 on the card-first 7-day trial. Search the sample list:</p>'+
-     '<input class="dev-search" id="devUserSearch" type="search" placeholder="Search users or plans…" value="'+esc(devUserQuery)+'" aria-label="Search demo users">'+
-     (rows.length?rows.map(function(u){
-       return '<div class="pay-row"><span>'+esc(u[0])+'<br><small style="color:var(--mut)">'+esc(u[2])+'</small></span><b>'+esc(u[1])+'</b></div>'}).join("")
-       :'<p class="sub">No demo user matches “'+esc(devUserQuery)+'”.</p>')+
-     '<p class="fine">Sample rows only. Real accounts, plan changes and cancellations load from the backend at launch — you will manage them from here.</p>';
+    var rows=profiles?devSortDesc(profiles).filter(function(p){
+      var hay=((p.display_name||p.full_name||p.name||"")+" "+(p.email||"")+" "+planLabel(p)).toLowerCase();
+      return !q||hay.indexOf(q)>=0;
+    }):[];
+    html+='<h4 class="dev-h">Users &amp; plans</h4>';
+    if(errors.profiles)html+=devErrRow("Users",errors.profiles);
+    if(errors.subscriptions)html+=devErrRow("Subscriptions",errors.subscriptions);
+    if(profiles){
+      html+='<p class="sub" style="margin-bottom:6px">'+devNum(profiles.length)+' real account'+(profiles.length===1?"":"s")+
+       (subs?" — "+devNum(freeUsers||0)+" Free · "+devNum(paidSubs.length)+" Pro · "+devNum(trialSubs.length)+" on the card-first 7-day trial":"")+
+       '. Search your users:</p>'+
+       '<input class="dev-search" id="devUserSearch" type="search" placeholder="Search users or plans…" value="'+esc(devUserQuery)+'" aria-label="Search users">'+
+       (rows.length?rows.map(function(p){
+         var name=p.display_name||p.full_name||p.name||p.email||"Creator";
+         var role=String(p.role||"creator");
+         return '<div class="pay-row"><span>'+esc(name)+
+          '<br><small style="color:var(--mut)">'+esc(p.email||"No email on profile")+' · '+esc(role)+' · joined '+esc(devDate(p.created_at))+'</small></span><b>'+esc(planLabel(p))+'</b></div>';
+       }).join("")
+         :'<p class="sub">'+(profiles.length?'No user matches “'+esc(devUserQuery)+'”.':"No user accounts yet — share your Zeecut link and your first sign-ups will appear here.")+'</p>');
+    }
   }else{
     html+='<h4 class="dev-h">Pricing — what users pay</h4>'+
      '<div class="pay-row"><span>Free</span><b>₦0 · no card · 10 clean exports · 5 AI trials</b></div>'+
@@ -8486,30 +8693,32 @@ function openDevDashboard(){
      '<div class="pay-row"><span>Pro yearly</span><b>₦50,000/year · save ₦10,000 vs monthly</b></div>'+
      '<div class="pay-row"><span>7-day Pro trial</span><b>Card required · ₦50 verification today, refunded immediately · plan deducted after day 7 unless cancelled</b></div>'+
      '<div class="pay-row"><span>Owner (you)</span><b>Lifetime Pro ★ · ₦0 forever · no card</b></div>'+
-     '<p class="fine">Prices are set in the app today; editing them live for every user switches on with the backend and Paystack. Tell Lisa any price change and it updates everywhere at once.</p>'+
+     '<p class="fine">Checkout runs through Paystack in test mode for now, so payments recorded above move no real money yet. Tell Lisa any price change and it updates everywhere at once.</p>'+
      '<button class="btn" id="devOpenPricing">Open the pricing page users see</button>';
   }
   html+='<button class="btn" id="devClose">Close dashboard</button>';
   openModal(html);
   $("modalBox").classList.add("dev-modal");
   document.querySelectorAll("[data-dev-tab]").forEach(function(b){
-    b.onclick=function(){devTab=b.dataset.devTab;openDevDashboard()};
+    b.onclick=function(){devTab=b.dataset.devTab;openDevDashboard(true)};
   });
-  $("devClose").onclick=function(){closeModal()};
+  var rf=$("devRefresh");
+  if(rf)rf.onclick=function(){if(!devLoading){loadDevData(true);openDevDashboard(true)}};
+  $("devClose").onclick=function(){devOpen=false;closeModal()};
   var add=$("devAddTpl");
   if(add)add.onclick=function(){
     var name=($("devTplName").value||"").trim(),cat=($("devTplCat").value||"").trim()||"Trending";
     if(!name){toast("Give the template a name first");$("devTplName").focus();return}
     devAddedTemplates.unshift({name:name,cat:cat});
-    logHistory("Template added (Developer)",name+" · "+cat+" · demo draft");
-    openDevDashboard();
-    toast("“"+name+"” added — "+(TEMPLATES.filter(function(t){return t.video}).length+devAddedTemplates.length)+" templates in the library (demo draft until backend publishing)");
+    logHistory("Template added (Developer)",name+" · "+cat+" · draft, not published yet");
+    openDevDashboard(true);
+    toast("“"+name+"” added to this session's list — publish it to every user in the template-publishing step");
   };
-  var ot=$("devOpenTpl");if(ot)ot.onclick=function(){closeModal();showView("templates")};
-  var op=$("devOpenPricing");if(op)op.onclick=function(){closeModal();openMe("plans")};
+  var ot=$("devOpenTpl");if(ot)ot.onclick=function(){devOpen=false;closeModal();showView("templates")};
+  var op=$("devOpenPricing");if(op)op.onclick=function(){devOpen=false;closeModal();openMe("plans")};
   var us=$("devUserSearch");
   if(us)us.addEventListener("input",function(){
-    devUserQuery=this.value;var pos=this.selectionStart;openDevDashboard();
+    devUserQuery=this.value;var pos=this.selectionStart;openDevDashboard(true);
     var n=$("devUserSearch");if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}
   });
 }
