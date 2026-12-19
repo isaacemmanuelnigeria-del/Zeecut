@@ -280,6 +280,78 @@ input[type=range]{accent-color:var(--lime);height:36px;cursor:pointer}
   font-size:13.5px;line-height:1.55;color:var(--mut);margin-bottom:14px}
 .junction-info b{color:var(--ink)}
 
+/* Transitions picker — bottom-sheet grid like Isaac's sample:
+   search · AI transition · bookmark · scrolling category tabs · ✓ apply,
+   4-column tiles with the name underneath and a Pro diamond. */
+.trans-picker{margin:-4px -4px 0}
+.trans-head{position:sticky;top:-16px;z-index:6;background:#0E0820;
+  margin:0 -14px;padding:12px 14px 0;border-bottom:1px solid var(--line)}
+.trans-head-row{display:flex;align-items:center;gap:2px}
+.trans-icon-btn{flex:none;width:38px;height:42px;border:0;background:transparent;color:var(--ink);
+  display:grid;place-items:center;border-radius:10px;padding:0}
+.trans-icon-btn svg{width:21px;height:21px}
+.trans-icon-btn:hover{background:var(--panel2)}
+.trans-icon-btn.on{color:#22D3EE}
+.trans-ai-btn{flex:none;border:0;background:transparent;color:var(--mut);font-weight:800;
+  font-size:13.5px;padding:10px 6px;min-height:42px;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.trans-ai-btn svg{width:17px;height:17px}
+.trans-ai-btn:hover{color:var(--ink)}
+.trans-tabs{flex:1;min-width:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;padding:0 2px}
+.trans-tabs::-webkit-scrollbar{display:none}
+.trans-tab{flex:none;border:0;background:transparent;color:var(--mut);font-weight:800;font-size:14.5px;
+  padding:11px 10px 9px;min-height:42px;border-bottom:2.5px solid transparent;white-space:nowrap}
+.trans-tab:hover{color:var(--ink)}
+.trans-tab.on{color:#fff;border-bottom-color:#22D3EE}
+.trans-confirm{flex:none;width:42px;height:42px;border:0;background:transparent;color:#fff;
+  display:grid;place-items:center;border-radius:10px;padding:0}
+.trans-confirm svg{width:25px;height:25px}
+.trans-confirm:hover{background:#221243;color:#22D3EE}
+.trans-search-row{display:none;padding:2px 0 12px}
+.trans-search-row.open{display:block}
+.trans-search-row input{width:100%;background:var(--panel2);border:1px solid #45306E;color:var(--ink);
+  border-radius:11px;padding:12px 14px;font-size:15px;min-height:46px;outline:none}
+.trans-search-row input:focus{border-color:#22D3EE}
+.trans-count{color:var(--dim);font-size:12px;font-weight:700;margin:12px 2px 10px}
+.trans-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px}
+@media (min-width:900px){.trans-grid{grid-template-columns:repeat(6,1fr)}}
+@media (min-width:1240px){.trans-grid{grid-template-columns:repeat(8,1fr)}}
+.trans-tile{position:relative;min-width:0}
+.trans-tile-main{display:block;width:100%;border:0;background:transparent;color:var(--ink);
+  padding:0;text-align:center;cursor:pointer}
+.trans-thumb{position:relative;display:block;aspect-ratio:1/1.04;border-radius:11px;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.trans-thumb::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 70% at 78% 8%,rgba(255,255,255,.5),transparent 55%),
+             linear-gradient(180deg,transparent 52%,rgba(0,0,0,.42))}
+.trans-thumb::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-4%;height:46%;
+  background:rgba(6,3,13,.55);clip-path:polygon(0 100%,26% 34%,44% 62%,63% 18%,82% 55%,100% 30%,100% 100%)}
+.trans-glyph{position:absolute;inset:0;display:grid;place-items:center;z-index:1;
+  font-size:clamp(20px,5.4vw,30px);font-weight:900;color:rgba(255,255,255,.92);
+  text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.trans-pro{position:absolute;top:5px;right:6px;z-index:2;color:#22D3EE;font-size:13px;line-height:1;
+  text-shadow:0 1px 5px rgba(0,0,0,.7)}
+.trans-none-mark{position:absolute;inset:0;display:grid;place-items:center;z-index:1;
+  color:rgba(255,255,255,.85);font-size:30px;font-weight:300}
+.trans-tile.sel .trans-thumb{box-shadow:0 0 0 2.5px #fff,0 0 0 5px #7C3AED}
+.trans-tile.sel .trans-name{color:#fff;font-weight:800}
+.trans-tile.sel .trans-name::before{content:"\2713 ";color:#22D3EE;font-weight:900}
+.trans-name{display:block;margin-top:7px;font-size:12px;line-height:1.3;color:#D8D3EA;
+  overflow-wrap:anywhere}
+.trans-book{position:absolute;top:2px;left:2px;z-index:3;width:30px;height:30px;border:0;
+  background:transparent;color:rgba(255,255,255,.55);display:grid;place-items:center;padding:0;border-radius:8px}
+.trans-book svg{width:15px;height:15px}
+.trans-book.on{color:#FBBF24}
+.trans-book:hover{color:#fff;background:rgba(0,0,0,.35)}
+.trans-empty{grid-column:1/-1;color:var(--mut);font-size:13.5px;line-height:1.55;
+  border:1px dashed #45306E;border-radius:12px;padding:18px;text-align:center}
+.trans-foot{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.trans-now{font-size:14px;color:var(--mut);line-height:1.55;margin:0 0 14px}
+.trans-now b{color:var(--ink)}
+.trans-cut-row{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:12px}
+.trans-cut-row::-webkit-scrollbar{display:none}
+.trans-cut-row .chip{flex:none}
+
 /* sections */
 .section{max-width:1440px;margin:0 auto;padding:64px 22px 10px}
 .section h2{font-size:clamp(28px,4vw,44px);font-weight:900;letter-spacing:-1px;margin:0 0 10px}
@@ -1443,7 +1515,7 @@ body[data-view="editor"] .editor-wrap{height:100%;margin:0;padding:0;max-width:n
         <tr><td>Filters &amp; colour adjust</td><td class="yes">✓ 6 filters</td><td class="yes">✓ All filters</td></tr>
         <tr><td>Text, stickers &amp; captions</td><td class="yes">✓</td><td class="yes">✓ Animated + karaoke</td></tr>
         <tr><td>Effects (particles, glow, sparkles)</td><td class="no">Core effects</td><td class="yes">✓ Everything</td></tr>
-        <tr><td>Transitions</td><td class="yes">Smooth &amp; simple + Impact set</td><td class="yes">✓ Plus blur, whip, spin, glitch</td></tr>
+        <tr><td>Transitions</td><td class="yes">Trending, Classic, Hit + 10 more categories</td><td class="yes">✓ Every Pro ◆ transition unlocked</td></tr>
         <tr><td>Templates</td><td class="yes">Free set + daily trending</td><td class="yes">All + monthly drops</td></tr>
         <tr><td>AI Edit (prompt + link copy)</td><td class="yes">5 free trials</td><td class="yes">✓ No trial limit (credits apply)</td></tr>
         <tr><td>Export quality</td><td>720p</td><td class="yes">1080p</td></tr>
@@ -1525,7 +1597,7 @@ var state={
   presetText:true, presetCaptions:true, presetLook:true,
   transition:"fade", transDur:.45, vignette:true, particles:false, glow:false,
   halo:false, outline:false, spotlight:false, pulse:false, rgb:false,
-  selTrans:-1, fxMode:"effects", transCat:"Basic", fxCat:"Video effects", selFx:0,
+  selTrans:-1, fxMode:"effects", transCat:"Trending", transSearch:"", transSaved:false, fxCat:"Video effects", selFx:0,
   grain:false, letterbox:false, sparkles:false, shake:false, kenburns:true,
   volume:80, muted:false, audioName:"", audioTrack:"none", beatSync:true, warmth:0, exportRes:"720",
   selClip:0, tool:"", freeExportsUsed:0, aiTrialsUsed:0, autocutUsed:0, clipperUsed:0, aigenUsed:0, captionMode:"captions", timedLines:[], enhanced:false, user:null, aiPrompt:"", aiPlan:[], removeBg:false, retouchSmooth:0, retouchSkin:0, retouchGlow:0, retouchTeeth:0, retouchBlemish:0, aiSample:null, aiMineName:"", aiAnalysing:false, aiSampleLink:"", aiLinkMsg:null,
@@ -1609,7 +1681,6 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
    start, duration and intensity. state.transition / the effect booleans
    remain as the "apply to all / template / AI" defaults and are
    materialised into markers/blocks by renderTimeline. */
-var TRANSITION_CATS=["Basic","Impact","Camera","Blur","Glitch","Light"];
 var TRANSITION_DEFS=[
  ["fade","Cross dissolve","Short, smooth fade — the default",false,"Basic"],
  ["none","Clean cut","Hard cut, zero fuss",false,"Basic"],
@@ -1658,6 +1729,256 @@ var IMPACT_TRANS=["textslam","thermal","fisheye","splitclone","pippop","posteriz
 var TRANS_DEFAULT_DUR={textslam:.75,thermal:.45,fisheye:.55,splitclone:.7,pippop:.65,
   posterize:.45,splitwipe:.55,blackflash:.35,monoflash:.4,outlineclone:.65,textmask:.8,handcover:.55,bubblepop:.8,ghostfade:.7,lightstreak:.45,rotatepop:.6,colorwash:.55,monocolor:.7,glowtitle:.9,framezoom:.65,lyricpop:.6,whitewipe:.5,cameradrop:.7,rgblight:.6};
 function isImpactTrans(type){return IMPACT_TRANS.indexOf(type)>=0}
+
+/* ---------- Transitions picker catalog (Isaac's sample) ----------
+   Categories and the full Trending list come from the screenshots Isaac
+   sent; the other categories carry sensible named transitions until he
+   sends their screenshots. Every entry maps to a distinct animation
+   recipe (mode + direction + amount + hue) rendered by
+   drawRecipeTransition, so each tile really moves the preview — and the
+   export, which records the same canvas. Zeecut's own tile art; no
+   sample assets. Entry: id|name|pro|category|mode|dir|amount|hue|dur */
+var TRANSITION_CATS=["Trending","New Year","Classic","Hit","Overlay","Light","Camera","3D","Blur","Mask","Slide","Glitch","Distortion"];
+var TRANS_PICKER_DATA="none|None|0|Trending|none|1|0.75|265|0.35\ntr-snap-back|Snap Back|0|Trending|elastic|1|1.12|312|0.65\ntr-3d-scroll-down|3D Scroll-down|1|Trending|cubeY|1|0.99|359|0.45\ntr-dust-flurry|Dust Flurry|1|Trending|particles|1|0.86|46|0.75\ntr-dynamic-smear|Dynamic Smear|1|Trending|stretchBlur|1|1.23|93|0.55\ntr-zip-flip|Zip Flip|1|Trending|flipX|1|1.1|140|0.35\ntr-ghost-glow|Ghost Glow|1|Trending|ghost|1|0.97|187|0.65\ntr-slight-jitter|Slight Jitter|1|Trending|shake|1|0.84|234|0.45\ntr-blur-focus|Blur Focus|0|Trending|blur|1|1.21|281|0.75\ntr-off-color-burst|Off-color Burst|0|Trending|hueBurst|1|1.08|328|0.55\ntr-heatwave-flash|Heatwave Flash|0|Trending|warp|1|0.95|15|0.35\ntr-camera-right|Camera Right|0|Trending|push|1|0.82|62|0.65\ntr-matte-snapshots|Matte Snapshots|1|Trending|frame|1|1.19|109|0.45\ntr-wavy-surf|Wavy Surf|1|Trending|wave|1|1.06|156|0.75\ntr-sphere-album|Sphere Album|1|Trending|iris|1|0.93|203|0.55\ntr-quick-dazzle|Quick Dazzle|1|Trending|strobe|1|0.8|250|0.35\ntr-shutter-flash|Shutter Flash|0|Trending|blinds|1|1.17|297|0.65\ntr-elastic-rush|Elastic Rush|0|Trending|elastic|-1|1.04|344|0.45\ntr-snapshot-glam|Snapshot Glam|0|Trending|polaroid|1|0.91|31|0.75\ntr-paper-skip|Paper Skip|0|Trending|card|1|0.78|78|0.65\ntr-silky-switch|Silky Switch|0|Trending|fade|1|1.15|125|0.35\ntr-clap-pull|Clap & Pull|0|Trending|split|1|1.02|172|0.65\ntr-dof-twirl|DOF Twirl|0|Trending|swirl|1|0.89|219|0.65\ntr-dof-wiggle|DOF Wiggle|0|Trending|shake|-1|0.76|266|0.75\ntr-tremble-shrink|Tremble & Shrink|0|Trending|zoomOut|1|1.13|313|0.55\ntr-spaceship-beam|Spaceship Beam|0|Trending|beam|1|1.0|0|0.35\ntr-b-w-ghost|B&W Ghost|0|Trending|mono|1|0.87|47|0.65\ntr-nightmare-warp|Nightmare Warp|0|Trending|warp|-1|1.24|94|0.45\ntr-zoom-out-carousel|Zoom-out Carousel|0|Trending|carousel|1|1.11|141|0.65\ntr-bounce-change|Bounce Change|0|Trending|bounce|1|0.98|188|0.55\ntr-blurry-shock|Blurry Shock|0|Trending|blurZoom|1|0.85|235|0.35\ntr-spotlight-release|Spotlight Release|0|Trending|spotlight|1|1.22|282|0.65\ntr-twisted-pixels|Twisted Pixels|1|Trending|pixel|1|1.09|329|0.45\ntr-vibration-amped|Vibration Amped|1|Trending|shake|1|0.96|16|0.75\ntr-shake-flash|Shake & Flash|1|Trending|shakeFlash|1|0.83|63|0.55\ntr-dazzle-blur|Dazzle Blur|1|Trending|blur|-1|1.2|110|0.35\ntr-wavy-memory|Wavy Memory|1|Trending|wave|-1|1.07|157|0.65\ntr-cubic-dance|Cubic Dance|1|Trending|cube|1|0.94|204|0.45\ntr-ripped-collage|Ripped Collage|1|Trending|ripped|1|0.81|251|0.75\ntr-snow-cleared|Snow Cleared|1|Trending|particles|-1|1.18|200|0.55\ntr-dream-light-tilt|Dream Light Tilt|0|Trending|tiltGlow|1|1.05|345|0.35\ntr-punch-hole-zoom|Punch-hole Zoom|0|Trending|iris|-1|0.92|32|0.65\ntr-flash-blast|Flash Blast|0|Trending|flash|1|0.79|79|0.35\ntr-3d-card-2|3D Card 2|0|Trending|card|-1|1.16|126|0.65\ntr-cyber-flare|Cyber Flare|0|Trending|leak|1|1.03|173|0.55\ntr-shake-snap|Shake Snap|0|Trending|shake|1|0.9|220|0.35\ntr-flashing-down|Flashing Down|0|Trending|flashSlide|1|0.77|267|0.65\ntr-shift-down|Shift Down|0|Trending|slideY|1|1.14|314|0.45\ntr-contrast-overlay|Contrast Overlay|0|Trending|contrast|1|1.01|1|0.75\ntr-peeled-tape|Peeled Tape|0|Trending|peel|1|0.88|48|0.55\ntr-twist-flash|Twist & Flash|0|Trending|spinFlash|1|0.75|95|0.35\ntr-preview-window|Preview Window|0|Trending|window|1|1.12|142|0.65\ntr-shredded-pan|Shredded Pan|0|Trending|stripsV|1|0.99|189|0.45\ntr-split-off-cube|Split-off Cube|0|Trending|cube|-1|0.86|236|0.75\ntr-velocity-stretch|Velocity Stretch|0|Trending|stretchBlur|-1|1.23|283|0.55\ntr-retro-dream-light|Retro Dream Light|0|Trending|glow|1|1.1|330|0.35\ntr-burned-portal|Burned Portal|1|Trending|portal|1|0.97|18|0.65\ntr-white-strobe|White Strobe|1|Trending|strobe|-1|0.84|64|0.35\ntr-negative-lap-dissolve|Negative Lap-dissolve|1|Trending|negative|1|1.21|111|0.75\ntr-beehive-morph|Beehive Morph|1|Trending|tiles|1|1.08|158|0.55\ntr-blurry-tremble|Blurry Tremble|0|Trending|blurShake|1|0.95|205|0.35\ntr-candy-switch|Candy Switch|0|Trending|hueBurst|-1|0.82|320|0.65\ntr-overlap-swipe|Overlap Swipe|0|Trending|wipe|1|1.19|299|0.45\ntr-shake-pass|Shake & Pass|0|Trending|shakeSlide|1|1.06|346|0.75\ntr-scene-flash-2|Scene Flash 2|0|Trending|flash|-1|0.93|33|0.35\ntr-particle-blur|Particle Blur|0|Trending|particles|1|0.8|80|0.35\ntr-pull-reveal|Pull & Reveal|0|Trending|pull|1|1.17|127|0.65\ntr-virtual-notebook|Virtual Notebook|0|Trending|flipX|-1|1.04|174|0.45\ntr-magnetic-pulldown|Magnetic Pulldown|0|Trending|slideY|1|0.91|221|0.75\ntr-rainbow-scatter|Rainbow Scatter|0|Trending|rgb|1|0.78|268|0.55\ntr-sticky-note|Sticky Note|0|Trending|peel|-1|1.15|315|0.35\ntr-brushstroke-wind|Brushstroke Wind|0|Trending|brush|1|1.02|2|0.65\ntr-seesaw-blur|Seesaw Blur|0|Trending|blurTilt|1|0.89|49|0.45\ntr-pull-snap|Pull Snap|0|Trending|pull|-1|0.76|96|0.75\ntr-halved-scroll|Halved Scroll|0|Trending|split|-1|1.13|143|0.55\ntr-pop-up-note|Pop-up Note|0|Trending|pop|1|1.0|190|0.35\ntr-film-flipping|Film Flipping|0|Trending|flipY|1|0.87|237|0.65\ntr-tablet-flip|Tablet Flip|0|Trending|flipX|1|1.24|284|0.45\ntr-3d-glass|3D Glass|0|Trending|glass|1|1.11|331|0.75\ntr-red-laser-scan|Red Laser Scan|0|Trending|laser|1|0.98|0|0.55\ntr-minions-grab|Minions Grab|0|Trending|pop|-1|0.85|50|0.35\ntr-scene-flash|Scene Flash|0|Trending|flash|1|1.22|112|0.35\ntr-block-slides|Block Slides|0|Trending|tiles|-1|1.09|159|0.45\ntr-turning-blocks|Turning Blocks|0|Trending|tilesFlip|1|0.96|206|0.65\ntr-dive-bounce|Dive & Bounce|1|Trending|bounce|-1|0.83|253|0.55\ntr-radiant-wipe|Radiant Wipe|1|Trending|wipeGlow|1|1.2|300|0.35\ntr-cube-folds|Cube Folds|1|Trending|cube|1|1.07|347|0.65\ntr-morning-glare|Morning Glare|1|Trending|glow|-1|0.94|34|0.45\ntr-b-w-smear|B&W Smear|0|Trending|monoSmear|1|0.81|81|0.75\ntr-bubblegum-poof|Bubblegum Poof|0|Trending|bubbles|1|1.18|330|0.55\ntr-pull-down|Pull Down|0|Trending|slideY|1|1.05|175|0.35\ntr-cut-out-flip|Cut-out Flip|0|Trending|cutout|1|0.92|222|0.65\ntr-photo-slice|Photo Slice|0|Trending|slices|1|0.79|269|0.45\ntr-sliced-ripple|Sliced Ripple|0|Trending|slices|-1|1.16|316|0.75\ntr-window-swap|Window Swap|0|Trending|window|-1|1.03|3|0.55\ntr-center-clasp|Center Clasp|0|Trending|split|1|0.9|50|0.35\ntr-slide-down|Slide Down|0|Trending|slideY|1|0.77|97|0.65\ntr-light-graffiti|Light Graffiti|0|Trending|laser|-1|1.14|144|0.45\ntr-glass-cutting|Glass-cutting|0|Trending|glass|-1|1.01|191|0.75\ntr-layered-glass|Layered Glass|0|Trending|layered|1|0.88|238|0.55\ntr-expansion-transition|Expansion Transition|0|Trending|zoomIn|1|0.75|285|0.35\ntr-speedy-tri-slots|Speedy Tri-slots|0|Trending|stripsV|-1|1.12|332|0.65\ntr-light-graffiti-i|Light Graffiti I|0|Trending|laser|1|0.99|19|0.45\ntr-fly-away|Fly Away|0|Trending|fly|1|0.86|66|0.75\ntr-neon-scuffing|Neon Scuffing|1|Trending|glitch|1|1.23|300|0.55\ntr-rotate-fault|Rotate Fault|1|Trending|spin|-1|1.1|160|0.65\ntr-lens-down|Lens Down|1|Trending|lensY|1|0.97|207|0.65\ntr-pull-blur|Pull Blur|1|Trending|stretchBlurY|1|0.84|254|0.45\ntr-negative-unveil|Negative Unveil|0|Trending|negative|-1|1.21|301|0.75\ntr-hypnotic-shock|Hypnotic Shock|0|Trending|swirl|-1|1.08|348|0.65\ntr-phone-camera|Phone Camera|0|Trending|phone|1|0.95|35|0.35\ntr-3-flap-turn|3-flap Turn|0|Trending|stripsFlip|1|0.82|82|0.65\ntr-deck-spotlight|Deck Spotlight|0|Trending|spotlight|-1|1.19|129|0.45\ntr-detachment|Detachment|0|Trending|fly|-1|1.06|176|0.75\ntr-nesting-box|Nesting Box|0|Trending|window|1|0.93|223|0.55\ntr-horizontal-cutout|Horizontal Cutout|0|Trending|cutoutH|1|0.8|270|0.35\ntr-clipping-spiral|Clipping Spiral|0|Trending|swirl|1|1.17|317|0.65\ntr-dotted-bling|Dotted Bling|0|Trending|dots|1|1.04|4|0.45\ntr-sand-sculpting|Sand Sculpting|0|Trending|particles|1|0.91|51|0.75\ntr-right-scroll|Right Scroll|0|Trending|push|1|0.78|98|0.55\ntr-flashy-spin|Flashy Spin|0|Trending|spinFlash|-1|1.15|145|0.35\ntr-shuriken-switch|Shuriken Switch|0|Trending|spin|1|1.02|192|0.65\ntr-star-screen|Star Screen|0|Trending|star|1|0.89|239|0.45\ntr-slow-dance-twirl|Slow-dance Twirl|0|Trending|spin|1|0.76|286|0.65\ntr-vertical-cutout-1|Vertical Cutout 1|0|Trending|cutoutV|1|1.13|333|0.55\ntr-box-shut|Box Shut|0|Trending|blindsY|1|1.0|20|0.35\ntr-multi-tier-feed|Multi-tier Feed|0|Trending|stripsH|1|0.87|67|0.65\ntr-dramatic-cutout|Dramatic Cutout|0|Trending|cutout|-1|1.24|114|0.45\ntr-hole-spots|Hole Spots|0|Trending|dots|-1|1.11|161|0.75\ntr-green-pulse|Green Pulse|0|Trending|pulse|1|0.98|130|0.55\ntr-instant-polaroid|Instant Polaroid|0|Trending|polaroid|-1|0.85|255|0.35\ntr-pink-envelope|Pink Envelope|0|Trending|peel|1|1.22|330|0.65\ntr-tv-curly-lines|TV Curly Lines|0|Trending|scanlines|1|1.09|349|0.45\ntr-wave-bling|Wave Bling|0|Trending|wave|1|0.96|36|0.75\ntr-3-split-slide|3-split Slide|0|Trending|stripsV|1|0.83|83|0.55\ntr-slanted-cutout|Slanted Cutout|0|Trending|diagWipe|1|1.2|130|0.35\ntr-quartered-slide|Quartered Slide|0|Trending|quarter|1|1.07|177|0.65\ntr-star-slice|Star Slice|0|Trending|star|-1|0.94|224|0.45\ntr-sns-turn|SNS Turn|0|Trending|flipX|1|0.81|271|0.75\ntr-dealing-cards|Dealing Cards|0|Trending|card|1|1.18|318|0.65\ntr-screen-swap|Screen Swap|0|Trending|push|-1|1.05|5|0.35\ntr-rotation-transition|Rotation Transition|0|Trending|spin|1|0.92|52|0.65\ntr-ghost-impact|Ghost Impact|0|Trending|ghost|-1|0.79|99|0.45\ntr-stack-rotate|Stack & Rotate|0|Trending|stack|1|1.16|146|0.65\ntr-squishy-cube|Squishy Cube|0|Trending|squash|1|1.03|193|0.55\ntr-quartered-lens|Quartered Lens|0|Trending|quarter|-1|0.9|240|0.35\ntr-monster-jaws|Monster Jaws|0|Trending|jaws|1|0.77|287|0.65\ntr-negative-fracture|Negative Fracture|0|Trending|negative|1|1.14|334|0.45\ntr-intrusive-slide|Intrusive Slide|0|Trending|slide|1|1.01|21|0.75\ntr-multi-line-slide|Multi-line Slide|0|Trending|stripsH|-1|0.88|68|0.55\ntr-red-white-flash|Red & White Flash|0|Trending|flashColor|1|0.75|0|0.35\ntr-twist-glow|Twist & Glow|0|Trending|spinGlow|1|1.12|162|0.65\ntr-3-way-split|3-way Split|0|Trending|stripsV|1|0.99|209|0.45\ntr-tile-view-swipe|Tile-view Swipe|0|Trending|tiles|1|0.86|256|0.75\ntr-mood-board|Mood Board|0|Trending|tiles|-1|1.23|303|0.55\ntr-cross-expand|Cross Expand|0|Trending|cross|1|1.1|350|0.35\ntr-heart-burst|Heart Burst|0|Trending|hearts|1|0.97|345|0.65\ntr-9-block-swing|9-block Swing|0|Trending|tilesFlip|-1|0.84|84|0.65\ntr-card-shuffle|Card Shuffle|0|Trending|stack|-1|1.21|131|0.65\ntr-flashing-veil|Flashing Veil|0|Trending|veil|1|1.08|178|0.55\ntr-zeroing-in|Zeroing In|0|Trending|zoomIn|-1|0.95|225|0.35\ntr-minions-roll|Minions Roll|0|Trending|roll|1|0.82|50|0.65\ntr-bizarre-rubik|Bizarre Rubik|0|Trending|tilesFlip|1|1.19|319|0.65\ntr-film-negatives|Film Negatives|0|Trending|negative|1|1.06|6|0.75\ntr-cut-flash|Cut & Flash|1|Trending|flash|1|0.93|53|0.35\ntr-gum-stretch|Gum Stretch|1|Trending|stretch|1|0.8|100|0.35\ntr-mosaic-slide|Mosaic Slide|1|Trending|tiles|1|1.17|147|0.65\ntr-slight-rotation|Slight Rotation|1|Trending|tilt|1|1.04|194|0.45\ntr-warp-twist|Warp Twist|0|Trending|warp|1|0.91|241|0.75\ntr-horizontal-stretch|Horizontal Stretch|0|Trending|stretch|-1|0.78|288|0.55\ntr-windowed-swipe|Windowed Swipe|0|Trending|window|1|1.15|335|0.35\ntr-fire-burst|Fire Burst|0|Trending|fire|1|1.02|18|0.65\ntr-read-on-phone|Read On Phone|0|Trending|phone|-1|0.89|69|0.45\ntr-switch-flick|Switch Flick|0|Trending|flick|1|0.76|116|0.35\ntr-laser-rain|Laser Rain|0|Trending|laserRain|1|1.13|163|0.55\ntr-corner-burn|Corner Burn|0|Trending|burn|1|1.0|18|0.35\ntr-snap-away|Snap Away|1|Trending|snapAway|1|0.87|257|0.35\ntr-vertical-cutout-2|Vertical Cutout 2|1|Trending|cutoutV|-1|1.24|304|0.45\ntr-neon-burn|Neon Burn|1|Trending|burn|-1|1.11|300|0.75\ntr-layer-rotation|Layer Rotation|1|Trending|layered|-1|0.98|38|0.55\ntr-rapid-shrinking|Rapid Shrinking|0|Trending|zoomOut|-1|0.85|85|0.35\ntr-shrinking-circle|Shrinking Circle|0|Trending|iris|1|1.22|132|0.65\ntr-stretched-morph|Stretched Morph|0|Trending|stretch|1|1.09|179|0.45\ntr-corner-up|Corner Up|0|Trending|diagWipe|-1|0.96|226|0.75\ntr-spin-landing|Spin Landing|1|Trending|spin|1|0.83|273|0.65\ntr-360-dark|360 Dark|1|Trending|spinDark|1|1.2|320|0.35\ntr-lens-up|Lens Up|1|Trending|lensY|-1|1.07|7|0.65\ntr-3d-rotation|3D Rotation|1|Trending|cube|1|0.94|54|0.45\ntr-washer-disco|Washer Disco|1|Trending|disco|1|0.81|101|0.75\ntr-pop-switch|Pop Switch|1|Trending|pop|1|1.18|148|0.55\ntr-music-player-26|Music Player 26|1|Trending|frame|-1|1.05|195|0.35\ntr-omni-expand|Omni Expand|1|Trending|zoomIn|1|0.92|242|0.65\ntr-anticlockwise-drag|Anticlockwise Drag|1|Trending|spin|-1|0.79|289|0.65\ntr-flying-card|Flying Card|1|Trending|card|1|1.16|336|0.65\ntr-semi-reset|Semi Reset|1|Trending|flick|-1|1.03|23|0.35\ntr-rubik-dance|Rubik Dance|1|Trending|tilesFlip|1|0.9|70|0.65\ntr-dollar-sign|Dollar Sign|1|Trending|pop|1|0.77|130|0.65\ntr-cyborg-blue|Cyborg Blue|1|Trending|glitch|-1|1.14|210|0.45\ntr-snapshot-jumps|Snapshot Jumps|1|Trending|polaroid|1|1.01|211|0.75\ntr-bubbly-wash|Bubbly Wash|1|Trending|bubbles|-1|0.88|258|0.55\ntr-new-year-fireworks-burst|Fireworks Burst|1|New Year|fire|1|1.09|208|0.45\ntr-new-year-countdown-flip|Countdown Flip|0|New Year|flipY|1|0.93|261|0.45\ntr-new-year-confetti-rain|Confetti Rain|0|New Year|particles|1|1.22|314|0.45\ntr-new-year-gold-sparkle-wipe|Gold Sparkle Wipe|1|New Year|wipeGlow|1|1.06|7|0.45\ntr-new-year-midnight-flash|Midnight Flash|0|New Year|flashDark|1|0.9|60|0.45\ntr-new-year-champagne-pop|Champagne Pop|0|New Year|bubbles|1|1.19|113|0.45\ntr-new-year-starfall|Starfall|1|New Year|laserRain|1|1.03|166|0.45\ntr-new-year-new-year-reveal|New Year Reveal|0|New Year|iris|1|0.87|219|0.45\ntr-new-year-glitter-sweep|Glitter Sweep|1|New Year|dots|1|1.16|272|0.45\ntr-new-year-party-lights|Party Lights|0|New Year|disco|1|1.0|325|0.45\ntr-new-year-balloon-rise|Balloon Rise|0|New Year|slideY|-1|0.84|18|0.45\ntr-new-year-ribbon-twirl|Ribbon Twirl|1|New Year|spin|1|1.13|71|0.65\ntr-new-year-clock-spin|Clock Spin|0|New Year|spinDark|1|0.97|124|0.45\ntr-new-year-aurora-glow|Aurora Glow|1|New Year|glow|1|0.81|177|0.45\ntr-new-year-snow-sparkle|Snow Sparkle|0|New Year|particles|-1|1.1|230|0.45\ntr-new-year-toast-zoom|Toast Zoom|0|New Year|zoomIn|1|0.94|283|0.45\ntr-new-year-firecracker-shake|Firecracker Shake|0|New Year|shakeFlash|1|1.23|336|0.45\ntr-new-year-golden-fade|Golden Fade|0|New Year|fade|1|1.07|29|0.45\ntr-new-year-disco-ball-drop|Disco Ball Drop|1|New Year|bounce|1|0.91|82|0.45\ntr-new-year-sparkler-trail|Sparkler Trail|1|New Year|laser|1|1.2|135|0.45\nnone|None|0|Classic|none|1|1.06|7|0.45\nfade|Cross Dissolve|0|Classic|fade|1|0.9|60|0.45\ndip|Dip to Black|0|Classic|dipBlack|1|1.19|113|0.45\ntr-classic-fade-to-white|Fade to White|0|Classic|dipWhite|1|1.03|166|0.45\nzoom|Gentle Zoom|0|Classic|zoomIn|1|0.87|219|0.45\ntr-classic-zoom-out|Zoom Out|0|Classic|zoomOut|1|1.16|272|0.45\nslide|Slide Left|0|Classic|slide|-1|1.0|325|0.45\ntr-classic-slide-right|Slide Right|0|Classic|slide|1|0.84|18|0.45\ntr-classic-slide-up|Slide Up|0|Classic|slideY|-1|1.13|71|0.45\ntr-classic-slide-down|Slide Down|0|Classic|slideY|1|0.97|124|0.45\ntr-classic-push-left|Push Left|0|Classic|push|-1|0.81|177|0.45\ntr-classic-push-right|Push Right|0|Classic|push|1|1.1|230|0.45\ntr-classic-wipe-left|Wipe Left|0|Classic|wipe|-1|0.94|283|0.45\ntr-classic-wipe-right|Wipe Right|0|Classic|wipe|1|1.23|336|0.45\ntr-classic-iris-circle|Iris Circle|0|Classic|iris|1|1.07|29|0.45\ntr-classic-diamond-reveal|Diamond Reveal|0|Classic|diamond|1|0.91|82|0.45\nblur|Blur Dissolve|1|Classic|blur|1|1.2|135|0.45\nspin|Spin|1|Classic|spin|1|1.04|188|0.65\ntr-classic-flip-horizontal|Flip Horizontal|0|Classic|flipX|1|0.88|241|0.45\ntr-classic-flip-vertical|Flip Vertical|0|Classic|flipY|1|1.17|294|0.45\ntr-classic-venetian-blinds|Venetian Blinds|0|Classic|blinds|1|1.01|347|0.45\ntr-classic-cross-zoom|Cross Zoom|1|Classic|zoomIn|-1|0.85|40|0.45\ntextslam|Giant Text Slam|0|Hit|impact|1|1.22|89|0.45\nthermal|Thermal Flash|0|Hit|impact|1|1.06|142|0.45\nfisheye|Fisheye Pop|0|Hit|impact|1|0.9|195|0.45\nsplitclone|Split Clone|0|Hit|impact|1|1.19|248|0.45\npippop|PiP Pop|0|Hit|impact|1|1.03|301|0.45\nposterize|Posterize Flash|0|Hit|impact|1|0.87|354|0.45\nsplitwipe|Split Wipe|0|Hit|impact|1|1.16|47|0.45\nblackflash|Black Flash|0|Hit|impact|1|1.0|100|0.45\nmonoflash|Mono Flash|0|Hit|impact|1|0.84|153|0.45\noutlineclone|Outline Clone|0|Hit|impact|1|1.13|206|0.45\ntextmask|Text Mask Title|0|Hit|impact|1|0.97|259|0.45\nhandcover|Hand Cover Wipe|0|Hit|impact|1|0.81|312|0.45\nbubblepop|Bubble Name Pop|0|Hit|impact|1|1.1|5|0.45\nghostfade|Ghost Dissolve|0|Hit|impact|1|0.94|58|0.45\nlightstreak|Light Streak|0|Hit|impact|1|1.23|111|0.45\nrotatepop|Sideways Rotate|0|Hit|impact|1|1.07|164|0.45\ncolorwash|Colour Wash|0|Hit|impact|1|0.91|217|0.45\nmonocolor|Mono to Colour|0|Hit|impact|1|1.2|270|0.45\nglowtitle|Glow Name Title|0|Hit|impact|1|1.04|323|0.45\nframezoom|Gold Frame Zoom|0|Hit|impact|1|0.88|16|0.45\nlyricpop|Lyric Caption Pop|0|Hit|impact|1|1.17|69|0.45\nwhitewipe|White Wipe|0|Hit|impact|1|1.01|122|0.45\ncameradrop|Camera Drop Reveal|0|Hit|impact|1|0.85|175|0.45\nrgblight|RGB Light Wash|0|Hit|impact|1|1.14|228|0.45\npunch|Zoom Punch|0|Hit|zoomIn|1|0.98|281|0.45\nflash|Beat Flash|0|Hit|flash|1|0.82|334|0.35\ntr-hit-bass-drop|Bass Drop|1|Hit|bounce|1|1.11|27|0.45\ntr-hit-snap-zoom|Snap Zoom|1|Hit|elastic|1|0.95|80|0.45\ntr-hit-shake-hit|Shake Hit|1|Hit|shakeFlash|1|1.24|133|0.45\ntr-hit-impact-zoom|Impact Zoom|1|Hit|zoomIn|-1|1.08|186|0.45\ntr-overlay-polaroid-frame|Polaroid Frame|0|Overlay|polaroid|1|0.84|243|0.45\ntr-overlay-phone-frame|Phone Frame|0|Overlay|phone|1|1.13|296|0.45\ntr-overlay-window-frame|Window Frame|0|Overlay|window|1|0.97|349|0.45\ntr-overlay-notebook-page|Notebook Page|0|Overlay|flipX|-1|0.81|42|0.45\ntr-overlay-sticky-note|Sticky Note|0|Overlay|peel|-1|1.1|95|0.45\ntr-overlay-heart-overlay|Heart Overlay|1|Overlay|hearts|1|0.94|148|0.45\ntr-overlay-bubble-overlay|Bubble Overlay|0|Overlay|bubbles|1|1.23|201|0.45\ntr-overlay-sparkle-overlay|Sparkle Overlay|1|Overlay|dots|1|1.07|254|0.45\ntr-overlay-confetti-overlay|Confetti Overlay|1|Overlay|particles|1|0.91|307|0.45\ntr-overlay-film-frame|Film Frame|0|Overlay|frame|1|1.2|0|0.45\ntr-overlay-neon-frame|Neon Frame|1|Overlay|frame|-1|1.04|53|0.45\nframezoom|Gold Frame Zoom|0|Overlay|impact|1|0.88|106|0.45\npippop|PiP Pop|0|Overlay|impact|1|1.17|159|0.45\ntr-overlay-split-screen|Split Screen|0|Overlay|split|1|1.01|212|0.45\nsplitclone|Mirror Split|0|Overlay|impact|1|0.85|265|0.45\ntextslam|Giant Text Slam|0|Overlay|impact|1|1.14|318|0.45\ntr-overlay-light-leak-frame|Light Leak Frame|1|Overlay|leak|1|0.98|11|0.45\ntr-overlay-vignette-pulse|Vignette Pulse|0|Overlay|spotlight|1|0.82|64|0.45\ntr-overlay-glass-layer|Glass Layer|1|Overlay|layered|1|1.11|117|0.45\ntr-overlay-tape-peel|Tape Peel|0|Overlay|peel|1|0.95|170|0.45\nflash|Flash Accent|0|Light|flash|1|0.83|221|0.35\nglowfade|Glow Fade|1|Light|glow|1|1.12|274|0.45\nleak|Light Leak|1|Light|leak|1|0.96|327|0.45\nlightstreak|Light Streak|0|Light|impact|1|0.8|20|0.45\ntr-light-sun-flare|Sun Flare|1|Light|glow|-1|1.09|73|0.45\ntr-light-neon-glow|Neon Glow|1|Light|pulse|1|0.93|126|0.45\nrgblight|RGB Light Wash|0|Light|impact|1|1.22|179|0.45\ntr-light-strobe-light|Strobe Light|1|Light|strobe|1|1.06|232|0.35\ntr-light-spotlight|Spotlight|0|Light|spotlight|1|0.9|285|0.45\ntr-light-laser-scan|Laser Scan|1|Light|laser|1|1.19|338|0.45\ntr-light-prism-sweep|Prism Sweep|1|Light|wipeGlow|1|1.03|31|0.45\ntr-light-aurora-wash|Aurora Wash|1|Light|hueBurst|1|0.87|84|0.45\ntr-light-candle-glow|Candle Glow|0|Light|glow|1|1.16|137|0.45\ntr-light-flashbulb|Flashbulb|0|Light|flash|-1|1.0|190|0.35\ntr-light-beam-sweep|Beam Sweep|1|Light|beam|1|0.84|243|0.45\ntr-light-halo-ring|Halo Ring|1|Light|iris|-1|1.13|296|0.45\ntr-light-morning-glare|Morning Glare|1|Light|glow|-1|0.97|349|0.45\ntr-light-disco-lights|Disco Lights|1|Light|disco|1|0.81|42|0.45\npunch|Zoom Punch|0|Camera|zoomIn|1|1.08|276|0.45\nwhip|Whip Pan|1|Camera|stretchBlur|1|0.92|329|0.45\nspin|Spin|1|Camera|spin|1|1.21|22|0.65\ntilt|Tilt Slide|1|Camera|tilt|1|1.05|75|0.45\ncameradrop|Camera Drop Reveal|0|Camera|impact|1|0.89|128|0.45\ntr-camera-dolly-in|Dolly In|0|Camera|zoomIn|1|1.18|181|0.45\ntr-camera-dolly-out|Dolly Out|0|Camera|zoomOut|1|1.02|234|0.45\ntr-camera-pan-left|Pan Left|0|Camera|push|-1|0.86|287|0.45\ntr-camera-pan-right|Pan Right|0|Camera|push|1|1.15|340|0.45\ntr-camera-camera-roll|Camera Roll|1|Camera|roll|1|0.99|33|0.45\ntr-camera-handheld-shake|Handheld Shake|0|Camera|shake|1|0.83|86|0.45\ntr-camera-rack-focus|Rack Focus|1|Camera|blur|1|1.12|139|0.45\ntr-camera-lens-blur|Lens Blur|1|Camera|blurZoom|1|0.96|192|0.45\ntr-camera-snap-zoom|Snap Zoom|0|Camera|elastic|1|0.8|245|0.45\ntr-camera-crane-up|Crane Up|0|Camera|lensY|-1|1.09|298|0.45\ntr-camera-crane-down|Crane Down|0|Camera|lensY|1|0.93|351|0.45\ntr-camera-orbit-shot|Orbit Shot|1|Camera|carousel|1|1.22|44|0.65\ntr-camera-dutch-tilt|Dutch Tilt|1|Camera|tilt|-1|1.06|97|0.45\nfisheye|Fisheye Pop|0|Camera|impact|1|0.9|150|0.45\nrotatepop|Sideways Rotate|0|Camera|impact|1|1.19|203|0.45\ntr-3d-cube-rotate|Cube Rotate|1|3D|cube|1|1.11|252|0.45\ntr-3d-cube-down|Cube Down|1|3D|cubeY|1|0.95|305|0.45\ntr-3d-card-flip|Card Flip|0|3D|flipX|1|1.24|358|0.45\ntr-3d-page-turn|Page Turn|0|3D|flipX|-1|1.08|51|0.45\ntr-3d-carousel|Carousel|1|3D|carousel|1|0.92|104|0.65\ntr-3d-stack-rotate|Stack Rotate|1|3D|stack|1|1.21|157|0.65\ntr-3d-sphere-reveal|Sphere Reveal|1|3D|iris|1|1.05|210|0.45\ntr-3d-tunnel-zoom|Tunnel Zoom|1|3D|zoomIn|-1|0.89|263|0.45\ntr-3d-origami-fold|Origami Fold|1|3D|stripsFlip|1|1.18|316|0.45\ntr-3d-prism-turn|Prism Turn|1|3D|cube|-1|1.02|9|0.45\ntr-3d-box-open|Box Open|0|3D|blindsY|1|0.86|62|0.45\ntr-3d-door-swing|Door Swing|0|3D|door|1|1.15|115|0.45\ntr-3d-flip-down|Flip Down|0|3D|flipY|1|0.99|168|0.45\ntr-3d-flip-up|Flip Up|0|3D|flipY|-1|0.83|221|0.45\ntr-3d-3d-rotation|3D Rotation|1|3D|cube|1|1.12|274|0.45\ntr-3d-depth-push|Depth Push|1|3D|zoomIn|1|0.96|327|0.45\ntr-3d-dealing-cards|Dealing Cards|0|3D|card|1|0.8|20|0.65\ntr-3d-flying-card|Flying Card|1|3D|card|-1|1.09|73|0.65\ntr-3d-rubik-blocks|Rubik Blocks|1|3D|tilesFlip|1|0.93|126|0.65\ntr-3d-glass-cube|Glass Cube|1|3D|glass|1|1.22|179|0.45\nblur|Blur Dissolve|1|Blur|blur|1|1.02|234|0.45\nblurzoom|Blur Zoom|1|Blur|blurZoom|1|0.86|287|0.45\ntr-blur-motion-blur|Motion Blur|0|Blur|stretchBlur|1|1.15|340|0.45\ntr-blur-radial-blur|Radial Blur|1|Blur|swirl|1|0.99|33|0.65\ntr-blur-tilt-shift|Tilt Shift|1|Blur|blurTilt|1|0.83|86|0.45\ntr-blur-dream-blur|Dream Blur|0|Blur|blur|-1|1.12|139|0.45\ntr-blur-pull-blur|Pull Blur|1|Blur|stretchBlurY|1|0.96|192|0.45\ntr-blur-smear-blur|Smear Blur|0|Blur|stretchBlur|-1|0.8|245|0.45\ntr-blur-bokeh-fade|Bokeh Fade|1|Blur|dots|1|1.09|298|0.45\ntr-blur-focus-pull|Focus Pull|0|Blur|blur|1|0.93|351|0.45\ntr-blur-blur-slide|Blur Slide|0|Blur|blurSlide|1|1.22|44|0.45\ntr-blur-blur-shake|Blur Shake|1|Blur|blurShake|1|1.06|97|0.45\ntr-blur-seesaw-blur|Seesaw Blur|0|Blur|blurTilt|-1|0.9|150|0.45\ntr-blur-dazzle-blur|Dazzle Blur|1|Blur|blur|-1|1.19|203|0.45\ntr-blur-particle-blur|Particle Blur|0|Blur|particles|1|1.03|256|0.45\ntr-blur-ghost-blur|Ghost Blur|0|Blur|ghost|1|0.87|309|0.45\ntr-mask-circle-mask|Circle Mask|0|Mask|iris|1|1.16|2|0.45\ntr-mask-diamond-mask|Diamond Mask|0|Mask|diamond|1|1.0|55|0.45\ntr-mask-star-mask|Star Mask|1|Mask|star|1|0.84|108|0.45\ntr-mask-heart-mask|Heart Mask|1|Mask|hearts|1|1.13|161|0.45\ntr-mask-triangle-mask|Triangle Mask|0|Mask|triangle|1|0.97|214|0.45\ntr-mask-hexagon-mask|Hexagon Mask|1|Mask|hexagon|1|0.81|267|0.45\ntr-mask-split-mask|Split Mask|0|Mask|split|1|1.1|320|0.45\ntr-mask-venetian-mask|Venetian Mask|0|Mask|blinds|1|0.94|13|0.45\ntr-mask-brush-mask|Brush Mask|1|Mask|brush|1|1.23|66|0.45\ntr-mask-ink-mask|Ink Mask|1|Mask|iris|-1|1.07|119|0.45\ntr-mask-shape-expand|Shape Expand|0|Mask|cross|1|0.91|172|0.45\ntr-mask-keyhole-mask|Keyhole Mask|1|Mask|iris|1|1.2|225|0.45\ntr-mask-arch-mask|Arch Mask|0|Mask|window|1|1.04|278|0.45\ntr-mask-pill-mask|Pill Mask|0|Mask|cutoutV|1|0.88|331|0.45\ntr-mask-slanted-mask|Slanted Mask|0|Mask|diagWipe|1|1.17|24|0.45\ntr-mask-quarter-mask|Quarter Mask|0|Mask|quarter|1|1.01|77|0.45\ntextmask|Text Mask Title|0|Mask|impact|1|0.85|130|0.45\ntr-mask-hole-spots|Hole Spots|0|Mask|dots|-1|1.14|183|0.45\nslide|Slide Left|0|Slide|slide|-1|0.96|57|0.45\ntr-slide-slide-right|Slide Right|0|Slide|slide|1|0.8|110|0.45\ntr-slide-slide-up|Slide Up|0|Slide|slideY|-1|1.09|163|0.45\ntr-slide-slide-down|Slide Down|0|Slide|slideY|1|0.93|216|0.45\ntr-slide-push-left|Push Left|0|Slide|push|-1|1.22|269|0.45\ntr-slide-push-right|Push Right|0|Slide|push|1|1.06|322|0.45\ntr-slide-push-up|Push Up|0|Slide|pushY|-1|0.9|15|0.45\ntr-slide-push-down|Push Down|0|Slide|pushY|1|1.19|68|0.45\ntr-slide-diagonal-slide|Diagonal Slide|0|Slide|diagSlide|1|1.03|121|0.45\ntr-slide-bounce-slide|Bounce Slide|1|Slide|bounce|1|0.87|174|0.45\ntr-slide-elastic-slide|Elastic Slide|1|Slide|elastic|1|1.16|227|0.45\ntr-slide-overshoot-slide|Overshoot Slide|0|Slide|pull|1|1.0|280|0.45\ntr-slide-parallax-slide|Parallax Slide|1|Slide|layered|1|0.84|333|0.45\ntr-slide-stack-slide|Stack Slide|1|Slide|stack|1|1.13|26|0.65\ntr-slide-curtain-slide|Curtain Slide|0|Slide|split|1|0.97|79|0.45\ntr-slide-split-slide|Split Slide|0|Slide|stripsV|1|0.81|132|0.45\ntr-slide-multi-line-slide|Multi-line Slide|0|Slide|stripsH|-1|1.1|185|0.45\ntr-slide-windowed-swipe|Windowed Swipe|0|Slide|window|1|0.94|238|0.45\nglitch|Glitch|1|Glitch|glitch|1|1.21|112|0.45\nrgbtear|RGB Tear|1|Glitch|rgb|1|1.05|165|0.45\ntr-glitch-digital-noise|Digital Noise|1|Glitch|noise|1|0.89|218|0.45\ntr-glitch-pixel-sort|Pixel Sort|1|Glitch|pixel|1|1.18|271|0.45\ntr-glitch-datamosh|Datamosh|1|Glitch|slices|1|1.02|324|0.45\ntr-glitch-scanlines|Scanlines|0|Glitch|scanlines|1|0.86|17|0.45\ntr-glitch-vhs-tracking|VHS Tracking|1|Glitch|scanlines|-1|1.15|70|0.45\ntr-glitch-signal-loss|Signal Loss|1|Glitch|noise|-1|0.99|123|0.45\ntr-glitch-chroma-shift|Chroma Shift|1|Glitch|rgb|-1|0.83|176|0.45\ntr-glitch-slice-glitch|Slice Glitch|0|Glitch|slices|-1|1.12|229|0.45\ntr-glitch-static-burst|Static Burst|0|Glitch|noise|1|0.96|282|0.45\ntr-glitch-corrupt-frame|Corrupt Frame|1|Glitch|glitch|-1|0.8|335|0.45\ntr-glitch-neon-scuffing|Neon Scuffing|1|Glitch|glitch|1|1.09|28|0.45\ntr-glitch-cyborg-blue|Cyborg Blue|1|Glitch|glitch|-1|0.93|81|0.45\ntr-glitch-rotate-fault|Rotate Fault|1|Glitch|spin|-1|1.22|134|0.65\ntr-glitch-negative-fracture|Negative Fracture|0|Glitch|negative|1|1.06|187|0.45\nfisheye|Fisheye Pop|0|Distortion|impact|1|0.82|244|0.45\ntr-distortion-warp-twist|Warp Twist|0|Distortion|warp|1|1.11|297|0.45\ntr-distortion-swirl|Swirl|1|Distortion|swirl|1|0.95|350|0.65\ntr-distortion-stretch|Stretch|0|Distortion|stretch|1|1.24|43|0.45\ntr-distortion-squash|Squash|0|Distortion|squash|1|1.08|96|0.45\ntr-distortion-wave-warp|Wave Warp|1|Distortion|wave|1|0.92|149|0.45\ntr-distortion-ripple|Ripple|1|Distortion|wave|-1|1.21|202|0.45\ntr-distortion-melt|Melt|1|Distortion|melt|1|1.05|255|0.45\ntr-distortion-twist|Twist|1|Distortion|spin|1|0.89|308|0.65\ntr-distortion-bulge|Bulge|1|Distortion|fisheye2|1|1.18|1|0.45\ntr-distortion-pinch|Pinch|1|Distortion|fisheye2|-1|1.02|54|0.45\ntr-distortion-kaleidoscope|Kaleidoscope|1|Distortion|kaleido|1|0.86|107|0.45\ntr-distortion-mirror-warp|Mirror Warp|0|Distortion|mirror|1|1.15|160|0.45\ntr-distortion-liquid-flow|Liquid Flow|1|Distortion|wave|1|0.99|213|0.45\ntr-distortion-elastic-warp|Elastic Warp|0|Distortion|elastic|-1|0.83|266|0.45\ntr-distortion-barrel-roll|Barrel Roll|1|Distortion|roll|1|1.12|319|0.45\ntr-distortion-nightmare-warp|Nightmare Warp|0|Distortion|warp|-1|0.96|12|0.45\ntr-distortion-heatwave|Heatwave|0|Distortion|warp|1|0.8|65|0.45";
+var TRANS_PICKER=TRANS_PICKER_DATA.split("\n").map(function(line){
+  var f=line.split("|");
+  return{id:f[0],name:f[1],pro:f[2]==="1",cat:f[3],mode:f[4],
+    dir:parseInt(f[5],10)||1,amt:parseFloat(f[6])||1,hue:parseInt(f[7],10)||265,
+    dur:parseFloat(f[8])||.45};
+});
+var TRANS_LEGACY_IDS=["none","fade","zoom","slide","dip","punch","whip","spin","tilt",
+  "blur","blurzoom","glitch","rgbtear","flash","glowfade","leak"];
+var TRANS_RECIPES={};
+TRANS_PICKER.forEach(function(t){
+  if(TRANS_LEGACY_IDS.indexOf(t.id)>=0||isImpactTrans(t.id))return;
+  if(!TRANS_RECIPES[t.id])TRANS_RECIPES[t.id]=t;
+  if(TRANS_DEFAULT_DUR[t.id]==null)TRANS_DEFAULT_DUR[t.id]=t.dur;
+});
+function transPickerEntry(id){
+  for(var i=0;i<TRANS_PICKER.length;i++)if(TRANS_PICKER[i].id===id)return TRANS_PICKER[i];
+  return null;
+}
+function isRecipeTrans(type){return !!TRANS_RECIPES[type]}
+var transBookmarks={};
+function currentTransType(){
+  ensureJunctions();
+  var j=Math.max(0,state.selTrans);
+  if(junctionTrans[j])return junctionTrans[j].type;
+  return state.transition||"none";
+}
+var TRANS_GLYPHS={none:"⊘",fade:"◐",slide:"⇄",slideY:"⇅",push:"⇉",pushY:"⇊",
+  zoomIn:"◎",zoomOut:"◌",spin:"⟳",roll:"⟳",flipX:"◧",flipY:"◨",cube:"⬡",cubeY:"⬡",
+  card:"▭",carousel:"◍",stack:"▦",blur:"◐",flash:"✦",strobe:"✦",glitch:"≋",rgb:"≋",
+  slices:"☰",stripsV:"▥",stripsH:"▤",tiles:"▦",tilesFlip:"▦",wipe:"▸",iris:"○",
+  diamond:"◇",star:"★",hearts:"♥",bubbles:"○",fire:"✦",laser:"—",ghost:"◐",
+  negative:"◑",mono:"◑",warp:"∿",wave:"∿",swirl:"@","window":"▣",frame:"▣",
+  polaroid:"▣",phone:"▯",peel:"◪",glass:"◇",shake:"≋",bounce:"↯",elastic:"↯",
+  pop:"✦",particles:"✦",dots:"⠿",split:"◧",quarter:"⊞",mirror:"◧",kaleido:"✿"};
+function transGlyph(mode){return TRANS_GLYPHS[mode]||"✦"}
+function transTileHTML(t){
+  var sel=t.id===currentTransType();
+  var h=t.hue,h2=(h+55)%360;
+  var thumb=t.id==="none"
+    ?'<span class="trans-thumb" style="background:#26262e"><span class="trans-none-mark">⊘</span></span>'
+    :'<span class="trans-thumb" style="background:linear-gradient(150deg,hsl('+h+',72%,52%),hsl('+h2+',78%,30%))">'+
+      '<span class="trans-glyph" aria-hidden="true">'+transGlyph(t.mode)+'</span>'+
+      (t.pro?'<span class="trans-pro" title="Pro">◆</span>':"")+'</span>';
+  return '<div class="trans-tile'+(sel?" sel":"")+'" data-tile="'+t.id+'">'+
+   '<button class="trans-tile-main" data-trans="'+t.id+'" data-pro="'+(t.pro?1:0)+'" '+
+     'aria-label="'+esc(t.name)+' transition'+(t.pro?", Pro":"")+(sel?", selected":"")+'">'+
+     thumb+'<span class="trans-name">'+esc(t.name)+'</span></button>'+
+   '<button class="trans-book'+(transBookmarks[t.id]?" on":"")+'" data-bookmark="'+t.id+'" '+
+     'aria-label="'+(transBookmarks[t.id]?"Remove bookmark from ":"Bookmark ")+esc(t.name)+'" '+
+     'title="Bookmark"><svg viewBox="0 0 24 24" fill="'+(transBookmarks[t.id]?"currentColor":"none")+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>'+
+   '</div>';
+}
+function transVisibleEntries(){
+  var q=(state.transSearch||"").trim().toLowerCase();
+  if(q)return TRANS_PICKER.filter(function(t){return t.name.toLowerCase().indexOf(q)>=0});
+  if(state.transSaved)return TRANS_PICKER.filter(function(t){return transBookmarks[t.id]});
+  return TRANS_PICKER.filter(function(t){return t.cat===state.transCat});
+}
+function transGridHTML(){
+  var list=transVisibleEntries();
+  if(!list.length){
+    return '<div class="trans-empty">'+
+      (state.transSearch
+        ?'No transition matches “'+esc(state.transSearch)+'”. Try a shorter search.'
+        :'Nothing bookmarked yet — tap the bookmark on any transition and it waits for you here.')+
+      '</div>';
+  }
+  return list.map(transTileHTML).join("");
+}
+function transCountText(){
+  var list=transVisibleEntries();
+  if(state.transSearch)return list.length+' result'+(list.length===1?"":"s")+' for “'+state.transSearch+'” across all categories';
+  if(state.transSaved)return list.length+' bookmarked transition'+(list.length===1?"":"s");
+  return state.transCat+' · '+list.length+' transitions · tap one to preview it on this cut';
+}
+function transPickerHTML(){
+  ensureJunctions();
+  var j=Math.max(0,state.selTrans),jt=junctionTrans[j]||null;
+  var cur=jt?transDef(jt.type):transDef(state.transition||"none");
+  var html='<div class="trans-picker" id="transPicker">';
+  html+='<div class="trans-head"><div class="trans-head-row">'+
+   '<button class="trans-icon-btn" id="transSearchBtn" aria-label="Search transitions" title="Search">'+
+     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button>'+
+   '<button class="trans-ai-btn" id="transAI" title="Let AI pick the transition">'+
+     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7z"/></svg>AI transition</button>'+
+   '<button class="trans-icon-btn'+(state.transSaved?" on":"")+'" id="transSavedBtn" aria-label="Bookmarked transitions" title="Bookmarked">'+
+     '<svg viewBox="0 0 24 24" fill="'+(state.transSaved?"currentColor":"none")+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>'+
+   '<div class="trans-tabs" id="transTabs" role="tablist" aria-label="Transition categories">'+
+   TRANSITION_CATS.map(function(c){
+     return '<button class="trans-tab'+(c===state.transCat&&!state.transSaved?" on":"")+'" data-tcat="'+c+'" role="tab" aria-selected="'+(c===state.transCat)+'">'+c+'</button>';
+   }).join("")+'</div>'+
+   '<button class="trans-confirm" id="transConfirm" aria-label="Apply transition and close" title="Apply">'+
+     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></button>'+
+   '</div>'+
+   '<div class="trans-search-row'+(state.transSearch?" open":"")+'" id="transSearchRow">'+
+   '<input type="search" id="transSearch" placeholder="Search transitions — try spin, blur, flash…" value="'+esc(state.transSearch||"")+'" aria-label="Search transitions"></div>'+
+   '</div>';
+  if(clips.length<2){
+    html+='<p class="sub" style="margin-top:14px">Transitions live on the cut between two clips. Browse the full library now — tap one and it is ready for your first cut — then add a second clip and the ⇄ marker appears between them on the timeline.</p>'+
+     '<div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:6px"><button class="btn btn-lime" id="transAddClip" style="flex:1">+ Add a clip</button>'+
+     '<label class="btn" for="mediaInput" style="flex:1">Add my media</label></div>';
+  }
+  html+='<p class="trans-count" id="transCount">'+esc(transCountText())+'</p>'+
+   '<div class="trans-grid" id="transGrid">'+transGridHTML()+'</div>';
+  /* footer: which cut, duration, intensity, apply to all */
+  html+='<div class="trans-foot">';
+  if(jt){
+    html+='<p class="trans-now" id="transNow">Between <b>'+esc(clips[j].name)+'</b> and <b>'+esc(clips[j+1].name)+
+      '</b> · now <b id="transNowName">'+esc(cur[1])+'</b>. Tap any tile and it previews on this cut straight away — ✓ up top confirms.</p>';
+    if(junctionTrans.length>1){
+      html+='<div class="trans-cut-row" aria-label="Which cut">'+
+       junctionTrans.map(function(x,i){
+         return '<button class="chip'+(i===j?" on":"")+'" data-junction="'+i+'">Clip '+(i+1)+' ⇄ '+(i+2)+'</button>';
+       }).join("")+'</div>';
+    }
+    html+='<div class="field"><label for="junctionDur">Duration</label><div class="range-row">'+
+     '<input type="range" id="junctionDur" min="0.15" max="1.2" step="0.05" value="'+jt.dur+'">'+
+     '<output id="junctionDurOut">'+jt.dur.toFixed(2)+'s</output></div></div>'+
+     '<div class="field"><label for="junctionIntensity">Intensity</label><div class="range-row">'+
+     '<input type="range" id="junctionIntensity" min="20" max="100" step="5" value="'+(jt.intensity!=null?jt.intensity:90)+'">'+
+     '<output id="junctionIntensityOut">'+(jt.intensity!=null?jt.intensity:90)+'%</output></div></div>';
+    if(jt.type==="textslam"||jt.type==="textmask"||jt.type==="bubblepop"||jt.type==="glowtitle"||jt.type==="lyricpop"){
+      html+='<div class="field"><label for="junctionText">Slam word</label>'+
+       '<input type="text" id="junctionText" maxlength="14" value="'+esc(jt.text||"WORK")+'" '+
+       'style="width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:11px 12px;font-size:15px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;min-height:44px"></div>';
+    }
+    html+='<div style="display:flex;gap:9px;flex-wrap:wrap">'+
+     '<button class="btn" id="replayTrans" style="flex:1">▶ Preview this cut</button>'+
+     '<button class="btn btn-lime" id="applyTransAll" style="flex:1">Apply to all cuts</button></div>';
+  }else{
+    html+='<p class="trans-now">Ready for your first cut: <b id="transNowName">'+esc(cur[1])+'</b>. Add a second clip and this transition lands between them.</p>';
+  }
+  html+='</div></div>';
+  return html;
+}
+function refreshTransGrid(){
+  var grid=$("transGrid");if(!grid)return;
+  grid.innerHTML=transGridHTML();
+  var count=$("transCount");if(count)count.textContent=transCountText();
+  document.querySelectorAll("[data-tcat]").forEach(function(b){
+    b.classList.toggle("on",b.dataset.tcat===state.transCat&&!state.transSaved);
+    b.setAttribute("aria-selected",b.dataset.tcat===state.transCat?"true":"false");
+  });
+  var saved=$("transSavedBtn");
+  if(saved)saved.classList.toggle("on",!!state.transSaved);
+}
+function scrollTransTabIntoView(){
+  var tabs=$("transTabs");if(!tabs)return;
+  var on=tabs.querySelector(".trans-tab.on");
+  if(on)tabs.scrollLeft=Math.max(0,on.offsetLeft-tabs.clientWidth/2+on.clientWidth/2);
+}
+function wireTransPicker(){
+  var picker=$("transPicker");if(!picker)return;
+  scrollTransTabIntoView();
+  picker.addEventListener("click",function(e){
+    var book=e.target.closest("[data-bookmark]");
+    if(book){
+      var bid=book.dataset.bookmark;
+      if(transBookmarks[bid])delete transBookmarks[bid];else transBookmarks[bid]=true;
+      refreshTransGrid();
+      toast(transBookmarks[bid]
+        ?transDef(bid)[1]+" bookmarked — find it under the bookmark up top"
+        :transDef(bid)[1]+" bookmark removed");
+      return;
+    }
+    var tab=e.target.closest("[data-tcat]");
+    if(tab){
+      state.transCat=tab.dataset.tcat;state.transSaved=false;
+      refreshTransGrid();scrollTransTabIntoView();
+      var props=$("props");if(props)props.scrollTop=0;
+      return;
+    }
+    var tile=e.target.closest("[data-trans]");
+    if(tile){
+      var entry=transPickerEntry(tile.dataset.trans);
+      var name=entry?entry.name:transDef(tile.dataset.trans)[1];
+      if(tile.dataset.pro==="1"&&proGate(name+" transition"))return;
+      ensureJunctions();
+      if(!junctionTrans.length){
+        state.transition=tile.dataset.trans;
+        state.transDur=TRANS_DEFAULT_DUR[tile.dataset.trans]||state.transDur||.45;
+        state.presetLook=false;
+        refreshTransGrid();
+        var nn=$("transNowName");if(nn)nn.textContent=name;
+        toast(name+" ready — add a second clip and it lands on the cut");
+        return;
+      }
+      if(state.selTrans<0)state.selTrans=0;
+      var hadSlam=!!$("junctionText");
+      setJunction(state.selTrans,tile.dataset.trans);
+      renderTimeline();
+      var needsSlam=["textslam","textmask","bubblepop","glowtitle","lyricpop"].indexOf(tile.dataset.trans)>=0;
+      if(needsSlam!==hadSlam){buildPanels();}
+      else{
+        refreshTransGrid();
+        var nowName=$("transNowName");if(nowName)nowName.textContent=name;
+        var jt=junctionTrans[state.selTrans],jd=$("junctionDur"),jo=$("junctionDurOut");
+        if(jt&&jd){jd.value=jt.dur;if(jo)jo.textContent=jt.dur.toFixed(2)+"s"}
+      }
+      previewJunction(state.selTrans);
+      toast(name+" on cut "+(state.selTrans+1)+" ⇄ "+(state.selTrans+2)+" — previewing");
+    }
+  });
+  var searchBtn=$("transSearchBtn"),searchRow=$("transSearchRow"),searchInput=$("transSearch");
+  if(searchBtn&&searchRow)searchBtn.onclick=function(){
+    searchRow.classList.toggle("open");
+    if(searchRow.classList.contains("open")&&searchInput)searchInput.focus();
+    else if(state.transSearch){
+      state.transSearch="";if(searchInput)searchInput.value="";refreshTransGrid();
+    }
+  };
+  if(searchInput)searchInput.addEventListener("input",function(){
+    state.transSearch=searchInput.value;
+    refreshTransGrid();
+  });
+  var savedBtn=$("transSavedBtn");
+  if(savedBtn)savedBtn.onclick=function(){
+    state.transSaved=!state.transSaved;
+    refreshTransGrid();
+    var props=$("props");if(props)props.scrollTop=0;
+  };
+  var aiBtn=$("transAI");
+  if(aiBtn)aiBtn.onclick=function(){
+    buildPanels();openTool("ai");
+    toast("AI transition — describe the edit and Zeecut picks the cuts for you");
+  };
+  var confirm=$("transConfirm");
+  if(confirm)confirm.onclick=function(){
+    ensureJunctions();
+    if(junctionTrans.length){
+      var j=Math.max(0,state.selTrans);
+      toast("✓ "+transDef(junctionTrans[j].type)[1]+" set on cut "+(j+1)+" ⇄ "+(j+2));
+    }else{
+      toast("✓ "+transDef(state.transition||"none")[1]+" ready for your first cut");
+    }
+    closeTool();
+  };
+}
+
 var EFFECT_CATS=["Video effects","Impact","Body effects","Trending"];
 var EFFECT_DEFS=[
  ["kenburns","Slow zoom","Gentle push-in while the block runs",false,"Video effects"],
@@ -1701,7 +2022,13 @@ var EFFECT_DEFS=[
 ];
 var junctionTrans=[]; /* junctionTrans[i] = transition between clip i and i+1 */
 var fxBlocks=[];      /* {id,key,start,dur,intensity} on the EFFECTS track */
-function transDef(type){return TRANSITION_DEFS.filter(function(t){return t[0]===type})[0]||TRANSITION_DEFS[0]}
+function transDef(type){
+  var d=TRANSITION_DEFS.filter(function(t){return t[0]===type})[0];
+  if(d)return d;
+  var e=transPickerEntry(type);
+  if(e)return[e.id,e.name,"",e.pro,e.cat];
+  return TRANSITION_DEFS[0];
+}
 function fxDef(key){return EFFECT_DEFS.filter(function(f){return f[0]===key})[0]||null}
 function ensureJunctions(){
   var need=Math.max(0,clips.length-1);
@@ -1737,6 +2064,12 @@ function openTransitions(i){
   ensureJunctions();
   if(junctionTrans.length)state.selTrans=(i>=0&&i<junctionTrans.length)?i:Math.max(0,state.selTrans);
   state.fxMode="transitions";
+  state.transSearch="";state.transSaved=false;
+  var curT=junctionTrans[Math.max(0,state.selTrans)];
+  if(curT&&(isRecipeTrans(curT.type)||isImpactTrans(curT.type))){
+    var entry=transPickerEntry(curT.type);
+    if(entry)state.transCat=entry.cat;
+  }
   buildPanels();openTool("effects");
   if(junctionTrans.length)previewJunction(state.selTrans);
 }
@@ -2117,6 +2450,733 @@ function drawImpactFrame(g,W,H,type,p,k,text,prev,next){
   }
 }
 
+
+
+/* ---------- Recipe transitions (Trending + category library) ----------
+   One renderer for every picker tile: mode picks the move, direction /
+   amount / hue make same-family tiles feel different. prev/next are the
+   graded outgoing/incoming frames; p runs 0→1 across the cut, k is the
+   intensity slider. Same canvas as export, so previews bake in. */
+function trRand(n){var x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function trDraw(g,img,W,H,o){
+  o=o||{};
+  g.save();
+  g.globalAlpha=o.alpha==null?1:Math.max(0,Math.min(1,o.alpha));
+  g.translate(W/2+(o.x||0),H/2+(o.y||0));
+  if(o.rot)g.rotate(o.rot);
+  g.scale(o.sx==null?(o.s||1):o.sx,o.sy==null?(o.s||1):o.sy);
+  g.translate(-W/2,-H/2);
+  if(o.filter){try{g.filter=o.filter}catch(e){}}
+  g.drawImage(img,0,0,W,H);
+  g.restore();
+  try{g.filter="none"}catch(e){}
+}
+function trOverlay(g,W,H,style,alpha){
+  if(alpha<=0)return;
+  g.save();g.globalAlpha=Math.min(1,alpha);g.fillStyle=style;g.fillRect(0,0,W,H);g.restore();
+}
+function trGlow(g,W,H,hue,alpha){
+  if(alpha<=0)return;
+  var gr=g.createRadialGradient(W/2,H/2,10,W/2,H/2,Math.max(W,H)*.75);
+  gr.addColorStop(0,"hsla("+hue+",95%,72%,"+alpha.toFixed(3)+")");
+  gr.addColorStop(1,"hsla("+hue+",95%,55%,0)");
+  g.fillStyle=gr;g.fillRect(0,0,W,H);
+}
+function trParticles(g,W,H,p,k,hue,kind,seed){
+  var n=kind==="snow"?70:56,i;
+  for(i=0;i<n;i++){
+    var rx=trRand(seed+i*3.1),ry=trRand(seed+i*7.7),rs=trRand(seed+i*13.3);
+    var fall=(ry+p*(0.55+rs*.7))%1;
+    var x=rx*W+Math.sin(p*6+rx*20)*W*.02,y=fall*H;
+    var s=(3+rs*8)*(0.6+0.6*k);
+    g.save();g.translate(x,y);g.rotate(rx*6.28+p*4*(rs-.5));
+    g.globalAlpha=Math.sin(Math.min(1,p*1.15)*Math.PI)*.95;
+    if(kind==="snow"){g.fillStyle="rgba(255,255,255,.92)";g.beginPath();g.arc(0,0,s*.42,0,6.29);g.fill()}
+    else if(kind==="fire"){
+      var fy=H-((ry+p*(0.7+rs*.8))%1)*H;
+      g.translate(0,fy-y);
+      g.fillStyle="hsla("+(12+rs*38)+",98%,"+(52+rs*18)+"%,.9)";
+      g.beginPath();g.ellipse(0,0,s*.4,s*.75,0,0,6.29);g.fill();
+    }else{
+      g.fillStyle="hsl("+((hue+i*47)%360)+",92%,64%)";
+      g.fillRect(-s/2,-s/4,s,s*.5);
+    }
+    g.restore();
+  }
+}
+function trHeart(g,x,y,s,hue,alpha){
+  g.save();g.translate(x,y);g.scale(s,s);g.globalAlpha=alpha;
+  g.fillStyle="hsl("+hue+",88%,60%)";
+  g.shadowColor="hsla("+hue+",90%,60%,.8)";g.shadowBlur=14;
+  g.beginPath();
+  g.moveTo(0,10);g.bezierCurveTo(-16,-4,-9,-16,0,-7);
+  g.bezierCurveTo(9,-16,16,-4,0,10);g.fill();g.restore();
+}
+function trClipShape(g,W,H,mode,e,dir){
+  var cx=W/2,cy=H/2,R=Math.max(W,H)*.72*e,i,a;
+  g.beginPath();
+  if(mode==="iris"||mode==="portal"){g.arc(cx,cy,Math.max(0.1,R),0,6.29)}
+  else if(mode==="diamond"){
+    g.moveTo(cx,cy-R);g.lineTo(cx+R,cy);g.lineTo(cx,cy+R);g.lineTo(cx-R,cy);g.closePath();
+  }else if(mode==="triangle"){
+    g.moveTo(cx,cy-R);g.lineTo(cx+R*.9,cy+R*.75);g.lineTo(cx-R*.9,cy+R*.75);g.closePath();
+  }else if(mode==="hexagon"){
+    for(i=0;i<6;i++){a=i*Math.PI/3+Math.PI/6;
+      var hx=cx+Math.cos(a)*R,hy=cy+Math.sin(a)*R;
+      if(i===0)g.moveTo(hx,hy);else g.lineTo(hx,hy)}
+    g.closePath();
+  }else if(mode==="star"){
+    for(i=0;i<10;i++){a=-Math.PI/2+i*Math.PI/5;
+      var rr=i%2?R*.48:R,sx=cx+Math.cos(a)*rr,sy=cy+Math.sin(a)*rr;
+      if(i===0)g.moveTo(sx,sy);else g.lineTo(sx,sy)}
+    g.closePath();
+  }else if(mode==="cross"){
+    var t=R*.34;
+    g.moveTo(cx-t,cy-R);g.lineTo(cx+t,cy-R);g.lineTo(cx+t,cy-t);g.lineTo(cx+R,cy-t);
+    g.lineTo(cx+R,cy+t);g.lineTo(cx+t,cy+t);g.lineTo(cx+t,cy+R);g.lineTo(cx-t,cy+R);
+    g.lineTo(cx-t,cy+t);g.lineTo(cx-R,cy+t);g.lineTo(cx-R,cy-t);g.lineTo(cx-t,cy-t);
+    g.closePath();
+  }else if(mode==="cutoutV"){
+    var wv=W*(0.14+0.86*e);
+    if(g.roundRect)g.roundRect(cx-wv/2,0,wv,H,wv/2);else g.rect(cx-wv/2,0,wv,H);
+  }else if(mode==="cutoutH"){
+    var hh=H*(0.12+0.88*e);
+    if(g.roundRect)g.roundRect(0,cy-hh/2,W,hh,hh/2);else g.rect(0,cy-hh/2,W,hh);
+  }else{ /* cutout: rounded window growing to full frame */
+    var cw=W*(0.3+0.7*e),ch=H*(0.3+0.7*e),rad=Math.min(W,H)*.16*(1-e)+2;
+    if(g.roundRect)g.roundRect(cx-cw/2,cy-ch/2,cw,ch,rad);else g.rect(cx-cw/2,cy-ch/2,cw,ch);
+  }
+  g.clip();
+}
+function drawRecipeTransition(g,W,H,recipe,p,k,prev,next){
+  p=Math.min(1,Math.max(0,p));k=k==null?.9:Math.min(1,Math.max(.1,k));
+  var mode=recipe.mode,dir=recipe.dir||1,amt=(recipe.amt||1)*(0.55+0.6*k),hue=recipe.hue||265;
+  var speed=0.8+0.42*((recipe.amt||1)-0.75)/0.49; /* each tile eases at its own pace */
+  var e=impactEase(Math.min(1,p*speed)),bell=impactBell(p);
+  var seed=0;for(var si=0;si<recipe.id.length;si++)seed+=recipe.id.charCodeAt(si)*(si+3);
+  g.save();g.fillStyle="#000";g.fillRect(0,0,W,H);g.restore();
+  var i,x,y,s;
+  switch(mode){
+  case "none": g.drawImage(next,0,0,W,H); break;
+  case "fade":
+    trDraw(g,prev,W,H,{s:1+.03*e});trDraw(g,next,W,H,{alpha:e,s:1.03-.03*e});break;
+  case "dipBlack": case "dipWhite":
+    g.drawImage(p<.5?prev:next,0,0,W,H);
+    trOverlay(g,W,H,mode==="dipBlack"?"#000":"#fff",bell*.96);break;
+  case "slide":
+    trDraw(g,prev,W,H,{x:-dir*e*W*.16,s:1.04});
+    trDraw(g,next,W,H,{x:dir*(1-e)*W});break;
+  case "slideY":
+    trDraw(g,prev,W,H,{y:dir*e*H*.14,s:1.04});
+    trDraw(g,next,W,H,{y:-dir*(1-e)*H});break;
+  case "push":
+    trDraw(g,prev,W,H,{x:-dir*e*W});trDraw(g,next,W,H,{x:dir*(1-e)*W});break;
+  case "pushY":
+    trDraw(g,prev,W,H,{y:dir*e*H});trDraw(g,next,W,H,{y:-dir*(1-e)*H});break;
+  case "diagSlide":
+    trDraw(g,prev,W,H,{x:-dir*e*W*.5,y:-e*H*.5});
+    trDraw(g,next,W,H,{x:dir*(1-e)*W*.85,y:(1-e)*H*.85});break;
+  case "pull": /* overshoot pull-in */
+    var back=1+2.2*Math.pow(p-1,3)+1.2*Math.pow(p-1,2);
+    trDraw(g,prev,W,H,{x:-dir*e*W*.3,alpha:1-e*.6});
+    trDraw(g,next,W,H,{x:dir*(1-back)*W*.92,s:.96+.04*e});break;
+  case "snapAway": case "flick":
+    if(p<.45){var fp=impactEase(p/.45);
+      trDraw(g,next,W,H,{s:.92+.08*fp});
+      trDraw(g,prev,W,H,{x:dir*fp*W*.9,y:-fp*H*.25,rot:dir*fp*.5,alpha:1-fp});
+    }else{var sp=(p-.45)/.55;
+      trDraw(g,next,W,H,{s:1+Math.sin(sp*Math.PI)*.06*amt,alpha:1});
+      if(mode==="flick")trOverlay(g,W,H,"#fff",(1-sp)*.35*k);
+    }break;
+  case "fly":
+    trDraw(g,next,W,H,{alpha:.25+.75*e,s:.9+.1*e});
+    trDraw(g,prev,W,H,{x:dir*e*W*1.05,y:-e*H*.35,rot:dir*e*.45,alpha:1-e});break;
+  case "zoomIn":
+    trDraw(g,prev,W,H,{s:1+.18*e*amt,alpha:1-e});
+    trDraw(g,next,W,H,{s:1+.34*amt*(1-e),alpha:.25+.75*e});break;
+  case "zoomOut":
+    trDraw(g,next,W,H,{s:.68+.32*e,alpha:e});
+    trDraw(g,prev,W,H,{s:1-.3*e*amt,alpha:1-e});break;
+  case "elastic":
+    var el=p===1?1:Math.pow(2,-9*p)*Math.sin((p*9-.75)*(2*Math.PI/3))+1;
+    trDraw(g,prev,W,H,{alpha:1-e});
+    trDraw(g,next,W,H,{s:(0.55+0.45*el)*(dir<0?1.04:1),alpha:Math.min(1,p*3.2),
+      x:dir<0?(1-el)*W*.35:0});break;
+  case "bounce":
+    var bp=p,bn;
+    if(bp<1/2.75)bn=7.5625*bp*bp;
+    else if(bp<2/2.75){bp-=1.5/2.75;bn=7.5625*bp*bp+.75}
+    else if(bp<2.5/2.75){bp-=2.25/2.75;bn=7.5625*bp*bp+.9375}
+    else{bp-=2.625/2.75;bn=7.5625*bp*bp+.984375}
+    trDraw(g,prev,W,H,{alpha:1-e,s:1.03});
+    trDraw(g,next,W,H,{y:-dir*(1-bn)*H*.62,s:.94+.06*e});break;
+  case "pop":
+    var pp=p<.4?impactEase(p/.4)*1.1:1.1-.1*impactEase((p-.4)/.6);
+    trDraw(g,prev,W,H,{alpha:1-e});
+    trDraw(g,next,W,H,{s:(0.45+0.55*pp)*Math.min(1.15,amt),alpha:Math.min(1,p*3),
+      rot:dir*(1-e)*.1});break;
+  case "spin": case "spinDark": case "spinFlash": case "spinGlow":
+    trDraw(g,prev,W,H,{alpha:1-e,s:1.05});
+    trDraw(g,next,W,H,{rot:dir*(1-e)*1.25*amt,s:.72+.28*e,alpha:.3+.7*e});
+    if(mode==="spinDark")trOverlay(g,W,H,"#000",bell*.55*k);
+    if(mode==="spinFlash")trOverlay(g,W,H,"#fff",bell*.6*k);
+    if(mode==="spinGlow")trGlow(g,W,H,hue,bell*.55*k);
+    break;
+  case "roll":
+    trDraw(g,prev,W,H,{x:-dir*e*W*.7,alpha:1-e});
+    trDraw(g,next,W,H,{x:dir*(1-e)*W*.55,rot:dir*(1-e)*6.28,s:.8+.2*e,alpha:.4+.6*e});break;
+  case "tilt": case "tiltGlow":
+    trDraw(g,prev,W,H,{alpha:1-e,s:1.05});
+    trDraw(g,next,W,H,{rot:dir*(1-e)*.2*amt,x:dir*(1-e)*W*.3,alpha:.35+.65*e,s:1.06-.06*e});
+    if(mode==="tiltGlow")trGlow(g,W,H,hue,bell*.5*k);
+    break;
+  case "flipX": case "flipY": case "cube": case "cubeY": case "door":
+    var img=p<.5?prev:next,fc=Math.abs(Math.cos(p*Math.PI));
+    if(mode==="flipX")trDraw(g,img,W,H,{sx:Math.max(.02,fc),s:1});
+    else if(mode==="flipY")trDraw(g,img,W,H,{sy:Math.max(.02,fc),s:1});
+    else if(mode==="door"){
+      g.save();g.translate(dir>0?0:W,0);g.scale(Math.max(.03,fc),1);g.translate(dir>0?0:-W,0);
+      g.drawImage(img,0,0,W,H);g.restore();
+    }else if(mode==="cube"){
+      trDraw(g,img,W,H,{sx:Math.max(.04,fc),x:(p<.5?-1:1)*dir*(1-fc)*W*.22});
+      trOverlay(g,W,H,"#000",(1-fc)*.45*k);
+    }else{ /* cubeY: scrolls like a turning box face */
+      trDraw(g,prev,W,H,{y:dir*e*H,sy:1-.25*Math.sin(p*Math.PI)});
+      trDraw(g,next,W,H,{y:-dir*(1-e)*H,sy:.75+.25*e});
+      trOverlay(g,W,H,"#000",bell*.28*k);
+    }
+    break;
+  case "carousel":
+    trDraw(g,prev,W,H,{x:-dir*e*W*.55,sx:1-.45*e,s:.92,alpha:1-e*.7});
+    trDraw(g,next,W,H,{x:dir*(1-e)*W*.72,sx:.5+.5*e,s:.86+.14*e,alpha:.35+.65*e});break;
+  case "card":
+    trDraw(g,prev,W,H,{alpha:1-e,s:1.03});
+    trDraw(g,next,W,H,{x:dir*(1-e)*W*.85,y:(1-e)*H*.18,rot:dir*(1-e)*.42,
+      s:.78+.22*e,alpha:.4+.6*e});
+    break;
+  case "stack":
+    trDraw(g,prev,W,H,{rot:-.06*e,x:-dir*e*W*.2,alpha:1-e*.5,s:.96});
+    trDraw(g,prev,W,H,{rot:.05*e,x:dir*e*W*.14,alpha:(1-e)*.7,s:.93});
+    trDraw(g,next,W,H,{x:dir*(1-e)*W*.6,rot:dir*(1-e)*.3,s:.82+.18*e,alpha:.4+.6*e});break;
+  case "blur":
+    trDraw(g,prev,W,H,{s:1.04});
+    trDraw(g,next,W,H,{alpha:e,s:dir>0?1.05-.05*e:.94+.06*e,
+      filter:"blur("+((1-e)*18*amt).toFixed(1)+"px)"});break;
+  case "blurZoom":
+    trDraw(g,prev,W,H,{alpha:1-e,s:1.1});
+    trDraw(g,next,W,H,{alpha:.3+.7*e,s:1+.22*amt*(1-e),
+      filter:"blur("+((1-e)*15*amt).toFixed(1)+"px)"});break;
+  case "blurSlide":
+    trDraw(g,prev,W,H,{x:-dir*e*W*.4});
+    trDraw(g,next,W,H,{x:dir*(1-e)*W,filter:"blur("+(bell*11*amt).toFixed(1)+"px)"});break;
+  case "blurShake":
+    var bx=(trRand(seed+Math.floor(p*14))-0.5)*W*.05*bell*amt;
+    var by=(trRand(seed+50+Math.floor(p*14))-0.5)*H*.03*bell*amt;
+    trDraw(g,prev,W,H,{alpha:1-e});
+    trDraw(g,next,W,H,{x:bx,y:by,s:1.07,alpha:.35+.65*e,
+      filter:"blur("+(bell*9*amt).toFixed(1)+"px)"});break;
+  case "blurTilt":
+    trDraw(g,prev,W,H,{alpha:1-e,rot:-dir*bell*.05});
+    trDraw(g,next,W,H,{alpha:e,rot:dir*bell*.09*amt,s:1.06,
+      filter:"blur("+(bell*8*amt).toFixed(1)+"px)"});break;
+  case "stretchBlur":
+    trDraw(g,prev,W,H,{x:-dir*e*W*.45,sx:1+bell*.8});
+    trDraw(g,next,W,H,{x:dir*(1-e)*W*.9,sx:1+bell*1.25*amt,
+      filter:"blur("+(bell*7).toFixed(1)+"px)"});break;
+  case "stretchBlurY":
+    trDraw(g,prev,W,H,{y:-dir*e*H*.3,sy:1+bell*.7});
+    trDraw(g,next,W,H,{y:-dir*(1-e)*H*.7,sy:1+bell*1.1*amt,
+      filter:"blur("+(bell*7).toFixed(1)+"px)"});break;
+  case "stretch":
+    trDraw(g,prev,W,H,{alpha:1-e,sx:1+bell*.4,sy:1-bell*.18});
+    trDraw(g,next,W,H,{alpha:e,sx:1+bell*.6*amt,sy:1-bell*.28});break;
+  case "squash":
+    var sq=Math.sin(p*Math.PI*2.2)*(1-p);
+    trDraw(g,prev,W,H,{alpha:1-e});
+    trDraw(g,next,W,H,{sx:1+sq*.22*amt,sy:1-sq*.3*amt,alpha:.35+.65*e});break;
+  case "ghost":
+    trDraw(g,next,W,H,{s:1.02-.02*e});
+    trDraw(g,prev,W,H,{alpha:(1-e)*(.35+.6*k),s:1.09-.09*e,
+      filter:"brightness(1.15) saturate(.7)"});
+    trGlow(g,W,H,hue,bell*.3*k);break;
+  case "mono": case "monoSmear":
+    trDraw(g,next,W,H,{sx:mode==="monoSmear"?1+bell*.7:1,
+      filter:mode==="monoSmear"?"blur("+(bell*6).toFixed(1)+"px)":"none"});
+    trDraw(g,next,W,H,{alpha:bell*(0.4+0.6*k)*(0.75+0.25*amt),
+      filter:"grayscale(1) contrast("+(1.1+amt*.12).toFixed(2)+") brightness(1.05)"});
+    trGlow(g,W,H,hue,bell*.16*k);break;
+  case "negative":
+    trDraw(g,next,W,H,{});
+    trDraw(g,next,W,H,{alpha:bell*(0.45+0.55*k)*(0.75+0.25*amt),
+      filter:"invert(1) hue-rotate("+(140+hue%80)+"deg)"});
+    if(p<.2)trOverlay(g,W,H,"#fff",(.2-p)*1.6*k);
+    break;
+  case "contrast":
+    trDraw(g,prev,W,H,{alpha:1-e});
+    trDraw(g,next,W,H,{alpha:e,filter:"contrast("+(1+bell*.7*amt).toFixed(2)+
+      ") saturate("+(1+bell*.9*amt).toFixed(2)+") brightness("+(1+bell*.14).toFixed(2)+")"});break;
+  case "hueBurst":
+    trDraw(g,prev,W,H,{alpha:1-e});
+    trDraw(g,next,W,H,{alpha:e,filter:"hue-rotate("+(dir*bell*170*amt).toFixed(0)+
+      "deg) saturate("+(1+bell*.8).toFixed(2)+")"});break;
+  case "flash":
+    trDraw(g,next,W,H,{s:1+.09*amt*(1-e)});
+    trOverlay(g,W,H,"#fff",(dir>0?(1-p)*.92:bell*.85)*k*(0.72+0.28*amt));break;
+  case "flashColor":
+    trDraw(g,next,W,H,{});
+    var step=Math.floor(p*6)%2===0;
+    trOverlay(g,W,H,step?"#E10600":"#ffffff",bell*.72*k);break;
+  case "flashDark":
+    trDraw(g,next,W,H,{alpha:.3+.7*e});
+    trOverlay(g,W,H,"#000",bell*.8*k);
+    trParticles(g,W,H,p,k,45,"confetti",seed);break;
+  case "flashSlide":
+    trDraw(g,prev,W,H,{y:dir*e*H*.5,alpha:1-e});
+    trDraw(g,next,W,H,{y:-dir*(1-e)*H*.8});
+    trOverlay(g,W,H,"#fff",bell*.55*k);break;
+  case "strobe":
+    trDraw(g,next,W,H,{s:1+.04*bell});
+    var st=[.9,.1,.75,.08,.5,.05,0][Math.min(6,Math.floor(p*7))];
+    trOverlay(g,W,H,dir>0?"#fff":"#000",st*k*(1-p*.5)*(0.7+0.3*amt));break;
+  case "veil":
+    trDraw(g,prev,W,H,{alpha:1-e});trDraw(g,next,W,H,{alpha:e});
+    var vg=g.createLinearGradient(0,0,0,H);
+    vg.addColorStop(0,"rgba(255,255,255,"+(bell*.75*k).toFixed(3)+")");
+    vg.addColorStop(1,"rgba(255,255,255,0)");
+    g.fillStyle=vg;g.fillRect(0,0,W,H);break;
+  case "glow":
+    trDraw(g,prev,W,H,{alpha:1-e});trDraw(g,next,W,H,{alpha:e,s:1.03-.03*e});
+    trGlow(g,W,H,hue,bell*.65*k);break;
+  case "leak":
+    trDraw(g,prev,W,H,{alpha:1-e});trDraw(g,next,W,H,{alpha:.35+.65*e});
+    var lx=p*(W*1.7)-W*.35;
+    var lg=g.createLinearGradient(lx-W*.38,0,lx+W*.38,0);
+    lg.addColorStop(0,"hsla("+hue+",95%,65%,0)");
+    lg.addColorStop(.5,"hsla("+hue+",95%,72%,"+(0.7*bell*k).toFixed(3)+")");
+    lg.addColorStop(1,"hsla("+((hue+60)%360)+",95%,65%,0)");
+    g.fillStyle=lg;g.fillRect(0,0,W,H);break;
+  case "beam":
+    trDraw(g,prev,W,H,{alpha:1-e});trDraw(g,next,W,H,{alpha:e,s:.94+.06*e});
+    var bx2=p*(W*1.5)-W*.25;
+    var bg=g.createLinearGradient(bx2-W*.16,0,bx2+W*.16,0);
+    bg.addColorStop(0,"hsla("+hue+",95%,70%,0)");
+    bg.addColorStop(.5,"hsla("+hue+",98%,82%,"+(0.85*bell*k).toFixed(3)+")");
+    bg.addColorStop(1,"hsla("+hue+",95%,70%,0)");
+    g.fillStyle=bg;g.fillRect(0,0,W,H);break;
+  case "spotlight":
+    trDraw(g,prev,W,H,{});
+    trOverlay(g,W,H,"#000",bell*.45*k);
+    g.save();g.beginPath();g.arc(W/2,H*.44,Math.max(W,H)*(.12+.62*e),0,6.29);g.clip();
+    g.drawImage(next,0,0,W,H);g.restore();
+    trGlow(g,W,H,hue,bell*.35*k);break;
+  case "pulse":
+    trDraw(g,prev,W,H,{alpha:1-e});
+    trDraw(g,next,W,H,{s:1+bell*.09*amt,alpha:e,
+      filter:"saturate("+(1+bell*.7).toFixed(2)+") brightness("+(1+bell*.16).toFixed(2)+")"});
+    g.save();g.strokeStyle="hsla("+hue+",95%,65%,"+(bell*.8*k).toFixed(3)+")";
+    g.lineWidth=Math.max(3,W*.012);g.shadowColor="hsl("+hue+",95%,60%)";g.shadowBlur=22*k;
+    g.beginPath();g.arc(W/2,H/2,Math.min(W,H)*(.2+.3*e),0,6.29);g.stroke();g.restore();break;
+  case "disco":
+    trDraw(g,next,W,H,{filter:"hue-rotate("+(Math.floor(p*6)*60)+"deg) saturate(1.5)"});
+    for(i=0;i<7;i++){
+      var dx=trRand(seed+i*9)*W,dy=trRand(seed+i*17)*H,dr=Math.min(W,H)*(.1+trRand(seed+i)*.16);
+      var dg=g.createRadialGradient(dx,dy,2,dx,dy,dr);
+      dg.addColorStop(0,"hsla("+((hue+i*55)%360)+",95%,68%,"+(bell*.55*k).toFixed(3)+")");
+      dg.addColorStop(1,"hsla("+((hue+i*55)%360)+",95%,68%,0)");
+      g.fillStyle=dg;g.fillRect(0,0,W,H);
+    }break;
+  case "laser":
+    trDraw(g,prev,W,H,{alpha:1-e});trDraw(g,next,W,H,{alpha:e});
+    var ly=H*(dir>0?p:1-p);
+    g.save();g.shadowColor="hsl("+hue+",98%,60%)";g.shadowBlur=24*k;
+    g.fillStyle="hsla("+hue+",98%,68%,"+(0.95*bell*k+.1).toFixed(3)+")";
+    g.fillRect(0,ly-2,W,4);
+    g.fillStyle="hsla("+hue+",98%,65%,"+(0.3*bell*k).toFixed(3)+")";
+    g.fillRect(0,ly-H*.05,W,H*.1);g.restore();break;
+  case "laserRain":
+    trDraw(g,prev,W,H,{alpha:1-e});trDraw(g,next,W,H,{alpha:e});
+    g.save();g.shadowColor="hsl("+hue+",95%,65%)";g.shadowBlur=14*k;
+    for(i=0;i<26;i++){
+      var rx2=trRand(seed+i*5)*W,ry2=((trRand(seed+i*11)+p*1.3)%1)*H;
+      g.fillStyle="hsla("+((hue+i*23)%360)+",95%,72%,"+(bell*.85*k).toFixed(3)+")";
+      g.fillRect(rx2,ry2,2.5,H*(.05+trRand(seed+i)*.09));
+    }g.restore();break;
+  case "particles":
+    trDraw(g,prev,W,H,{alpha:1-e});trDraw(g,next,W,H,{alpha:e,s:1.03-.03*e});
+    trParticles(g,W,H,p,k,hue,dir<0?"snow":"confetti",seed);break;
+  case "fire":
+    trDraw(g,next,W,H,{s:1+.05*bell});
+    trGlow(g,W,H,22,bell*.5*k);
+    trParticles(g,W,H,p,k,22,"fire",seed);break;
+  case "portal":
+    trDraw(g,prev,W,H,{s:1.05});
+    g.save();trClipShape(g,W,H,"iris",e,dir);g.drawImage(next,0,0,W,H);g.restore();
+    g.save();g.strokeStyle="hsla(24,98%,58%,"+(bell*.95*k).toFixed(3)+")";
+    g.lineWidth=Math.max(4,W*.02);g.shadowColor="#f97316";g.shadowBlur=30*k;
+    g.beginPath();g.arc(W/2,H/2,Math.max(W,H)*.72*e,0,6.29);g.stroke();g.restore();
+    trParticles(g,W,H,p,k,24,"fire",seed);break;
+  case "bubbles":
+    trDraw(g,prev,W,H,{alpha:1-e});trDraw(g,next,W,H,{alpha:e});
+    for(i=0;i<30;i++){
+      var bubx=trRand(seed+i*7)*W;
+      var buby=H-((trRand(seed+i*13)+p*(0.8+trRand(seed+i)*.7))%1)*(H*1.1);
+      var br=(6+trRand(seed+i*3)*Math.min(W,H)*.055)*(0.6+0.6*k);
+      g.save();g.globalAlpha=bell*.75;
+      g.fillStyle="hsla("+hue+",90%,78%,.28)";
+      g.strokeStyle="hsla("+hue+",95%,86%,.85)";g.lineWidth=2;
+      g.beginPath();g.arc(bubx,buby,br,0,6.29);g.fill();g.stroke();
+      g.fillStyle="rgba(255,255,255,.8)";
+      g.beginPath();g.arc(bubx-br*.35,buby-br*.35,br*.18,0,6.29);g.fill();g.restore();
+    }break;
+  case "hearts":
+    trDraw(g,prev,W,H,{alpha:1-e});trDraw(g,next,W,H,{alpha:e,s:1.03-.03*e});
+    for(i=0;i<16;i++){
+      var ha=trRand(seed+i*7)*6.28,hd=e*Math.min(W,H)*(.12+trRand(seed+i*13)*.42);
+      trHeart(g,W/2+Math.cos(ha)*hd,H/2+Math.sin(ha)*hd-e*H*.12,
+        (0.7+trRand(seed+i*3)*1.5)*Math.min(W,H)/260*(0.6+0.6*k),hue,bell*.95);
+    }break;
+  case "dots":
+    trDraw(g,prev,W,H,{s:1.04});
+    g.save();g.beginPath();
+    var cols=7,rows=11,cellW=W/cols,cellH=H/rows;
+    for(var cx2=0;cx2<cols;cx2++)for(var cy2=0;cy2<rows;cy2++){
+      var dd=Math.hypot(cx2-cols/2,cy2-rows/2)/Math.hypot(cols/2,rows/2);
+      var rr=Math.max(0,(e*1.25-dd))*Math.max(cellW,cellH)*.78;
+      if(rr>0.5){g.moveTo((cx2+.5)*cellW+rr,(cy2+.5)*cellH);
+        g.arc((cx2+.5)*cellW,(cy2+.5)*cellH,rr,0,6.29)}
+    }
+    g.clip();g.drawImage(next,0,0,W,H);g.restore();
+    trGlow(g,W,H,hue,bell*.25*k);break;
+  case "iris": case "diamond": case "triangle": case "hexagon": case "star":
+  case "cross": case "cutout": case "cutoutV": case "cutoutH":
+    if(dir<0&&(mode==="iris"||mode==="cutout")){
+      trDraw(g,next,W,H,{});
+      g.save();trClipShape(g,W,H,mode,1-e,dir);g.drawImage(prev,0,0,W,H);g.restore();
+    }else{
+      trDraw(g,prev,W,H,{s:1.04});
+      g.save();trClipShape(g,W,H,mode,e,dir);g.drawImage(next,0,0,W,H);g.restore();
+      if(mode==="star")trGlow(g,W,H,hue,bell*.35*k);
+    }break;
+  case "window": case "frame": case "polaroid": case "phone":
+    trDraw(g,prev,W,H,{s:1.05});
+    trOverlay(g,W,H,"#000",bell*.4*k);
+    var fw=W*(0.52+0.48*e),fh=H*(0.52+0.48*e);
+    if(mode==="phone"){fw=W*(0.44+0.56*e);fh=H*(0.62+0.38*e)}
+    var fx=(W-fw)/2,fy=(H-fh)/2,frad=mode==="phone"?Math.min(W,H)*.09*(1-e*.7):10*(1-e)+2;
+    g.save();
+    g.shadowColor="rgba(0,0,0,.65)";g.shadowBlur=34;
+    g.fillStyle=mode==="polaroid"?"#fff":mode==="phone"?"#111":"hsl("+hue+",70%,60%)";
+    g.globalAlpha=p>.85?1-impactEase((p-.85)/.15):1;
+    var pad=mode==="polaroid"?Math.min(W,H)*.035:mode==="phone"?7:5;
+    g.beginPath();
+    if(g.roundRect)g.roundRect(fx-pad,fy-pad,fw+pad*2,fh+pad*(mode==="polaroid"?3.4:2),frad+pad);
+    else g.rect(fx-pad,fy-pad,fw+pad*2,fh+pad*2);
+    g.fill();g.restore();
+    g.save();g.beginPath();
+    if(g.roundRect)g.roundRect(fx,fy,fw,fh,frad);else g.rect(fx,fy,fw,fh);
+    g.clip();g.drawImage(next,fx,fy,fw,fh);g.restore();
+    if(mode==="phone"&&p<.85){
+      g.fillStyle="rgba(0,0,0,.9)";
+      g.beginPath();
+      if(g.roundRect)g.roundRect(W/2-fw*.16,fy+8,fw*.32,13,7);else g.rect(W/2-fw*.16,fy+8,fw*.32,13);
+      g.fill();
+    }break;
+  case "peel":
+    trDraw(g,prev,W,H,{s:1.03});
+    var peelX=dir>0?e*W*1.25:W-e*W*1.25;
+    g.save();g.beginPath();
+    if(dir>0){g.moveTo(0,0);g.lineTo(peelX,0);g.lineTo(peelX-W*.35,H);g.lineTo(0,H)}
+    else{g.moveTo(W,0);g.lineTo(peelX,0);g.lineTo(peelX+W*.35,H);g.lineTo(W,H)}
+    g.closePath();g.clip();g.drawImage(next,0,0,W,H);g.restore();
+    g.save();g.strokeStyle="hsla("+hue+",85%,80%,"+(bell*.9*k).toFixed(3)+")";
+    g.lineWidth=Math.max(3,W*.014);g.shadowColor="rgba(0,0,0,.5)";g.shadowBlur=16;
+    g.beginPath();
+    if(dir>0){g.moveTo(peelX,0);g.lineTo(peelX-W*.35,H)}
+    else{g.moveTo(peelX,0);g.lineTo(peelX+W*.35,H)}
+    g.stroke();g.restore();break;
+  case "diagWipe":
+    trDraw(g,prev,W,H,{s:1.04});
+    var dw=e*(W+H*.6);
+    g.save();g.beginPath();
+    if(dir>0){g.moveTo(0,0);g.lineTo(dw,0);g.lineTo(dw-H*.6,H);g.lineTo(0,H)}
+    else{g.moveTo(W,0);g.lineTo(W-dw,0);g.lineTo(W-dw+H*.6,H);g.lineTo(W,H)}
+    g.closePath();g.clip();g.drawImage(next,0,0,W,H);g.restore();break;
+  case "wipe": case "wipeGlow":
+    trDraw(g,prev,W,H,{s:1.04});
+    g.save();g.beginPath();
+    if(dir>0)g.rect(0,0,e*W,H);else g.rect(W-e*W,0,e*W,H);
+    g.clip();g.drawImage(next,0,0,W,H);g.restore();
+    if(mode==="wipeGlow"){
+      var ex=dir>0?e*W:W-e*W;
+      g.save();g.shadowColor="hsl("+hue+",95%,65%)";g.shadowBlur=26*k;
+      g.fillStyle="hsla("+hue+",95%,78%,"+(0.95*bell*k+.1).toFixed(3)+")";
+      g.fillRect(ex-2.5,0,5,H);g.restore();
+    }break;
+  case "brush":
+    trDraw(g,prev,W,H,{s:1.04});
+    g.save();g.beginPath();g.moveTo(0,0);
+    for(i=0;i<=16;i++){
+      var byy=H*i/16;
+      var bxx=e*W*1.15+Math.sin(i*1.7+seed)*W*.05*bell;
+      g.lineTo(bxx,byy);
+    }
+    g.lineTo(0,H);g.closePath();g.clip();g.drawImage(next,0,0,W,H);g.restore();break;
+  case "ripped":
+    trDraw(g,prev,W,H,{s:1.04});
+    g.save();g.beginPath();g.moveTo(0,0);
+    for(i=0;i<=14;i++){
+      var ry3=H*i/14;
+      var rx3=e*W*1.12+(trRand(seed+i*7)-.5)*W*.09;
+      g.lineTo(rx3,ry3);
+    }
+    g.lineTo(0,H);g.closePath();g.clip();g.drawImage(next,0,0,W,H);g.restore();
+    g.save();g.strokeStyle="rgba(255,255,255,"+(bell*.85*k).toFixed(3)+")";
+    g.lineWidth=2.5;g.beginPath();
+    for(i=0;i<=14;i++){
+      var ry4=H*i/14,rx4=e*W*1.12+(trRand(seed+i*7)-.5)*W*.09;
+      if(i===0)g.moveTo(rx4,ry4);else g.lineTo(rx4,ry4);
+    }g.stroke();g.restore();break;
+  case "glass":
+    trDraw(g,prev,W,H,{alpha:1-e,s:1.04});
+    for(i=0;i<8;i++){
+      var gx=(i%4)*W/4,gy=Math.floor(i/4)*H/2;
+      var gox=(trRand(seed+i*7)-.5)*W*.3*(1-e),goy=(trRand(seed+i*13)-.5)*H*.22*(1-e);
+      g.save();g.beginPath();
+      g.moveTo(gx+gox,gy+goy);g.lineTo(gx+W/4+gox,gy+H*.12+goy);
+      g.lineTo(gx+W/4-W*.06+gox,gy+H/2+goy);g.lineTo(gx-W*.04+gox,gy+H/2-H*.1+goy);
+      g.closePath();g.clip();
+      g.globalAlpha=.35+.65*e;g.drawImage(next,gox,goy,W,H);g.restore();
+    }
+    g.save();g.strokeStyle="rgba(255,255,255,"+(bell*.55*k).toFixed(3)+")";g.lineWidth=1.6;
+    for(i=0;i<6;i++){g.beginPath();
+      g.moveTo(trRand(seed+i*3)*W,0);g.lineTo(trRand(seed+i*9)*W,H);g.stroke()}
+    g.restore();break;
+  case "layered":
+    trDraw(g,prev,W,H,{alpha:1-e,s:1.04});
+    for(i=3;i>=1;i--)
+      trDraw(g,next,W,H,{x:dir*(1-e)*W*.16*i,alpha:.22*e,s:1.02});
+    trDraw(g,next,W,H,{x:dir*(1-e)*W*.1,alpha:e});break;
+  case "split":
+    if(dir>0){
+      trDraw(g,prev,W,H,{s:1.04});
+      g.save();g.beginPath();g.rect(0,0,e*W/2,H);g.clip();g.drawImage(next,0,0,W,H);g.restore();
+      g.save();g.beginPath();g.rect(W-e*W/2,0,e*W/2,H);g.clip();g.drawImage(next,0,0,W,H);g.restore();
+    }else{
+      trDraw(g,next,W,H,{s:.96+.04*e});
+      g.save();g.beginPath();g.rect(0,0,W/2,H);g.clip();
+      g.drawImage(prev,-e*W/2,0,W,H);g.restore();
+      g.save();g.beginPath();g.rect(W/2,0,W/2,H);g.clip();
+      g.drawImage(prev,e*W/2,0,W,H);g.restore();
+    }
+    g.fillStyle="hsla("+hue+",90%,70%,"+(bell*.8*k).toFixed(3)+")";
+    g.fillRect(W/2-1.5,0,3,H);break;
+  case "quarter":
+    trDraw(g,prev,W,H,{s:1.04});
+    for(i=0;i<4;i++){
+      var qx=(i%2)*W/2,qy=Math.floor(i/2)*H/2;
+      var qe=impactEase(Math.min(1,Math.max(0,p*1.5-i*.14)));
+      var qdx=(i%2?1:-1)*(1-qe)*W/2*dir,qdy=(i<2?-1:1)*(1-qe)*H/2;
+      g.save();g.beginPath();g.rect(qx,qy,W/2,H/2);g.clip();
+      g.globalAlpha=.3+.7*qe;g.drawImage(next,qdx,qdy,W,H);g.restore();
+    }break;
+  case "tiles": case "tilesFlip":
+    trDraw(g,prev,W,H,{s:1.04});
+    var tc=4,tr2=5,tw=W/tc,th=H/tr2;
+    for(var tx=0;tx<tc;tx++)for(var ty=0;ty<tr2;ty++){
+      var order=dir>0?(tx+ty)/(tc+tr2):1-(tx+ty)/(tc+tr2);
+      var te=impactEase(Math.min(1,Math.max(0,p*1.7-order*.7)));
+      if(te<=0)continue;
+      g.save();g.beginPath();g.rect(tx*tw,ty*th,tw+1,th+1);g.clip();
+      if(mode==="tilesFlip"){
+        g.translate(tx*tw+tw/2,0);g.scale(Math.max(.03,te),1);g.translate(-(tx*tw+tw/2),0);
+        g.globalAlpha=.3+.7*te;
+      }else{
+        g.translate(tx*tw+tw/2,ty*th+th/2);g.scale(.55+.45*te,.55+.45*te);
+        g.translate(-(tx*tw+tw/2),-(ty*th+th/2));g.globalAlpha=te;
+      }
+      g.drawImage(next,0,0,W,H);g.restore();
+    }break;
+  case "stripsV": case "stripsFlip":
+    trDraw(g,prev,W,H,{s:1.04});
+    var sc2=dir>0?3:5,sw2=W/sc2;
+    for(i=0;i<sc2;i++){
+      var se=impactEase(Math.min(1,Math.max(0,p*1.5-i*.16)));
+      g.save();g.beginPath();g.rect(i*sw2,0,sw2+1,H);g.clip();
+      if(mode==="stripsFlip"){
+        g.translate(i*sw2+sw2/2,0);g.scale(Math.max(.03,se),1);g.translate(-(i*sw2+sw2/2),0);
+        g.globalAlpha=.3+.7*se;g.drawImage(next,0,0,W,H);
+      }else{
+        g.globalAlpha=.35+.65*se;
+        g.drawImage(next,0,(i%2?1:-1)*dir*(1-se)*H*.7,W,H);
+      }
+      g.restore();
+    }break;
+  case "stripsH":
+    trDraw(g,prev,W,H,{s:1.04});
+    var sh2=H/6;
+    for(i=0;i<6;i++){
+      var he=impactEase(Math.min(1,Math.max(0,p*1.5-i*.1)));
+      g.save();g.beginPath();g.rect(0,i*sh2,W,sh2+1);g.clip();
+      g.globalAlpha=.35+.65*he;
+      g.drawImage(next,(i%2?1:-1)*dir*(1-he)*W*.75,0,W,H);g.restore();
+    }break;
+  case "slices":
+    trDraw(g,next,W,H,{});
+    var sl=12,sh3=H/sl;
+    for(i=0;i<sl;i++){
+      var so=(trRand(seed+i*7+Math.floor(p*10)*31)-.5)*W*.22*bell*amt*dir;
+      g.drawImage(next,0,i*sh3,W,sh3+1,so,i*sh3,W,sh3+1);
+    }
+    trOverlay(g,W,H,"hsla("+hue+",90%,60%,1)",bell*.12*k);break;
+  case "glitch":
+    trDraw(g,prev,W,H,{alpha:1-e});
+    trDraw(g,next,W,H,{alpha:.4+.6*e});
+    var gst=Math.floor(p*12);
+    for(i=0;i<8;i++){
+      var gy2=trRand(seed+gst*17+i*7)*H,gh2=4+trRand(seed+i*3+gst)*H*.06;
+      var gx2=(trRand(seed+gst*29+i*11)-.5)*W*.16*bell*amt;
+      try{g.drawImage(next,0,gy2,W,gh2,gx2,gy2,W,gh2)}catch(err){}
+    }
+    trOverlay(g,W,H,"rgba(255,0,90,1)",bell*.16*k);
+    g.save();g.globalAlpha=bell*.14*k;g.fillStyle="rgb(0,229,255)";
+    g.fillRect(0,H*.5,W,H*.5);g.restore();break;
+  case "rgb":
+    trDraw(g,next,W,H,{});
+    var ro=W*.028*bell*amt*dir;
+    g.save();g.globalCompositeOperation="lighter";g.globalAlpha=.55*bell*k;
+    try{g.filter="sepia(1) hue-rotate(-45deg) saturate(4)"}catch(e2){}
+    g.drawImage(next,-ro,0,W,H);
+    try{g.filter="sepia(1) hue-rotate(150deg) saturate(4)"}catch(e2){}
+    g.drawImage(next,ro,0,W,H);g.restore();
+    try{g.filter="none"}catch(e2){}break;
+  case "noise":
+    trDraw(g,prev,W,H,{alpha:1-e});trDraw(g,next,W,H,{alpha:e});
+    var nst=Math.floor(p*14);
+    for(i=0;i<260;i++){
+      var nx=trRand(seed+nst*101+i*3)*W,ny=trRand(seed+nst*57+i*7)*H;
+      var nv=Math.floor(trRand(seed+i+nst)*255);
+      g.fillStyle="rgba("+nv+","+nv+","+nv+","+(bell*.5*k).toFixed(3)+")";
+      g.fillRect(nx,ny,3+trRand(seed+i*13)*7,2.5);
+    }break;
+  case "scanlines":
+    trDraw(g,next,W,H,{y:dir*bell*H*.03,s:1.05,
+      filter:"saturate("+(1-bell*.4).toFixed(2)+") contrast("+(1+bell*.25).toFixed(2)+")"});
+    g.save();g.globalAlpha=bell*.5*k;g.fillStyle="#000";
+    for(y=(p*40)%6;y<H;y+=6)g.fillRect(0,y,W,2.4);
+    g.restore();
+    var rollY=((p*1.4)%1)*H;
+    var rg=g.createLinearGradient(0,rollY-H*.08,0,rollY+H*.08);
+    rg.addColorStop(0,"rgba(255,255,255,0)");
+    rg.addColorStop(.5,"rgba(255,255,255,"+(bell*.28*k).toFixed(3)+")");
+    rg.addColorStop(1,"rgba(255,255,255,0)");
+    g.fillStyle=rg;g.fillRect(0,rollY-H*.08,W,H*.16);break;
+  case "pixel":
+    trDraw(g,prev,W,H,{alpha:1-e});
+    var px=Math.max(2,Math.round(2+bell*26*amt));
+    var pg=impactLayer(impactTmp2,Math.max(2,Math.round(W/px)),Math.max(2,Math.round(H/px)));
+    pg.drawImage(next,0,0,impactTmp2.width,impactTmp2.height);
+    g.save();g.globalAlpha=.35+.65*e;g.imageSmoothingEnabled=false;
+    g.drawImage(impactTmp2,0,0,W,H);g.restore();g.imageSmoothingEnabled=true;break;
+  case "warp":
+    trDraw(g,prev,W,H,{alpha:1-e});
+    var wst=36,wsh=H/wst;
+    for(i=0;i<wst;i++){
+      var wo=Math.sin(i/wst*Math.PI*3+p*7)*W*.045*bell*amt*dir;
+      g.save();g.globalAlpha=.35+.65*e;
+      g.drawImage(next,0,i*wsh,W,wsh+1,wo,i*wsh,W,wsh+1);g.restore();
+    }break;
+  case "wave": case "melt":
+    trDraw(g,prev,W,H,{alpha:1-e});
+    var vst=30,vsw=W/vst;
+    for(i=0;i<vst;i++){
+      var vo=mode==="wave"
+        ?Math.sin(i/vst*Math.PI*4+p*8)*H*.03*bell*amt
+        :(trRand(seed+i*7)*H*.16*bell*amt);
+      g.save();g.globalAlpha=.35+.65*e;
+      g.drawImage(next,i*vsw,0,vsw+1,H,i*vsw,vo,vsw+1,H);g.restore();
+    }
+    if(mode==="wave")trGlow(g,W,H,hue,bell*.22*k);
+    break;
+  case "fisheye2":
+    trDraw(g,prev,W,H,{alpha:1-e});
+    var fst=40,fsh=H/fst,famt=bell*.4*amt*dir;
+    for(i=0;i<fst;i++){
+      var fy2=i*fsh,fny=(fy2+fsh/2)/H-.5;
+      var fsx=1+famt*(1-Math.pow(Math.abs(fny)*2,2));
+      var fdw=W*fsx;
+      g.save();g.globalAlpha=.4+.6*e;
+      g.drawImage(next,0,fy2,W,fsh+1,(W-fdw)/2,fy2,fdw,fsh+1);g.restore();
+    }break;
+  case "kaleido":
+    trDraw(g,next,W,H,{alpha:e});
+    g.save();g.globalAlpha=bell*.85;
+    for(i=0;i<4;i++){
+      g.save();
+      g.translate(W/2,H/2);g.rotate(i*Math.PI/2+bell*.5);g.scale(.62,.62);
+      if(i%2)g.scale(-1,1);
+      g.translate(-W/2,-H/2);g.drawImage(next,0,0,W,H);g.restore();
+    }g.restore();break;
+  case "mirror":
+    trDraw(g,next,W,H,{alpha:e});
+    g.save();g.beginPath();g.rect(W/2,0,W/2,H);g.clip();
+    g.globalAlpha=bell;g.translate(W,0);g.scale(-1,1);
+    g.drawImage(next,(1-e)*W*.2,0,W,H);g.restore();
+    g.fillStyle="rgba(255,255,255,"+(bell*.7*k).toFixed(3)+")";
+    g.fillRect(W/2-1,0,2,H);break;
+  case "shake": case "shakeFlash": case "shakeSlide":
+    var jst=Math.floor(p*16);
+    var jx=(trRand(seed+jst*13)-.5)*W*.055*bell*amt+(mode==="shakeSlide"?dir*(1-e)*W*.5:0);
+    var jy=(trRand(seed+90+jst*17)-.5)*H*.035*bell*amt;
+    trDraw(g,prev,W,H,{alpha:1-e});
+    trDraw(g,next,W,H,{x:jx,y:jy,s:1.09,alpha:.4+.6*e,rot:(trRand(seed+jst)-.5)*.05*bell});
+    if(mode==="shakeFlash")trOverlay(g,W,H,"#fff",bell*.5*k);
+    break;
+  case "jaws":
+    trDraw(g,next,W,H,{s:1.04-.04*e});
+    var jaw=bell*H*.42;
+    g.save();g.fillStyle="#050505";
+    g.beginPath();g.moveTo(0,0);g.lineTo(W,0);
+    for(i=8;i>=0;i--)g.lineTo(W*i/8,jaw*(i%2?.55:1));
+    g.closePath();g.fill();
+    g.beginPath();g.moveTo(0,H);g.lineTo(W,H);
+    for(i=8;i>=0;i--)g.lineTo(W*i/8,H-jaw*(i%2?.55:1));
+    g.closePath();g.fill();g.restore();break;
+  case "burn":
+    trDraw(g,prev,W,H,{s:1.04});
+    var bcx=dir>0?W:0,bcy=H,brad=e*Math.hypot(W,H)*1.05;
+    g.save();g.beginPath();g.arc(bcx,bcy,Math.max(.1,brad),0,6.29);g.clip();
+    g.drawImage(next,0,0,W,H);g.restore();
+    g.save();g.strokeStyle="hsla(24,98%,55%,"+(bell*.95*k).toFixed(3)+")";
+    g.lineWidth=Math.max(4,W*.018);g.shadowColor="#f97316";g.shadowBlur=28*k;
+    g.beginPath();g.arc(bcx,bcy,Math.max(.1,brad),0,6.29);g.stroke();g.restore();
+    trParticles(g,W,H,p,k,24,"fire",seed);break;
+  case "lensY":
+    trDraw(g,prev,W,H,{y:dir*e*H*.55,alpha:1-e,s:1.12,
+      filter:"blur("+(bell*9).toFixed(1)+"px)"});
+    trDraw(g,next,W,H,{y:-dir*(1-e)*H*.55,alpha:.35+.65*e,s:1.12-.12*e,
+      filter:"blur("+(bell*9*amt).toFixed(1)+"px)"});break;
+  case "blinds": case "blindsY":
+    trDraw(g,prev,W,H,{s:1.04});
+    var bn=7;
+    for(i=0;i<bn;i++){
+      g.save();g.beginPath();
+      if(mode==="blinds")g.rect(0,i*H/bn,W,(H/bn)*e+1);
+      else g.rect(i*W/bn,0,(W/bn)*e+1,H);
+      g.clip();g.drawImage(next,0,0,W,H);g.restore();
+    }
+    trOverlay(g,W,H,"#000",bell*.14*k);break;
+  case "swirl":
+    trDraw(g,prev,W,H,{alpha:1-e,rot:-dir*bell*.6,s:1.15,
+      filter:"blur("+(bell*7).toFixed(1)+"px)"});
+    trDraw(g,next,W,H,{alpha:.3+.7*e,rot:dir*(1-e)*1.9*amt,
+      s:.62+.38*e+bell*.12,filter:"blur("+(bell*6*amt).toFixed(1)+"px)"});
+    trGlow(g,W,H,hue,bell*.28*k);break;
+  default:
+    trDraw(g,prev,W,H,{alpha:1-e});trDraw(g,next,W,H,{alpha:e});break;
+  }
+  if(["none","flash","strobe","flashColor","flashDark"].indexOf(mode)<0)
+    trGlow(g,W,H,hue,bell*.07*k);
+}
 
 /* ---------- tools & panels ---------- */
 var TOOLS=[
@@ -4767,50 +5827,7 @@ function buildPanels(){
     '<button data-fxmode="effects" class="'+(state.fxMode==="effects"?"on":"")+'">✦ Effects</button></div>';
   html+='<div class="panel'+(state.tool==="effects"?" on":"")+'" id="panel-effects"><h3>Effects &amp; transitions</h3>'+fxTabs;
   if(state.fxMode==="transitions"){
-    if(clips.length<2){
-      html+='<p class="sub">Transitions live on the cut between two clips. Add a second clip and a ⇄ marker appears between them on the timeline — tap it to pick that cut\'s transition.</p>'+
-       '<div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn btn-lime" id="transAddClip" style="flex:1">+ Add a clip</button>'+
-       '<label class="btn" for="mediaInput" style="flex:1">Add my media</label></div>';
-    }else{
-      if(state.selTrans<0)state.selTrans=0;
-      var j=state.selTrans, jt=junctionTrans[j]||{type:"fade",dur:.45};
-      html+='<p class="sub">Smooth and simple first — cross dissolve and gentle zoom lead Basic. Tap a transition to preview it on this cut; it plays in the preview and the export. The loud ones are Pro.</p>'+
-       (state.transCat!=="Impact"
-         ?'<button class="tpl" data-transcat="Impact" style="border-color:#7f1d1d;background:#1d0808;margin-bottom:14px"><div class="t1">🔥 Impact transitions from your samples</div><div class="t2" style="font-size:13px;color:var(--ink);line-height:1.5">Giant Text Slam · Thermal Flash · Fisheye Pop · Split Clone · PiP Pop · Posterize Flash · Split Wipe · Black Flash · Mono Flash · Outline Clone · Text Mask Title · Hand Cover Wipe · Bubble Name Pop · Ghost Dissolve · Light Streak · Sideways Rotate · Colour Wash · Mono to Colour · Glow Name Title · Gold Frame Zoom · Lyric Caption Pop — tap to open them.</div></button>'
-         :'<p class="sub" style="border:1px solid #7f1d1d;background:#1d0808;border-radius:11px;padding:10px 12px"><b style="color:var(--ink)">Impact — from your samples.</b> Tap one and it previews on this cut straight away. Adjust duration and intensity below; the Giant Text Slam word is editable.</p>')+
-       '<div class="field"><label>Which cut?</label><div class="chips">'+
-       junctionTrans.map(function(x,i){
-         return '<button class="chip'+(i===j?" on":"")+'" data-junction="'+i+'">Clip '+(i+1)+' ⇄ '+(i+2)+'</button>'}).join("")+
-       '</div></div>'+
-       '<div class="junction-info">Between <b>'+esc(clips[j].name)+'</b> and <b>'+esc(clips[j+1].name)+'</b> · now <b>'+
-         transDef(jt.type)[1]+'</b> · '+jt.dur.toFixed(2)+'s. You can also tap the ⇄ marker between these clips on the timeline.</div>'+
-       '<div class="field"><label>Category</label><div class="chips">'+
-       TRANSITION_CATS.map(function(c){
-         return '<button class="chip'+(c===state.transCat?" on":"")+'" data-transcat="'+c+'">'+c+'</button>'}).join("")+
-       '</div></div>'+
-       '<div class="field"><div class="filter-grid">'+
-       TRANSITION_DEFS.filter(function(t){return t[4]===state.transCat}).map(function(t){
-         return '<button class="filter-card'+(t[0]===jt.type?" on":"")+'" data-trans="'+t[0]+'" data-pro="'+(t[3]?1:0)+'">'+
-          '<div class="fname" style="padding-top:12px">'+t[1]+(t[3]?'<span class="pro-pill">PRO</span>':'<span class="free-pill">FREE</span>')+'</div>'+
-          '<div style="padding:0 10px 11px;color:var(--mut);font-size:11.5px;line-height:1.4">'+t[2]+'</div></button>'}).join("")+
-       '</div></div>'+
-       '<div class="field"><label>Duration</label><div class="range-row">'+
-       '<input type="range" id="junctionDur" min="0.15" max="1.2" step="0.05" value="'+jt.dur+'">'+
-       '<output id="junctionDurOut">'+jt.dur.toFixed(2)+'s</output></div></div>'+
-       (isImpactTrans(jt.type)
-         ?'<div class="field"><label>Intensity</label><div class="range-row">'+
-          '<input type="range" id="junctionIntensity" min="20" max="100" step="5" value="'+(jt.intensity!=null?jt.intensity:90)+'">'+
-          '<output id="junctionIntensityOut">'+(jt.intensity!=null?jt.intensity:90)+'%</output></div></div>'
-         :"")+
-       (jt.type==="textslam"||jt.type==="textmask"||jt.type==="bubblepop"||jt.type==="glowtitle"||jt.type==="lyricpop"
-         ?'<div class="field"><label>Slam word</label>'+
-          '<input type="text" id="junctionText" maxlength="14" value="'+esc(jt.text||"WORK")+'" '+
-          'style="width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:11px 12px;font-size:15px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;min-height:44px"></div>'
-         :"")+
-       '<div style="display:flex;gap:9px;flex-wrap:wrap">'+
-       '<button class="btn" id="replayTrans" style="flex:1">▶ Preview this cut</button>'+
-       '<button class="btn btn-lime" id="applyTransAll" style="flex:1">Apply to all cuts</button></div>';
-    }
+    html+=transPickerHTML();
   }else{
     var selB=selectedFxBlock();
     html+='<p class="sub">Tap an effect and it lands as a block on the EFFECTS track above your clips, starting at the playhead — or drag it onto the preview. It only shows while the playhead is inside the block, in preview and export. Tap a block on the timeline to move, resize or remove it.</p>';
@@ -5070,66 +6087,12 @@ function wirePanels(){
       $("sheetTitle").textContent=state.fxMode==="transitions"?"Transitions":"Effects";
       if(state.fxMode==="transitions"&&junctionTrans.length)previewJunction(Math.max(0,state.selTrans));
     };});
-  document.querySelectorAll("[data-transcat]").forEach(function(b){
-    b.onclick=function(){state.transCat=b.dataset.transcat;buildPanels()};});
   document.querySelectorAll("[data-fxcat]").forEach(function(b){
     b.onclick=function(){state.fxCat=b.dataset.fxcat;buildPanels()};});
   document.querySelectorAll("[data-junction]").forEach(function(b){
     b.onclick=function(){state.selTrans=parseInt(b.dataset.junction,10);buildPanels();renderTimeline();previewJunction(state.selTrans)};});
   var tac=$("transAddClip");if(tac)tac.onclick=function(){addDemoClip();state.fxMode="transitions";buildPanels();openTool("effects")};
-  document.querySelectorAll("[data-trans]").forEach(function(b){
-    b.onclick=function(){
-      if(b.dataset.pro==="1"&&proGate(transDef(b.dataset.trans)[1]+" transition"))return;
-      ensureJunctions();
-      if(!junctionTrans.length){toast("Add a second clip first — transitions sit between clips");return}
-      if(state.selTrans<0)state.selTrans=0;
-      setJunction(state.selTrans,b.dataset.trans);
-      buildPanels();renderTimeline();previewJunction(state.selTrans);
-      toast(transDef(b.dataset.trans)[1]+" on cut "+(state.selTrans+1)+" ⇄ "+(state.selTrans+2)+" — previewing");
-    };});
-  var jd=$("junctionDur");
-  if(jd){
-    jd.addEventListener("input",function(){
-      ensureJunctions();var j=Math.max(0,state.selTrans);
-      if(junctionTrans[j]){junctionTrans[j].dur=parseFloat(jd.value);state.transDur=junctionTrans[j].dur}
-      var o=$("junctionDurOut");if(o)o.textContent=parseFloat(jd.value).toFixed(2)+"s";
-    });
-    jd.addEventListener("change",function(){previewJunction(Math.max(0,state.selTrans))});
-  }
-  var ji2=$("junctionIntensity");
-  if(ji2){
-    ji2.addEventListener("input",function(){
-      ensureJunctions();var j=Math.max(0,state.selTrans);
-      if(junctionTrans[j])junctionTrans[j].intensity=parseFloat(ji2.value);
-      var o=$("junctionIntensityOut");if(o)o.textContent=ji2.value+"%";
-    });
-    ji2.addEventListener("change",function(){previewJunction(Math.max(0,state.selTrans))});
-  }
-  var jtx=$("junctionText");
-  if(jtx){
-    jtx.addEventListener("input",function(){
-      ensureJunctions();var j=Math.max(0,state.selTrans);
-      if(junctionTrans[j])junctionTrans[j].text=jtx.value.toUpperCase()||"WORK";
-    });
-    jtx.addEventListener("change",function(){previewJunction(Math.max(0,state.selTrans))});
-  }
-  var rt=$("replayTrans");if(rt)rt.onclick=function(){previewJunction(Math.max(0,state.selTrans))};
-  var ata=$("applyTransAll");if(ata)ata.onclick=function(){
-    ensureJunctions();var j=Math.max(0,state.selTrans),cur=junctionTrans[j];
-    if(!cur)return;
-    applyTransitionToAll(cur.type,cur.dur);buildPanels();renderTimeline();previewJunction(j);
-    toast(transDef(cur.type)[1]+" applied to all "+junctionTrans.length+" cut"+(junctionTrans.length===1?"":"s"));
-  };
-  document.querySelectorAll("[data-addfx]").forEach(function(b){
-    b.onclick=function(){
-      var def=fxDef(b.dataset.addfx);
-      if(b.dataset.pro==="1"&&proGate(def[1]+" effect"))return;
-      addFxBlock(b.dataset.addfx);
-    };
-    b.addEventListener("dragstart",function(e){
-      if(e.dataTransfer){e.dataTransfer.setData("text/plain",b.dataset.addfx);e.dataTransfer.effectAllowed="copy"}
-    });
-  });
+  wireTransPicker();
   [["fxStart","start","s"],["fxDur","dur","s"],["fxIntensity","intensity","%"]].forEach(function(cfg){
     var el=$(cfg[0]);if(!el)return;
     el.addEventListener("input",function(){
@@ -6890,12 +7853,13 @@ function render(now){
     ctx.restore();
   }
   var impactTrans=inTrans&&isImpactTrans(jt.type);
+  var recipeTrans=inTrans&&isRecipeTrans(jt.type);
   if(inTrans&&["fade","zoom","blur","blurzoom","spin","slide","whip","dip","punch","tilt","glowfade","leak"].indexOf(jt.type)>=0){
     var pc=clips[cur.index-1];
     composite(drawClipLayer(prevLayer,pc,clipLen(pc),now/1000),1,1.04,0,0,0);
   }
-  if(impactTrans){
-    /* Impact cut: grade both frames, then the shared Impact renderer.
+  if(impactTrans||recipeTrans){
+    /* Impact/recipe cut: grade both frames, then the shared renderer.
        This is the same canvas the export records, so it bakes in. */
     var ipc=clips[cur.index-1];
     var pg2=impactLayer(impactPrev,W,H),ng2=impactLayer(impactNext,W,H);
@@ -6906,8 +7870,12 @@ function render(now){
       pair[0].drawImage(pair[1],0,0,W,H);pair[0].restore();
       try{pair[0].filter="none"}catch(e){}
     });
-    drawImpactFrame(ctx,W,H,jt.type,cur.local/td,
-      (jt.intensity!=null?jt.intensity:90)/100,jt.text||"WORK",impactPrev,impactNext);
+    if(recipeTrans)
+      drawRecipeTransition(ctx,W,H,TRANS_RECIPES[jt.type],cur.local/td,
+        (jt.intensity!=null?jt.intensity:90)/100,impactPrev,impactNext);
+    else
+      drawImpactFrame(ctx,W,H,jt.type,cur.local/td,
+        (jt.intensity!=null?jt.intensity:90)/100,jt.text||"WORK",impactPrev,impactNext);
   }else if(lvRemoveBg>0){
     var bgG=ctx.createLinearGradient(0,0,W,H);
     bgG.addColorStop(0,"#2A1060");bgG.addColorStop(.6,"#7C3AED");bgG.addColorStop(1,"#EC4899");
@@ -6948,7 +7916,7 @@ function render(now){
   }
   /* Impact effect blocks on the EFFECTS track (same renderer as the
      Impact transitions, running across the block's start→end) */
-  if(!impactTrans){
+  if(!impactTrans&&!recipeTrans){
     for(var ii=0;ii<IMPACT_TRANS.length;ii++){
       var ib=fxBlockAt(IMPACT_TRANS[ii]);
       if(ib){
