@@ -998,6 +998,110 @@ button.logo{background:none;border:0;color:var(--ink);text-align:left;padding:0}
   .desk-suite,.desk-projects{grid-template-columns:repeat(2,1fr)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* ---------- editor: CapCut-style fit-to-screen layout (Zeecut branding) ----------
+   Preview, timeline and bottom toolbar share one viewport height: the
+   preview shrinks to fit, so cutting never needs a page scroll. */
+body[data-view="editor"]{overflow:hidden;padding-bottom:0}
+body[data-view="editor"] .phone-bottomnav{display:none!important}
+body[data-view="editor"] .app-shell{height:100dvh}
+body[data-view="editor"] .app-main{min-height:0;height:100%}
+body[data-view="editor"] [data-view-panel="editor"].on{display:block;height:100%}
+body[data-view="editor"] .editor-wrap{height:100%;margin:0;padding:0;max-width:none}
+.editor{display:flex;flex-direction:column;height:100%;border-radius:0;border:0}
+.ed-head{flex:none;flex-wrap:nowrap;padding:8px 12px;gap:8px}
+.ed-icon-btn{width:40px;height:40px;flex:none;border:0;background:transparent;color:var(--ink);
+  display:grid;place-items:center;border-radius:10px;padding:0}
+.ed-icon-btn:hover{background:var(--panel2)}
+.ed-icon-btn svg{width:23px;height:23px}
+.ed-head .project-name{width:150px;font-size:14px}
+.ed-head .free-pill{white-space:nowrap}
+#exportBtn{border-radius:10px;padding:10px 20px;font-size:15px;background:linear-gradient(135deg,#7C3AED,#EC4899)}
+.stage{flex:1;min-height:0;padding:8px 10px 2px;gap:4px;justify-content:flex-start}
+.canvas-shell{flex:none;border-radius:6px}
+.transport{flex:none;width:100%;max-width:860px;gap:8px;flex-wrap:nowrap;padding:2px 2px 4px}
+.transport .play-btn{width:42px;height:42px;background:transparent}
+.transport .play-btn:hover{background:var(--panel2)}
+.transport .tbtn{width:38px;height:38px;border:0;background:transparent}
+.transport .tbtn:hover{background:var(--panel2)}
+.transport .scrub{flex:1;width:auto;min-width:60px}
+.transport .timecode{font-size:12.5px;white-space:nowrap}
+.timeline{flex:none;padding:4px 10px 8px;background:#08040F}
+.tl-tools{gap:2px;margin-bottom:2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.tl-tools::-webkit-scrollbar{display:none}
+.tl-act{flex:0 0 auto;border:0;background:transparent;color:var(--mut);border-radius:10px;
+  padding:5px 9px 3px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  font-size:9.5px;font-weight:700;min-height:44px;min-width:52px}
+.tl-act svg{width:21px;height:21px}
+.tl-act:hover,.tl-act:active{color:var(--ink);background:var(--panel2)}
+.tl-act.danger:hover{color:var(--bad)}
+.tl-act[disabled]{opacity:.35}
+.tl-tools .zoom-wrap{margin-left:auto;flex:none;font-size:11px}
+.tl-body{display:grid;grid-template-columns:66px minmax(0,1fr);gap:8px;align-items:start}
+.tl-rail{display:flex;flex-direction:column;gap:4px;padding-top:20px}
+.rail-chip{border:1px solid var(--line);background:var(--panel2);color:var(--mut);border-radius:11px;
+  padding:6px 2px 5px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  font-size:9.5px;font-weight:800;line-height:1.15;min-height:40px;position:relative;text-align:center}
+.rail-chip svg{width:19px;height:19px}
+.rail-chip:hover{color:var(--ink);border-color:#45306E}
+.rail-chip.on{color:#fff;background:#7C3AED;border-color:#7C3AED}
+.rail-chip .new-badge{position:absolute;top:-7px;right:-3px;background:#f59e0b;color:#241a02;
+  font-size:8px;font-weight:900;padding:2px 5px;border-radius:99px;letter-spacing:.4px}
+.tl-tracks{min-width:0;position:relative}
+.ruler{margin:0 50px 2px 0;height:18px}
+.ruler span{font-size:10px}
+.ruler span::after{top:12px}
+.track{margin-bottom:5px;gap:0}
+.track-label{display:none}
+.track-lane{min-height:56px;gap:3px}
+.clip{padding:0;border-radius:6px;border-width:2px;justify-content:flex-end}
+.clip.sel{border-color:#fff;box-shadow:0 0 0 2px var(--lime);padding:0}
+.clip .filmstrip{position:absolute;inset:0;display:flex;overflow:hidden}
+.clip .filmstrip img{flex:1 1 0;min-width:0;height:100%;object-fit:cover;display:block;pointer-events:none}
+.clip .cmeta{position:relative;z-index:2;display:flex;justify-content:space-between;gap:6px;align-items:flex-end;
+  padding:12px 7px 4px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.72));pointer-events:none}
+.clip .cname{font-size:10.5px}
+.clip.sel .cmeta{padding-left:20px;padding-right:20px}
+.clip.sel .mute-tag{left:20px}
+.trans-marker{width:27px;height:27px;min-height:27px;font-size:13px}
+.clip .cdur{font-size:10px}
+.clip .wave{display:none}
+.clip .mute-tag{position:absolute;top:4px;left:5px;z-index:2;background:rgba(0,0,0,.7);color:#fff;
+  border-radius:6px;padding:2px 5px;font-size:9px;font-weight:900;pointer-events:none}
+.clip.lifted{transform:scale(1.06);box-shadow:0 18px 40px rgba(0,0,0,.75),0 0 0 2px #fff;z-index:9;opacity:.96}
+.clip.drop-target{box-shadow:inset 4px 0 0 #fff,0 0 0 2px var(--cyan)}
+.add-clip-btn{flex:0 0 44px;align-self:stretch;border-radius:8px;background:#F5F2FF;color:#17102B;
+  display:grid;place-items:center;font-size:26px;font-weight:800;cursor:pointer;min-height:56px}
+.add-clip-btn:active{transform:scale(.96)}
+.lane-flat{margin-right:50px;min-height:30px;border-radius:7px;background:#17102B;border-color:transparent;
+  color:var(--mut);font-size:12.5px;font-weight:600;cursor:pointer;text-align:left;width:calc(100% - 50px)}
+.lane-flat:hover{color:var(--ink);background:#1E1338}
+.fx-lane{margin-right:50px;min-height:30px;border-radius:7px}
+.playhead-zone{left:0;right:50px;top:18px}
+.playhead{background:#fff;width:2.5px}
+.playhead::before{border-top-color:#fff;top:-2px}
+.tl-hint{display:none}
+.toolbar{display:flex;flex:none;overflow-x:auto;scrollbar-width:none;gap:0;
+  padding:6px 4px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.toolbar::-webkit-scrollbar{display:none}
+.tool{flex:1 0 58px;min-height:52px;font-size:10.5px;padding:6px 1px 4px;gap:3px}
+.tool svg{width:23px;height:23px}
+.sheet{bottom:calc(64px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:min(60dvh,600px)}
+.tpl-banner{flex:none;margin:10px 12px 0}
+@media (max-width:760px){
+  .ed-head .free-pill,.ed-head #addMediaBtn{display:none}
+  .ed-head .project-name{display:none}
+  .ed-head .seg button{padding:6px 7px;font-size:11.5px}
+  #exportBtn{padding:9px 16px}
+  .transport .scrub{display:none}
+  .tl-body{grid-template-columns:58px minmax(0,1fr);gap:6px}
+  .tool{flex-basis:52px}
+}
+@media (min-width:1024px){
+  body[data-view="editor"] .app-shell{padding:14px 22px}
+  .editor{border-radius:20px;border:1px solid var(--line)}
+  .tl-body{grid-template-columns:76px minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
@@ -1102,7 +1206,8 @@ button.logo{background:none;border:0;color:var(--ink);text-align:left;padding:0}
 <div class="editor-wrap" id="editor">
   <div class="editor">
     <div class="ed-head">
-      <button class="btn btn-sm" data-nav-view="edit" aria-label="Back to Edit home">‹ Edit</button>
+      <button class="ed-icon-btn" data-nav-view="edit" aria-label="Close editor, back to Edit home" title="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <button class="ed-icon-btn" id="edSearchBtn" aria-label="Search templates" title="Search templates"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button>
       <input class="project-name" id="projectName" value="My first project" aria-label="Project name">
       <div class="seg" id="aspectSeg" role="group" aria-label="Aspect ratio">
         <button data-aspect="9:16" class="on">9:16</button>
@@ -1115,7 +1220,7 @@ button.logo{background:none;border:0;color:var(--ink);text-align:left;padding:0}
       <span class="free-pill" id="exportBadge" style="background:#2a2410;color:var(--gold)">10 / 10 clean exports left</span>
       <span class="free-pill" id="aiTrialBadge" style="background:#221243;color:var(--lime)">✦ 5 / 5 free AI trials left</span>
       <label class="btn btn-sm" for="mediaInput" id="addMediaBtn">+ Add media</label>
-      <button class="btn btn-sm btn-lime" id="exportBtn">Export video</button>
+      <button class="btn btn-sm btn-lime" id="exportBtn">Export</button>
     </div>
 
     <div class="tpl-banner" id="tplBanner" role="status">
@@ -1139,6 +1244,7 @@ button.logo{background:none;border:0;color:var(--ink);text-align:left;padding:0}
           </div>
         </div>
         <div class="transport">
+          <button class="tbtn" id="fullscreenBtn" aria-label="Fullscreen preview" title="Fullscreen"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
           <button class="tbtn" id="restartBtn" aria-label="Back to start">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg>
           </button>
@@ -1147,19 +1253,20 @@ button.logo{background:none;border:0;color:var(--ink);text-align:left;padding:0}
           </button>
           <span class="timecode"><b id="curTime">0:00.0</b> / <span id="totTime">0:00.0</span></span>
           <input type="range" class="scrub" id="scrub" min="0" max="1000" value="0" aria-label="Seek">
+          <button class="tbtn" id="undoBtn" aria-label="Undo clip change" title="Undo" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 6L4 10.5 8.5 15"/><path d="M4 10.5h9.5a5.5 5.5 0 0 1 0 11H9"/></svg></button>
+          <button class="tbtn" id="redoBtn" aria-label="Redo clip change" title="Redo" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 6L20 10.5 15.5 15"/><path d="M20 10.5h-9.5a5.5 5.5 0 0 0 0 11H15"/></svg></button>
         </div>
     </div>
 
     <div class="timeline">
-      <div class="tl-tools">
-        <span class="lbl">TIMELINE</span>
-        <button class="btn btn-sm" id="splitBtn">✂ Split</button>
-        <button class="btn btn-sm" id="dupBtn">Duplicate</button>
-        <button class="btn btn-sm" id="delBtn">Delete</button>
-        <button class="btn btn-sm" id="leftBtn" aria-label="Move clip left">← Move</button>
-        <button class="btn btn-sm" id="rightBtn" aria-label="Move clip right">Move →</button>
-        <button class="btn btn-sm" id="demoBtn">+ Demo clip</button>
-        <button class="btn btn-sm" id="transBtn" aria-label="Open transitions">⇄ Transitions</button>
+      <div class="tl-tools" role="group" aria-label="Clip actions">
+        <button class="tl-act" id="splitBtn" aria-label="Split clip at playhead" title="Split"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 19M8.5 16.5L20 5"/></svg>Split</button>
+        <button class="tl-act" id="dupBtn" aria-label="Duplicate selected clip" title="Duplicate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Duplicate</button>
+        <button class="tl-act danger" id="delBtn" aria-label="Delete selected clip" title="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>Delete</button>
+        <button class="tl-act" id="leftBtn" aria-label="Move clip left" title="Move left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5L8 12l6.5 7"/></svg>Move</button>
+        <button class="tl-act" id="rightBtn" aria-label="Move clip right" title="Move right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5L16 12l-6.5 7"/></svg>Move</button>
+        <button class="tl-act" id="transBtn" aria-label="Open transitions" title="Transition"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13M13.5 4L17 8l-3.5 4M20 16H7M10.5 12L7 16l3.5 4"/></svg>Transition</button>
+        <button class="tl-act" id="demoBtn" aria-label="Add demo clip" title="Demo clip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 9v6M9 12h6"/></svg>Demo</button>
         <div class="zoom-wrap">Speed
           <div class="seg" id="speedSeg">
             <button data-speed="0.5">0.5×</button><button data-speed="1" class="on">1×</button>
@@ -1167,17 +1274,24 @@ button.logo{background:none;border:0;color:var(--ink);text-align:left;padding:0}
           </div>
         </div>
       </div>
-      <div class="ruler" id="ruler"></div>
-      <div style="position:relative">
-        <div class="track"><div class="track-label">EFFECTS</div><div class="fx-lane" id="fxLane"></div></div>
-        <div class="track"><div class="track-label">VIDEO</div><div class="track-lane" id="videoLane"></div></div>
-        <div class="track"><div class="track-label">TEXT</div><div class="lane-flat" id="textLane"></div></div>
-        <div class="track"><div class="track-label">AUDIO</div><div class="lane-flat" id="audioLane"></div></div>
-        <div class="playhead-zone" id="playheadZone">
-          <div class="playhead" id="playhead"></div>
+      <div class="tl-body">
+        <div class="tl-rail">
+          <button class="rail-chip" id="muteClipBtn" aria-label="Mute selected clip" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3.5L12 18V6L7.5 10H4z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span id="muteClipLbl">Mute clip</span></button>
+          <button class="rail-chip" id="aiClipperBtn" aria-label="Open AI clipper"><span class="new-badge">New</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 19M8.5 16.5L20 5" stroke-dasharray="3 2.4"/></svg>AI clipper</button>
+          <button class="rail-chip" id="coverBtn" aria-label="Save current frame as cover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg>Cover</button>
+        </div>
+        <div class="tl-tracks">
+          <div class="ruler" id="ruler"></div>
+          <div class="track" id="fxTrack"><div class="fx-lane" id="fxLane"></div></div>
+          <div class="track"><div class="track-lane" id="videoLane"></div></div>
+          <div class="track"><button class="lane-flat" id="audioLane" aria-label="Add or change audio"></button></div>
+          <div class="track"><button class="lane-flat" id="textLane" aria-label="Add or change text"></button></div>
+          <div class="playhead-zone" id="playheadZone">
+            <div class="playhead" id="playhead"></div>
+          </div>
         </div>
       </div>
-      <p class="tl-hint" id="tlHint">Tap the ⇄ marker between two clips to change that cut's transition. Effects sit as blocks on the EFFECTS track — tap a block to adjust or remove it, drag it to move it. Drag on the ruler to scrub; drag a clip sideways to reorder it.</p>
+      <p class="tl-hint" id="tlHint">Hold a clip, then drag it sideways to move it. Tap the ⇄ marker between two clips to change that cut's transition. Drag on the ruler to scrub.</p>
     </div>
 
     <nav class="toolbar" id="toolbar" aria-label="Editing tools"></nav>
@@ -2006,16 +2120,16 @@ function drawImpactFrame(g,W,H,type,p,k,text,prev,next){
 
 /* ---------- tools & panels ---------- */
 var TOOLS=[
- ["media","Media",'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M8 5v14M16 5v14"/>'],
- ["ai","AI Edit",'<path d="M12 3l1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7z"/><path d="M18.5 15l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z"/><path d="M5 16.5l.7 1.8 1.8.7-1.8.7L5 21.5l-.7-1.8-1.8-.7 1.8-.7z"/>'],
- ["text","Text",'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>'],
- ["filters","Filters",'<circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/>'],
- ["effects","Effects",'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>'],
- ["stickers","Stickers",'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2M9 9.5h.01M15 9.5h.01"/>'],
+ ["media","Edit",'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 19M8.5 16.5L20 5"/>'],
  ["audio","Audio",'<path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/>'],
- ["adjust","Adjust",'<path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/>'],
- ["retouch","Retouch",'<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.4-3.4 4.1-5 7.5-5s6.1 1.6 7.5 5"/><path d="M18.6 3.4l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"/>'],
+ ["text","Text",'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>'],
+ ["effects","Effects",'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>'],
+ ["stickers","Overlay",'<rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><circle cx="9.5" cy="11" r="1.4"/><path d="M16 17l-3.5-3.5L7 19"/>'],
  ["captions","Captions",'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 12h6M7 15.5h10M16 12h1"/>'],
+ ["filters","Filters",'<circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/>'],
+ ["adjust","Adjust",'<path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/>'],
+ ["ai","AI Edit",'<path d="M12 3l1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7z"/><path d="M18.5 15l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z"/><path d="M5 16.5l.7 1.8 1.8.7-1.8.7L5 21.5l-.7-1.8-1.8-.7 1.8-.7z"/>'],
+ ["retouch","Retouch",'<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.4-3.4 4.1-5 7.5-5s6.1 1.6 7.5 5"/><path d="M18.6 3.4l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"/>'],
  ["templates","Templates",'<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>'],
  ["smart","Smart",'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/>']
 ];
@@ -5305,7 +5419,9 @@ function applyVolume(){
      (e.g. set at upload while muted) would silence a clip forever even
      after unmuting. Keep the flag off and let volume do the work. */
   if(audioEl){audioEl.muted=false;audioEl.volume=v}
-  clips.forEach(function(c){if(c.el&&c.type==="video"){c.el.muted=false;c.el.volume=v}});
+  var cur=(typeof currentClip==="function")?currentClip():null;
+  clips.forEach(function(c){if(c.el&&c.type==="video"){c.el.muted=false;
+    c.el.volume=(cur&&cur.clip&&cur.clip.el===c.el&&cur.clip.muted)?0:v}});
   if(masterGain)masterGain.gain.value=v*.9;
 }
 /* A duplicated clip gets its own video element (same source file) so it can
@@ -5958,6 +6074,7 @@ function clipGradient(c){
 function renderFxLane(){
   var lane=$("fxLane");if(!lane)return;
   var tot=Math.max(.1,totalDur());
+  var fxTrack=$("fxTrack");if(fxTrack)fxTrack.style.display=fxBlocks.length?"":"none";
   if(!fxBlocks.length){
     lane.style.height="";
     lane.innerHTML='<span class="fx-empty">'+(clips.length
@@ -5988,6 +6105,61 @@ function renderFxLane(){
     };
   });
 }
+
+/* Filmstrip thumbnails sampled from the imported video itself, so the
+   frames you see on the timeline are the frames you are cutting. A
+   separate muted element seeks through the clip's trim range and paints
+   small frames; results cache per clip + trim range. */
+function stripKey(c){return c.trimStart.toFixed(2)+"-"+c.trimEnd.toFixed(2)}
+function paintStrip(el,c){
+  var strip=el.querySelector(".filmstrip");if(!strip)return;
+  if(c.type==="image"&&c.src){
+    strip.innerHTML='<img alt="" src="'+c.src+'"><img alt="" src="'+c.src+'"><img alt="" src="'+c.src+'">';
+    return;
+  }
+  if(c.type!=="video"||!c.src)return;
+  if(c._strip&&c._stripKey===stripKey(c)){
+    strip.innerHTML=c._strip.map(function(u){return '<img alt="" src="'+u+'">'}).join("");
+    return;
+  }
+  if(c._stripBusy)return;
+  c._stripBusy=true;
+  var key=stripKey(c),len=clipLen(c);
+  var n=Math.max(3,Math.min(10,Math.round(len*1.6)));
+  var v=document.createElement("video");
+  v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";
+  var frames=[],i=0,done=false;
+  function finish(){
+    if(done)return;done=true;c._stripBusy=false;
+    try{v.removeAttribute("src");v.load()}catch(e){}
+    if(frames.length&&stripKey(c)===key){
+      c._strip=frames;c._stripKey=key;
+      document.querySelectorAll('[data-clip]').forEach(function(el2){
+        var cc=clips[parseInt(el2.dataset.clip,10)];
+        if(cc===c)paintStrip(el2,c);
+      });
+    }
+  }
+  var guard=setTimeout(finish,12000);
+  function seekNext(){
+    if(i>=n){clearTimeout(guard);finish();return}
+    var t=c.trimStart+len*(n===1?.5:i/(n-1))*.96+len*.02;
+    try{v.currentTime=Math.min(t,Math.max(0,(v.duration||c.duration)-.05))}catch(e){clearTimeout(guard);finish()}
+  }
+  v.addEventListener("loadedmetadata",seekNext);
+  v.addEventListener("seeked",function(){
+    try{
+      var cv=document.createElement("canvas");cv.width=96;cv.height=96;
+      var g=cv.getContext("2d"),iw=v.videoWidth||96,ih=v.videoHeight||96;
+      var sc=Math.max(96/iw,96/ih);
+      g.drawImage(v,(96-iw*sc)/2,(96-ih*sc)/2,iw*sc,ih*sc);
+      frames.push(cv.toDataURL("image/jpeg",.72));
+    }catch(e){}
+    i++;seekNext();
+  });
+  v.addEventListener("error",function(){clearTimeout(guard);finish()});
+  v.src=c.src;if(v.load)v.load();
+}
 function renderTimeline(){
   ensureJunctions();materializeLegacyFx();
   var lane=$("videoLane"),tot0=Math.max(.1,totalDur());
@@ -5995,12 +6167,13 @@ function renderTimeline(){
     lane.innerHTML='<label class="empty-lane" for="mediaInput">+ Add media <span>— timeline is empty</span></label>';
   }else lane.innerHTML=clips.map(function(c,i){
     var handles=i===state.selClip?'<span class="trim-handle l" data-trim="l">‹</span><span class="trim-handle r" data-trim="r">›</span>':"";
-    return '<button class="clip'+(i===state.selClip?" sel":"")+'" data-clip="'+i+'" style="flex-grow:'+clipLen(c)+';flex-shrink:1;flex-basis:0;background:'+clipGradient(c)+'">'+handles+
-     '<span class="cname">'+esc(c.name)+'</span><span class="cdur">'+clipLen(c).toFixed(1)+'s</span><span class="wave"></span></button>';
-  }).join("")+junctionTrans.map(function(jt,i){
+    return '<button class="clip'+(i===state.selClip?" sel":"")+'" data-clip="'+i+'" aria-label="Clip '+(i+1)+': '+esc(c.name)+', '+clipLen(c).toFixed(1)+' seconds. Hold and drag to move it." style="flex-grow:'+clipLen(c)+';flex-shrink:1;flex-basis:0;background:'+clipGradient(c)+'">'+handles+
+     '<span class="filmstrip"></span>'+(c.muted?'<span class="mute-tag">MUTED</span>':"")+
+     '<span class="cmeta"><span class="cname">'+esc(c.name)+'</span><span class="cdur">'+clipLen(c).toFixed(1)+'s</span></span></button>';
+  }).join("")+'<label class="add-clip-btn" for="mediaInput" aria-label="Add media" title="Add media">+</label>'+junctionTrans.map(function(jt,i){
     var has=jt.type!=="none";
     return '<button class="trans-marker'+(has?" has":"")+(i===state.selTrans&&state.fxMode==="transitions"?" sel":"")+
-     '" data-trans-marker="'+i+'" style="left:'+(junctionTime(i)/tot0*100)+'%" '+
+     '" data-trans-marker="'+i+'" style="left:calc((100% - 47px) * '+(junctionTime(i)/tot0)+')" '+
      'aria-label="Transition between clip '+(i+1)+' and '+(i+2)+': '+transDef(jt.type)[1]+'. Tap to change it" '+
      'title="'+transDef(jt.type)[1]+' — tap to change">'+(has?"⇄":"+")+'</button>';
   }).join("");
@@ -6014,10 +6187,21 @@ function renderTimeline(){
   lane.querySelectorAll("[data-trans-marker]").forEach(function(b){
     b.onclick=function(){openTransitions(parseInt(b.dataset.transMarker,10))};
   });
+  lane.querySelectorAll("[data-clip]").forEach(function(el){
+    var c=clips[parseInt(el.dataset.clip,10)];if(c)paintStrip(el,c);
+  });
+  var selC=clips[state.selClip],mb=$("muteClipBtn");
+  if(mb){mb.classList.toggle("on",!!(selC&&selC.muted));
+    mb.setAttribute("aria-pressed",selC&&selC.muted?"true":"false");
+    $("muteClipLbl").textContent=selC&&selC.muted?"Unmute clip":"Mute clip";}
+  var ub=$("undoBtn"),rb=$("redoBtn");
+  if(ub)ub.disabled=!(typeof undoStack!=="undefined"&&undoStack&&undoStack.length);
+  if(rb)rb.disabled=!(typeof redoStack!=="undefined"&&redoStack&&redoStack.length);
   renderFxLane();
   var tot=totalDur(),ruler=$("ruler"),marks="";
-  var step=tot>20?5:tot>10?2:1;
-  for(var s=0;s<=tot;s+=step)marks+='<span style="left:'+(tot?s/tot*100:0)+'%">'+s+'s</span>';
+  var step=tot>40?10:tot>18?5:tot>7?2:1;
+  for(var s=0;s<=tot;s+=step){var mm=Math.floor(s/60),ss=s%60;
+    marks+='<span style="left:'+(tot?s/tot*100:0)+'%'+(s===0?';transform:none':'')+'">'+(mm<10?"0":"")+mm+":"+(ss<10?"0":"")+ss+'</span>';}
   if(state.beatSync&&TRACK_BPM[state.audioTrack]){
     var beat=60/TRACK_BPM[state.audioTrack];
     for(var bt=beat;bt<tot;bt+=beat)marks+='<i class="beat" style="left:'+(bt/tot*100)+'%"></i>';
@@ -6034,12 +6218,18 @@ function renderTimeline(){
 }
 function renderLanes(){
   var capLines=state.captions.split("\n").filter(function(l){return l.trim()});
-  $("textLane").innerHTML='<span class="dot"></span>'+esc(state.text.slice(0,64)||"No text overlay");
-  $("audioLane").innerHTML='<span class="dot" style="background:var(--cyan)"></span>'+
-    (state.audioTrack!=="none"&&state.audioTrack!=="file"
+  $("textLane").innerHTML=state.text
+    ?'<span class="dot"></span>'+esc(state.text.slice(0,64))
+    :'<b style="color:var(--ink)">+</b>&nbsp; Add text';
+  var hasAudio=state.audioTrack!=="none"||!!state.audioName;
+  $("audioLane").innerHTML=hasAudio
+    ?'<span class="dot" style="background:var(--cyan)"></span>'+
+     (state.audioTrack!=="none"&&state.audioTrack!=="file"
       ?((state.musicSlot?"🎵 Music slot · ":"")+(TRACK_LABEL[state.audioTrack]||"Built-in beat")+" · "+TRACK_BPM[state.audioTrack]+" BPM")
-      :state.audioName?esc(state.audioName):"Clip audio")+
-    (state.captionOn&&capLines.length?' &nbsp;·&nbsp; '+capLines.length+' captions':'');
+      :esc(state.audioName))
+    :'<b style="color:var(--ink)">+</b>&nbsp; Add audio';
+  if(state.captionOn&&capLines.length)
+    $("textLane").innerHTML+=' &nbsp;·&nbsp; '+capLines.length+' captions';
 }
 function updatePlayhead(){
   var tot=totalDur(),pct=tot?state.time/tot*100:0;
@@ -6053,13 +6243,77 @@ function addDemoClip(){
   state.selClip=clips.length-1;renderTimeline();buildPanels();
   toast("Demo scene added — it clears automatically when you add your own media");
 }
-$("demoBtn").onclick=addDemoClip;
+
+/* Undo/redo for clip-level changes (split, duplicate, delete, move,
+   trim, drag-reorder, mute). Snapshots keep clip objects shallow-copied
+   so media elements and filmstrips survive a restore. */
+var undoStack=[],redoStack=[];
+function snapshotClips(){
+  return {clips:clips.map(function(c){return Object.assign({},c)}),
+    selClip:state.selClip,time:state.time,
+    junctionTrans:junctionTrans.map(function(j){return Object.assign({},j)}),
+    fxBlocks:fxBlocks.map(function(b){return Object.assign({},b)})};
+}
+function pushHistory(){
+  undoStack.push(snapshotClips());
+  if(undoStack.length>40)undoStack.shift();
+  redoStack=[];
+}
+function restoreClips(snap){
+  clips=snap.clips;state.selClip=snap.selClip;state.time=snap.time;
+  junctionTrans=snap.junctionTrans;fxBlocks=snap.fxBlocks;
+  renderTimeline();buildPanels();syncMedia(true);applyVolume();
+}
+$("undoBtn").onclick=function(){
+  if(!undoStack.length)return;
+  redoStack.push(snapshotClips());
+  restoreClips(undoStack.pop());toast("Undone");
+};
+$("redoBtn").onclick=function(){
+  if(!redoStack.length)return;
+  undoStack.push(snapshotClips());
+  restoreClips(redoStack.pop());toast("Redone");
+};
+$("muteClipBtn").onclick=function(){
+  var c=clips[state.selClip];if(!c){toast("Add a clip first, then mute it");return}
+  pushHistory();
+  c.muted=!c.muted;
+  applyVolume();renderTimeline();
+  toast(c.muted?"Clip muted — its sound is off":"Clip sound back on");
+};
+$("aiClipperBtn").onclick=function(){openAiClipper()};
+$("coverBtn").onclick=function(){
+  if(!clips.length){toast("Add a clip first — then save its frame as your cover");return}
+  render(performance.now());
+  canvas.toBlob(function(blob){
+    if(!blob){toast("Cover could not be saved in this browser");return}
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+    a.download="zeecut-cover-"+fmt(state.time).replace(":","-")+".png";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+    toast("Cover saved — the frame at "+fmt(state.time)+" downloaded as a PNG");
+  },"image/png");
+};
+$("fullscreenBtn").onclick=function(){
+  var shell=$("canvasShell");
+  if(document.fullscreenElement){document.exitFullscreen();return}
+  if(shell.requestFullscreen)shell.requestFullscreen().catch(function(){toast("Fullscreen is not available here")});
+  else toast("Fullscreen is not available in this browser");
+};
+$("edSearchBtn").onclick=function(){
+  showView("templates");
+  setTimeout(function(){var i=$("tplSearch");if(i)i.focus()},60);
+};
+$("audioLane").onclick=function(){openTool("audio")};
+$("textLane").onclick=function(){openTool("text")};
+$("demoBtn").onclick=function(){pushHistory();addDemoClip()};
 $("transBtn").onclick=function(){openTransitions(state.selTrans)};
 $("splitBtn").onclick=function(){
   var acc=0,idx=-1,local=0;
   for(var i=0;i<clips.length;i++){var L=clipLen(clips[i]);
     if(state.time>acc+.15&&state.time<acc+L-.15){idx=i;local=state.time-acc;break}acc+=L;}
   if(idx<0){toast("Move the playhead inside a clip, then split");return}
+  pushHistory();
   var c=clips[idx],cut=c.trimStart+local;
   /* Both parts keep the same video element and their correct offsets into
      the original (left: trimStart→cut, right: cut→trimEnd), so the sound
@@ -6074,6 +6328,7 @@ $("splitBtn").onclick=function(){
 };
 $("dupBtn").onclick=function(){
   var c=clips[state.selClip];if(!c)return;
+  pushHistory();
   var copy=Object.assign({},c);copy.id=uid++;copy.name=c.name+" copy";
   copy.el=cloneVideoEl(c);
   clips.splice(state.selClip+1,0,copy);state.selClip++;
@@ -6082,6 +6337,7 @@ $("dupBtn").onclick=function(){
 $("delBtn").onclick=function(){
   var removed=clips[state.selClip];
   if(!removed)return;
+  pushHistory();
   clips.splice(state.selClip,1);
   pauseClipMedia([removed],clips);
   if(!clips.length){
@@ -6103,6 +6359,7 @@ $("delBtn").onclick=function(){
 function moveClip(dir){
   var i=state.selClip,j=i+dir;
   if(j<0||j>=clips.length)return;
+  pushHistory();
   var t=clips[i];clips[i]=clips[j];clips[j]=t;state.selClip=j;
   renderTimeline();buildPanels();syncMedia(true);
 }
@@ -6353,8 +6610,12 @@ function setAspect(a){
   var d=ASPECTS[a];
   if(!recording){canvas.width=d[0];canvas.height=d[1]}
   var shell=$("canvasShell");
-  var wrap=$("editor"),avail=(wrap&&wrap.clientWidth)?wrap.clientWidth-32:window.innerWidth-32;
-  var maxH=a==="16:9"?430:Math.min(560,Math.max(330,window.innerHeight*.54)), maxW=Math.min(820,avail);
+  var wrap=$("editor"),avail=(wrap&&wrap.clientWidth)?wrap.clientWidth-20:window.innerWidth-20;
+  /* Fit preview + transport inside the stage so the timeline and toolbar
+     stay on screen with no page scroll; the preview shrinks, never crops. */
+  var stageEl=document.querySelector(".stage");
+  var stageH=(stageEl&&stageEl.clientHeight>90)?stageEl.clientHeight:Math.max(240,window.innerHeight-380);
+  var maxH=Math.max(150,stageH-58), maxW=Math.min(900,avail);
   var w=Math.min(maxW,maxH*d[0]/d[1]);
   shell.style.width=w+"px";shell.style.height=(w*d[1]/d[0])+"px";
   $("aspectSeg").querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.aspect===a)});
@@ -6378,6 +6639,7 @@ function currentClip(){
 }
 function syncMedia(force){
   var cur=currentClip();
+  if(typeof applyVolume==="function")applyVolume();
   if(!cur.clip){
     if(audioEl&&!audioEl.paused)audioEl.pause();
     return;
@@ -7447,41 +7709,63 @@ function seekToFraction(frac){
     var clipEl=e.target.closest("[data-clip]");if(!clipEl)return;
     var idx=parseInt(clipEl.dataset.clip,10);
     var handle=e.target.closest("[data-trim]");
-    drag={idx:idx,startX:e.clientX,moved:false,mode:handle?("trim-"+handle.dataset.trim):"move",
-      origStart:clips[idx].trimStart,origEnd:clips[idx].trimEnd,el:clipEl,target:idx};
+    drag={idx:idx,startX:e.clientX,moved:false,lifted:!!handle,
+      mode:handle?("trim-"+handle.dataset.trim):"move",
+      origStart:clips[idx].trimStart,origEnd:clips[idx].trimEnd,el:clipEl,target:idx,timer:0};
+    if(!handle){
+      /* Hold the clip tight and it lifts, ready to move — like the sample.
+         A firm sideways pull lifts it too, so mouse drags still work. */
+      var d0=drag;
+      d0.timer=setTimeout(function(){
+        if(drag!==d0)return;
+        d0.lifted=true;d0.el.classList.add("lifted");
+        if(navigator.vibrate)navigator.vibrate(18);
+      },260);
+    }
   });
   window.addEventListener("pointermove",function(e){
     if(!drag)return;
     var dx=e.clientX-drag.startX;
-    if(Math.abs(dx)>6)drag.moved=true;
+    if(drag.mode==="move"&&!drag.lifted&&Math.abs(dx)>14){
+      drag.lifted=true;clearTimeout(drag.timer);drag.el.classList.add("lifted");
+    }
+    if(Math.abs(dx)>6&&drag.lifted)drag.moved=true;
     if(!drag.moved)return;
     var c=clips[drag.idx];if(!c)return;
-    var laneW=lane.getBoundingClientRect().width||1;
+    var laneW=Math.max(1,lane.getBoundingClientRect().width-47);
     var pps=laneW/Math.max(.1,totalDur());
     if(drag.mode==="trim-l"){
+      if(!drag.historyPushed){pushHistory();drag.historyPushed=true}
       c.trimStart=Math.max(0,Math.min(drag.origEnd-.2,drag.origStart+dx/pps));
       renderTimeline();
     }else if(drag.mode==="trim-r"){
+      if(!drag.historyPushed){pushHistory();drag.historyPushed=true}
       c.trimEnd=Math.min(c.duration,Math.max(drag.origStart+.2,drag.origEnd+dx/pps));
       renderTimeline();
     }else{
-      drag.el.classList.add("dragging");
-      drag.el.style.transform="translateX("+dx+"px)";
+      drag.el.style.transform="translateX("+dx+"px) scale(1.06)";
       var els=lane.querySelectorAll("[data-clip]"),t=drag.idx;
       els.forEach(function(el,i){
         var r=el.getBoundingClientRect();
-        if(e.clientX>r.left&&e.clientX<r.right)t=i;
+        var mid=r.left+r.width/2;
+        if(i<drag.idx&&e.clientX<mid&&t===drag.idx)t=i;
+        if(i>drag.idx&&e.clientX>mid)t=i;
+        el.classList.toggle("drop-target",false);
       });
       drag.target=t;
+      if(els[t]&&t!==drag.idx)els[t].classList.add("drop-target");
     }
   });
-  window.addEventListener("pointerup",function(){
+  function endDrag(){
     if(!drag)return;
-    var d=drag;drag=null;
-    if(!d.moved)return;
+    var d=drag;drag=null;clearTimeout(d.timer);
+    d.el.classList.remove("lifted");
+    lane.querySelectorAll(".drop-target").forEach(function(el){el.classList.remove("drop-target")});
+    if(!d.moved){if(d.lifted&&d.mode==="move")window.__suppressClipClick=false;return}
     window.__suppressClipClick=true;
     if(d.mode==="move"){
       if(d.target!==d.idx){
+        pushHistory();
         var moved=clips.splice(d.idx,1)[0];
         clips.splice(d.target,0,moved);
         state.selClip=d.target;
@@ -7493,7 +7777,9 @@ function seekToFraction(frac){
       renderTimeline();buildPanels();syncMedia(true);
       toast("Trimmed to "+clipLen(clips[d.idx]).toFixed(1)+"s");
     }
-  });
+  }
+  window.addEventListener("pointerup",endDrag);
+  window.addEventListener("pointercancel",endDrag);
 })();
 
 /* keyboard transport */
@@ -7520,7 +7806,7 @@ function showView(name){
     b.classList.toggle("on",v===name||(v==="edit"&&(name==="home"||name==="editor"||name==="tools")))});
   document.body.dataset.view=name;
   window.scrollTo(0,0);
-  if(name==="editor"){setAspect(state.aspect);if(typeof updatePlayhead==="function")updatePlayhead()}
+  if(name==="editor"){setAspect(state.aspect);requestAnimationFrame(function(){setAspect(state.aspect)});if(typeof updatePlayhead==="function")updatePlayhead()}
   if(name==="me"&&typeof renderMe==="function")renderMe();
   if(name==="library"&&typeof renderLibrary==="function")renderLibrary();
 }
