@@ -96,6 +96,33 @@ a{color:var(--lime)}
 .tool svg{width:22px;height:22px}
 .tool:hover{color:var(--ink);background:var(--panel2)}
 .tool.on{color:var(--lime);background:#221243;box-shadow:inset 0 0 0 1px #4C2A85}
+/* Effects category row: tapping Effects swaps the tool bar for
+   back · Video effects · Body effects · Photo effects · AI effects,
+   icon above label, exactly Isaac's sample — in Zeecut violet. */
+.toolbar[hidden],.fx-catbar[hidden]{display:none!important}
+.fx-catbar{display:flex;align-items:stretch;gap:4px;border-top:1px solid var(--line);
+  background:#100A20;padding:6px max(8px,calc((100% - 820px)/2))
+  calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.fx-cat-back{flex:0 0 52px;border:0;border-radius:13px;background:#241A3F;color:#fff;
+  display:grid;place-items:center;padding:0;min-height:52px}
+.fx-cat-back svg{width:24px;height:24px}
+.fx-cat-back:hover,.fx-cat-back:active{background:#322257}
+.fx-cat{flex:1 1 0;min-width:0;border:0;background:transparent;color:#EDE9FA;border-radius:13px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  padding:5px 1px 4px;min-height:52px;font-size:13px;font-weight:600;letter-spacing:-.2px}
+.fx-cat span{white-space:nowrap}
+.fx-cat svg{width:25px;height:25px;flex:none}
+.fx-cat:hover{background:var(--panel2)}
+.fx-cat.on{color:#fff;background:#221243;box-shadow:inset 0 0 0 1px #4C2A85}
+.fx-cat.on svg{color:#C4B5FD}
+@media (max-width:400px){
+  .fx-cat{font-size:11.5px}
+  .fx-cat-back{flex-basis:44px}
+}
+@media (max-width:340px){.fx-cat{font-size:10.5px}}
+/* placeholder tile: where Isaac's next category screenshots land */
+.fx-card.fx-soon{border-style:dashed;border-color:#4C2A85;background:#14092B}
+.fx-card.fx-soon .fx-state{color:#C4B5FD}
 
 /* tool sheet: pops up over the timeline */
 .sheet{position:absolute;left:0;right:0;bottom:71px;z-index:45;background:#0E0820;
@@ -1421,6 +1448,14 @@ body[data-view="editor"] .editor-wrap{height:100%;margin:0;padding:0;max-width:n
 
     <nav class="toolbar" id="toolbar" aria-label="Editing tools"></nav>
 
+    <nav class="fx-catbar" id="fxCatbar" aria-label="Effects categories" hidden>
+      <button class="fx-cat-back" id="fxCatBack" aria-label="Back to editing tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5L8 12l6.5 7"/></svg></button>
+      <button class="fx-cat" data-fxtop="Video effects" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M3 16.5l4.5-4.5 3.5 3.5 2.5-2.5 3.5 3.5"/><circle cx="7.5" cy="10" r="1.3"/><path d="M19.5 2.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span>Video effects</span></button>
+      <button class="fx-cat" data-fxtop="Body effects" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M8.4 14.6c1 1.5 2.2 2.2 3.6 2.2s2.6-.7 3.6-2.2"/><path d="M8.6 9.6l.9 1.1.9-1.1M13.6 9.6l.9 1.1.9-1.1"/></svg><span>Body effects</span></button>
+      <button class="fx-cat" data-fxtop="Photo effects" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.6L18.5 7.8v8.4L11 20.4l-7.5-4.2V7.8z"/><path d="M11 12l7.5-4.2M11 12v8.4M11 12L3.5 7.8"/><path d="M20 2.6l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/></svg><span>Photo effects</span></button>
+      <button class="fx-cat" data-fxtop="AI effects" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5L14 10"/><path d="M17.5 3l1 2.9 2.9 1-2.9 1-1 2.9-1-2.9-2.9-1 2.9-1z"/><path d="M20.5 12.5l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6zM8 3.5l.5 1.4 1.4.5-1.4.5L8 7.3l-.5-1.4-1.4-.5 1.4-.5z"/></svg><span>AI effects</span></button>
+    </nav>
+
     <aside class="sheet" id="sheet" aria-label="Tool panel" aria-hidden="true">
       <div class="sheet-head">
         <button class="sheet-btn" id="sheetBack">‹ Back</button>
@@ -1650,7 +1685,7 @@ var state={
   presetText:true, presetCaptions:true, presetLook:true,
   transition:"fade", transDur:.65, vignette:true, particles:false, glow:false,
   halo:false, outline:false, spotlight:false, pulse:false, rgb:false,
-  selTrans:-1, fxMode:"effects", transCat:"Trending", transSearch:"", transSaved:false, fxCat:"Video effects", selFx:0,
+  selTrans:-1, fxMode:"effects", transCat:"Trending", transSearch:"", transSaved:false, fxCat:"Video effects", fxTop:"Video effects", selFx:0,
   grain:false, letterbox:false, sparkles:false, shake:false, kenburns:true,
   volume:80, muted:false, audioName:"", audioTrack:"none", beatSync:true, warmth:0, exportRes:"720",
   selClip:0, tool:"", freeExportsUsed:0, aiTrialsUsed:0, autocutUsed:0, clipperUsed:0, aigenUsed:0, captionMode:"captions", timedLines:[], enhanced:false, user:null, aiPrompt:"", aiPlan:[], removeBg:false, retouchSmooth:0, retouchSkin:0, retouchGlow:0, retouchTeeth:0, retouchBlemish:0, aiSample:null, aiMineName:"", aiAnalysing:false, aiSampleLink:"", aiLinkMsg:null,
@@ -2414,6 +2449,49 @@ function drawFxThumb(g,W,H,key,p){
       var rb=g.createLinearGradient(0,0,W,H);
       rb.addColorStop(0,"rgba(255,0,90,.45)");rb.addColorStop(.5,"rgba(250,204,21,.32)");
       rb.addColorStop(1,"rgba(34,211,238,.45)");g.fillStyle=rb;g.fillRect(0,0,W,H);break;
+    case "aura":scene();
+      var au=g.createRadialGradient(W/2,H*.45,8,W/2,H*.45,Math.max(W,H)*.62);
+      au.addColorStop(0,"rgba(236,72,153,.55)");au.addColorStop(.6,"rgba(124,58,237,.42)");
+      au.addColorStop(1,"rgba(124,58,237,0)");g.fillStyle=au;g.fillRect(0,0,W,H);
+      g.save();g.shadowColor="#EC4899";g.shadowBlur=24;g.strokeStyle="#F9A8D4";g.lineWidth=6;
+      g.beginPath();g.ellipse(W/2,H*.45,W*.21,H*.34,0,0,6.29);g.stroke();g.restore();break;
+    case "bodyrings":scene();
+      for(i=0;i<3;i++){g.save();g.globalAlpha=.95-i*.26;
+        g.strokeStyle=i%2?"#22D3EE":"#EC4899";g.lineWidth=6;
+        g.shadowColor=g.strokeStyle;g.shadowBlur=16;
+        g.beginPath();g.ellipse(W/2,H*.48,W*(.16+i*.13+p*.05),H*(.26+i*.2+p*.07),0,0,6.29);
+        g.stroke();g.restore()}break;
+    case "bodyspark":case "photospark":scene();
+      g.fillStyle="rgba(255,246,200,.98)";
+      for(i=0;i<26;i++)pickerSparkle(g,W*.14+rnd()*W*.72,rnd()*H,5+rnd()*11);break;
+    case "photozoom":scene({scale:1.06+.42*p});
+      g.strokeStyle="rgba(255,255,255,.85)";g.lineWidth=4;
+      g.strokeRect(W*.3,H*.18,W*.4,H*.64);break;
+    case "photopan":scene({dx:(p-.5)*W*.3,scale:1.3});
+      g.fillStyle="rgba(255,255,255,.92)";
+      g.beginPath();g.moveTo(W*.1,H*.5);g.lineTo(W*.2,H*.4);g.lineTo(W*.2,H*.6);g.closePath();g.fill();
+      g.beginPath();g.moveTo(W*.9,H*.5);g.lineTo(W*.8,H*.4);g.lineTo(W*.8,H*.6);g.closePath();g.fill();break;
+    case "photoframe":scene();
+      var pf=g.createLinearGradient(0,0,W,H);
+      pf.addColorStop(0,"#7C3AED");pf.addColorStop(1,"#EC4899");
+      g.strokeStyle=pf;g.lineWidth=16;g.strokeRect(8,8,W-16,H-16);
+      g.strokeStyle="rgba(255,255,255,.95)";g.lineWidth=3;g.strokeRect(20,20,W-40,H-40);break;
+    case "photofilm":scene({filter:"sepia(.3) contrast(1.15) saturate(.85)"});
+      var fv=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.26,W/2,H/2,Math.max(W,H)*.72);
+      fv.addColorStop(0,"rgba(0,0,0,0)");fv.addColorStop(1,"rgba(0,0,0,.85)");
+      g.fillStyle=fv;g.fillRect(0,0,W,H);
+      for(i=0;i<420;i++){g.fillStyle=rnd()>.5?"rgba(255,255,255,.45)":"rgba(0,0,0,.45)";
+        g.fillRect(rnd()*W,rnd()*H,1.8,1.8)}break;
+    case "photoglow":case "aishine":scene({filter:"saturate(1.55) brightness(1.14)"});
+      var pg=g.createRadialGradient(W/2,H*.42,8,W/2,H*.42,Math.max(W,H)*.72);
+      pg.addColorStop(0,"rgba(255,224,178,.55)");pg.addColorStop(1,"rgba(255,180,120,0)");
+      g.fillStyle=pg;g.fillRect(0,0,W,H);
+      g.fillStyle="rgba(255,246,200,.98)";
+      for(i=0;i<14;i++)pickerSparkle(g,rnd()*W,rnd()*H,4+rnd()*9);break;
+    case "aicolor":scene({filter:"saturate(1.7) contrast(1.12)"});
+      var ac=g.createLinearGradient(0,0,W,H);
+      ac.addColorStop(0,"rgba(124,58,237,.5)");ac.addColorStop(.55,"rgba(236,72,153,.34)");
+      ac.addColorStop(1,"rgba(34,211,238,.42)");g.fillStyle=ac;g.fillRect(0,0,W,H);break;
     default:scene();
       g.fillStyle="rgba(255,255,255,.9)";pickerSparkle(g,W*.82,H*.22,12);break;
   }
@@ -2699,7 +2777,7 @@ function wireTransPicker(){
   };
 }
 
-var EFFECT_CATS=["Video effects","Impact","Body effects","Trending"];
+var EFFECT_CATS=["Video effects","Impact","Trending"]; /* sub-categories inside the Video effects panel */
 var EFFECT_DEFS=[
  ["kenburns","Slow zoom","Gentle push-in while the block runs",false,"Video effects"],
  ["vignette","Vignette","Darkened cinema edges",false,"Video effects"],
@@ -2733,6 +2811,17 @@ var EFFECT_DEFS=[
  ["halo","Body halo","Glowing ring around your subject",false,"Body effects"],
  ["spotlight","Spotlight","Bright centre, darker edges",false,"Body effects"],
  ["outline","Body outline","Neon outline frame around the subject",true,"Body effects"],
+ ["aura","Body aura","Big violet-pink aura glowing around you",false,"Body effects"],
+ ["bodyrings","Pulse rings","Rings pulse out from your body on the beat",false,"Body effects"],
+ ["bodyspark","Body sparkles","Sparkles twinkle all around your subject",true,"Body effects"],
+ ["photozoom","Photo zoom","Strong slow push-in that makes a photo move",false,"Photo effects"],
+ ["photopan","Photo pan","Camera glides sideways across the photo",false,"Photo effects"],
+ ["photoframe","Violet frame","Bold Zeecut violet-pink frame around the photo",false,"Photo effects"],
+ ["photofilm","Film photo","Deep vignette and grain, like a film still",false,"Photo effects"],
+ ["photoglow","Glow photo","Warm bloom that lifts the whole photo",true,"Photo effects"],
+ ["photospark","Sparkle photo","Twinkling sparkles over the photo",true,"Photo effects"],
+ ["aishine","AI shine","Glow and sparkles polished over the clip",true,"AI effects"],
+ ["aicolor","AI colour pop","Violet-pink colour wash that makes it pop",false,"AI effects"],
  ["pulse","Beat pulse","Preview pulses on the beat",false,"Trending"],
  ["particles","Confetti","Celebration particles",true,"Trending"],
  ["sparkles","Sparkles","Twinkling highlights",true,"Trending"],
@@ -2783,7 +2872,8 @@ function previewJunction(i){
 function openTransitions(i){
   ensureJunctions();
   if(junctionTrans.length)state.selTrans=(i>=0&&i<junctionTrans.length)?i:Math.max(0,state.selTrans);
-  state.fxMode="transitions";
+  state.fxMode="transitions";state.fxTop="Video effects";
+  if(typeof syncFxCatbar==="function")syncFxCatbar();
   state.transSearch="";state.transSaved=false;
   var curT=junctionTrans[Math.max(0,state.selTrans)];
   if(curT&&(isRecipeTrans(curT.type)||isImpactTrans(curT.type))){
@@ -4002,11 +4092,37 @@ $("toolbar").innerHTML=TOOLS.map(function(t){
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+t[2]+'</svg>'+t[1]+'</button>';
 }).join("");
 function toolLabel(name){var t=TOOLS.filter(function(x){return x[0]===name})[0];return t?t[1]:name}
+/* Effects opens as Isaac's sample row first — back · Video effects ·
+   Body effects · Photo effects · AI effects — and each category then
+   opens straight into its own panel above that row. */
+function fxSheetTitle(){
+  return state.fxMode==="transitions"?"Transitions":(state.fxTop||"Effects");
+}
+function syncFxCatbar(){
+  document.querySelectorAll("[data-fxtop]").forEach(function(b){
+    var on=b.dataset.fxtop===(state.fxMode==="transitions"?"Video effects":state.fxTop);
+    b.classList.toggle("on",on);
+    b.setAttribute("aria-pressed",on?"true":"false");
+  });
+}
+function showFxCatbar(on){
+  $("toolbar").hidden=!!on;
+  $("fxCatbar").hidden=!on;
+  if(on)syncFxCatbar();
+}
+function openFxTop(top){
+  /* tapping the open category again folds its panel away, row stays */
+  if(state.tool==="effects"&&state.fxMode==="effects"&&state.fxTop===top&&
+     $("sheet").classList.contains("open")){closeTool();syncFxCatbar();return}
+  state.fxTop=top;state.fxMode="effects";
+  showFxCatbar(true);
+  buildPanels();openTool("effects");
+}
 function openTool(name){
   state.tool=name;
   document.querySelectorAll(".tool").forEach(function(x){x.classList.toggle("on",x.dataset.tool===name)});
   document.querySelectorAll(".panel").forEach(function(pn){pn.classList.toggle("on",pn.id==="panel-"+name)});
-  $("sheetTitle").textContent=(name==="effects"&&state.fxMode==="transitions")?"Transitions":toolLabel(name);
+  $("sheetTitle").textContent=name==="effects"?fxSheetTitle():toolLabel(name);
   var sheet=$("sheet");sheet.classList.add("open");sheet.setAttribute("aria-hidden","false");
   $("props").scrollTop=0;
   if(name==="text"&&window.matchMedia&&window.matchMedia("(pointer:fine)").matches){
@@ -4020,9 +4136,17 @@ function closeTool(){
 }
 $("toolbar").addEventListener("click",function(e){
   var b=e.target.closest("[data-tool]");if(!b)return;
+  if(b.dataset.tool==="effects"){
+    /* Effects first shows the category row, like Isaac's sample */
+    state.fxMode="effects";closeTool();showFxCatbar(true);return;
+  }
   if(state.tool===b.dataset.tool&&$("sheet").classList.contains("open")){closeTool();return}
-  if(b.dataset.tool==="effects"){state.fxMode="effects";buildPanels()}
   openTool(b.dataset.tool);
+});
+$("fxCatbar").addEventListener("click",function(e){
+  if(e.target.closest("#fxCatBack")){closeTool();showFxCatbar(false);return}
+  var b=e.target.closest("[data-fxtop]");if(!b)return;
+  openFxTop(b.dataset.fxtop);
 });
 $("sheetBack").onclick=closeTool;
 $("sheetClose").onclick=closeTool;
@@ -6633,17 +6757,43 @@ function buildPanels(){
       '<div class="thumb"><canvas data-picker-thumb="filter" data-filter-thumb="'+f[0]+'" width="320" height="112" aria-hidden="true" style="filter:'+(f[2]==="none"?"none":f[2])+'"></canvas></div>'+
       '<div class="fname">'+f[1]+(f[3]?'<span class="pro-pill">PRO</span>':'<span class="free-pill">FREE</span>')+'</div></button>'}).join("")+
    '</div></div>';
-  /* EFFECTS + TRANSITIONS */
+  /* EFFECTS + TRANSITIONS — four categories from Isaac's sample row:
+     Video effects (the existing picker, transitions beside it), Body
+     effects, Photo effects and AI effects, each its own panel. */
   ensureJunctions();
+  var fxTop=state.fxTop||"Video effects";
+  if(["Video effects","Body effects","Photo effects","AI effects"].indexOf(fxTop)<0)fxTop=state.fxTop="Video effects";
+  if(EFFECT_CATS.indexOf(state.fxCat)<0)state.fxCat="Video effects";
   var fxTabs='<div class="fx-tabs" role="tablist">'+
     '<button data-fxmode="transitions" class="'+(state.fxMode==="transitions"?"on":"")+'">⇄ Transitions</button>'+
-    '<button data-fxmode="effects" class="'+(state.fxMode==="effects"?"on":"")+'">✦ Effects</button></div>';
-  html+='<div class="panel'+(state.tool==="effects"?" on":"")+'" id="panel-effects"><h3>Effects &amp; transitions</h3>'+fxTabs;
+    '<button data-fxmode="effects" class="'+(state.fxMode==="effects"?"on":"")+'">✦ Video effects</button></div>';
+  html+='<div class="panel'+(state.tool==="effects"?" on":"")+'" id="panel-effects"><h3>'+esc(fxSheetTitle())+'</h3>'+
+   (fxTop==="Video effects"||state.fxMode==="transitions"?fxTabs:"");
   if(state.fxMode==="transitions"){
     html+=transPickerHTML();
   }else{
     var selB=selectedFxBlock();
-    html+='<p class="sub">Tap an effect and it lands as a block on the EFFECTS track above your clips, starting at the playhead — or drag it onto the preview. It only shows while the playhead is inside the block, in preview and export. Tap a block on the timeline to move, resize or remove it.</p>';
+    var fxSub={
+      "Video effects":"Tap an effect and it lands as a block on the EFFECTS track above your clips, starting at the playhead — or drag it onto the preview. It only shows while the playhead is inside the block, in preview and export. Tap a block on the timeline to move, resize or remove it.",
+      "Body effects":"Effects that dress up the person in the shot — halo, aura, outline, sparkles. Tap one and it lands as a block on the EFFECTS track at the playhead, strong and clearly visible in preview and export. Drag the block to move it, tap it to adjust or remove it.",
+      "Photo effects":"Made for photos, works on video too — zoom, pan, frame and film looks that make a still picture move. Tap one and it lands as a block on the EFFECTS track at the playhead, in preview and export.",
+      "AI effects":"Zeecut's AI tools in one place, plus AI-polish effect blocks for the timeline. Every card opens straight into its flow — no dead taps."
+    }[fxTop];
+    html+='<p class="sub">'+fxSub+'</p>';
+    var fxCardHTML=function(f){
+      var n=fxBlocks.filter(function(b){return b.key===f[0]}).length;
+      return '<button class="fx-card has-thumb'+(n?" on":"")+'" draggable="true" data-addfx="'+f[0]+'" data-pro="'+(f[3]?1:0)+'" aria-label="'+esc(f[1])+' effect — sample preview on the tile">'+
+       fxThumbHTML(f[0])+
+       '<span class="fx-card-body"><span class="fx-n">'+f[1]+(f[3]?'<span class="pro-pill">PRO</span>':'<span class="free-pill">FREE</span>')+'</span>'+
+       '<span class="fx-d" style="display:block">'+f[2]+'</span>'+
+       '<span class="fx-state" style="display:block">'+(n?"● ON TIMELINE ×"+n+" · TAP TO ADD ANOTHER":"+ ADD AT PLAYHEAD")+'</span></span></button>';
+    };
+    var fxSoonHTML=function(top){
+      return '<button class="fx-card fx-soon" data-fxsoon="'+top+'" aria-label="More '+top+' coming from your screenshots">'+
+       '<span class="fx-n">+ More '+top+'</span>'+
+       '<span class="fx-d" style="display:block">This row is ready for your '+top+' screenshots — send them and each effect gets built here with its own sample preview, like Transitions.</span>'+
+       '<span class="fx-state" style="display:block">READY FOR YOUR SCREENSHOTS</span></button>';
+    };
     if(selB){
       var sd=fxDef(selB.key), tot2=Math.max(.5,totalDur());
       html+='<div class="block-editor"><div class="be-title">'+(sd?sd[1]:selB.key)+' block</div>'+
@@ -6662,20 +6812,64 @@ function buildPanels(){
     }else if(fxBlocks.length){
       html+='<div class="junction-info"><b>'+fxBlocks.length+' effect block'+(fxBlocks.length===1?"":"s")+' on the timeline.</b> Tap one on the EFFECTS track to adjust its start, duration and intensity — or delete it.</div>';
     }
-    html+='<div class="field"><label>Category</label><div class="chips">'+
-     EFFECT_CATS.map(function(c){
-       return '<button class="chip'+(c===state.fxCat?" on":"")+'" data-fxcat="'+c+'">'+c+'</button>'}).join("")+
-     '</div></div>'+
-     '<div class="field"><div class="fx-grid">'+
-     EFFECT_DEFS.filter(function(f){return f[4]===state.fxCat}).map(function(f){
-       var n=fxBlocks.filter(function(b){return b.key===f[0]}).length;
-       return '<button class="fx-card has-thumb'+(n?" on":"")+'" draggable="true" data-addfx="'+f[0]+'" data-pro="'+(f[3]?1:0)+'" aria-label="'+esc(f[1])+' effect — sample preview on the tile">'+
-        fxThumbHTML(f[0])+
-        '<span class="fx-card-body"><span class="fx-n">'+f[1]+(f[3]?'<span class="pro-pill">PRO</span>':'<span class="free-pill">FREE</span>')+'</span>'+
-        '<span class="fx-d" style="display:block">'+f[2]+'</span>'+
-        '<span class="fx-state" style="display:block">'+(n?"● ON TIMELINE ×"+n+" · TAP TO ADD ANOTHER":"+ ADD AT PLAYHEAD")+'</span></span></button>'}).join("")+
-     '</div></div>'+
-     toggleRow("beatSyncToggle","Beat sync","Preview pulses on the music beat, whole video.",state.beatSync,false);
+    if(fxTop==="Video effects"){
+      html+='<div class="field"><label>Category</label><div class="chips">'+
+       EFFECT_CATS.map(function(c){
+         return '<button class="chip'+(c===state.fxCat?" on":"")+'" data-fxcat="'+c+'">'+c+'</button>'}).join("")+
+       '</div></div>'+
+       '<div class="field"><div class="fx-grid">'+
+       EFFECT_DEFS.filter(function(f){return f[4]===state.fxCat}).map(fxCardHTML).join("")+
+       '</div></div>'+
+       toggleRow("beatSyncToggle","Beat sync","Preview pulses on the music beat, whole video.",state.beatSync,false);
+    }else if(fxTop==="Body effects"||fxTop==="Photo effects"){
+      html+='<div class="field"><div class="fx-grid">'+
+       EFFECT_DEFS.filter(function(f){return f[4]===fxTop}).map(fxCardHTML).join("")+
+       fxSoonHTML(fxTop)+
+       '</div></div>'+
+       '<div class="field"><label>'+(fxTop==="Body effects"?"Pair it with":"Photo tools")+'</label><div class="chips">'+
+       (fxTop==="Body effects"
+         ?'<button class="chip" data-fxtool="retouch">Retouch</button>'+
+          '<button class="chip" data-fxtool="ai">AI Edit</button>'+
+          '<button class="chip" data-fxtool="filters">Filters</button>'
+         :'<button class="chip" data-fxtool="filters">Filters</button>'+
+          '<button class="chip" data-fxtool="adjust">Adjust</button>'+
+          '<button class="chip" data-fxtool="retouch">Retouch</button>'+
+          '<button class="chip" data-fxtool="aiphoto">AI photo editor ★</button>')+
+       '</div></div>';
+    }else{ /* AI effects: current AI tools + AI effect blocks */
+      var aiFxCard=function(act,thumb,name,pill,desc,foot){
+        return '<button class="fx-card has-thumb" data-aifx="'+act+'" aria-label="'+esc(name)+' — sample preview on the tile">'+
+         fxThumbHTML(thumb)+
+         '<span class="fx-card-body"><span class="fx-n">'+name+pill+'</span>'+
+         '<span class="fx-d" style="display:block">'+desc+'</span>'+
+         '<span class="fx-state" style="display:block">'+foot+'</span></span></button>';
+      };
+      html+='<div class="field"><label>AI tools</label><div class="fx-grid">'+
+       aiFxCard("aiedit","glow","AI Edit",
+         state.pro?'<span class="pro-pill">PRO ★</span>':(aiTrialsLeft()>0?'<span class="free-pill">'+aiTrialsLeft()+' FREE TRIALS</span>':'<span class="pro-pill">PRO ★</span>'),
+         "Describe the edit, or paste a TikTok / Instagram link and copy its style onto your video.",
+         state.pro?"OPEN AI EDIT":aiTrialsLeft()>0?aiTrialsLeft()+" OF 5 FREE TRIALS LEFT":"TRIALS USED UP · GO PRO")+
+       aiFxCard("removebg","removeBg","Remove background",'<span class="pro-pill">PRO</span>',
+         "Swap the backdrop for a violet studio frame, baked into export.",
+         fxAny("removeBg")?"● ON — TAP TO RESTORE":"TAP TO REMOVE")+
+       aiFxCard("enhance","sparkles","Auto enhance",'<span class="free-pill">FREE</span>',
+         "One-tap colour fix — brightness, contrast, colour and warmth lifted.",
+         state.enhanced?"● APPLIED — TAP TO APPLY AGAIN":"TAP TO APPLY")+
+       aiFxCard("aiphoto","halo","AI photo editor",'<span class="pro-pill">PRO</span>',
+         "Glow-up retouch and a warm grade on your photo, in one tap.",
+         "TAP TO APPLY ★")+
+       aiFxCard("retouch","outline","Retouch",'<span class="free-pill">FREE</span>',
+         "Face smoothing, skin tone and glow sliders — preview changes live.",
+         "OPEN RETOUCH")+
+       aiFxCard("captions","lyricpop","Auto captions",'<span class="free-pill">FREE</span>',
+         "Turn your script or voice into timed captions on the video.",
+         "OPEN CAPTIONS")+
+       '</div></div>'+
+       '<div class="field"><label>AI effect blocks</label><div class="fx-grid">'+
+       EFFECT_DEFS.filter(function(f){return f[4]==="AI effects"}).map(fxCardHTML).join("")+
+       fxSoonHTML("AI effects")+
+       '</div></div>';
+    }
   }
   html+='</div>';
   /* STICKERS */
@@ -6898,12 +7092,47 @@ function wirePanels(){
   wireChips("textPos","textPos");wireChips("textAnim","textAnim");
   document.querySelectorAll("[data-fxmode]").forEach(function(b){
     b.onclick=function(){
-      state.fxMode=b.dataset.fxmode;buildPanels();
-      $("sheetTitle").textContent=state.fxMode==="transitions"?"Transitions":"Effects";
+      state.fxMode=b.dataset.fxmode;
+      if(state.fxMode==="effects"){state.fxTop="Video effects";showFxCatbar(true)}
+      buildPanels();
+      $("sheetTitle").textContent=fxSheetTitle();
+      syncFxCatbar();
       if(state.fxMode==="transitions"&&junctionTrans.length)previewJunction(Math.max(0,state.selTrans));
     };});
   document.querySelectorAll("[data-fxcat]").forEach(function(b){
     b.onclick=function(){state.fxCat=b.dataset.fxcat;buildPanels()};});
+  /* Tapping an effect tile adds its block at the playhead (dragging it
+     onto the preview or EFFECTS track still works too). */
+  document.querySelectorAll("[data-addfx]").forEach(function(b){
+    b.onclick=function(){
+      var def=fxDef(b.dataset.addfx);if(!def)return;
+      if(def[3]&&proGate(def[1]+" effect"))return;
+      addFxBlock(def[0]);
+    };
+    b.addEventListener("dragstart",function(e){
+      if(e.dataTransfer){e.dataTransfer.setData("text/plain",b.dataset.addfx);
+        e.dataTransfer.effectAllowed="copy"}
+    });
+  });
+  document.querySelectorAll("[data-fxsoon]").forEach(function(b){
+    b.onclick=function(){
+      toast("Send your "+b.dataset.fxsoon+" screenshots next — each one gets built right here, with a sample preview");
+    };});
+  document.querySelectorAll("[data-fxtool]").forEach(function(b){
+    b.onclick=function(){
+      if(b.dataset.fxtool==="aiphoto"){openAiPhotoEditor();return}
+      buildPanels();openTool(b.dataset.fxtool);
+    };});
+  document.querySelectorAll("[data-aifx]").forEach(function(b){
+    b.onclick=function(){
+      var k=b.dataset.aifx;
+      if(k==="aiedit"){buildPanels();openTool("ai")}
+      else if(k==="removebg"){toggleRemoveBg()}
+      else if(k==="enhance"){autoEnhance();buildPanels()}
+      else if(k==="aiphoto"){openAiPhotoEditor()}
+      else if(k==="retouch"){buildPanels();openTool("retouch")}
+      else if(k==="captions"){buildPanels();openTool("captions")}
+    };});
   document.querySelectorAll("[data-junction]").forEach(function(b){
     b.onclick=function(){state.selTrans=parseInt(b.dataset.junction,10);buildPanels();renderTimeline();previewJunction(state.selTrans)};});
   var tac=$("transAddClip");if(tac)tac.onclick=function(){addDemoClip();state.fxMode="transitions";buildPanels();openTool("effects")};
@@ -7876,6 +8105,10 @@ function renderFxLane(){
     el.onclick=function(){
       if(window.__suppressFxClick){window.__suppressFxClick=false;return}
       state.selFx=parseInt(el.dataset.fxblock,10);state.fxMode="effects";
+      var blkDef=fxDef((fxBlocks.filter(function(x){return x.id===state.selFx})[0]||{}).key);
+      state.fxTop=blkDef&&["Body effects","Photo effects","AI effects"].indexOf(blkDef[4])>=0
+        ?blkDef[4]:"Video effects";
+      showFxCatbar(true);
       buildPanels();renderTimeline();openTool("effects");
     };
   });
@@ -8742,8 +8975,13 @@ function render(now){
     if(jt.type==="leak"){alpha=.45+.55*e;leakP=p}
   }
   var lvKen=fxLevel("kenburns"),lvShake=fxLevel("shake"),lvPulse=fxLevel("pulse"),
-      lvRgb=fxLevel("rgb"),lvGlow=fxLevel("glow"),lvRemoveBg=fxLevel("removeBg");
-  if(lvKen>0)scale*=1+.07*lvKen*(cur.local/Math.max(.1,cur.len));
+      lvRgb=fxLevel("rgb"),lvRemoveBg=fxLevel("removeBg"),
+      lvGlow=Math.max(fxLevel("glow"),fxLevel("photoglow"),fxLevel("aishine")),
+      lvPZoom=fxLevel("photozoom"),lvPan=fxLevel("photopan");
+  if(lvKen>0)scale*=1+.13*lvKen*(cur.local/Math.max(.1,cur.len));
+  if(lvPZoom>0)scale*=1.1+.24*lvPZoom*(cur.local/Math.max(.1,cur.len));
+  if(lvPan>0){scale*=1+.16*lvPan;
+    slideX+=((cur.local/Math.max(.1,cur.len))-.5)*W*.18*lvPan}
   /* template slot motion on the user's own media: zoom, rotation and
      flash flickers baked into preview and export (demo slots already
      draw theirs inside the template scene) */
@@ -8762,16 +9000,16 @@ function render(now){
   if(lvPulse>0){
     var bpm=TRACK_BPM[state.audioTrack]||120;
     var pphase=(state.time*bpm/60)%1;
-    scale*=1+.045*lvPulse*Math.exp(-pphase*4);
+    scale*=1+.08*lvPulse*Math.exp(-pphase*4);
   }
-  if(lvRgb>0)glitch=Math.max(glitch,.85*lvRgb);
+  if(lvRgb>0)glitch=Math.max(glitch,1.15*lvRgb);
   if(state.beatSync&&state.playing&&TRACK_BPM[state.audioTrack]){
     var phase=(state.time*TRACK_BPM[state.audioTrack]/60)%1;
     scale*=1+.014*Math.exp(-phase*5);
   }
   var shakeX=0,shakeY=0;
-  if(lvShake>0&&cur.local<.45){
-    var sa=(1-cur.local/.45)*9*lvShake;
+  if(lvShake>0){
+    var sa=(cur.local<.45?(1-cur.local/.45)*11+5:6)*lvShake;
     shakeX=(Math.random()-.5)*2*sa;shakeY=(Math.random()-.5)*2*sa;
   }
   function composite(layer,a,sc,sx,r,blur){
@@ -8919,26 +9157,26 @@ function render(now){
     ctx.beginPath();ctx.ellipse(W/2,H*.56,W*.2,H*.09,0,0,6.29);ctx.fill();
     ctx.restore();
   }
-  var lvVig=fxLevel("vignette");
+  var lvVig=Math.max(fxLevel("vignette"),fxLevel("photofilm"));
   if(lvVig>0){
     var vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);
-    vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,"+(.5*lvVig).toFixed(3)+")");
+    vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,"+(.76*lvVig).toFixed(3)+")");
     ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
   }
   var lvSpot=fxLevel("spotlight");
   if(lvSpot>0){
     var sg=ctx.createRadialGradient(W/2,H*.42,10,W/2,H*.42,Math.max(W,H)*.72);
-    sg.addColorStop(0,"rgba(255,246,220,"+(.34*lvSpot).toFixed(3)+")");
+    sg.addColorStop(0,"rgba(255,246,220,"+(.44*lvSpot).toFixed(3)+")");
     sg.addColorStop(.55,"rgba(0,0,0,0)");
-    sg.addColorStop(1,"rgba(0,0,0,"+(.66*lvSpot).toFixed(3)+")");
+    sg.addColorStop(1,"rgba(0,0,0,"+(.82*lvSpot).toFixed(3)+")");
     ctx.fillStyle=sg;ctx.fillRect(0,0,W,H);
   }
   var lvHalo=fxLevel("halo");
   if(lvHalo>0){
     ctx.save();
     ctx.globalAlpha=lvHalo;
-    ctx.strokeStyle="#EC4899";ctx.lineWidth=Math.max(3,W*.009);
-    ctx.shadowColor="#EC4899";ctx.shadowBlur=34;
+    ctx.strokeStyle="#EC4899";ctx.lineWidth=Math.max(4,W*.014);
+    ctx.shadowColor="#EC4899";ctx.shadowBlur=52;
     var hr=U*.34*(1+.03*Math.sin(now/320));
     ctx.beginPath();ctx.ellipse(W/2,H*.42,hr,hr*1.28,0,0,6.29);ctx.stroke();
     ctx.strokeStyle="rgba(167,139,250,.9)";ctx.shadowColor="#7C3AED";
@@ -8949,11 +9187,73 @@ function render(now){
   if(lvOutline>0){
     ctx.save();
     ctx.globalAlpha=lvOutline;
-    ctx.strokeStyle="#22D3EE";ctx.lineWidth=Math.max(3,W*.008);
-    ctx.shadowColor="#22D3EE";ctx.shadowBlur=26;
+    ctx.strokeStyle="#22D3EE";ctx.lineWidth=Math.max(4,W*.013);
+    ctx.shadowColor="#22D3EE";ctx.shadowBlur=44;
     ctx.beginPath();
     if(ctx.roundRect)ctx.roundRect(W*.045,H*.045,W*.91,H*.91,30);else ctx.rect(W*.045,H*.045,W*.91,H*.91);
     ctx.stroke();
+    ctx.restore();
+  }
+  var lvAura=fxLevel("aura");
+  if(lvAura>0){
+    var aug=ctx.createRadialGradient(W/2,H*.44,10,W/2,H*.44,Math.max(W,H)*.66);
+    aug.addColorStop(0,"rgba(236,72,153,"+(.5*lvAura).toFixed(3)+")");
+    aug.addColorStop(.6,"rgba(124,58,237,"+(.38*lvAura).toFixed(3)+")");
+    aug.addColorStop(1,"rgba(124,58,237,0)");
+    ctx.fillStyle=aug;ctx.fillRect(0,0,W,H);
+    ctx.save();ctx.globalAlpha=lvAura;
+    ctx.strokeStyle="#F9A8D4";ctx.lineWidth=Math.max(4,W*.012);
+    ctx.shadowColor="#EC4899";ctx.shadowBlur=48;
+    var ar=U*.36*(1+.04*Math.sin(now/280));
+    ctx.beginPath();ctx.ellipse(W/2,H*.44,ar,ar*1.3,0,0,6.29);ctx.stroke();
+    ctx.restore();
+  }
+  var lvRings=fxLevel("bodyrings");
+  if(lvRings>0){
+    ctx.save();
+    for(var ri=0;ri<3;ri++){
+      var rp=((now/1100)+ri/3)%1;
+      ctx.globalAlpha=(1-rp)*.95*lvRings;
+      ctx.strokeStyle=ri%2?"#22D3EE":"#EC4899";
+      ctx.lineWidth=Math.max(3,W*.01);
+      ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=30;
+      ctx.beginPath();
+      ctx.ellipse(W/2,H*.46,U*(.16+rp*.34),U*(.22+rp*.44),0,0,6.29);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  var lvAiColor=fxLevel("aicolor");
+  if(lvAiColor>0){
+    ctx.save();
+    try{ctx.globalCompositeOperation="soft-light"}catch(e){}
+    var acg=ctx.createLinearGradient(0,0,W,H);
+    acg.addColorStop(0,"rgba(124,58,237,"+(.95*lvAiColor).toFixed(3)+")");
+    acg.addColorStop(.55,"rgba(236,72,153,"+(.8*lvAiColor).toFixed(3)+")");
+    acg.addColorStop(1,"rgba(34,211,238,"+(.85*lvAiColor).toFixed(3)+")");
+    ctx.fillStyle=acg;ctx.fillRect(0,0,W,H);
+    ctx.restore();
+    ctx.save();ctx.globalAlpha=.16*lvAiColor;
+    ctx.fillStyle="#EC4899";ctx.fillRect(0,0,W,H);ctx.restore();
+  }
+  if(lvGlow>0){
+    var glg=ctx.createRadialGradient(W/2,H*.42,10,W/2,H*.42,Math.max(W,H)*.74);
+    glg.addColorStop(0,"rgba(255,224,178,"+(.42*lvGlow).toFixed(3)+")");
+    glg.addColorStop(1,"rgba(255,180,120,0)");
+    ctx.fillStyle=glg;ctx.fillRect(0,0,W,H);
+  }
+  var lvFrame=fxLevel("photoframe");
+  if(lvFrame>0){
+    ctx.save();ctx.globalAlpha=lvFrame;
+    var pfg=ctx.createLinearGradient(0,0,W,H);
+    pfg.addColorStop(0,"#7C3AED");pfg.addColorStop(1,"#EC4899");
+    ctx.strokeStyle=pfg;ctx.lineWidth=Math.max(10,U*.032);
+    ctx.shadowColor="#7C3AED";ctx.shadowBlur=34;
+    ctx.strokeRect(ctx.lineWidth/2,ctx.lineWidth/2,W-ctx.lineWidth,H-ctx.lineWidth);
+    ctx.shadowBlur=0;ctx.strokeStyle="rgba(255,255,255,.95)";
+    ctx.lineWidth=Math.max(2,U*.006);
+    var fi=Math.max(10,U*.032)+8;
+    ctx.strokeRect(fi,fi,W-fi*2,H-fi*2);
     ctx.restore();
   }
   var lvPart=fxLevel("particles");
@@ -8961,21 +9261,21 @@ function render(now){
     particles.slice(0,Math.ceil(particles.length*lvPart)).forEach(function(p){
       var y=((p.y+now/1000*p.v)%1)*H,x=p.x*W+Math.sin(now/700+p.r)*14;
       ctx.save();ctx.translate(x,y);ctx.rotate(p.r+now/900);
-      ctx.fillStyle="hsl("+p.h+",92%,64%)";ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.55);ctx.restore();
+      ctx.fillStyle="hsl("+p.h+",92%,64%)";ctx.fillRect(-p.s*.7,-p.s*.7,p.s*1.4,p.s*.8);ctx.restore();
     });
   }
-  var lvGrain=fxLevel("grain");
+  var lvGrain=Math.max(fxLevel("grain"),fxLevel("photofilm"));
   if(lvGrain>0){
-    ctx.save();ctx.globalAlpha=.13*lvGrain;ctx.fillStyle="#fff";
-    for(var ni=0;ni<420;ni++)ctx.fillRect(Math.random()*W,Math.random()*H,1.4,1.4);
+    ctx.save();ctx.globalAlpha=.26*lvGrain;ctx.fillStyle="#fff";
+    for(var ni=0;ni<640;ni++)ctx.fillRect(Math.random()*W,Math.random()*H,2,2);
     ctx.restore();
   }
-  var lvSpark=fxLevel("sparkles");
+  var lvSpark=Math.max(fxLevel("sparkles"),fxLevel("bodyspark"),fxLevel("photospark"),fxLevel("aishine")*.9);
   if(lvSpark>0){
     ctx.save();ctx.fillStyle="#fff7cc";
-    for(var si=0;si<16;si++){
+    for(var si=0;si<28;si++){
       var sx2=((si*137.5)%100)/100*W, sy2=((si*89.3)%100)/100*H;
-      var tw=.5+.5*Math.sin(now/260+si*1.9), sr=(5+9*tw)*(U/540);
+      var tw=.5+.5*Math.sin(now/260+si*1.9), sr=(7+13*tw)*(U/540);
       ctx.globalAlpha=(.25+.75*tw)*lvSpark;
       ctx.beginPath();
       ctx.moveTo(sx2,sy2-sr);ctx.quadraticCurveTo(sx2,sy2,sx2+sr,sy2);
@@ -8987,7 +9287,7 @@ function render(now){
   var lvLetter=fxLevel("letterbox");
   if(lvLetter>0){
     ctx.fillStyle="#000";
-    ctx.fillRect(0,0,W,H*.09*lvLetter);ctx.fillRect(0,H-H*.09*lvLetter,W,H*.09*lvLetter);
+    ctx.fillRect(0,0,W,H*.125*lvLetter);ctx.fillRect(0,H-H*.125*lvLetter,W,H*.125*lvLetter);
   }
   if(state.sticker){
     ctx.save();ctx.textAlign="center";ctx.textBaseline="middle";
@@ -11168,7 +11468,7 @@ function openHelpCentre(){
 
 /* ---------- home tools ---------- */
 function gotoTool(tool,msg){
-  if(tool==="effects")state.fxMode="effects";
+  if(tool==="effects"){state.fxMode="effects";state.fxTop="Video effects";showFxCatbar(true)}
   state.tool=tool;buildPanels(); /* panel values must match state just applied by the tool */
   scrollToEditor();openTool(tool);
   if(msg)toast(msg);
@@ -11435,10 +11735,11 @@ function toggleRemoveBg(){
   if(!clips.length){gotoTool("media","Add a photo or video first — then Remove background can swap its backdrop");return}
   if(fxAny("removeBg")){
     fxBlocks=fxBlocks.filter(function(x){return x.key!=="removeBg"});
-    state.removeBg=false;scrollToEditor();buildPanels();renderTimeline();openTool("effects");
+    state.removeBg=false;state.fxTop="AI effects";state.fxMode="effects";
+    scrollToEditor();showFxCatbar(true);buildPanels();renderTimeline();openTool("effects");
     toast("Background restored — remove-background block deleted");
   }else{
-    scrollToEditor();state.fxMode="effects";
+    scrollToEditor();state.fxMode="effects";state.fxTop="AI effects";showFxCatbar(true);
     addFxBlock("removeBg",0,totalDur());openTool("effects");
     toast("Background removed ★ Pro — violet studio frame on the EFFECTS track, baked into export");
   }
