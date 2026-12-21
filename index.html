@@ -334,6 +334,48 @@ input[type=range]{accent-color:var(--lime);height:36px;cursor:pointer}
   display:grid;place-items:center;border-radius:10px;padding:0}
 .trans-confirm svg{width:25px;height:25px}
 .trans-confirm:hover{background:#221243;color:#22D3EE}
+/* Adjust speed — pinned inside the sticky picker head so the duration
+   control for the selected transition/cut is always on screen while
+   browsing tiles, never buried under the grid. */
+.trans-adjust{border-top:1px solid var(--line);padding:9px 0 11px}
+.trans-adjust.flash{animation:transAdjustFlash .9s ease}
+@keyframes transAdjustFlash{0%,100%{box-shadow:none}30%{box-shadow:inset 0 0 0 2px #22D3EE}}
+.trans-adjust-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.trans-adjust-title{font-weight:900;font-size:15px;color:#fff;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.trans-adjust-title .ta-ico{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;
+  background:linear-gradient(135deg,#7C3AED,#EC4899);color:#fff;font-size:15px;flex:none}
+.trans-adjust-sub{color:var(--mut);font-size:12.5px;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trans-adjust-sub b{color:var(--ink)}
+.trans-adjust-out{margin-left:auto;font-family:"JetBrains Mono",monospace;background:#221243;
+  border:1px solid #4C2A85;color:#fff;border-radius:99px;padding:6px 12px;font-size:15px;
+  font-weight:900;white-space:nowrap}
+.trans-adjust-out small{color:#C4B5FD;font-size:11px;font-weight:800;margin-left:5px}
+.trans-adjust-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.trans-step{flex:none;width:42px;height:42px;min-height:42px;border-radius:12px;border:1px solid #4C2A85;
+  background:#221243;color:#fff;font-size:23px;font-weight:900;display:grid;place-items:center;padding:0;line-height:1}
+.trans-step:hover{border-color:#7C3AED}
+.trans-step:active{background:#7C3AED}
+input.trans-dur-range{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:10px;border-radius:99px;
+  background:linear-gradient(90deg,#22D3EE,#7C3AED 55%,#EC4899);outline:none;cursor:pointer;margin:0;padding:0}
+input.trans-dur-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;border-radius:50%;
+  background:#fff;border:3px solid #7C3AED;box-shadow:0 4px 14px rgba(0,0,0,.55);cursor:pointer}
+input.trans-dur-range::-moz-range-thumb{width:24px;height:24px;border-radius:50%;
+  background:#fff;border:3px solid #7C3AED;box-shadow:0 4px 14px rgba(0,0,0,.55);cursor:pointer}
+input.trans-dur-range::-moz-range-track{height:10px;border-radius:99px;
+  background:linear-gradient(90deg,#22D3EE,#7C3AED 55%,#EC4899)}
+input.trans-dur-range:focus-visible{outline:2px solid #22D3EE;outline-offset:4px}
+.trans-adjust-ends{display:flex;justify-content:space-between;gap:8px;margin:3px 50px 0;
+  color:var(--mut);font-size:11.5px;font-weight:800}
+.trans-adjust-ends .ta-mid{color:var(--dim);font-weight:700}
+.trans-adjust .trans-cut-row{margin:8px 0 0}
+.trans-adjust-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.trans-adjust-actions .btn{flex:1;min-height:42px;padding:9px 10px;font-size:13.5px;white-space:nowrap}
+/* obvious Adjust button on the selected transition tile itself */
+.trans-adjust-btn{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;
+  margin-top:8px;min-height:40px;border:0;border-radius:10px;padding:8px 6px;
+  background:linear-gradient(135deg,#7C3AED,#EC4899);color:#fff;
+  font-size:12.5px;font-weight:900;line-height:1.2;text-align:center}
+.trans-adjust-btn:active{filter:brightness(1.18)}
 .trans-search-row{display:none;padding:2px 0 12px}
 .trans-search-row.open{display:block}
 .trans-search-row input{width:100%;background:var(--panel2);border:1px solid #45306E;color:var(--ink);
@@ -1443,7 +1485,7 @@ body[data-view="editor"] .editor-wrap{height:100%;margin:0;padding:0;max-width:n
          </div>
         </div>
       </div>
-      <p class="tl-hint" id="tlHint">Hold a clip, then drag it sideways to move it. Pinch the timeline (or use the zoom slider) to stretch the clips only for tiny cuts — the preview stays put. Tap the ⇄ marker between two clips to change that cut's transition. Drag on the ruler to scrub.</p>
+      <p class="tl-hint" id="tlHint">Hold a clip, then drag it sideways to move it. Pinch the timeline (or use the zoom slider) to stretch the clips only for tiny cuts — the preview stays put. Tap the ⇄ marker between two clips to change that cut's transition and adjust its speed. Drag on the ruler to scrub.</p>
     </div>
 
     <nav class="toolbar" id="toolbar" aria-label="Editing tools"></nav>
@@ -1683,7 +1725,7 @@ var state={
   captionOn:true, captionStyle:"classic", captionSize:100, script:"",
   captions:"Demo captions — replace with your words\nAdd your photo or video to start clean",
   presetText:true, presetCaptions:true, presetLook:true,
-  transition:"fade", transDur:.65, vignette:true, particles:false, glow:false,
+  transition:"fade", transDur:.65, transDurCustom:false, vignette:true, particles:false, glow:false,
   halo:false, outline:false, spotlight:false, pulse:false, rgb:false,
   selTrans:-1, fxMode:"effects", transCat:"Trending", transSearch:"", transSaved:false, fxCat:"Video effects", fxTop:"Video effects", selFx:0,
   grain:false, letterbox:false, sparkles:false, shake:false, kenburns:true,
@@ -2470,6 +2512,7 @@ function transTileHTML(t){
     '<canvas data-picker-thumb="trans" data-trans-thumb="'+t.id+'" width="160" height="166" aria-hidden="true"></canvas>'+
     '<span class="trans-glyph" aria-hidden="true">'+transGlyph(t.mode)+'</span>'+
     (t.pro?'<span class="trans-pro" title="Pro">◆</span>':"")+'</span>';
+  var selDur=sel?currentTransDur():0;
   return '<div class="trans-tile'+(sel?" sel":"")+'" data-tile="'+t.id+'">'+
    '<button class="trans-tile-main" data-trans="'+t.id+'" data-pro="'+(t.pro?1:0)+'" '+
      'aria-label="'+esc(t.name)+' transition'+(t.pro?", Pro":"")+(sel?", selected":"")+'">'+
@@ -2477,6 +2520,9 @@ function transTileHTML(t){
    '<button class="trans-book'+(transBookmarks[t.id]?" on":"")+'" data-bookmark="'+t.id+'" '+
      'aria-label="'+(transBookmarks[t.id]?"Remove bookmark from ":"Bookmark ")+esc(t.name)+'" '+
      'title="Bookmark"><svg viewBox="0 0 24 24" fill="'+(transBookmarks[t.id]?"currentColor":"none")+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>'+
+   (sel?'<button class="trans-adjust-btn" data-trans-adjust="'+t.id+'" '+
+     'aria-label="Adjust speed of '+esc(t.name)+' transition, currently '+selDur.toFixed(2)+' seconds">'+
+     '⚙ Adjust speed · <span data-trans-adjust-dur>'+selDur.toFixed(2)+'s</span></button>':"")+
    '</div>';
 }
 
@@ -3198,6 +3244,96 @@ function transCountText(){
   if(state.transSaved)return list.length+' bookmarked transition'+(list.length===1?"":"s");
   return state.transCat+' · '+list.length+' transitions · tap one to preview it on this cut';
 }
+/* ---------- Adjust speed: per-transition / per-cut duration ----------
+   Every transition gets an obvious Adjust control while editing: a
+   Duration/Speed slider pinned at the top of the picker (0.10s fast to
+   3.00s slow, seconds shown), − / + steppers, and an Adjust button on
+   the selected tile. The value is saved on that cut (junctionTrans[j].dur,
+   or state.transDur before the first cut exists), a manually chosen
+   speed survives switching transition type on that cut, Apply to all
+   carries it to every cut, and preview + export read the same dur in
+   render(), so what replays here is what exports. */
+var TRANS_DUR_MIN=.1,TRANS_DUR_MAX=3,transReplayTimer=0;
+function clampTransDur(d){
+  d=parseFloat(d);if(isNaN(d))d=.65;
+  return Math.min(3,Math.max(.1,Math.round(d*20)/20)); /* 0.10s fast … 3.00s slow */
+}
+function transSpeedWord(d){
+  return d<=.3?"Very fast":d<=.7?"Fast":d<=1.15?"Normal":d<=1.9?"Slow":"Very slow";
+}
+function currentTransDur(){
+  ensureJunctions();
+  var jt=junctionTrans[Math.max(0,state.selTrans)];
+  return clampTransDur(jt?jt.dur:(state.transDur||.65));
+}
+function syncTransAdjustUI(){
+  var dur=currentTransDur(),jd=$("junctionDur"),jo=$("junctionDurOut");
+  if(jd&&parseFloat(jd.value)!==dur)jd.value=dur;
+  if(jo)jo.innerHTML=dur.toFixed(2)+'s<small>'+transSpeedWord(dur)+'</small>';
+  document.querySelectorAll("[data-trans-adjust-dur]").forEach(function(el){
+    el.textContent=dur.toFixed(2)+"s";
+  });
+  var j=Math.max(0,state.selTrans),jt=junctionTrans[j];
+  if(jt){
+    var marker=document.querySelector('[data-trans-marker="'+j+'"]');
+    if(marker){
+      var label="Transition between clip "+(j+1)+" and "+(j+2)+": "+transDef(jt.type)[1]+
+        ", "+dur.toFixed(2)+" seconds ("+transSpeedWord(dur).toLowerCase()+"). Tap to adjust its speed or change it";
+      marker.setAttribute("aria-label",label);
+      marker.title=transDef(jt.type)[1]+" · "+dur.toFixed(2)+"s — tap to adjust speed";
+    }
+  }
+}
+function replayTransSoon(){
+  clearTimeout(transReplayTimer);
+  transReplayTimer=setTimeout(function(){
+    ensureJunctions();
+    if(junctionTrans.length)previewJunction(Math.max(0,state.selTrans));
+  },380);
+}
+function setCurrentTransDur(d,replay){
+  ensureJunctions();
+  var dur=clampTransDur(d),j=Math.max(0,state.selTrans),jt=junctionTrans[j];
+  if(jt){jt.dur=dur;jt.durCustom=true}
+  state.transDur=dur;state.transDurCustom=true;state.presetLook=false;
+  syncTransAdjustUI();
+  if(replay!==false&&jt)replayTransSoon();
+  return dur;
+}
+function transAdjustHTML(j,jt,cur){
+  var dur=clampTransDur(jt?jt.dur:(state.transDur||.65));
+  var sub=jt
+    ?'<b id="transAdjustName">'+esc(cur[1])+'</b> · Cut '+(j+1)+' ⇄ '+(j+2)
+    :'<b id="transAdjustName">'+esc(cur[1])+'</b> · ready for your first cut';
+  var html='<div class="trans-adjust" id="transAdjust">'+
+   '<div class="trans-adjust-top">'+
+    '<span class="trans-adjust-title"><span class="ta-ico" aria-hidden="true">⚙</span>Adjust speed</span>'+
+    '<span class="trans-adjust-sub" id="transAdjustSub">'+sub+'</span>'+
+    '<output class="trans-adjust-out" id="junctionDurOut" for="junctionDur">'+
+      dur.toFixed(2)+'s<small>'+transSpeedWord(dur)+'</small></output>'+
+   '</div>'+
+   '<div class="trans-adjust-row">'+
+    '<button class="trans-step" id="transDurMinus" aria-label="Faster — reduce duration by 0.1 seconds" title="Faster (−0.1s)">−</button>'+
+    '<input type="range" class="trans-dur-range" id="junctionDur" min="0.1" max="3" step="0.05" value="'+dur+'" '+
+      'aria-label="Transition duration in seconds — left is faster, right is slower">'+
+    '<button class="trans-step" id="transDurPlus" aria-label="Slower — increase duration by 0.1 seconds" title="Slower (+0.1s)">+</button>'+
+   '</div>'+
+   '<div class="trans-adjust-ends" aria-hidden="true"><span>◀ Fast · 0.10s</span>'+
+    '<span class="ta-mid">Duration</span><span>Slow · 3.00s ▶</span></div>';
+  if(jt&&junctionTrans.length>1){
+    html+='<div class="trans-cut-row" aria-label="Which cut to adjust">'+
+     junctionTrans.map(function(x,i){
+       return '<button class="chip'+(i===j?" on":"")+'" data-junction="'+i+'">Clip '+(i+1)+' ⇄ '+(i+2)+'</button>';
+     }).join("")+'</div>';
+  }
+  if(jt){
+    html+='<div class="trans-adjust-actions">'+
+     '<button class="btn" id="replayTrans">▶ Preview this cut</button>'+
+     '<button class="btn btn-lime" id="applyTransAll">Apply to all cuts</button></div>';
+  }
+  html+='</div>';
+  return html;
+}
 function transPickerHTML(){
   ensureJunctions();
   var j=Math.max(0,state.selTrans),jt=junctionTrans[j]||null;
@@ -3219,6 +3355,7 @@ function transPickerHTML(){
    '</div>'+
    '<div class="trans-search-row'+(state.transSearch?" open":"")+'" id="transSearchRow">'+
    '<input type="search" id="transSearch" placeholder="Search transitions — try spin, blur, flash…" value="'+esc(state.transSearch||"")+'" aria-label="Search transitions"></div>'+
+   transAdjustHTML(j,jt,cur)+
    '</div>';
   if(clips.length<2){
     html+='<p class="sub" style="margin-top:14px">Transitions live on the cut between two clips. Browse the full library now — tap one and it is ready for your first cut — then add a second clip and the ⇄ marker appears between them on the timeline.</p>'+
@@ -3227,21 +3364,13 @@ function transPickerHTML(){
   }
   html+='<p class="trans-count" id="transCount">'+esc(transCountText())+'</p>'+
    '<div class="trans-grid" id="transGrid">'+transGridHTML()+'</div>';
-  /* footer: which cut, duration, intensity, apply to all */
+  /* footer: intensity + slam word (duration/speed lives in the pinned
+     Adjust bar at the top of the picker, with Preview / Apply to all) */
   html+='<div class="trans-foot">';
   if(jt){
     html+='<p class="trans-now" id="transNow">Between <b>'+esc(clips[j].name)+'</b> and <b>'+esc(clips[j+1].name)+
-      '</b> · now <b id="transNowName">'+esc(cur[1])+'</b>. Tap any tile and it previews on this cut straight away — ✓ up top confirms.</p>';
-    if(junctionTrans.length>1){
-      html+='<div class="trans-cut-row" aria-label="Which cut">'+
-       junctionTrans.map(function(x,i){
-         return '<button class="chip'+(i===j?" on":"")+'" data-junction="'+i+'">Clip '+(i+1)+' ⇄ '+(i+2)+'</button>';
-       }).join("")+'</div>';
-    }
-    html+='<div class="field"><label for="junctionDur">Duration</label><div class="range-row">'+
-     '<input type="range" id="junctionDur" min="0.15" max="1.2" step="0.05" value="'+jt.dur+'">'+
-     '<output id="junctionDurOut">'+jt.dur.toFixed(2)+'s</output></div></div>'+
-     '<div class="field"><label for="junctionIntensity">Intensity</label><div class="range-row">'+
+      '</b> · now <b id="transNowName">'+esc(cur[1])+'</b>. Tap any tile and it previews on this cut straight away, then use <b>Adjust speed</b> up top to make it faster or slower — ✓ up top confirms.</p>';
+    html+='<div class="field"><label for="junctionIntensity">Intensity</label><div class="range-row">'+
      '<input type="range" id="junctionIntensity" min="20" max="100" step="5" value="'+(jt.intensity!=null?jt.intensity:100)+'">'+
      '<output id="junctionIntensityOut">'+(jt.intensity!=null?jt.intensity:100)+'%</output></div></div>';
     if(jt.type==="textslam"||jt.type==="textmask"||jt.type==="bubblepop"||jt.type==="glowtitle"||jt.type==="lyricpop"){
@@ -3249,9 +3378,6 @@ function transPickerHTML(){
        '<input type="text" id="junctionText" maxlength="14" value="'+esc(jt.text||"WORK")+'" '+
        'style="width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:11px 12px;font-size:15px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;min-height:44px"></div>';
     }
-    html+='<div style="display:flex;gap:9px;flex-wrap:wrap">'+
-     '<button class="btn" id="replayTrans" style="flex:1">▶ Preview this cut</button>'+
-     '<button class="btn btn-lime" id="applyTransAll" style="flex:1">Apply to all cuts</button></div>';
   }else{
     html+='<p class="trans-now">Ready for your first cut: <b id="transNowName">'+esc(cur[1])+'</b>. Add a second clip and this transition lands between them.</p>';
   }
@@ -3279,6 +3405,18 @@ function wireTransPicker(){
   var picker=$("transPicker");if(!picker)return;
   scrollTransTabIntoView();
   picker.addEventListener("click",function(e){
+    var adjustBtn=e.target.closest("[data-trans-adjust]");
+    if(adjustBtn){
+      var bar=$("transAdjust"),slider=$("junctionDur");
+      if(bar){bar.classList.remove("flash");void bar.offsetWidth;bar.classList.add("flash")}
+      if(slider)slider.focus({preventScroll:true});
+      ensureJunctions();
+      if(junctionTrans.length)previewJunction(Math.max(0,state.selTrans));
+      toast("Adjust speed up top — "+transDef(adjustBtn.dataset.transAdjust)[1]+
+        " is "+currentTransDur().toFixed(2)+"s ("+transSpeedWord(currentTransDur()).toLowerCase()+
+        "). Slide left for faster, right for slower");
+      return;
+    }
     var book=e.target.closest("[data-bookmark]");
     if(book){
       var bid=book.dataset.bookmark;
@@ -3304,11 +3442,14 @@ function wireTransPicker(){
       ensureJunctions();
       if(!junctionTrans.length){
         state.transition=tile.dataset.trans;
-        state.transDur=pickerTransDurForEntry(entry)||TRANS_DEFAULT_DUR[tile.dataset.trans]||state.transDur||.65;
+        if(!state.transDurCustom)
+          state.transDur=pickerTransDurForEntry(entry)||TRANS_DEFAULT_DUR[tile.dataset.trans]||state.transDur||.65;
         state.presetLook=false;
         refreshTransGrid();
         var nn=$("transNowName");if(nn)nn.textContent=name;
-        toast(name+" ready — add a second clip and it lands on the cut");
+        var an=$("transAdjustName");if(an)an.textContent=name;
+        syncTransAdjustUI();
+        toast(name+" ready at "+currentTransDur().toFixed(2)+"s — add a second clip and it lands on the cut");
         return;
       }
       if(state.selTrans<0)state.selTrans=0;
@@ -3320,11 +3461,12 @@ function wireTransPicker(){
       else{
         refreshTransGrid();
         var nowName=$("transNowName");if(nowName)nowName.textContent=name;
-        var jt=junctionTrans[state.selTrans],jd=$("junctionDur"),jo=$("junctionDurOut");
-        if(jt&&jd){jd.value=jt.dur;if(jo)jo.textContent=jt.dur.toFixed(2)+"s"}
+        var adjName=$("transAdjustName");if(adjName)adjName.textContent=name;
+        syncTransAdjustUI();
       }
       previewJunction(state.selTrans);
-      toast(name+" on cut "+(state.selTrans+1)+" ⇄ "+(state.selTrans+2)+" — previewing");
+      toast(name+" on cut "+(state.selTrans+1)+" ⇄ "+(state.selTrans+2)+" · "+
+        currentTransDur().toFixed(2)+"s — previewing, Adjust speed up top");
     }
   });
   var searchBtn=$("transSearchBtn"),searchRow=$("transSearchRow"),searchInput=$("transSearch");
@@ -3355,11 +3497,65 @@ function wireTransPicker(){
     ensureJunctions();
     if(junctionTrans.length){
       var j=Math.max(0,state.selTrans);
-      toast("✓ "+transDef(junctionTrans[j].type)[1]+" set on cut "+(j+1)+" ⇄ "+(j+2));
+      toast("✓ "+transDef(junctionTrans[j].type)[1]+" · "+clampTransDur(junctionTrans[j].dur).toFixed(2)+
+        "s set on cut "+(j+1)+" ⇄ "+(j+2));
     }else{
-      toast("✓ "+transDef(state.transition||"none")[1]+" ready for your first cut");
+      toast("✓ "+transDef(state.transition||"none")[1]+" · "+currentTransDur().toFixed(2)+
+        "s ready for your first cut");
     }
     closeTool();
+  };
+  /* Adjust speed: slider + −/+ steppers, saved per cut, live replay */
+  var durSlider=$("junctionDur");
+  if(durSlider){
+    durSlider.addEventListener("input",function(){setCurrentTransDur(durSlider.value)});
+    durSlider.addEventListener("change",function(){
+      setCurrentTransDur(durSlider.value,false);
+      ensureJunctions();
+      if(junctionTrans.length)previewJunction(Math.max(0,state.selTrans));
+      toast(transDef(currentTransType())[1]+" · "+currentTransDur().toFixed(2)+"s ("+
+        transSpeedWord(currentTransDur()).toLowerCase()+") on this cut");
+    });
+  }
+  var durMinus=$("transDurMinus"),durPlus=$("transDurPlus");
+  if(durMinus)durMinus.onclick=function(){setCurrentTransDur(currentTransDur()-.1)};
+  if(durPlus)durPlus.onclick=function(){setCurrentTransDur(currentTransDur()+.1)};
+  var inten=$("junctionIntensity");
+  if(inten){
+    inten.addEventListener("input",function(){
+      ensureJunctions();
+      var jt=junctionTrans[Math.max(0,state.selTrans)];if(!jt)return;
+      jt.intensity=parseFloat(inten.value);state.presetLook=false;
+      var io=$("junctionIntensityOut");if(io)io.textContent=inten.value+"%";
+      replayTransSoon();
+    });
+    inten.addEventListener("change",function(){
+      ensureJunctions();
+      if(junctionTrans.length)previewJunction(Math.max(0,state.selTrans));
+    });
+  }
+  var jText=$("junctionText");
+  if(jText)jText.addEventListener("input",function(){
+    ensureJunctions();
+    var jt=junctionTrans[Math.max(0,state.selTrans)];
+    if(jt)jt.text=jText.value.toUpperCase()||"WORK";
+    replayTransSoon();
+  });
+  var replay=$("replayTrans");
+  if(replay)replay.onclick=function(){
+    ensureJunctions();
+    if(junctionTrans.length)previewJunction(Math.max(0,state.selTrans));
+  };
+  var applyAll=$("applyTransAll");
+  if(applyAll)applyAll.onclick=function(){
+    ensureJunctions();
+    var j=Math.max(0,state.selTrans),jt=junctionTrans[j];if(!jt)return;
+    var dur=clampTransDur(jt.dur);
+    applyTransitionToAll(jt.type,dur);
+    renderTimeline();syncTransAdjustUI();refreshTransGrid();
+    previewJunction(j);
+    toast("✓ "+transDef(jt.type)[1]+" · "+dur.toFixed(2)+"s ("+transSpeedWord(dur).toLowerCase()+
+      ") applied to all "+junctionTrans.length+" cut"+(junctionTrans.length===1?"":"s"));
   };
 }
 
@@ -3428,7 +3624,8 @@ function fxDef(key){return EFFECT_DEFS.filter(function(f){return f[0]===key})[0]
 function ensureJunctions(){
   var need=Math.max(0,clips.length-1);
   while(junctionTrans.length<need)
-    junctionTrans.push({type:state.transition||"fade",dur:state.transDur||.65,intensity:100,text:"WORK"});
+    junctionTrans.push({type:state.transition||"fade",dur:state.transDur||.65,
+      durCustom:!!state.transDurCustom,intensity:100,text:"WORK"});
   if(junctionTrans.length>need)junctionTrans.length=need;
   if(state.selTrans>=need)state.selTrans=need-1;
 }
@@ -3437,18 +3634,24 @@ function clipStartTime(i){var t=0;for(var k=0;k<i&&k<clips.length;k++)t+=clipLen
 function setJunction(i,type,dur){
   ensureJunctions();if(i<0||i>=junctionTrans.length)return;
   var prev=junctionTrans[i]||{};
+  /* a speed the user set with Adjust stays when they switch transition
+     type on this cut; untouched cuts take the new transition's default */
   junctionTrans[i]={type:type,
-    dur:dur||TRANS_DEFAULT_DUR[type]||prev.dur||state.transDur||.65,
+    dur:prev.durCustom?clampTransDur(prev.dur)
+      :(dur||TRANS_DEFAULT_DUR[type]||prev.dur||state.transDur||.65),
+    durCustom:!!prev.durCustom,
     intensity:prev.intensity!=null?prev.intensity:100,
     text:prev.text||"WORK"};
-  state.transition=type;state.transDur=junctionTrans[i].dur;state.presetLook=false;
+  state.transition=type;state.transDur=junctionTrans[i].dur;
+  state.transDurCustom=!!prev.durCustom;state.presetLook=false;
 }
 function applyTransitionToAll(type,dur){
   ensureJunctions();
   var cur=junctionTrans[Math.max(0,state.selTrans)]||{};
   junctionTrans=junctionTrans.map(function(){
-    return{type:type,dur:dur,intensity:cur.intensity!=null?cur.intensity:100,text:cur.text||"WORK"}});
-  state.transition=type;state.transDur=dur;state.presetLook=false;
+    return{type:type,dur:dur,durCustom:true,
+      intensity:cur.intensity!=null?cur.intensity:100,text:cur.text||"WORK"}});
+  state.transition=type;state.transDur=dur;state.transDurCustom=true;state.presetLook=false;
 }
 function previewJunction(i){
   if(i<0||i>=clips.length-1)return;
@@ -8877,8 +9080,9 @@ function renderTimeline(){
     var has=jt.type!=="none";
     return '<button class="trans-marker'+(has?" has":"")+(i===state.selTrans&&state.fxMode==="transitions"?" sel":"")+
      '" data-trans-marker="'+i+'" style="left:calc((100% - 47px) * '+(junctionTime(i)/tot0)+')" '+
-     'aria-label="Transition between clip '+(i+1)+' and '+(i+2)+': '+transDef(jt.type)[1]+'. Tap to change it" '+
-     'title="'+transDef(jt.type)[1]+' — tap to change">'+(has?"⇄":"+")+'</button>';
+     'aria-label="Transition between clip '+(i+1)+' and '+(i+2)+': '+transDef(jt.type)[1]+', '+
+       clampTransDur(jt.dur).toFixed(2)+' seconds. Tap to adjust its speed or change it" '+
+     'title="'+transDef(jt.type)[1]+' · '+clampTransDur(jt.dur).toFixed(2)+'s — tap to adjust speed">'+(has?"⇄":"+")+'</button>';
   }).join("");
   lane.querySelectorAll("[data-clip]").forEach(function(b){
     b.onclick=function(){
