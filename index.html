@@ -1833,6 +1833,37 @@ function transEase(p){
   return q*q*(3-2*q);
 }
 function transK(k){return .5+.9*transClamp01(k==null?1:k)}
+/* Pure-white flash/light transitions: a white flash, whiteout, light
+   leak/wipe, glow, veil or strobe with no colour in its name renders
+   PURE white #FFFFFF — no warm, violet, pink or cyan tint — in the
+   tile preview, the preview canvas and the export (same canvas).
+   Transitions explicitly named a colour (Pink Flash, Gold Leak,
+   Warm Glow, Neon Whiteout, Cyan Scan…) keep their colour; Red &
+   White Flash keeps its red step, with its white step pure #FFFFFF.
+   Entries
+   catalogued with hue 0 are the neutral BW/gray/muted set. */
+var trPureWhiteNow=false;
+function transIsPureWhite(t){
+  if(!t)return false;
+  var name=String(t.name||"").toLowerCase(),mode=t.mode||"";
+  if(/pink|gold|golden|warm|cyan|teal|yellow|neon|green|blue|purple|violet|orange|flame|thermal|police|colou?r|prism|rainbow|rgb|sepia|fuchsia|blood|petal|fairy|cyber|sunray|solar|sunflash|heat|firework|glitter|ice|icy|graffiti|dream|retro|vintage|fiery|vibrant|halloween|racing|tree|champagne|confetti|balloon|party|dragon|scorched|crimson|scarlet|azure|emerald|magenta|lavender|amber|coral|turquoise|indigo|crt/.test(name))return false;
+  if(name.indexOf("flashback")>=0&&!/gray|grey/.test(name))return false;
+  if(/\bred\b/.test(name)&&name.indexOf("white")<0)return false;
+  if(t.hue===0)return true;
+  if(/\b(white|whiteout|flash|flashing|flashy|blink|blinks|strobe|bleach|halogen)\b/.test(name))return true;
+  if(/\b(light|lights|glow|flare|leak|bright|glare|shine|spotlight|starlight|mist|misty|fog|cloud|smoke|veil|radiant|gray|grey|bw|mono)\b/.test(name))return true;
+  if(name.indexOf("snow")>=0&&/flash|leak|whiteout|fog|light/.test(name))return true;
+  if(["flash","flashSlide","spinFlash","shakeFlash","dipWhite","veil","glow","leak"].indexOf(mode)>=0)return true;
+  if(/\b(dazzle|flicker)\b/.test(name)&&["glow","strobe","flash","flick"].indexOf(mode)>=0)return true;
+  return false;
+}
+/* Hue colour, or pure white while a pure-white transition is drawing. */
+function trHue(hue,sat,light,alpha){
+  if(trPureWhiteNow)
+    return "rgba(255,255,255,"+(alpha==null?1:Math.max(0,Math.min(1,alpha))).toFixed(3)+")";
+  return alpha==null?"hsl("+hue+","+sat+"%,"+light+"%)"
+    :"hsla("+hue+","+sat+"%,"+light+"%,"+alpha+")";
+}
 
 /* ---------- Transitions picker catalog (Isaac's sample) ----------
    Categories and the full Trending, New Year, Classic, Hits, Overlay, Light, Blur,
@@ -1850,7 +1881,7 @@ var TRANS_PICKER_DATA="none|None|0|Trending|none|1|0.75|265|0.35\ntr-snap-back|S
 var TRANS_PICKER=TRANS_PICKER_DATA.split("\n").map(function(line){
   var f=line.split("|");
   return{id:f[0],name:f[1],pro:f[2]==="1",cat:f[3],mode:f[4],
-    dir:parseInt(f[5],10)||1,amt:parseFloat(f[6])||1,hue:parseInt(f[7],10)||265,
+    dir:parseInt(f[5],10)||1,amt:parseFloat(f[6])||1,hue:isNaN(parseInt(f[7],10))?265:parseInt(f[7],10),
     dur:parseFloat(f[8])||.45};
 });
 var TRANS_LEGACY_IDS=["none","fade","zoom","slide","dip","punch","whip","spin","tilt",
@@ -2003,13 +2034,15 @@ function pickerSparkle(g,x,y,s){
 }
 function drawTransThumb(g,W,H,t,p){
   var scenes=pickerScenesFor(t.id+"|"+t.mode),A=scenes[0],B=scenes[1];
-  var mode=t.mode,dir=t.dir||1,hue=t.hue||265;
+  var mode=t.mode,dir=t.dir||1,hue=t.hue==null?265:t.hue;
+  var pureWhite=transIsPureWhite(t);trPureWhiteNow=pureWhite;
+  var sceneHue=hue===0?265:hue;
   var e=transEase(p),bell=transBell(p);
   var ready=true,i,rnd=pickerRand(pickerHash(t.id));
   g.save();g.fillStyle="#120A24";g.fillRect(0,0,W,H);g.restore();
-  function drawA(o){o=o||{};if(o.scale==null)o.scale=1.05;ready=drawPickerScene(g,W,H,A,hue,o)&&ready}
+  function drawA(o){o=o||{};if(o.scale==null)o.scale=1.05;ready=drawPickerScene(g,W,H,A,sceneHue,o)&&ready}
   function drawB(o){o=o||{};if(o.scale==null)o.scale=1.05;
-    ready=drawPickerScene(g,W,H,B,(hue+70)%360,o)&&ready}
+    ready=drawPickerScene(g,W,H,B,(sceneHue+70)%360,o)&&ready}
   function overlay(col,a){if(a<=0)return;g.save();g.globalAlpha=Math.min(1,a);
     g.fillStyle=col;g.fillRect(0,0,W,H);g.restore()}
   function revealB(clipFn,o){
@@ -2088,7 +2121,7 @@ function drawTransThumb(g,W,H,t,p){
       }
     });
     if(mode==="wipe"||mode==="wipeGlow"||mode==="wipeY"||mode==="diagWipe"||mode==="door"||mode==="jaws"){
-      g.save();g.shadowColor="hsl("+hue+",95%,65%)";g.shadowBlur=18;
+      g.save();g.shadowColor=trHue(hue,95,65);g.shadowBlur=18;
       g.fillStyle="rgba(255,255,255,"+(bell*.95).toFixed(3)+")";
       if(mode==="wipeY")g.fillRect(0,(dir>0?H*e:H*(1-e))-2.5,W,5);
       else if(mode==="door"){g.fillRect(W*e/2-2.5,0,5,H);g.fillRect(W-W*e/2-2.5,0,5,H)}
@@ -2116,7 +2149,7 @@ function drawTransThumb(g,W,H,t,p){
     revealB(function(){pickerShapePath(g,W,H,mode,Math.max(W,H)*(.06+.68*e));g.clip()},
       {scale:1.3-.25*e});
     g.save();pickerShapePath(g,W,H,mode,Math.max(W,H)*(.06+.68*e));
-    g.shadowColor="hsl("+hue+",95%,62%)";g.shadowBlur=18;
+    g.shadowColor=trHue(hue,95,62);g.shadowBlur=18;
     g.strokeStyle="rgba(255,255,255,.98)";g.lineWidth=5;g.stroke();g.restore();
   }else if(mode==="zoomIn"||mode==="zoomOut"||mode==="pulse"||mode==="bounce"||
       mode==="elastic"||mode==="pop"||mode==="card"||mode==="stack"||mode==="carousel"||
@@ -2141,8 +2174,8 @@ function drawTransThumb(g,W,H,t,p){
         rot:mode==="pop"?(1-e)*dir*.34:0});
     }
     if(mode==="impact")overlay("#ffffff",bell*.72);
-    if(mode==="pulse"){g.save();g.strokeStyle="hsla("+hue+",95%,75%,"+(bell*.95).toFixed(3)+")";
-      g.lineWidth=5;g.shadowColor="hsl("+hue+",95%,60%)";g.shadowBlur=18;
+    if(mode==="pulse"){g.save();g.strokeStyle=trHue(hue,95,75,bell*.95);
+      g.lineWidth=5;g.shadowColor=trHue(hue,95,60);g.shadowBlur=18;
       g.beginPath();g.arc(W/2,H/2,Math.min(W,H)*(.16+.4*e),0,6.29);g.stroke();g.restore()}
   }else if(mode==="spin"||mode==="roll"||mode==="flipX"||mode==="flipY"||
       mode==="cube"||mode==="cubeY"||mode==="tilt"||mode==="tiltGlow"||
@@ -2153,7 +2186,7 @@ function drawTransThumb(g,W,H,t,p){
       scale:.58+.5*e,sx:(mode==="flipX"||mode==="cube")?Math.max(.08,flip):1,
       sy:(mode==="flipY"||mode==="cubeY")?Math.max(.08,flip):1,
       dx:mode==="tilt"||mode==="tiltGlow"?(1-e)*dir*W*.55:0});
-    if(mode.indexOf("Glow")>0)overlay("hsl("+hue+",92%,66%)",bell*.62);
+    if(mode.indexOf("Glow")>0)overlay(pureWhite?"#ffffff":"hsl("+hue+",92%,66%)",bell*.62);
     if(mode==="spinDark")overlay("#000000",bell*.72);
     if(mode==="spinFlash")overlay("#ffffff",bell*.85);
   }else if(mode.indexOf("blur")===0||mode==="stretchBlur"||mode==="stretchBlurY"||mode==="monoSmear"){
@@ -2237,7 +2270,8 @@ function drawTransThumb(g,W,H,t,p){
     drawA({alpha:1-e,dx:mode==="shakeFlash"?Math.sin(p*44)*W*.06*bell:0});
     drawB({alpha:.35+.65*e,scale:1.14-.09*e});
     var col=mode==="dipBlack"||mode==="flashDark"?"#000000":
-      mode==="flashColor"?"hsl("+hue+",95%,58%)":"#ffffff";
+      mode==="flashColor"&&!(pureWhite&&!/red/i.test(t.name||""))
+        ?(Math.floor(p*6)%2===0?"#E10600":"#ffffff"):"#ffffff";
     var a=mode==="strobe"?(Math.floor(p*6)%2?1:.14):bell*1.02;
     overlay(col,a);
   }else{ /* fade, ghost, veil, glow, leak, particles, dots, bubbles,
@@ -2246,12 +2280,18 @@ function drawTransThumb(g,W,H,t,p){
     drawB({alpha:mode==="ghost"?.4+.6*e:.3+.7*e,
       dx:mode==="ghost"?(1-e)*W*.24:0,scale:mode==="ghost"?1.32-.27*e:1.08-.03*e,
       filter:mode==="ghost"?"brightness(1.3) saturate(.45)":"none"});
-    if(mode==="veil"||mode==="glow")overlay("hsl("+hue+",92%,74%)",bell*.66);
+    if(mode==="veil"||mode==="glow")overlay(pureWhite?"#ffffff":"hsl("+hue+",92%,74%)",bell*.66);
     if(mode==="leak"||mode==="burn"){
       var lg=g.createLinearGradient(W*(e-.55),0,W*(e+.5),H);
-      lg.addColorStop(0,"rgba(255,180,80,0)");
-      lg.addColorStop(.5,"rgba(255,190,90,"+(.95*bell+.08).toFixed(2)+")");
-      lg.addColorStop(1,"rgba(255,90,60,0)");
+      if(pureWhite){
+        lg.addColorStop(0,"rgba(255,255,255,0)");
+        lg.addColorStop(.5,"rgba(255,255,255,"+(.95*bell+.08).toFixed(2)+")");
+        lg.addColorStop(1,"rgba(255,255,255,0)");
+      }else{
+        lg.addColorStop(0,"rgba(255,180,80,0)");
+        lg.addColorStop(.5,"rgba(255,190,90,"+(.95*bell+.08).toFixed(2)+")");
+        lg.addColorStop(1,"rgba(255,90,60,0)");
+      }
       g.fillStyle=lg;g.fillRect(0,0,W,H);
       var lgw=g.createLinearGradient(W*(e-.16),0,W*(e+.14),H);
       lgw.addColorStop(0,"rgba(255,255,255,0)");
@@ -2260,7 +2300,7 @@ function drawTransThumb(g,W,H,t,p){
       g.fillStyle=lgw;g.fillRect(0,0,W,H);
     }
     if(mode==="laser"||mode==="beam"||mode==="laserRain"){
-      g.save();g.shadowColor="hsl("+hue+",95%,65%)";g.shadowBlur=22;
+      g.save();g.shadowColor=trHue(hue,95,65);g.shadowBlur=22;
       g.fillStyle="rgba(255,255,255,"+(bell*.98).toFixed(3)+")";
       if(mode==="laserRain"){for(i=0;i<11;i++)g.fillRect(W*(i+.5)/11-2.5,-H*.1+H*e*(0.4+rnd()*.7),5,H*.62)}
       else if(mode==="beam")g.fillRect(W*e-W*.09,0,W*.18,H);
@@ -2271,7 +2311,7 @@ function drawTransThumb(g,W,H,t,p){
         mode==="fire"||mode==="disco"){
       for(i=0;i<44;i++){
         var px=rnd()*W,py=H-((rnd()+p*.55)%1)*H,ps=4.5+rnd()*10;
-        g.fillStyle="hsla("+((hue+i*47)%360)+",95%,68%,.98)";
+        g.fillStyle=pureWhite?"rgba(255,255,255,.98)":"hsla("+((hue+i*47)%360)+",95%,68%,.98)";
         if(mode==="hearts")pickerHeart(g,px,py,ps*.8);
         else if(mode==="bubbles"){
           g.strokeStyle="rgba(255,255,255,.95)";g.lineWidth=3;
@@ -2283,9 +2323,12 @@ function drawTransThumb(g,W,H,t,p){
       }
     }
   }
-  var vg=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.42,W/2,H/2,Math.max(W,H)*.82);
-  vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.16)");
-  g.fillStyle=vg;g.fillRect(0,0,W,H);
+  if(!(pureWhite&&["flash","dipWhite","strobe","flashSlide","spinFlash","shakeFlash"].indexOf(mode)>=0)){
+    var vg=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.42,W/2,H/2,Math.max(W,H)*.82);
+    vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.16)");
+    g.fillStyle=vg;g.fillRect(0,0,W,H);
+  }
+  trPureWhiteNow=false;
   return ready;
 }
 function fxThumbHTML(key){
@@ -2415,7 +2458,7 @@ function drawFxThumb(g,W,H,key,p){
     case "ghostfade":scene();scene({dx:W*.1,alpha:.45,scale:1.14},B);break;
     case "lightstreak":scene();
       var ls=g.createLinearGradient(0,H*.42,W,H*.58);
-      ls.addColorStop(0,"rgba(255,255,255,0)");ls.addColorStop(.5,"rgba(255,240,200,.9)");
+      ls.addColorStop(0,"rgba(255,255,255,0)");ls.addColorStop(.5,"rgba(255,255,255,.9)");
       ls.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=ls;g.fillRect(0,H*.4,W,H*.2);break;
     case "rotatepop":dark(1);scene({rot:-.32,scale:.92});break;
     case "colorwash":scene();
@@ -2438,7 +2481,7 @@ function drawFxThumb(g,W,H,key,p){
       g.textAlign="center";g.textBaseline="middle";g.fillStyle="#FDE047";
       g.fillText("lyric line pops",W/2,H*.825);g.restore();break;
     case "whitewipe":scene();
-      g.fillStyle="rgba(255,255,255,.94)";
+      g.fillStyle="#ffffff";
       g.beginPath();g.moveTo(W*.55,0);g.lineTo(W,0);g.lineTo(W,H);g.lineTo(W*.38,H);
       g.closePath();g.fill();break;
     case "cameradrop":scene({dy:H*.1,rot:.07,scale:1.14});
@@ -3177,7 +3220,7 @@ function drawImpactFrame(g,W,H,type,p,k,text,prev,next){
     lg2.addColorStop(1,"rgba(255,255,255,0)");
     g.save();g.shadowColor="rgba(255,255,255,.95)";g.shadowBlur=50*k;
     g.fillStyle=lg2;g.fillRect(0,sy-H*.03,W,H*.06);
-    g.fillStyle="rgba(190,225,255,"+Math.min(1,0.82*bell*k).toFixed(3)+")";
+    g.fillStyle="rgba(255,255,255,"+Math.min(1,0.82*bell*k).toFixed(3)+")";
     g.fillRect(0,sy-H*.13,W,H*.26);
     g.fillStyle="rgba(255,255,255,"+(bell*.2).toFixed(3)+")";g.fillRect(0,0,W,H);
     g.restore();
@@ -3240,7 +3283,8 @@ function drawImpactFrame(g,W,H,type,p,k,text,prev,next){
     g.drawImage(next,0,0,W,H);g.restore();
     var wg=g.createLinearGradient(wx-W*.24,0,wx+W*.1,0);
     wg.addColorStop(0,"rgba(255,255,255,0)");
-    wg.addColorStop(.62,"rgba(255,255,255,"+Math.min(1,bell*(0.98*k+.25)).toFixed(3)+")");
+    wg.addColorStop(.55,"rgba(255,255,255,"+Math.min(1,bell*(0.98*k+.25)).toFixed(3)+")");
+    wg.addColorStop(.7,"rgba(255,255,255,"+Math.min(1,bell*(0.98*k+.25)).toFixed(3)+")");
     wg.addColorStop(1,"rgba(255,255,255,0)");
     g.save();g.shadowColor="rgba(255,255,255,.95)";g.shadowBlur=44*k;
     g.fillStyle=wg;g.fillRect(wx-W*.24,0,W*.34,H);g.restore();
@@ -3295,22 +3339,22 @@ function trOverlay(g,W,H,style,alpha){
 }
 function trEdgeV(g,W,H,x,hue,alpha){
   if(alpha<=0)return;
-  g.save();g.shadowColor="hsl("+hue+",95%,65%)";g.shadowBlur=26;
-  g.fillStyle="hsla("+hue+",95%,82%,"+Math.min(1,alpha).toFixed(3)+")";
+  g.save();g.shadowColor=trHue(hue,95,65);g.shadowBlur=26;
+  g.fillStyle=trHue(hue,95,82,Math.min(1,alpha));
   g.fillRect(x-Math.max(3,W*.008),0,Math.max(6,W*.016),H);g.restore();
 }
 function trEdgeH(g,W,H,y,hue,alpha){
   if(alpha<=0)return;
-  g.save();g.shadowColor="hsl("+hue+",95%,65%)";g.shadowBlur=26;
-  g.fillStyle="hsla("+hue+",95%,82%,"+Math.min(1,alpha).toFixed(3)+")";
+  g.save();g.shadowColor=trHue(hue,95,65);g.shadowBlur=26;
+  g.fillStyle=trHue(hue,95,82,Math.min(1,alpha));
   g.fillRect(0,y-Math.max(3,H*.006),W,Math.max(6,H*.012));g.restore();
 }
 function trGlow(g,W,H,hue,alpha){
   if(alpha<=0)return;
   var gr=g.createRadialGradient(W/2,H/2,10,W/2,H/2,Math.max(W,H)*.8);
-  gr.addColorStop(0,"hsla("+hue+",95%,80%,"+Math.min(1,alpha).toFixed(3)+")");
-  gr.addColorStop(.55,"hsla("+hue+",95%,68%,"+Math.min(1,alpha*.6).toFixed(3)+")");
-  gr.addColorStop(1,"hsla("+hue+",95%,55%,0)");
+  gr.addColorStop(0,trHue(hue,95,80,Math.min(1,alpha)));
+  gr.addColorStop(.55,trHue(hue,95,68,Math.min(1,alpha*.6)));
+  gr.addColorStop(1,trHue(hue,95,55,0));
   g.fillStyle=gr;g.fillRect(0,0,W,H);
 }
 function trParticles(g,W,H,p,k,hue,kind,seed){
@@ -3329,7 +3373,7 @@ function trParticles(g,W,H,p,k,hue,kind,seed){
       g.fillStyle="hsla("+(12+rs*38)+",98%,"+(52+rs*18)+"%,.9)";
       g.beginPath();g.ellipse(0,0,s*.4,s*.75,0,0,6.29);g.fill();
     }else{
-      g.fillStyle="hsl("+((hue+i*47)%360)+",92%,64%)";
+      g.fillStyle=trPureWhiteNow?"#ffffff":"hsl("+((hue+i*47)%360)+",92%,64%)";
       g.fillRect(-s/2,-s/4,s,s*.5);
     }
     g.restore();
@@ -3381,7 +3425,9 @@ function trClipShape(g,W,H,mode,e,dir){
 }
 function drawRecipeTransition(g,W,H,recipe,p,k,prev,next){
   p=transClamp01(p);k=transK(k);
-  var mode=recipe.mode,dir=recipe.dir||1,amt=(recipe.amt||1)*(0.65+0.75*k),hue=recipe.hue||265;
+  var mode=recipe.mode,dir=recipe.dir||1,amt=(recipe.amt||1)*(0.65+0.75*k),
+      hue=recipe.hue==null?265:recipe.hue;
+  var pureWhite=transIsPureWhite(recipe);trPureWhiteNow=pureWhite;
   var speed=1+0.08*((recipe.amt||1)-0.75)/0.49; /* slight per-tile pace, mid-state still holds */
   var e=transEase(Math.min(1,p*speed)),bell=transBell(p);
   var seed=0;for(var si=0;si<recipe.id.length;si++)seed+=recipe.id.charCodeAt(si)*(si+3);
@@ -3562,11 +3608,11 @@ function drawRecipeTransition(g,W,H,recipe,p,k,prev,next){
     trDraw(g,prev,W,H,{alpha:1-e,s:1.08});
     trDraw(g,next,W,H,{alpha:.35+.65*e,s:1+.2*amt*(1-e)});
     trOverlay(g,W,H,"#fff",bell*(0.45+0.5*k));
-    trGlow(g,W,H,45,bell*.5*k);break;
+    trGlow(g,W,H,hue,bell*.5*k);break;
   case "flashColor":
     trDraw(g,next,W,H,{s:1+.14*bell});
     var step=Math.floor(p*6)%2===0;
-    trOverlay(g,W,H,step?"#E10600":"#ffffff",bell*(0.5+0.48*k));break;
+    trOverlay(g,W,H,step&&!(pureWhite&&!/red/i.test(recipe.name||""))?"#E10600":"#ffffff",bell*(0.5+0.48*k));break;
   case "flashDark":
     trDraw(g,next,W,H,{alpha:.3+.7*e,s:1.1-.1*e});
     trOverlay(g,W,H,"#000",bell*(0.55+0.5*k));
@@ -3578,11 +3624,12 @@ function drawRecipeTransition(g,W,H,recipe,p,k,prev,next){
   case "strobe":
     trDraw(g,next,W,H,{s:1+.14*bell});
     var st=[1,.18,1,.15,.85,.1,0][Math.min(6,Math.floor(p*7))];
-    trOverlay(g,W,H,dir>0?"#fff":"#000",st*(0.55+0.45*k));break;
+    trOverlay(g,W,H,(dir>0||pureWhite)?"#ffffff":"#000",st*(0.55+0.45*k));break;
   case "veil":
     trDraw(g,prev,W,H,{alpha:1-e});trDraw(g,next,W,H,{alpha:e});
     var vg=g.createLinearGradient(0,0,0,H);
     vg.addColorStop(0,"rgba(255,255,255,"+Math.min(1,bell*(0.6+0.5*k)).toFixed(3)+")");
+    vg.addColorStop(.2,"rgba(255,255,255,"+Math.min(1,bell*(0.6+0.5*k)).toFixed(3)+")");
     vg.addColorStop(1,"rgba(255,255,255,"+(bell*.3*k).toFixed(3)+")");
     g.fillStyle=vg;g.fillRect(0,0,W,H);break;
   case "glow":
@@ -3592,9 +3639,9 @@ function drawRecipeTransition(g,W,H,recipe,p,k,prev,next){
     trDraw(g,prev,W,H,{alpha:1-e,s:1.08});trDraw(g,next,W,H,{alpha:.45+.55*e});
     var lx=p*(W*1.7)-W*.35;
     var lg=g.createLinearGradient(lx-W*.55,0,lx+W*.55,0);
-    lg.addColorStop(0,"hsla("+hue+",95%,65%,0)");
-    lg.addColorStop(.5,"hsla("+hue+",98%,80%,"+Math.min(1,bell*(0.65+0.5*k)).toFixed(3)+")");
-    lg.addColorStop(1,"hsla("+((hue+60)%360)+",95%,65%,0)");
+    lg.addColorStop(0,trHue(hue,95,65,0));
+    lg.addColorStop(.5,trHue(hue,98,80,Math.min(1,bell*(0.65+0.5*k))));
+    lg.addColorStop(1,trHue((hue+60)%360,95,65,0));
     g.fillStyle=lg;g.fillRect(0,0,W,H);
     var lg2=g.createLinearGradient(lx-W*.18,0,lx+W*.18,0);
     lg2.addColorStop(0,"rgba(255,255,255,0)");
@@ -3605,25 +3652,25 @@ function drawRecipeTransition(g,W,H,recipe,p,k,prev,next){
     trDraw(g,prev,W,H,{alpha:1-e,s:1.08});trDraw(g,next,W,H,{alpha:.3+.7*e,s:.9+.1*e});
     var bx2=p*(W*1.5)-W*.25;
     var bg=g.createLinearGradient(bx2-W*.24,0,bx2+W*.24,0);
-    bg.addColorStop(0,"hsla("+hue+",95%,70%,0)");
-    bg.addColorStop(.5,"hsla("+hue+",98%,88%,"+Math.min(1,bell*(0.7+0.5*k)).toFixed(3)+")");
-    bg.addColorStop(1,"hsla("+hue+",95%,70%,0)");
+    bg.addColorStop(0,trHue(hue,95,70,0));
+    bg.addColorStop(.5,trHue(hue,98,88,Math.min(1,bell*(0.7+0.5*k))));
+    bg.addColorStop(1,trHue(hue,95,70,0));
     g.fillStyle=bg;g.fillRect(0,0,W,H);break;
   case "spotlight":
     trDraw(g,prev,W,H,{s:1.08});
     trOverlay(g,W,H,"#000",bell*(0.5+0.45*k));
     g.save();g.beginPath();g.arc(W/2,H*.44,Math.max(W,H)*(.06+.68*e),0,6.29);g.clip();
     g.drawImage(next,0,0,W,H);g.restore();
-    g.save();g.strokeStyle="hsla("+hue+",95%,80%,"+Math.min(1,bell*.95*k).toFixed(3)+")";
-    g.lineWidth=Math.max(4,W*.016);g.shadowColor="hsl("+hue+",95%,65%)";g.shadowBlur=30*k;
+    g.save();g.strokeStyle=trHue(hue,95,80,Math.min(1,bell*.95*k));
+    g.lineWidth=Math.max(4,W*.016);g.shadowColor=trHue(hue,95,65);g.shadowBlur=30*k;
     g.beginPath();g.arc(W/2,H*.44,Math.max(W,H)*(.06+.68*e),0,6.29);g.stroke();g.restore();
     trGlow(g,W,H,hue,bell*.7*k);break;
   case "pulse":
     trDraw(g,prev,W,H,{alpha:1-e});
     trDraw(g,next,W,H,{s:1+bell*.2*amt,alpha:.3+.7*e,
       filter:"saturate("+(1+bell*1.2).toFixed(2)+") brightness("+(1+bell*.3).toFixed(2)+")"});
-    g.save();g.strokeStyle="hsla("+hue+",95%,72%,"+Math.min(1,bell*.95*k).toFixed(3)+")";
-    g.lineWidth=Math.max(5,W*.022);g.shadowColor="hsl("+hue+",95%,60%)";g.shadowBlur=38*k;
+    g.save();g.strokeStyle=trHue(hue,95,72,Math.min(1,bell*.95*k));
+    g.lineWidth=Math.max(5,W*.022);g.shadowColor=trHue(hue,95,60);g.shadowBlur=38*k;
     g.beginPath();g.arc(W/2,H/2,Math.min(W,H)*(.14+.42*e),0,6.29);g.stroke();g.restore();break;
   case "disco":
     trDraw(g,next,W,H,{s:1+bell*.06,filter:"hue-rotate("+(Math.floor(p*6)*60*bell)+"deg) saturate("+(1+bell*1.3).toFixed(2)+") contrast("+(1+bell*.18).toFixed(2)+")"});
@@ -3637,22 +3684,22 @@ function drawRecipeTransition(g,W,H,recipe,p,k,prev,next){
   case "laser":
     trDraw(g,prev,W,H,{alpha:1-e});trDraw(g,next,W,H,{alpha:e});
     var ly=H*(dir>0?p:1-p);
-    g.save();g.shadowColor="hsl("+hue+",98%,60%)";g.shadowBlur=42*k;
-    g.fillStyle="hsla("+hue+",98%,78%,"+Math.min(1,0.95*bell*k+.1).toFixed(3)+")";
+    g.save();g.shadowColor=trHue(hue,98,60);g.shadowBlur=42*k;
+    g.fillStyle=trHue(hue,98,78,Math.min(1,0.95*bell*k+.1));
     g.fillRect(0,ly-Math.max(3,H*.006),W,Math.max(6,H*.012));
-    g.fillStyle="hsla("+hue+",98%,65%,"+(0.55*bell*k).toFixed(3)+")";
+    g.fillStyle=trHue(hue,98,65,0.55*bell*k);
     g.fillRect(0,ly-H*.09,W,H*.18);g.restore();break;
   case "laserRain":
     trDraw(g,prev,W,H,{alpha:1-e});trDraw(g,next,W,H,{alpha:e});
-    g.save();g.shadowColor="hsl("+hue+",95%,65%)";g.shadowBlur=24*k;
+    g.save();g.shadowColor=trHue(hue,95,65);g.shadowBlur=24*k;
     for(i=0;i<42;i++){
       var rx2=trRand(seed+i*5)*W,ry2=((trRand(seed+i*11)+p*1.3)%1)*H;
-      g.fillStyle="hsla("+((hue+i*23)%360)+",95%,78%,"+Math.min(1,bell*.95*k).toFixed(3)+")";
+      g.fillStyle=trHue((hue+i*23)%360,95,78,Math.min(1,bell*.95*k));
       g.fillRect(rx2,ry2,4.5,H*(.1+trRand(seed+i)*.14));
     }g.restore();break;
   case "particles":
     trDraw(g,prev,W,H,{alpha:1-e,s:1.08});trDraw(g,next,W,H,{alpha:.3+.7*e,s:1.08-.08*e});
-    trParticles(g,W,H,p,k,hue,dir<0?"snow":"confetti",seed);break;
+    trParticles(g,W,H,p,k,hue,(dir<0||pureWhite)?"snow":"confetti",seed);break;
   case "fire":
     trDraw(g,next,W,H,{s:1+.13*bell});
     trGlow(g,W,H,22,bell*.9*k);
@@ -3671,8 +3718,8 @@ function drawRecipeTransition(g,W,H,recipe,p,k,prev,next){
       var buby=H-((trRand(seed+i*13)+p*(0.8+trRand(seed+i)*.7))%1)*(H*1.1);
       var br=(8+trRand(seed+i*3)*Math.min(W,H)*.085)*(0.7+0.7*k);
       g.save();g.globalAlpha=Math.min(1,bell*.98);
-      g.fillStyle="hsla("+hue+",90%,78%,.45)";
-      g.strokeStyle="hsla("+hue+",95%,88%,.95)";g.lineWidth=3.5;
+      g.fillStyle=trHue(hue,90,78,.45);
+      g.strokeStyle=trHue(hue,95,88,.95);g.lineWidth=3.5;
       g.beginPath();g.arc(bubx,buby,br,0,6.29);g.fill();g.stroke();
       g.fillStyle="rgba(255,255,255,.8)";
       g.beginPath();g.arc(bubx-br*.35,buby-br*.35,br*.18,0,6.29);g.fill();g.restore();
@@ -3705,8 +3752,8 @@ function drawRecipeTransition(g,W,H,recipe,p,k,prev,next){
       trDraw(g,prev,W,H,{s:1.12});
       g.save();trClipShape(g,W,H,mode,e,dir);g.drawImage(next,0,0,W,H);g.restore();
       g.save();trClipShape(g,W,H,mode,e,dir);
-      g.strokeStyle="hsla("+hue+",95%,82%,"+Math.min(1,bell*.95*k).toFixed(3)+")";
-      g.lineWidth=Math.max(7,W*.026);g.shadowColor="hsl("+hue+",95%,62%)";g.shadowBlur=34*k;
+      g.strokeStyle=trHue(hue,95,82,Math.min(1,bell*.95*k));
+      g.lineWidth=Math.max(7,W*.026);g.shadowColor=trHue(hue,95,62);g.shadowBlur=34*k;
       g.stroke();g.restore();
       if(mode==="star")trGlow(g,W,H,hue,bell*.65*k);
       if(e>.78)trDraw(g,next,W,H,{alpha:(e-.78)/.22});
@@ -3719,7 +3766,7 @@ function drawRecipeTransition(g,W,H,recipe,p,k,prev,next){
     var fx=(W-fw)/2,fy=(H-fh)/2,frad=mode==="phone"?Math.min(W,H)*.09*(1-e*.7):10*(1-e)+2;
     g.save();
     g.shadowColor="rgba(0,0,0,.65)";g.shadowBlur=34;
-    g.fillStyle=mode==="polaroid"?"#fff":mode==="phone"?"#111":"hsl("+hue+",70%,60%)";
+    g.fillStyle=mode==="polaroid"||pureWhite?"#ffffff":mode==="phone"?"#111":"hsl("+hue+",70%,60%)";
     g.globalAlpha=p>.85?1-impactEase((p-.85)/.15):1;
     var pad=mode==="polaroid"?Math.min(W,H)*.05:mode==="phone"?10:8;
     g.beginPath();
@@ -3742,7 +3789,7 @@ function drawRecipeTransition(g,W,H,recipe,p,k,prev,next){
     if(dir>0){g.moveTo(0,0);g.lineTo(peelX,0);g.lineTo(peelX-W*.35,H);g.lineTo(0,H)}
     else{g.moveTo(W,0);g.lineTo(peelX,0);g.lineTo(peelX+W*.35,H);g.lineTo(W,H)}
     g.closePath();g.clip();g.drawImage(next,0,0,W,H);g.restore();
-    g.save();g.strokeStyle="hsla("+hue+",90%,84%,"+Math.min(1,bell*.98*k).toFixed(3)+")";
+    g.save();g.strokeStyle=trHue(hue,90,84,Math.min(1,bell*.98*k));
     g.lineWidth=Math.max(5,W*.026);g.shadowColor="rgba(0,0,0,.65)";g.shadowBlur=26;
     g.beginPath();
     if(dir>0){g.moveTo(peelX,0);g.lineTo(peelX-W*.35,H)}
@@ -3755,8 +3802,8 @@ function drawRecipeTransition(g,W,H,recipe,p,k,prev,next){
     if(dir>0){g.moveTo(0,0);g.lineTo(dw,0);g.lineTo(dw-H*.6,H);g.lineTo(0,H)}
     else{g.moveTo(W,0);g.lineTo(W-dw,0);g.lineTo(W-dw+H*.6,H);g.lineTo(W,H)}
     g.closePath();g.clip();g.drawImage(next,0,0,W,H);g.restore();
-    g.save();g.strokeStyle="hsla("+hue+",95%,84%,"+Math.min(1,bell*.98*k).toFixed(3)+")";
-    g.lineWidth=Math.max(6,W*.022);g.shadowColor="hsl("+hue+",95%,62%)";g.shadowBlur=32*k;
+    g.save();g.strokeStyle=trHue(hue,95,84,Math.min(1,bell*.98*k));
+    g.lineWidth=Math.max(6,W*.022);g.shadowColor=trHue(hue,95,62);g.shadowBlur=32*k;
     g.beginPath();
     if(dir>0){g.moveTo(dw,0);g.lineTo(dw-H*.6,H)}else{g.moveTo(W-dw,0);g.lineTo(W-dw+H*.6,H)}
     g.stroke();g.restore();break;
@@ -3782,8 +3829,8 @@ function drawRecipeTransition(g,W,H,recipe,p,k,prev,next){
       g.lineTo(bxx,byy);
     }
     g.lineTo(0,H);g.closePath();g.clip();g.drawImage(next,0,0,W,H);g.restore();
-    g.save();g.strokeStyle="hsla("+hue+",95%,84%,"+Math.min(1,bell*.9*k).toFixed(3)+")";
-    g.lineWidth=Math.max(5,W*.02);g.shadowColor="hsl("+hue+",95%,62%)";g.shadowBlur=28*k;
+    g.save();g.strokeStyle=trHue(hue,95,84,Math.min(1,bell*.9*k));
+    g.lineWidth=Math.max(5,W*.02);g.shadowColor=trHue(hue,95,62);g.shadowBlur=28*k;
     g.beginPath();
     for(i=0;i<=16;i++){
       var byy2=H*i/16,bxx2=e*W*1.15+Math.sin(i*1.7+seed)*W*.1*bell;
@@ -3838,7 +3885,7 @@ function drawRecipeTransition(g,W,H,recipe,p,k,prev,next){
       g.save();g.beginPath();g.rect(W/2,0,W/2,H);g.clip();
       g.drawImage(prev,e*W/2,0,W,H);g.restore();
     }
-    g.fillStyle="hsla("+hue+",95%,80%,"+Math.min(1,bell*.98*k).toFixed(3)+")";
+    g.fillStyle=trHue(hue,95,80,Math.min(1,bell*.98*k));
     g.fillRect(W/2-Math.max(3,W*.008),0,Math.max(6,W*.016),H);break;
   case "quarter":
     trDraw(g,prev,W,H,{s:1.04});
@@ -3904,7 +3951,7 @@ function drawRecipeTransition(g,W,H,recipe,p,k,prev,next){
       var so=(trRand(seed+i*7+Math.floor(p*10)*31)-.5)*W*.17*bell*amt*dir;
       g.drawImage(next,0,i*sh3,W,sh3+1,so,i*sh3,W,sh3+1);
     }
-    trOverlay(g,W,H,"hsla("+hue+",90%,60%,1)",bell*.3*k);break;
+    trOverlay(g,W,H,trHue(hue,90,60,1),bell*.3*k);break;
   case "glitch":
     trDraw(g,prev,W,H,{alpha:1-e,s:1.08});
     trDraw(g,next,W,H,{alpha:.5+.5*e,s:1+bell*.05});
@@ -4065,11 +4112,12 @@ function drawRecipeTransition(g,W,H,recipe,p,k,prev,next){
     var nyName=(recipe.name||"").toLowerCase();
     if(/snow|flake|frost|ice|blizzard|winter/.test(nyName))
       trParticles(g,W,H,p,k,205,"snow",seed+7);
-    else if(/confetti|balloon|party|champagne/.test(nyName))
+    else if(!pureWhite&&/confetti|balloon|party|champagne/.test(nyName))
       trParticles(g,W,H,p,k,hue,"confetti",seed+11);
-    else if(/firework|spark|glitter|gold|star|flare|dragon|scorched/.test(nyName))
+    else if(!pureWhite&&/firework|spark|glitter|gold|star|flare|dragon|scorched/.test(nyName))
       trParticles(g,W,H,p,k,45,"fire",seed+13);
   }
+  trPureWhiteNow=false;
 }
 
 /* ---------- tools & panels ---------- */
@@ -6494,9 +6542,9 @@ function drawTemplateFrame(g,W,H,t,time,opts){
     }
     if(tr==="leak"){
       var tlx=p*(W*1.6)-W*.3,tlg=g.createLinearGradient(tlx-W*.55,0,tlx+W*.55,0);
-      tlg.addColorStop(0,"rgba(255,180,90,0)");
-      tlg.addColorStop(.5,"rgba(255,210,140,"+Math.min(1,transBell(p)*1.05).toFixed(3)+")");
-      tlg.addColorStop(1,"rgba(255,120,160,0)");
+      tlg.addColorStop(0,"rgba(255,255,255,0)");
+      tlg.addColorStop(.5,"rgba(255,255,255,"+Math.min(1,transBell(p)*1.05).toFixed(3)+")");
+      tlg.addColorStop(1,"rgba(255,255,255,0)");
       g.fillStyle=tlg;g.fillRect(0,0,W,H);
     }
     if(tr==="glitch"){
@@ -9073,7 +9121,7 @@ function render(now){
     ctx.fillStyle="rgba(0,229,255,"+Math.min(1,.26*glitch).toFixed(3)+")";ctx.fillRect(0,H*.5,W,H*.5);
   }
   if(transEdgeX>=0&&transBellNow>0){
-    ctx.save();ctx.shadowColor="rgba(167,139,250,.95)";ctx.shadowBlur=30;
+    ctx.save();ctx.shadowColor="rgba(255,255,255,.95)";ctx.shadowBlur=30;
     ctx.fillStyle="rgba(255,255,255,"+Math.min(1,transBellNow*.95).toFixed(3)+")";
     ctx.fillRect(transEdgeX-Math.max(3,W*.007),0,Math.max(6,W*.014),H);ctx.restore();
   }
@@ -9089,9 +9137,9 @@ function render(now){
   if(leakP>=0){
     var lx=leakP*(W*1.6)-W*.3,lb=transBell(leakP);
     var lg=ctx.createLinearGradient(lx-W*.55,0,lx+W*.55,0);
-    lg.addColorStop(0,"rgba(255,180,90,0)");
-    lg.addColorStop(.5,"rgba(255,205,130,"+Math.min(1,lb*1.05).toFixed(3)+")");
-    lg.addColorStop(1,"rgba(255,120,160,0)");
+    lg.addColorStop(0,"rgba(255,255,255,0)");
+    lg.addColorStop(.5,"rgba(255,255,255,"+Math.min(1,lb*1.05).toFixed(3)+")");
+    lg.addColorStop(1,"rgba(255,255,255,0)");
     ctx.fillStyle=lg;ctx.fillRect(0,0,W,H);
     var lgc=ctx.createLinearGradient(lx-W*.18,0,lx+W*.18,0);
     lgc.addColorStop(0,"rgba(255,255,255,0)");
