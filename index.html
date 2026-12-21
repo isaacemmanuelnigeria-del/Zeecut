@@ -1843,6 +1843,28 @@ function transK(k){return .5+.9*transClamp01(k==null?1:k)}
    Entries
    catalogued with hue 0 are the neutral BW/gray/muted set. */
 var trPureWhiteNow=false;
+/* Exact whitening from Isaac's sample video (two flashes, ~3.4s and
+   ~7.4s, measured frame by frame at 30fps): a ~1.0s white wash whose
+   overlay alpha peaks at ~0.90 — pure #FFFFFF colour, brightest pixels
+   clipping to 255,255,255 with the scene still faintly visible under
+   the peak, exactly as in the sample — rising fast, holding near the
+   peak through the middle, then falling symmetrically, with the two
+   scenes crossfading underneath and no zoom or blur. Alpha curve
+   fitted to both sample flashes: 0.90 * sin(pi*p)^0.55. This envelope
+   REPLACES the whitening component of all 205 pure-white transitions
+   (transIsPureWhite) in tile, preview and export; each transition's
+   own motion still runs underneath it. */
+var trWhiteExactNow=false;
+function whiteSampleAlpha(p,k){
+  p=Math.min(1,Math.max(0,p));
+  k=Math.min(1,Math.max(.2,k==null?1:k));
+  return .90*(.55+.45*k)*Math.pow(Math.sin(p*Math.PI),.55);
+}
+function applyWhiteSample(g,W,H,p,k){
+  var a=whiteSampleAlpha(p,k);
+  if(a<=0)return;
+  g.save();g.globalAlpha=a;g.fillStyle="#ffffff";g.fillRect(0,0,W,H);g.restore();
+}
 function transIsPureWhite(t){
   if(!t)return false;
   var name=String(t.name||"").toLowerCase(),mode=t.mode||"";
@@ -1897,6 +1919,519 @@ function transPickerEntry(id){
   return null;
 }
 function isRecipeTrans(type){return !!TRANS_RECIPES[type]}
+
+/* ---------- Perfect-match pass 1: most-used / core transitions ----------
+   The 65 names below (every duplicate entry of those names, in every
+   category) render through ONE shared renderer — drawCoreTransition —
+   for the picker tile, the preview canvas and the export (which records
+   that same canvas), so tile = preview = export. Professional timing
+   rules for this set only; every other transition keeps its existing
+   renderer untouched, and names / order / counts / Pro diamonds are
+   unchanged:
+   - exact endpoints: p=0 is clip A untouched, p=1 is clip B untouched
+     (no pre-scaled A, no half-faded B popping in at the cut);
+   - smooth ease-in-out geometry, sine crossfades, and a held plateau
+     at the peak for flash / dip / glitch instead of a one-frame pop;
+   - clean settle: shake, glitch, blur and stretch all decay to zero;
+   - no tint: no coloured edge glow or wash on this set — White Flash
+     and the light transitions are pure #FFFFFF at the peak, Black
+     Fade is pure #000000, Mix / Cross Fade are plain dissolves;
+   - deterministic shake / glitch (seeded by name), so the tile, the
+     preview and the exported file move identically frame for frame.
+   Entry: name -> [kind, direction, default duration when picked].
+   Direction 0 keeps the catalogued direction (wipe variants, clock);
+   Left / Right / Up / Down keep their slide-vs-push variant entries. */
+var CORE_TRANS_NAMES={
+ "None":["none",1,.35],"Mix":["mix",1,.5],"Black Fade":["dipBlack",1,.6],
+ "Blur":["blur",1,.55],"White Flash":["flash",1,.35],"Left":["slide",1,.5],
+ "Overlap Fade":["overlap",1,.6],"Slight Jitter":["jitter",1,.4],
+ "Flip II":["flipY",1,.6],"Tilt Switch":["tilt",0,.55],
+ "Spin Counter-clockwise":["spin",-1,.6],"Superimpose":["superimpose",1,.6],
+ "Open":["openDoors",1,.55],"Right":["slide",-1,.5],"Split III":["split3",1,.55],
+ "Split II":["splitH",1,.55],"Open Horizontally":["slitH",1,.55],
+ "Strobe":["strobe",1,.5],"Wipe Up":["wipeY",-1,.5],
+ "Open Vertically":["slitV",1,.55],"Squeeze":["squeeze",1,.5],
+ "Christmas Tree":["tree",1,.6],"Slide":["slide",1,.5],
+ "Wipe Right":["wipe",1,.5],"Circle":["circle",1,.55],"Flip":["flipX",1,.6],
+ "Split":["splitIn",1,.55],"Spin Clockwise":["spin",1,.6],
+ "Up":["slideY",-1,.5],"Wipe Left":["wipe",-1,.5],"Down":["slideY",1,.5],
+ "Center Enlarge":["centerEnlarge",1,.55],"Cube Face":["cube",1,.6],
+ "3D Flip":["flipX",1,.6],"Wipe Down":["wipeY",1,.5],
+ "Screen Swap":["push",-1,.5],"Split IV":["split4",1,.55],
+ "Backward Fall":["fall",1,.55],"Clock wipe":["clock",0,.6],
+ "Circle 2":["circle2",1,.55],"Heart":["heart",1,.6],"Star":["star",1,.6],
+ "Cross Fade":["cross",1,.5],"Zoom Punch":["punch",1,.4],
+ "Blur Zoom":["blurZoom",1,.55],"Zoom-in Switch":["zoomInBlur",1,.5],
+ "Zoom-out Lens":["zoomOut",1,.55],"Slide Up":["slideY",-1,.5],
+ "Slide Down":["slideY",1,.5],"Diagonal Wipe":["diagWipe",0,.5],
+ "Panel Wipe":["wipe",0,.5],"Soft Wipe":["softWipe",0,.55],
+ "Blur Wipe":["blurWipe",0,.55],"Glitch":["glitch",1,.45],
+ "RGB Glitch":["rgbGlitch",1,.45],"Smooth Shake":["shake",1,.45],
+ "Light Leak Wipe":["leakWipe",0,.5],"Light Wipe":["lightWipe",0,.55],
+ "Sideways Streak":["streak",1,.45],"Panel Push":["push",1,.5],
+ "Pull Down":["pullY",1,.5],"Pull Up":["pullY",-1,.5],
+ "Circle Mask":["circle",1,.55],"Spin":["spin",0,.6],"Whip Pan":["whip",0,.4]
+};
+/* The editor's built-in core cuts (templates, AI Edit, AutoCut) join the
+   same renderer, so a fade / zoom / slide behaves identically however
+   it was applied. Impact-set transitions are not part of this pass. */
+var CORE_TRANS_LEGACY={
+ fade:["mix",1],zoom:["zoom",1],slide:["slide",1],dip:["dipBlack",1],
+ punch:["punch",1],whip:["whip",1],spin:["spin",1],tilt:["tilt",1],
+ blur:["blur",1],blurzoom:["blurZoom",1],glitch:["glitch",1],
+ rgbtear:["rgbGlitch",1],flash:["flash",1],glowfade:["glowFade",1],
+ leak:["leak",1]
+};
+function coreTransSpecForEntry(t){
+  if(!t||!t.name)return null;
+  var base=CORE_TRANS_NAMES[t.name];
+  if(!base){ /* duplicates whose capitalisation differs (Clock Wipe) */
+    var lower=t.name.toLowerCase();
+    for(var key in CORE_TRANS_NAMES)
+      if(key.toLowerCase()===lower){base=CORE_TRANS_NAMES[key];break}
+  }
+  if(!base)return null;
+  var kind=base[0],dir=base[1]||t.dir||1,variant=t.mode||"";
+  if(t.name==="Left"||t.name==="Right"){
+    kind=t.mode==="push"?"push":"slide";dir=t.name==="Left"?1:-1;
+  }else if(t.name==="Up"||t.name==="Down"){
+    kind=t.mode==="pushY"?"pushY":"slideY";dir=t.name==="Up"?-1:1;
+  }else if(t.name==="3D Flip"){
+    kind=t.mode==="cubeY"?"flipY":"flipX";
+  }
+  var whiteExact=transIsPureWhite(t);
+  return{kind:kind,dir:dir,dur:whiteExact?1:base[2],name:t.name,id:t.id,
+    variant:variant,whiteExact:whiteExact};
+}
+function coreTransSpecForId(id){
+  var entry=transPickerEntry(id);
+  if(entry)return coreTransSpecForEntry(entry);
+  var legacy=CORE_TRANS_LEGACY[id];
+  if(!legacy)return null;
+  return{kind:legacy[0],dir:legacy[1],dur:null,name:id,id:id,variant:"",
+    whiteExact:["flash","leak","glowFade"].indexOf(legacy[0])>=0};
+}
+function coreTransDurForEntry(t){
+  var spec=coreTransSpecForEntry(t);
+  return spec?spec.dur:null;
+}
+function pickerTransDurForEntry(t){
+  if(t&&transIsPureWhite(t))return 1; /* sample whitening duration */
+  return coreTransDurForEntry(t);
+}
+function coreClamp01(p){return Math.min(1,Math.max(0,p))}
+function coreSmooth(p){p=coreClamp01(p);return p*p*(3-2*p)}
+function coreEase(p){ /* ease-in-out cubic: gentle start, clean settle */
+  p=coreClamp01(p);
+  return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+}
+function coreFade(p){return .5-.5*Math.cos(coreClamp01(p)*Math.PI)}
+function coreRamp(p,end){return coreSmooth(p/Math.max(.01,end))}
+function coreWindow(p,a,b,c,d){ /* rise, PEAK HOLD, fall */
+  if(p<=a||p>=d)return 0;
+  if(p<b)return coreSmooth((p-a)/(b-a));
+  if(p>c)return coreSmooth((d-p)/(d-c));
+  return 1;
+}
+function coreSeedOf(spec){
+  var s=spec.name+"|"+spec.kind+"|"+(spec.variant||""),h=0,i;
+  for(i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%100000;
+  return h;
+}
+function coreRand(seed,n){
+  var x=Math.sin(seed*12.9898+n*78.233)*43758.5453;
+  return x-Math.floor(x);
+}
+var coreMaskCanvas=document.createElement("canvas");
+function coreSoftWipe(g,W,H,next,e,dir,feather,blurPx){
+  if(coreMaskCanvas.width!==W)coreMaskCanvas.width=W;
+  if(coreMaskCanvas.height!==H)coreMaskCanvas.height=H;
+  var m=coreMaskCanvas.getContext("2d");
+  m.save();m.globalCompositeOperation="source-over";m.globalAlpha=1;
+  m.clearRect(0,0,W,H);
+  if(blurPx>0.2){try{m.filter="blur("+blurPx.toFixed(1)+"px)"}catch(err){}}
+  m.drawImage(next,0,0,W,H);
+  try{m.filter="none"}catch(err){}
+  m.globalCompositeOperation="destination-in";
+  var edge=dir>0?-feather+e*(W+2*feather):W+feather-e*(W+2*feather);
+  var gr=m.createLinearGradient(edge-feather,0,edge+feather,0);
+  if(dir>0){gr.addColorStop(0,"rgba(0,0,0,1)");gr.addColorStop(1,"rgba(0,0,0,0)")}
+  else{gr.addColorStop(0,"rgba(0,0,0,0)");gr.addColorStop(1,"rgba(0,0,0,1)")}
+  m.fillStyle=gr;m.fillRect(0,0,W,H);m.restore();
+  g.drawImage(coreMaskCanvas,0,0,W,H);
+}
+function coreHeartPath(g,cx,cy,s){
+  g.beginPath();
+  g.moveTo(cx,cy+s*.52);
+  g.bezierCurveTo(cx-s*.62,cy+s*.08,cx-s*.5,cy-s*.48,cx,cy-s*.18);
+  g.bezierCurveTo(cx+s*.5,cy-s*.48,cx+s*.62,cy+s*.08,cx,cy+s*.52);
+  g.closePath();
+}
+function coreStarPath(g,cx,cy,R){
+  g.beginPath();
+  for(var i=0;i<10;i++){
+    var a=-Math.PI/2+i*Math.PI/5,r=i%2?R*.48:R;
+    var x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;
+    if(i===0)g.moveTo(x,y);else g.lineTo(x,y);
+  }
+  g.closePath();
+}
+function coreTreePath(g,cx,cy,w,h){
+  var tiers=[[.34,-.5,.02],[.52,-.22,.28],[.72,.06,.52]],i,t;
+  g.beginPath();
+  for(i=0;i<tiers.length;i++){
+    t=tiers[i];
+    g.moveTo(cx,cy+t[1]*h);
+    g.lineTo(cx+t[0]*w,cy+t[2]*h);
+    g.lineTo(cx-t[0]*w,cy+t[2]*h);
+    g.closePath();
+  }
+  g.rect(cx-w*.09,cy+h*.5,w*.18,h*.18);
+}
+function drawCoreTransition(g,W,H,spec,p,k,prev,next){
+  p=coreClamp01(p);
+  k=Math.min(1,Math.max(.2,k==null?1:k));
+  if(spec.kind==="none"){g.drawImage(next,0,0,W,H);return}
+  if(p<=0){g.drawImage(prev,0,0,W,H);return}
+  if(p>=1){g.drawImage(next,0,0,W,H);return}
+  var kind=spec.kind,dir=spec.dir||1,seed=coreSeedOf(spec);
+  var e=coreEase(p),f=coreFade(p),bell=Math.sin(p*Math.PI);
+  var peak=coreWindow(p,0,.38,.62,1); /* flash / dip peak holds */
+  var U=Math.min(W,H),maxBlur=U*.045*(.45+.55*k),i;
+  g.save();g.fillStyle="#000";g.fillRect(0,0,W,H);g.restore();
+  function blurStr(px){return px>0.2?"blur("+px.toFixed(1)+"px)":"none"}
+  switch(kind){
+  case "mix":
+    trDraw(g,prev,W,H,{});trDraw(g,next,W,H,{alpha:f});break;
+  case "overlap":
+    trDraw(g,prev,W,H,{s:1+.035*e});
+    trDraw(g,next,W,H,{alpha:f,s:.965+.035*e});break;
+  case "superimpose":
+    trDraw(g,prev,W,H,{});
+    trDraw(g,next,W,H,{alpha:f,s:1.03-.03*e});
+    trDraw(g,prev,W,H,{alpha:bell*.34,s:1+.07*e,
+      filter:"brightness("+(1+.16*bell).toFixed(3)+") saturate("+(1-.28*bell).toFixed(3)+")"});
+    break;
+  case "cross":
+    if(spec.variant==="ghost"){
+      trDraw(g,prev,W,H,{});
+      trDraw(g,next,W,H,{alpha:f,s:1.02-.02*e});
+      trDraw(g,prev,W,H,{alpha:bell*.26,s:1+.05*e,
+        filter:"brightness("+(1+.12*bell).toFixed(3)+") saturate("+(1-.2*bell).toFixed(3)+")"});
+    }else if(spec.variant==="layered"){
+      trDraw(g,prev,W,H,{x:-e*W*.06});
+      trDraw(g,next,W,H,{alpha:f,x:(1-e)*W*.08});
+    }else if(spec.variant==="veil"){
+      trDraw(g,prev,W,H,{});trDraw(g,next,W,H,{alpha:f});
+      if(!spec.whiteExact)trOverlay(g,W,H,"#ffffff",bell*.5*k);
+    }else{
+      trDraw(g,prev,W,H,{});trDraw(g,next,W,H,{alpha:f});
+    }
+    break;
+  case "glowFade":
+    trDraw(g,prev,W,H,{});trDraw(g,next,W,H,{alpha:f});
+    var gg=g.createRadialGradient(W/2,H/2,10,W/2,H/2,Math.max(W,H)*.8);
+    gg.addColorStop(0,"rgba(255,255,255,"+(spec.whiteExact?0:bell*.55*k).toFixed(3)+")");
+    gg.addColorStop(.55,"rgba(255,255,255,"+(spec.whiteExact?0:bell*.3*k).toFixed(3)+")");
+    gg.addColorStop(1,"rgba(255,255,255,0)");
+    g.fillStyle=gg;g.fillRect(0,0,W,H);break;
+  case "dipBlack":
+    trDraw(g,p<.5?prev:next,W,H,{alpha:1-peak});break;
+  case "flash":
+    if(spec.whiteExact){ /* scenes crossfade under the sample wash */
+      trDraw(g,prev,W,H,{});trDraw(g,next,W,H,{alpha:f});
+    }else{
+      if(p<.5)trDraw(g,prev,W,H,{s:1+.015*e});
+      else trDraw(g,next,W,H,{s:1+.03*(1-e)});
+      trOverlay(g,W,H,"#ffffff",peak*(.55+.45*k));
+    }
+    break;
+  case "strobe":
+    if(spec.whiteExact){
+      trDraw(g,prev,W,H,{});trDraw(g,next,W,H,{alpha:f});
+    }else{
+      trDraw(g,p<.5?prev:next,W,H,{});
+      trOverlay(g,W,H,"#ffffff",
+        Math.pow(Math.abs(Math.sin(p*Math.PI*3)),3)*bell*(.55+.45*k));
+    }
+    break;
+  case "blur":
+    trDraw(g,prev,W,H,{s:1+.02*bell,filter:blurStr(bell*maxBlur*.8)});
+    trDraw(g,next,W,H,{alpha:f,s:1+.03*(1-e),filter:blurStr((1-f)*maxBlur)});
+    break;
+  case "blurZoom": case "zoomInBlur":
+    var zAmt=kind==="zoomInBlur"?.34:.22;
+    trDraw(g,prev,W,H,{alpha:1-f,s:1+(kind==="zoomInBlur"?.16:.1)*e,
+      filter:blurStr(bell*maxBlur*.7)});
+    trDraw(g,next,W,H,{alpha:f,s:1+zAmt*(.6+.4*k)*(1-e),
+      filter:blurStr((1-e)*maxBlur)});
+    break;
+  case "zoom":
+    trDraw(g,prev,W,H,{alpha:1-f,s:1+.04*e});
+    trDraw(g,next,W,H,{alpha:f,s:1.08-.08*e});break;
+  case "punch":
+    trDraw(g,prev,W,H,{alpha:1-f,s:1+.05*e});
+    trDraw(g,next,W,H,{alpha:coreRamp(p,.22),
+      s:1+.3*(.6+.4*k)*Math.pow(1-p,3)-Math.sin(p*Math.PI)*.012*p});break;
+  case "centerEnlarge":
+    trDraw(g,prev,W,H,{alpha:1-f*.9,s:1-.03*e});
+    trDraw(g,next,W,H,{alpha:coreRamp(p,.4),s:.76+.24*e});break;
+  case "zoomOut":
+    trDraw(g,prev,W,H,{alpha:1-f,s:1-.12*e,filter:blurStr(bell*maxBlur*.4)});
+    trDraw(g,next,W,H,{alpha:f,s:.86+.14*e});break;
+  case "slide":
+    trDraw(g,prev,W,H,{x:-dir*e*W*.28});
+    trDraw(g,next,W,H,{x:dir*(1-e)*W});break;
+  case "slideY":
+    trDraw(g,prev,W,H,{y:dir*e*H*.22});
+    trDraw(g,next,W,H,{y:-dir*(1-e)*H});break;
+  case "push":
+    trDraw(g,prev,W,H,{x:-dir*e*W});
+    trDraw(g,next,W,H,{x:dir*(1-e)*W});break;
+  case "pushY":
+    trDraw(g,prev,W,H,{y:dir*e*H});
+    trDraw(g,next,W,H,{y:-dir*(1-e)*H});break;
+  case "pullY":
+    trDraw(g,next,W,H,{});
+    g.save();g.shadowColor="rgba(0,0,0,.45)";g.shadowBlur=U*.04;
+    g.shadowOffsetY=-dir*U*.015;g.drawImage(prev,0,dir*e*H,W,H);g.restore();
+    break;
+  case "whip":
+    trDraw(g,prev,W,H,{x:-dir*e*W*.92,sx:1+bell*.3,sy:1,
+      filter:blurStr(bell*maxBlur*.8)});
+    trDraw(g,next,W,H,{x:dir*(1-e)*W,sx:1+bell*.35,sy:1,
+      filter:blurStr(bell*maxBlur)});break;
+  case "streak":
+    trDraw(g,prev,W,H,{x:-dir*e*W*.55,alpha:1-f*.65,sx:1+bell*.4,sy:1,
+      filter:blurStr(bell*maxBlur*.7)});
+    trDraw(g,next,W,H,{x:dir*(1-e)*W*.72,alpha:.25+.75*f,
+      sx:1+bell*.5,sy:1,filter:blurStr(bell*maxBlur)});
+    g.save();g.fillStyle="rgba(255,255,255,"+(bell*.45*k).toFixed(3)+")";
+    for(i=0;i<7;i++){
+      var ly=(coreRand(seed,i*3+1)*.84+.08)*H;
+      var lx=((coreRand(seed,i*7+2)+e*1.3)%1.4-.2)*W;
+      g.fillRect(lx,ly,W*(.22+coreRand(seed,i*11+3)*.25),Math.max(1.5,U*.006));
+    }
+    g.restore();break;
+  case "wipe": case "leakWipe": case "lightWipe":
+    trDraw(g,prev,W,H,{});
+    var reveal=kind==="lightWipe"?coreClamp01(e*1.08-.04):e;
+    g.save();g.beginPath();
+    if(dir>0)g.rect(0,0,reveal*W,H);else g.rect(W-reveal*W,0,reveal*W,H);
+    g.clip();g.drawImage(next,0,0,W,H);g.restore();
+    if(kind!=="wipe"&&!spec.whiteExact){
+      var edgeX=dir>0?reveal*W:W-reveal*W;
+      var band=W*(kind==="lightWipe"?.42:.28);
+      var lg=g.createLinearGradient(edgeX-band,0,edgeX+band,0);
+      lg.addColorStop(0,"rgba(255,255,255,0)");
+      lg.addColorStop(.5,"rgba(255,255,255,"+(bell*.95*k).toFixed(3)+")");
+      lg.addColorStop(1,"rgba(255,255,255,0)");
+      g.fillStyle=lg;g.fillRect(0,0,W,H);
+    }
+    break;
+  case "leak":
+    trDraw(g,prev,W,H,{});trDraw(g,next,W,H,{alpha:f});
+    var leakX=-W*.2+e*W*1.4,leakBand=W*.45;
+    var lk=g.createLinearGradient(leakX-leakBand,0,leakX+leakBand,0);
+    lk.addColorStop(0,"rgba(255,255,255,0)");
+    lk.addColorStop(.5,"rgba(255,255,255,"+(spec.whiteExact?0:bell*.95*k).toFixed(3)+")");
+    lk.addColorStop(1,"rgba(255,255,255,0)");
+    g.fillStyle=lk;g.fillRect(0,0,W,H);break;
+  case "wipeY":
+    trDraw(g,prev,W,H,{});
+    g.save();g.beginPath();
+    if(dir>0)g.rect(0,0,W,e*H);else g.rect(0,H-e*H,W,e*H);
+    g.clip();g.drawImage(next,0,0,W,H);g.restore();break;
+  case "diagWipe":
+    trDraw(g,prev,W,H,{});
+    var dw=e*(W+H*.45);
+    g.save();g.beginPath();
+    if(dir>0){g.moveTo(0,0);g.lineTo(dw,0);g.lineTo(dw-H*.45,H);g.lineTo(0,H)}
+    else{g.moveTo(W,0);g.lineTo(W-dw,0);g.lineTo(W-dw+H*.45,H);g.lineTo(W,H)}
+    g.closePath();g.clip();g.drawImage(next,0,0,W,H);g.restore();break;
+  case "softWipe":
+    trDraw(g,prev,W,H,{});
+    coreSoftWipe(g,W,H,next,e,dir,W*.11,0);break;
+  case "blurWipe":
+    if(spec.variant==="blurZoom"){
+      trDraw(g,prev,W,H,{alpha:1-f,s:1+.08*e,filter:blurStr(bell*maxBlur*.6)});
+      trDraw(g,next,W,H,{alpha:f,s:1+.18*(1-e),filter:blurStr((1-e)*maxBlur)});
+    }else if(spec.variant==="blurSlide"){
+      trDraw(g,prev,W,H,{x:-dir*e*W*.3,filter:blurStr(bell*maxBlur*.6)});
+      trDraw(g,next,W,H,{x:dir*(1-e)*W,filter:blurStr(bell*maxBlur)});
+    }else{
+      trDraw(g,prev,W,H,{filter:blurStr(bell*maxBlur*.55)});
+      coreSoftWipe(g,W,H,next,e,dir,W*.13,bell*maxBlur*.8);
+    }
+    break;
+  case "spin":
+    trDraw(g,prev,W,H,{alpha:1-f,rot:dir*e*.18,s:1+.04*e});
+    trDraw(g,next,W,H,{alpha:coreRamp(p,.45),
+      rot:-dir*(1-e)*1.25*(.7+.3*k),s:.72+.28*e});break;
+  case "tilt":
+    trDraw(g,prev,W,H,{alpha:1-f*.85,s:1+.02*e});
+    trDraw(g,next,W,H,{alpha:coreRamp(p,.35),x:dir*(1-e)*W*.62,
+      rot:-dir*(1-e)*.32,s:1.08-.08*e});break;
+  case "fall":
+    trDraw(g,next,W,H,{alpha:coreRamp(p,.4),s:.96+.04*e});
+    trDraw(g,prev,W,H,{alpha:1-f,s:1-.16*e,rot:-.14*e,y:e*H*.04,
+      filter:blurStr(bell*maxBlur*.35)});break;
+  case "flipX": case "flipY":
+    var fc=Math.abs(Math.cos(e*Math.PI)),fs=1+.02*bell;
+    if(kind==="flipX")
+      trDraw(g,p<.5?prev:next,W,H,{sx:Math.max(.015,fc)*fs,sy:fs});
+    else
+      trDraw(g,p<.5?prev:next,W,H,{sx:fs,sy:Math.max(.015,fc)*fs});
+    trOverlay(g,W,H,"#000000",(1-fc)*.28*k);break;
+  case "cube":
+    var ca=Math.cos(e*Math.PI/2),cb=Math.sin(e*Math.PI/2);
+    trDraw(g,prev,W,H,{sx:Math.max(.015,ca),sy:1,x:(ca-1)*W/2});
+    trDraw(g,next,W,H,{sx:Math.max(.015,cb),sy:1,x:(2*ca+cb-1)*W/2});
+    g.save();g.fillStyle="rgba(0,0,0,"+(e*.32*k).toFixed(3)+")";
+    g.fillRect(0,0,ca*W,H);
+    g.fillStyle="rgba(0,0,0,"+((1-e)*.32*k).toFixed(3)+")";
+    g.fillRect(ca*W,0,W-ca*W,H);g.restore();break;
+  case "squeeze":
+    trDraw(g,prev,W,H,{alpha:1-f});
+    trDraw(g,next,W,H,{alpha:coreRamp(p,.35),
+      sx:1-.42*bell*(.6+.4*k)+.06*Math.sin(p*Math.PI*2)*(1-p),
+      sy:1+.16*bell*(.6+.4*k)});break;
+  case "jitter": case "shake":
+    var amp=U*(kind==="jitter"?.012:.035)*(.5+.5*k)*Math.pow(bell,1.2);
+    var ph=coreRand(seed,1)*6.28;
+    var jx=Math.sin(p*Math.PI*14+ph)*amp;
+    var jy=Math.cos(p*Math.PI*18+ph)*amp*.7;
+    trDraw(g,prev,W,H,{x:jx*.4,y:jy*.4,s:1.02});
+    trDraw(g,next,W,H,{alpha:coreRamp(p,.3),x:jx,y:jy,
+      rot:Math.sin(p*Math.PI*10+ph)*.012*(kind==="jitter"?1:2)*bell,
+      s:(kind==="jitter"?1.015:1.04)-.04*e*(kind==="jitter"?.375:1)});break;
+  case "glitch": case "rgbGlitch":
+    var env=coreWindow(p,.06,.2,.8,.94)*k;
+    trDraw(g,prev,W,H,{});
+    trDraw(g,next,W,H,{alpha:coreRamp(p,.28),s:1.02-.02*e});
+    if(env>0){
+      var split=W*(kind==="rgbGlitch"?.02:.015)*env;
+      g.save();g.globalCompositeOperation="lighter";
+      g.globalAlpha=.45*env;
+      try{g.filter="sepia(1) hue-rotate(-45deg) saturate(4)"}catch(err){}
+      g.drawImage(next,-split,0,W,H);
+      try{g.filter="sepia(1) hue-rotate(150deg) saturate(4)"}catch(err){}
+      g.drawImage(next,split,0,W,H);g.restore();
+      try{g.filter="none"}catch(err){}
+      var step=Math.floor(p*14),slices=kind==="rgbGlitch"?6:12;
+      for(i=0;i<slices;i++){
+        var sy=coreRand(seed,step*31+i*7)*H;
+        var sh=(.02+coreRand(seed,step*17+i*3)*.09)*H;
+        var sx=(coreRand(seed,step*43+i*11)-.5)*W*.14*env;
+        try{g.drawImage(next,0,sy,W,sh,sx,sy,W,sh)}catch(err){}
+      }
+      if(kind==="glitch"){
+        g.fillStyle="rgba(255,255,255,"+(env*.22).toFixed(3)+")";
+        g.fillRect(0,coreRand(seed,step*7+5)*H,W,Math.max(1.5,U*.005));
+      }
+    }
+    break;
+  case "circle": case "circle2": case "heart": case "star": case "tree":
+  case "clock": case "slitH": case "slitV":
+    trDraw(g,prev,W,H,{});
+    g.save();
+    if(kind==="circle"||kind==="circle2"){
+      g.beginPath();
+      g.arc(W/2,H/2,Math.max(.1,e*Math.hypot(W,H)*.51),0,6.29);g.clip();
+    }else if(kind==="heart"){
+      coreHeartPath(g,W/2,H/2,e*Math.max(W,H)*1.9);g.clip();
+    }else if(kind==="star"){
+      coreStarPath(g,W/2,H/2,e*Math.hypot(W,H)*.58);g.clip();
+    }else if(kind==="tree"){
+      coreTreePath(g,W/2,H/2,e*W*1.7,e*H*1.6);g.clip();
+    }else if(kind==="clock"){
+      g.beginPath();g.moveTo(W/2,H/2);
+      g.arc(W/2,H/2,Math.hypot(W,H)*.55,-Math.PI/2,
+        -Math.PI/2+dir*e*Math.PI*2,dir<0);
+      g.closePath();g.clip();
+    }else if(kind==="slitH"){
+      g.beginPath();g.rect(0,H/2-e*H/2,W,e*H);g.clip();
+    }else{
+      g.beginPath();g.rect(W/2-e*W/2,0,e*W,H);g.clip();
+    }
+    trDraw(g,next,W,H,{s:kind==="circle2"?.94+.06*e:1.05-.05*e});
+    g.restore();
+    if(kind==="circle2"&&bell>0){
+      g.save();g.strokeStyle="rgba(255,255,255,"+(bell*.8).toFixed(3)+")";
+      g.lineWidth=Math.max(1.5,U*.008);
+      g.beginPath();g.arc(W/2,H/2,e*Math.hypot(W,H)*.51,0,6.29);g.stroke();
+      g.restore();
+    }
+    /* shapes that cannot cover the corners finish with a short fade
+       instead of jumping to full frame on the last frame */
+    if((kind==="heart"||kind==="star"||kind==="tree")&&e>.82)
+      trDraw(g,next,W,H,{alpha:(e-.82)/.18});
+    break;
+  case "openDoors":
+    trDraw(g,next,W,H,{});
+    g.save();g.beginPath();g.rect(0,0,W/2,H);g.clip();
+    g.drawImage(prev,-e*W/2,0,W,H);g.restore();
+    g.save();g.beginPath();g.rect(W/2,0,W/2,H);g.clip();
+    g.drawImage(prev,e*W/2,0,W,H);g.restore();
+    g.fillStyle="rgba(0,0,0,"+(bell*.35).toFixed(3)+")";
+    g.fillRect(W/2-e*W/2-1,0,2,H);g.fillRect(W/2+e*W/2-1,0,2,H);break;
+  case "splitIn":
+    trDraw(g,prev,W,H,{});
+    g.save();g.beginPath();g.rect(0,0,e*W/2,H);g.clip();
+    g.drawImage(next,-(1-e)*W/2,0,W,H);g.restore();
+    g.save();g.beginPath();g.rect(W-e*W/2,0,e*W/2,H);g.clip();
+    g.drawImage(next,(1-e)*W/2,0,W,H);g.restore();break;
+  case "splitH":
+    trDraw(g,next,W,H,{});
+    g.save();g.beginPath();g.rect(0,0,W,H/2);g.clip();
+    g.drawImage(prev,0,-e*H/2,W,H);g.restore();
+    g.save();g.beginPath();g.rect(0,H/2,W,H/2);g.clip();
+    g.drawImage(prev,0,e*H/2,W,H);g.restore();
+    g.fillStyle="rgba(0,0,0,"+(bell*.35).toFixed(3)+")";
+    g.fillRect(0,H/2-e*H/2-1,W,2);g.fillRect(0,H/2+e*H/2-1,W,2);break;
+  case "split3":
+    trDraw(g,prev,W,H,{});
+    for(i=0;i<3;i++){
+      var e3=coreEase(coreClamp01(p*1.25-i*.12));
+      if(e3<=0)continue;
+      g.save();g.beginPath();g.rect(W*i/3,0,W/3+1,H);g.clip();
+      g.globalAlpha=.35+.65*e3;
+      g.drawImage(next,0,(i%2?-1:1)*(1-e3)*H*.18,W,H);g.restore();
+    }
+    break;
+  case "split4":
+    trDraw(g,prev,W,H,{});
+    for(i=0;i<4;i++){
+      var e4=coreEase(coreClamp01(p*1.3-i*.13));
+      if(e4<=0)continue;
+      var qx=(i%2)*W/2,qy=Math.floor(i/2)*H/2;
+      g.save();g.beginPath();g.rect(qx,qy,W/2+1,H/2+1);g.clip();
+      g.globalAlpha=.35+.65*e4;
+      g.drawImage(next,(i%2?1:-1)*(1-e4)*W*.16,
+        (i<2?-1:1)*(1-e4)*H*.16,W,H);g.restore();
+    }
+    break;
+  default:
+    trDraw(g,prev,W,H,{});trDraw(g,next,W,H,{alpha:f});break;
+  }
+  if(spec.whiteExact)applyWhiteSample(g,W,H,p,k);
+}
+/* Picker tile for a core transition: the same renderer on two sample
+   scenes, so the tile moves exactly like the preview and the export. */
+var coreTileA=document.createElement("canvas"),
+    coreTileB=document.createElement("canvas");
+function drawCoreTransThumb(g,W,H,t,spec,p){
+  var scenes=pickerScenesFor(t.id+"|"+t.mode);
+  [coreTileA,coreTileB].forEach(function(cnv){
+    if(cnv.width!==W)cnv.width=W;
+    if(cnv.height!==H)cnv.height=H;
+  });
+  var readyA=drawPickerScene(coreTileA.getContext("2d"),W,H,scenes[0],265,{scale:1});
+  var readyB=drawPickerScene(coreTileB.getContext("2d"),W,H,scenes[1],265,{scale:1});
+  drawCoreTransition(g,W,H,spec,p,1,coreTileA,coreTileB);
+  return readyA&&readyB;
+}
+
 var transBookmarks={};
 function currentTransType(){
   ensureJunctions();
@@ -2033,9 +2568,13 @@ function pickerSparkle(g,x,y,s){
   g.quadraticCurveTo(x,y,x,y-s);g.fill();
 }
 function drawTransThumb(g,W,H,t,p){
+  var coreSpec=coreTransSpecForEntry(t);
+  if(coreSpec&&coreSpec.kind!=="none")
+    return drawCoreTransThumb(g,W,H,t,coreSpec,p);
   var scenes=pickerScenesFor(t.id+"|"+t.mode),A=scenes[0],B=scenes[1];
   var mode=t.mode,dir=t.dir||1,hue=t.hue==null?265:t.hue;
   var pureWhite=transIsPureWhite(t);trPureWhiteNow=pureWhite;
+  trWhiteExactNow=pureWhite;
   var sceneHue=hue===0?265:hue;
   var e=transEase(p),bell=transBell(p);
   var ready=true,i,rnd=pickerRand(pickerHash(t.id));
@@ -2043,7 +2582,9 @@ function drawTransThumb(g,W,H,t,p){
   function drawA(o){o=o||{};if(o.scale==null)o.scale=1.05;ready=drawPickerScene(g,W,H,A,sceneHue,o)&&ready}
   function drawB(o){o=o||{};if(o.scale==null)o.scale=1.05;
     ready=drawPickerScene(g,W,H,B,(sceneHue+70)%360,o)&&ready}
-  function overlay(col,a){if(a<=0)return;g.save();g.globalAlpha=Math.min(1,a);
+  function overlay(col,a){if(a<=0)return;
+    if(trWhiteExactNow&&/^#fff(fff)?$/i.test(String(col)))return;
+    g.save();g.globalAlpha=Math.min(1,a);
     g.fillStyle=col;g.fillRect(0,0,W,H);g.restore()}
   function revealB(clipFn,o){
     g.save();clipFn();drawB(o);g.restore();
@@ -2270,7 +2811,7 @@ function drawTransThumb(g,W,H,t,p){
     drawA({alpha:1-e,dx:mode==="shakeFlash"?Math.sin(p*44)*W*.06*bell:0});
     drawB({alpha:.35+.65*e,scale:1.14-.09*e});
     var col=mode==="dipBlack"||mode==="flashDark"?"#000000":
-      mode==="flashColor"&&!(pureWhite&&!/red/i.test(t.name||""))
+      mode==="flashColor"&&!pureWhite
         ?(Math.floor(p*6)%2===0?"#E10600":"#ffffff"):"#ffffff";
     var a=mode==="strobe"?(Math.floor(p*6)%2?1:.14):bell*1.02;
     overlay(col,a);
@@ -2285,7 +2826,7 @@ function drawTransThumb(g,W,H,t,p){
       var lg=g.createLinearGradient(W*(e-.55),0,W*(e+.5),H);
       if(pureWhite){
         lg.addColorStop(0,"rgba(255,255,255,0)");
-        lg.addColorStop(.5,"rgba(255,255,255,"+(.95*bell+.08).toFixed(2)+")");
+        lg.addColorStop(.5,"rgba(255,255,255,0)");
         lg.addColorStop(1,"rgba(255,255,255,0)");
       }else{
         lg.addColorStop(0,"rgba(255,180,80,0)");
@@ -2295,7 +2836,7 @@ function drawTransThumb(g,W,H,t,p){
       g.fillStyle=lg;g.fillRect(0,0,W,H);
       var lgw=g.createLinearGradient(W*(e-.16),0,W*(e+.14),H);
       lgw.addColorStop(0,"rgba(255,255,255,0)");
-      lgw.addColorStop(.5,"rgba(255,255,255,"+(.88*bell).toFixed(2)+")");
+      lgw.addColorStop(.5,"rgba(255,255,255,"+(pureWhite?0:.88*bell).toFixed(2)+")");
       lgw.addColorStop(1,"rgba(255,255,255,0)");
       g.fillStyle=lgw;g.fillRect(0,0,W,H);
     }
@@ -2323,11 +2864,13 @@ function drawTransThumb(g,W,H,t,p){
       }
     }
   }
-  if(!(pureWhite&&["flash","dipWhite","strobe","flashSlide","spinFlash","shakeFlash"].indexOf(mode)>=0)){
+  if(!pureWhite){
     var vg=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.42,W/2,H/2,Math.max(W,H)*.82);
     vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.16)");
     g.fillStyle=vg;g.fillRect(0,0,W,H);
   }
+  if(pureWhite)applyWhiteSample(g,W,H,p,1);
+  trWhiteExactNow=false;
   trPureWhiteNow=false;
   return ready;
 }
@@ -2761,7 +3304,7 @@ function wireTransPicker(){
       ensureJunctions();
       if(!junctionTrans.length){
         state.transition=tile.dataset.trans;
-        state.transDur=TRANS_DEFAULT_DUR[tile.dataset.trans]||state.transDur||.65;
+        state.transDur=pickerTransDurForEntry(entry)||TRANS_DEFAULT_DUR[tile.dataset.trans]||state.transDur||.65;
         state.presetLook=false;
         refreshTransGrid();
         var nn=$("transNowName");if(nn)nn.textContent=name;
@@ -2770,7 +3313,7 @@ function wireTransPicker(){
       }
       if(state.selTrans<0)state.selTrans=0;
       var hadSlam=!!$("junctionText");
-      setJunction(state.selTrans,tile.dataset.trans);
+      setJunction(state.selTrans,tile.dataset.trans,pickerTransDurForEntry(entry));
       renderTimeline();
       var needsSlam=["textslam","textmask","bubblepop","glowtitle","lyricpop"].indexOf(tile.dataset.trans)>=0;
       if(needsSlam!==hadSlam){buildPanels();}
@@ -3335,22 +3878,23 @@ function trDraw(g,img,W,H,o){
 }
 function trOverlay(g,W,H,style,alpha){
   if(alpha<=0)return;
+  if(trWhiteExactNow&&/^#fff(fff)?$/i.test(String(style)))return;
   g.save();g.globalAlpha=Math.min(1,alpha);g.fillStyle=style;g.fillRect(0,0,W,H);g.restore();
 }
 function trEdgeV(g,W,H,x,hue,alpha){
-  if(alpha<=0)return;
+  if(alpha<=0||trWhiteExactNow)return;
   g.save();g.shadowColor=trHue(hue,95,65);g.shadowBlur=26;
   g.fillStyle=trHue(hue,95,82,Math.min(1,alpha));
   g.fillRect(x-Math.max(3,W*.008),0,Math.max(6,W*.016),H);g.restore();
 }
 function trEdgeH(g,W,H,y,hue,alpha){
-  if(alpha<=0)return;
+  if(alpha<=0||trWhiteExactNow)return;
   g.save();g.shadowColor=trHue(hue,95,65);g.shadowBlur=26;
   g.fillStyle=trHue(hue,95,82,Math.min(1,alpha));
   g.fillRect(0,y-Math.max(3,H*.006),W,Math.max(6,H*.012));g.restore();
 }
 function trGlow(g,W,H,hue,alpha){
-  if(alpha<=0)return;
+  if(alpha<=0||trWhiteExactNow)return;
   var gr=g.createRadialGradient(W/2,H/2,10,W/2,H/2,Math.max(W,H)*.8);
   gr.addColorStop(0,trHue(hue,95,80,Math.min(1,alpha)));
   gr.addColorStop(.55,trHue(hue,95,68,Math.min(1,alpha*.6)));
@@ -3424,6 +3968,10 @@ function trClipShape(g,W,H,mode,e,dir){
   g.clip();
 }
 function drawRecipeTransition(g,W,H,recipe,p,k,prev,next){
+  var coreSpec=coreTransSpecForEntry(recipe);
+  if(coreSpec){drawCoreTransition(g,W,H,coreSpec,p,k,prev,next);return}
+  var whiteExact=transIsPureWhite(recipe),rawK=k;
+  trWhiteExactNow=whiteExact;
   p=transClamp01(p);k=transK(k);
   var mode=recipe.mode,dir=recipe.dir||1,amt=(recipe.amt||1)*(0.65+0.75*k),
       hue=recipe.hue==null?265:recipe.hue;
@@ -3612,7 +4160,7 @@ function drawRecipeTransition(g,W,H,recipe,p,k,prev,next){
   case "flashColor":
     trDraw(g,next,W,H,{s:1+.14*bell});
     var step=Math.floor(p*6)%2===0;
-    trOverlay(g,W,H,step&&!(pureWhite&&!/red/i.test(recipe.name||""))?"#E10600":"#ffffff",bell*(0.5+0.48*k));break;
+    trOverlay(g,W,H,step&&!pureWhite?"#E10600":"#ffffff",bell*(0.5+0.48*k));break;
   case "flashDark":
     trDraw(g,next,W,H,{alpha:.3+.7*e,s:1.1-.1*e});
     trOverlay(g,W,H,"#000",bell*(0.55+0.5*k));
@@ -3628,9 +4176,9 @@ function drawRecipeTransition(g,W,H,recipe,p,k,prev,next){
   case "veil":
     trDraw(g,prev,W,H,{alpha:1-e});trDraw(g,next,W,H,{alpha:e});
     var vg=g.createLinearGradient(0,0,0,H);
-    vg.addColorStop(0,"rgba(255,255,255,"+Math.min(1,bell*(0.6+0.5*k)).toFixed(3)+")");
-    vg.addColorStop(.2,"rgba(255,255,255,"+Math.min(1,bell*(0.6+0.5*k)).toFixed(3)+")");
-    vg.addColorStop(1,"rgba(255,255,255,"+(bell*.3*k).toFixed(3)+")");
+    vg.addColorStop(0,"rgba(255,255,255,"+(whiteExact?0:Math.min(1,bell*(0.6+0.5*k))).toFixed(3)+")");
+    vg.addColorStop(.2,"rgba(255,255,255,"+(whiteExact?0:Math.min(1,bell*(0.6+0.5*k))).toFixed(3)+")");
+    vg.addColorStop(1,"rgba(255,255,255,"+(whiteExact?0:bell*.3*k).toFixed(3)+")");
     g.fillStyle=vg;g.fillRect(0,0,W,H);break;
   case "glow":
     trDraw(g,prev,W,H,{alpha:1-e,s:1.08});trDraw(g,next,W,H,{alpha:.3+.7*e,s:1.1-.1*e});
@@ -3640,12 +4188,12 @@ function drawRecipeTransition(g,W,H,recipe,p,k,prev,next){
     var lx=p*(W*1.7)-W*.35;
     var lg=g.createLinearGradient(lx-W*.55,0,lx+W*.55,0);
     lg.addColorStop(0,trHue(hue,95,65,0));
-    lg.addColorStop(.5,trHue(hue,98,80,Math.min(1,bell*(0.65+0.5*k))));
+    lg.addColorStop(.5,trHue(hue,98,80,whiteExact?0:Math.min(1,bell*(0.65+0.5*k))));
     lg.addColorStop(1,trHue((hue+60)%360,95,65,0));
     g.fillStyle=lg;g.fillRect(0,0,W,H);
     var lg2=g.createLinearGradient(lx-W*.18,0,lx+W*.18,0);
     lg2.addColorStop(0,"rgba(255,255,255,0)");
-    lg2.addColorStop(.5,"rgba(255,255,255,"+Math.min(1,bell*.9*k).toFixed(3)+")");
+    lg2.addColorStop(.5,"rgba(255,255,255,"+(whiteExact?0:Math.min(1,bell*.9*k)).toFixed(3)+")");
     lg2.addColorStop(1,"rgba(255,255,255,0)");
     g.fillStyle=lg2;g.fillRect(0,0,W,H);break;
   case "beam":
@@ -3653,7 +4201,7 @@ function drawRecipeTransition(g,W,H,recipe,p,k,prev,next){
     var bx2=p*(W*1.5)-W*.25;
     var bg=g.createLinearGradient(bx2-W*.24,0,bx2+W*.24,0);
     bg.addColorStop(0,trHue(hue,95,70,0));
-    bg.addColorStop(.5,trHue(hue,98,88,Math.min(1,bell*(0.7+0.5*k))));
+    bg.addColorStop(.5,trHue(hue,98,88,whiteExact?0:Math.min(1,bell*(0.7+0.5*k))));
     bg.addColorStop(1,trHue(hue,95,70,0));
     g.fillStyle=bg;g.fillRect(0,0,W,H);break;
   case "spotlight":
@@ -4117,6 +4665,8 @@ function drawRecipeTransition(g,W,H,recipe,p,k,prev,next){
     else if(!pureWhite&&/firework|spark|glitter|gold|star|flare|dragon|scorched/.test(nyName))
       trParticles(g,W,H,p,k,45,"fire",seed+13);
   }
+  if(whiteExact)applyWhiteSample(g,W,H,p,rawK);
+  trWhiteExactNow=false;
   trPureWhiteNow=false;
 }
 
@@ -9001,8 +9551,9 @@ function render(now){
         :{type:state.transition,dur:state.transDur};
   var td=Math.max(.1,jt.dur||.45);
   var inTrans=jt.type!=="none"&&cur.local<td&&cur.index>0;
+  var coreSpec=inTrans?coreTransSpecForId(jt.type):null;
   var transBellNow=0,transEdgeX=-1;
-  if(inTrans){
+  if(inTrans&&!coreSpec){
     var p=cur.local/td,e=transEase(p),bell=transBell(p);
     var tk=transK((jt.intensity!=null?jt.intensity:100)/100);
     transBellNow=bell;
@@ -9070,11 +9621,12 @@ function render(now){
   }
   var impactTrans=inTrans&&isImpactTrans(jt.type);
   var recipeTrans=inTrans&&isRecipeTrans(jt.type);
-  if(inTrans&&["fade","zoom","blur","blurzoom","spin","slide","whip","dip","punch","tilt","glowfade","leak","flash","glitch","rgbtear"].indexOf(jt.type)>=0){
+  var coreTrans=!!coreSpec;
+  if(inTrans&&!coreSpec&&["fade","zoom","blur","blurzoom","spin","slide","whip","dip","punch","tilt","glowfade","leak","flash","glitch","rgbtear"].indexOf(jt.type)>=0){
     var pc=clips[cur.index-1];
     composite(drawClipLayer(prevLayer,pc,clipLen(pc),now/1000),1,1.1,0,0,0);
   }
-  if(impactTrans||recipeTrans){
+  if(coreTrans||impactTrans||recipeTrans){
     /* Impact/recipe cut: grade both frames, then the shared renderer.
        This is the same canvas the export records, so it bakes in. */
     var ipc=clips[cur.index-1];
@@ -9086,7 +9638,10 @@ function render(now){
       pair[0].drawImage(pair[1],0,0,W,H);pair[0].restore();
       try{pair[0].filter="none"}catch(e){}
     });
-    if(recipeTrans)
+    if(coreTrans)
+      drawCoreTransition(ctx,W,H,coreSpec,cur.local/td,
+        (jt.intensity!=null?jt.intensity:100)/100,impactPrev,impactNext);
+    else if(recipeTrans)
       drawRecipeTransition(ctx,W,H,TRANS_RECIPES[jt.type],cur.local/td,
         (jt.intensity!=null?jt.intensity:100)/100,impactPrev,impactNext);
     else
@@ -9149,7 +9704,7 @@ function render(now){
   }
   /* Impact effect blocks on the EFFECTS track (same renderer as the
      Impact transitions, running across the block's start→end) */
-  if(!impactTrans&&!recipeTrans){
+  if(!coreTrans&&!impactTrans&&!recipeTrans){
     for(var ii=0;ii<IMPACT_TRANS.length;ii++){
       var ib=fxBlockAt(IMPACT_TRANS[ii]);
       if(ib){
