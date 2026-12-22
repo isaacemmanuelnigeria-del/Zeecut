@@ -2241,6 +2241,11 @@ body[data-view="editor"] .toast.show{transform:translate(-50%,0)}
 .anim-dur{flex:none;display:flex;align-items:center;gap:10px;padding:9px 8px 2px;
   color:#8A8F98;font-size:12.5px;font-weight:600}
 .anim-dur input[type=range]{flex:1;accent-color:var(--cyan);min-width:0}
+/* Text > Bubbles — Isaac's recording: single 4-column grid of bubble
+   tiles, None first, white selection outline, no names underneath. */
+.bub-tile{padding:2px}
+.bub-tile.sel{box-shadow:inset 0 0 0 2px #fff}
+.bub-canvas{display:block;width:100%;height:auto;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.anim-canvas{animation:none}}
 /* Fonts inside Text — Isaac's recording: category row, then a
    4-column grid of dark pills, each font name written in its own
@@ -17166,6 +17171,274 @@ function wireTxFxTilesOnly(){
     });
   });
 }
+
+/* ---------- Text > Bubbles, from Isaac's recording ----------
+   Single 4-column grid, None first (selected), every bubble tile in
+   his exact order — speech, cloud, starburst, tag, ribbon, brush,
+   note, window, lower-third and the rest. No Pro diamonds show in
+   the recording, so no bubble is gated. Tapping wraps the selected
+   text in that bubble shape (words stay editable in Enter text),
+   rendered the same in preview and export (drawTextBlocks).
+   Footer: Press and hold a bubble to add to Favorites. */
+var BUBBLE_DATA=["none|#232327|#C9CCD3|None","note|#F5F2EA|#222222|What a nice day","dots|#FFFFFF|#222222|don't worry be happy","speech|#FFFFFF|#222222|I love you just the way you are","cloud|#FFFFFF|#222222|Good Morning.","oval|#FFFFFF|#222222|Big News","dots|#FFFFFF|#222222|Be the best you can be","burst|#FFFFFF|#222222|BAM!!!","blob|#0B0B0D|#FFFFFF|Our superheroes don't just look away","blob|#0B0B0D|#FFFFFF|With great power comes great responsibility","oval|#0B0B0D|#FFFFFF|It's all in our heads","torn|#EDE6DA|#8A7B68|Missing you","torn|#DDD6C9|#8A7B68|For my sweetheart","tag|#FFFFFF|#222222|¥2300","bar|#0B0B0D|#FFFFFF|Sneakers","bar|#F6D98B|#8A6D1F|Please enter the content","pill|#FFFFFF|#555555|Beautiful day","bar|#FBF3DF|#C9A86A|Travel plan","note|#FFFFFF|#2EC4D6|My journey","ribbon|#F59E0B|#7C2D12|Sunny day","pill|#FFFFFF|#555555|Missing you ♥","tape|#EFE9D8|#8A7B68|Please enter the content","tape|#D8B98A|#7C5A2E|Be happy every day","note|#FFF3B0|#8A6D1F|Life is good","list|#F5F2EA|#444444|• egg • milk • bread","tag|#F9A8D4|#FFFFFF|Skirt","list|#FFF8E1|#C9A227|Happy every day","note|#E63946|#FFFFFF|NOTE: Please enter the content","cloud|#FBBF24|#92400E|Happy","thought|#B8C6DB|#FFFFFF|HAPPY","burst|#FDE047|#FFFFFF|WOW","speech|#EDE9FE|#7C3AED|Your Words","tag|#F5F2EA|#444444|Shoes","cloud|#FFFFFF|#3730A3|lovely","oline|#232327|#F9A8D4|lovely","burst|#C7D2FE|#FFFFFF|Wow","cloud|#FBCFE8|#FFFFFF|Cute","neon|#0B1220|#22D3EE|FORWARD","neon|#1F0A1E|#F472B6|OOPS!","oline|#1F0A1E|#F472B6|HELLO","oline|#062A2E|#22D3EE|WHAT","brush|#F9A8D4|#FFFFFF|HAPPY","brush|#93C5FD|#FFFFFF|HAPPY","brush|#FDE68A|#FFFFFF|HAPPY","brush|#DDD6FE|#FFFFFF|HAPPY","bar|#FDE047|#854D0E|That cool","bar|#F5F5F7|#888888|Please enter the content","bar|#14B8A6|#FFFFFF|MAKE UP","bar|#EFF6FF|#3B82F6|Work hard","burst|#FFFFFF|#7C3AED|WOW","bar|#BAE6FD|#0369A1|","cloud|#FDF4FF|#A855F7|CUTE","cloud|#22D3EE|#FFFFFF|I'm so happy","scallop|#FDE047|#FFFFFF|BREAD","speech|#22C55E|#052E16|FASTER","burst|#FDE68A|#B45309|HAPPY","burst|#FDE047|#111111|WHAT","speech|#A8A29E|#FFFFFF|Please enter the content","speech|#9D7B8C|#FFFFFF|Please enter the content","brush|#F5D0C5|#FFFFFF|","brush|#FBCFE8|#FFFFFF|","brush|#F5D0C5|#FFFFFF|Elegance","arrow|#F9A8D4|#FFFFFF|NICE DAY","pill|#6B7280|#F9A8D4|Happy day","oline|#232327|#FFFFFF|Please enter the content","oline|#232327|#FFFFFF|Please enter the content","oline|#232327|#FFFFFF|Please enter the content","oline|#232327|#FFFFFF|Work hard","tape|#EDE9FE|#8B7BA8|Just do it","tape|#FDE047|#854D0E|Your Words","speech|#FBCFE8|#EC4899|CUTE","note|#D1D5DB|#6B7280|Please enter the content","circle|#FDE2E4|#F472B6|LOVE","tag|#FEF3C7|#D97706|Surprise","bar|#FDE2E4|#E11D63|Strawberry","list|#FFFFFF|#444444|Please enter the content","clip|#FFFFFF|#444444|Minute — Please enter the content","clip|#FFFFFF|#444444|Schedule","clip|#FFFFFF|#444444|Listing","oline|#232327|#111111|!!!","oval|#9CA3AF|#FFFFFF|Please enter the content","burst|#4B5563|#FFFFFF|Please enter the content","cloud|#FFFFFF|#444444|Please enter the content","note|#FFFFFF|#444444|Please enter your mood","cloud|#FFFFFF|#111111|HAPPY","burst|#FFFFFF|#111111|!!","oval|#111111|#6B7280|blow away","speech|#FFFFFF|#111111|Your Words","speech|#F5F5F7|#9CA3AF|......","tag|#EFF6FF|#3B82F6|Your Words","bar|#111111|#4B5563|Your Words","oline|#232327|#FFFFFF|......","brush|#93C5FD|#FFFFFF|Work execution","brush|#C084FC|#FFFFFF|Handsome boy","brush|#F472B6|#FFFFFF|Your looks","brush|#FDE047|#FFFFFF|Beautiful girl","receipt|#FEF9C3|#854D0E|Shopping list","receipt|#FFFFFF|#555555|Shopping list","receipt|#FFFFFF|#555555|To do list","player|#111111|#FFFFFF|I'm so happy","player|#1F2937|#9CA3AF|Have a nice day","player|#111111|#FFFFFF|I'm so happy","oline|#232327|#FFFFFF|Cute","player|#111111|#FFFFFF|Have a nice day","oline|#232327|#FFFFFF|dinner","oline|#232327|#FFFFFF|cute","cloud|#6B7280|#D1D5DB|Be happy","blob|#6B7280|#D1D5DB|Be yourself","bar|#FDE2E4|#9D174D|Yes or no","bar|#FEF3C7|#92400E|Yes or no","tape|#E7E5E4|#44403C|I like you","bar|#A3E635|#1A2E05|• Sweepup","bar|#FEF9C3|#854D0E|Happy","bar|#F5F5F7|#6B7280|Make-up tutorial","window|#DDD6FE|#5B21B6|I feel so good","window|#FDE2E4|#E11D63|Call me please","window|#FFFFFF|#555555|Please enter the content","window|#DBEAFE|#1D4ED8|Please enter the content","window|#EFF6FF|#2563EB|Please enter the content","window|#FDE2E4|#E11D63|Please enter the content","clip|#D6C3B3|#FFFFFF|To do list","list|#EFF6FF|#334155|1. Milk 2. Bread 3. Coffee","clip|#FDE2E4|#9D174D|MEMO","note|#E5E7EB|#6B7280|Your Words","cloud|#FFF7ED|#C2703D|Have a nice day","oval|#D1D5DB|#FFFFFF|Please enter the content","note|#FFFBEB|#D97706|Please enter the content","note|#EFF6FF|#3B82F6|Please enter the content","note|#FFF1F2|#E11D63|Have a nice day","list|#FFFFFF|#555555|Breakfast • Normal • Happy","bar|#FDE2E4|#E11D63|Beautiful","bar|#C2708C|#FFFFFF|Please enter the content","pill|#F5F5F7|#555555|Watch a film","bar|#FDE68A|#92400E|","brush|#F5F5F7|#E11D63|Work execution","neon|#0B1220|#2DD4BF|WORK EXECUTION","vertical|#2E1065|#E879F9|WOW","vertical|#2E1065|#E879F9|WOW","vertical|#082F2E|#2DD4BF|WOW","oval|#FFF1F2|#F9A8D4|PIGGY","cloud|#FBCFE8|#FFFFFF|Happy","cat|#FEF9C3|#EAB308|Happy","whale|#BAE6FD|#0284C7|WHALE","cloud|#DDD6FE|#7C3AED|GOING","oline|#232327|#D1D5DB|so sad","pill|#7F1D2D|#FFFFFF|♥ Cute","brush|#F59E0B|#7C2D12|Work execution","brush|#60A5FA|#FFFFFF|Nice day","brush|#3B82F6|#FFFFFF|Nice day","brush|#C084FC|#FFFFFF|Beautiful girl","brush|#F5D0C5|#FFFFFF|Nice day","brush|#FDE68A|#FFFFFF|Cute","brush|#DDD6FE|#FFFFFF|Cute","brush|#60A5FA|#FFFFFF|Cute","brush|#FB923C|#FFFFFF|Cute","bar|#7C3AED|#FFFFFF|Please enter the content","pill|#FFFFFF|#111111|DUST COAT","bar|#111111|#FFFFFF|# Martin boots","pill|#FFFFFF|#111111|SHOES","bar|#FDE2E4|#9D174D|study plan","bar|#232327|#FFFFFF|☑ Work hard","bar|#232327|#FFFFFF|▣ Work hard","oline|#232327|#FFFFFF|Do you love me","bar|#DDD6FE|#7C3AED|Please enter the content","bar|#FBCFE8|#9D174D|","bar|#FEF3C7|#D97706|HAVE A NICE DAY","bar|#FFFFFF|#111111|HAVE A NICE ONE","bar|#F5F5F7|#111111|♥ WORK EXECUTION","cloud|#FFFFFF|#111111|Go travel","bar|#111111|#FFFFFF|♥ WORK EXECUTION","bar|#EFF6FF|#64748B|HAVE A NICE DAY","bar|#FDE2E4|#E11D63|Please enter the content","bar|#FEF9C3|#854D0E|","speech|#FFF1F2|#E11D63|Nice day","speech|#FEF9C3|#44403C|Please enter your mood","thought|#FBCFE8|#E11D63|Cute","thought|#FFFFFF|#D6C3B3|Please enter the content","frame|#FFF1F2|#E11D63|Make-up tutorial","frame|#EFF6FF|#3B82F6|Make-up tutorial","frame|#FEF9C3|#65A30D|Make-up tutorial","frame|#FDBA9B|#FFFFFF|Make-up tutorial","arrow|#FDE2E4|#E11D63|Please enter the content","arrow|#E0E7FF|#6366F1|Please enter the content","thought|#FFFFFF|#111111|Emmm....","speech|#FDE047|#111111|Cute","oval|#FDE047|#111111|Wow","burst|#FFFFFF|#111111|Wow","tag|#FDE047|#111111|NICE DAY","brush|#F9A8D4|#FFFFFF|","note|#C7D2FE|#6366F1|","tag|#FDE047|#111111|HAVE A NICE DAY","sticky|#FDE2E4|#E11D63|","sticky|#FEF9C3|#854D0E|Thanks","brush|#FDE047|#FFFFFF|","cloud|#FDE68A|#92400E|too hard","cloud|#DDD6FE|#FFFFFF|WOW","speech|#FFFFFF|#111111|Bread","cloud|#FDE047|#FFFFFF|Your Words","burst|#FFFFFF|#111111|BOOM","tag|#F5F2EA|#222222|$ 99.9","frame|#FDE2E4|#E11D63|Lipstick","bar|#D1D5DB|#6B7280|Please enter the content","bar|#4B5563|#D1D5DB|Please enter the content","ribbon|#DBEAFE|#2563EB|Have a nice day","bar|#FEF3C7|#92400E|Please enter the content","bar|#FDE68A|#92400E|Yes or No","pill|#FDBA74|#FFFFFF|CUTE CAT","speech|#FFF1F2|#E11D63|Your words","bar|#9D7B8C|#FFFFFF|Please enter the content","list|#FFFFFF|#111111|WORK EXECUTION","speech|#FFFFFF|#334155|Your Words","oval|#FFFFFF|#111111|Your Words","oval|#FFFBEB|#334155|Your Words","bar|#1E3A8A|#FFFFFF|Make-up tutorial","bar|#F5F5F7|#9CA3AF|Please enter the content","tag|#FDE047|#111111|Your plan","bar|#FEF9C3|#D97706|Please enter the content","pill|#CCFBF1|#0F766E|Make-up","brush|#60A5FA|#FFFFFF|Cute","bar|#BFDBFE|#1D4ED8|Your Looks","bar|#FEF3C7|#D97706|Please enter the content","bar|#99F6E4|#0F766E|","brush|#7C3AED|#FFFFFF|Today's outfit","speech|#FDE2E4|#E11D63|Dust coat","pill|#FDBA74|#FFFFFF|CUTE CAT","pill|#111111|#FFFFFF|Lipstick","arrow|#FFFFFF|#111111|Go to class","cloud|#FFFFFF|#111111|Wow","cloud|#E0F2FE|#7DD3FC|","cloud|#FDE2E4|#F9A8D4|","cloud|#FEF9C3|#EAB308|","cloud|#FFEDD5|#FDBA74|","lower|#DC2626|#FFFFFF|Please enter the content","lower|#F5F5F7|#DC2626|Please enter the content","lower|#F5F5F7|#2563EB|Please enter the content","lower|#E5E7EB|#6B7280|Please enter the content","lower|#DC2626|#FFFFFF|Please enter the content","lower|#1D4ED8|#FFFFFF|Please enter the content","lower|#991B1B|#FFFFFF|Please enter the content","lower|#1E40AF|#FFFFFF|Please enter the content","lower|#DC2626|#FFFFFF|Please enter the content"];
+var bubbleSaved={};
+function bubbleList(){return BUBBLE_DATA.map(function(s){
+  var p=s.split("|");return{shape:p[0],bg:p[1],fg:p[2],sample:p[3]||""}})}
+var BUBBLES=bubbleList();
+function bubRR(g,x,y,w,h,r){r=Math.min(r,w/2,h/2);g.beginPath();
+  if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h)}
+function bubCloudPath(g,x,y,w,h,seed){
+  var bumps=7,i,cx,cy,r;
+  g.beginPath();
+  for(i=0;i<bumps;i++){
+    var t=i/(bumps-1),bx=x+w*(0.14+0.72*t),
+        by=y+h*(i%2?0.30:0.42),br=h*(0.30+0.10*Math.sin(seed+i*2.3));
+    g.moveTo(bx+br,by);g.arc(bx,by,br,0,7);
+  }
+  for(i=0;i<bumps;i++){
+    var t2=i/(bumps-1),bx2=x+w*(0.14+0.72*t2),
+        by2=y+h*(i%2?0.70:0.60),br2=h*(0.28+0.09*Math.cos(seed+i*1.7));
+    g.moveTo(bx2+br2,by2);g.arc(bx2,by2,br2,0,7);
+  }
+  g.rect(x+w*0.12,y+h*0.30,w*0.76,h*0.42);
+}
+function bubStarPath(g,cx,cy,rx,ry,points,seed){
+  g.beginPath();
+  for(var i=0;i<points*2;i++){
+    var a=(i/(points*2))*Math.PI*2-Math.PI/2,
+        f=i%2?0.72+0.10*Math.sin(seed+i):1,
+        px=cx+Math.cos(a)*rx*f,py=cy+Math.sin(a)*ry*f;
+    if(i===0)g.moveTo(px,py);else g.lineTo(px,py);
+  }
+  g.closePath();
+}
+function bubJagPath(g,x,y,w,h,seed,amp){
+  var n=9,i;g.beginPath();
+  for(i=0;i<=n;i++){var px=x+w*i/n,py=y+((i%2)?amp:-amp)*Math.sin(seed+i*1.3);
+    if(i===0)g.moveTo(px,py);else g.lineTo(px,py)}
+  for(i=1;i<=4;i++)g.lineTo(x+w+((i%2)?amp:-amp)*Math.cos(seed+i),y+h*i/4);
+  for(i=n;i>=0;i--)g.lineTo(x+w*i/n,y+h+((i%2)?-amp:amp)*Math.sin(seed+i));
+  for(i=3;i>=1;i--)g.lineTo(x+((i%2)?-amp:amp)*Math.cos(seed+i*2),y+h*i/4);
+  g.closePath();
+}
+function drawBubbleShape(g,d,cx,cy,w,h,fs,seed){
+  if(!d||d.shape==="none")return;
+  var x=cx-w/2,y=cy-h/2,sh=d.shape;
+  g.save();g.shadowBlur=0;g.shadowOffsetX=0;g.shadowOffsetY=0;
+  g.fillStyle=d.bg;g.strokeStyle=d.fg;g.lineJoin="round";
+  function fillStroke(lw){g.fill();if(lw){g.lineWidth=lw;g.stroke()}}
+  if(sh==="cloud"||sh==="thought"){
+    bubCloudPath(g,x,y,w,h*.92,seed);fillStroke(0);
+    if(sh==="thought"){g.beginPath();
+      g.arc(x+w*.86,y+h*.92,fs*.16,0,7);g.arc(x+w*.95,y+h*1.02,fs*.10,0,7);g.fill()}
+  }else if(sh==="burst"||sh==="scallop"){
+    bubStarPath(g,cx,cy,w/2,h/2,sh==="scallop"?18:13,seed);fillStroke(0);
+  }else if(sh==="oval"||sh==="circle"){
+    g.beginPath();g.ellipse(cx,cy,w/2,h/2,0,0,7);fillStroke(0);
+  }else if(sh==="blob"){
+    g.beginPath();
+    for(var i=0;i<=10;i++){var a=i/10*Math.PI*2,
+      f=1+0.10*Math.sin(seed+i*2.1),
+      px=cx+Math.cos(a)*w/2*f,py=cy+Math.sin(a)*h/2*f;
+      if(i===0)g.moveTo(px,py);else{
+        var pa=(i-.5)/10*Math.PI*2,pf=1+0.13*Math.cos(seed+i*1.6);
+        g.quadraticCurveTo(cx+Math.cos(pa)*w/2*pf,cy+Math.sin(pa)*h/2*pf,px,py)}}
+    g.closePath();fillStroke(0);
+  }else if(sh==="speech"){
+    bubRR(g,x,y,w,h*.86,Math.min(h*.34,fs*.7));g.fill();
+    g.beginPath();g.moveTo(x+w*.22,y+h*.82);g.lineTo(x+w*.16,y+h);g.lineTo(x+w*.38,y+h*.84);
+    g.closePath();g.fill();
+  }else if(sh==="dots"){
+    g.beginPath();g.ellipse(cx,cy,w/2,h/2,0,0,7);g.fill();
+    g.save();g.clip();g.fillStyle="rgba(0,0,0,.55)";
+    for(var dy=y+fs*.3;dy<y+h;dy+=fs*.42)
+      for(var dx=x+fs*.3;dx<x+w;dx+=fs*.42){
+        g.beginPath();g.arc(dx+((Math.round(dy/fs)%2)?fs*.2:0),dy,Math.max(1.2,fs*.045),0,7);g.fill()}
+    g.restore();
+    g.beginPath();g.moveTo(x+w*.3,y+h*.94);g.lineTo(x+w*.24,y+h*1.04);g.lineTo(x+w*.46,y+h*.97);
+    g.closePath();g.fillStyle=d.bg;g.fill();
+  }else if(sh==="torn"||sh==="tape"){
+    g.save();g.translate(cx,cy);g.rotate(sh==="tape"?-0.02:0.01);g.translate(-cx,-cy);
+    if(sh==="tape")g.globalAlpha=.92;
+    bubJagPath(g,x,y,w,h,seed,fs*.07);fillStroke(0);g.restore();
+  }else if(sh==="tag"){
+    bubRR(g,x,y+h*.08,w,h*.84,fs*.28);g.fill();
+    g.fillStyle="#232327";g.beginPath();g.arc(cx,y+h*.20,fs*.14,0,7);g.fill();
+    g.strokeStyle=d.fg;g.lineWidth=Math.max(1.5,fs*.05);
+    g.beginPath();g.arc(cx,y+h*.06,fs*.16,Math.PI*1.1,Math.PI*1.9);g.stroke();
+  }else if(sh==="ribbon"){
+    g.beginPath();
+    g.moveTo(x,y+h*.18);g.lineTo(x+w*.10,y+h*.30);g.lineTo(x+w*.10,y+h*.70);g.lineTo(x,y+h*.82);
+    g.lineTo(x+w*.05,y+h*.5);g.closePath();g.fill();
+    g.beginPath();
+    g.moveTo(x+w,y+h*.18);g.lineTo(x+w*.90,y+h*.30);g.lineTo(x+w*.90,y+h*.70);g.lineTo(x+w,y+h*.82);
+    g.lineTo(x+w*.95,y+h*.5);g.closePath();g.fill();
+    bubRR(g,x+w*.07,y+h*.14,w*.86,h*.72,fs*.16);g.fill();
+  }else if(sh==="arrow"){
+    g.beginPath();g.moveTo(x,y+h*.22);g.lineTo(x+w*.82,y+h*.22);g.lineTo(x+w,y+h*.5);
+    g.lineTo(x+w*.82,y+h*.78);g.lineTo(x,y+h*.78);g.closePath();fillStroke(0);
+  }else if(sh==="neon"||sh==="oline"){
+    g.shadowColor=d.fg;g.shadowBlur=fs*.35;
+    if(sh==="neon"){bubRR(g,x,y,w,h,fs*.4);g.fill();
+      g.lineWidth=Math.max(2,fs*.09);g.stroke();g.stroke()}
+    else if(w<h*0.9){g.beginPath();g.ellipse(cx,cy,w/2,h/2,0,0,7);
+      g.lineWidth=Math.max(2,fs*.08);g.stroke()}
+    else{bubRR(g,x,y,w,h,Math.min(h*.42,fs*.8));
+      g.lineWidth=Math.max(2,fs*.08);g.stroke();
+      g.beginPath();g.moveTo(x+w*.24,y+h);g.lineTo(x+w*.18,y+h+fs*.28);g.lineTo(x+w*.40,y+h);
+      g.closePath();g.stroke()}
+  }else if(sh==="brush"){
+    g.beginPath();
+    g.moveTo(x,y+h*.34);
+    g.quadraticCurveTo(cx,y-h*.06,x+w,y+h*.30);
+    g.quadraticCurveTo(x+w*.96,y+h*.52,x+w*.99,y+h*.66);
+    g.quadraticCurveTo(cx,y+h*1.04,x+w*.02,y+h*.72);
+    g.quadraticCurveTo(x+w*.05,y+h*.5,x,y+h*.34);
+    g.closePath();fillStroke(0);
+  }else if(sh==="window"){
+    bubRR(g,x,y,w,h,fs*.18);g.fill();
+    g.save();bubRR(g,x,y,w,h,fs*.18);g.clip();
+    g.fillStyle=d.fg;g.globalAlpha=.85;g.fillRect(x,y,w,h*.20);g.globalAlpha=1;
+    g.fillStyle="#ffffff";
+    [0.08,0.16,0.24].forEach(function(t){g.beginPath();g.arc(x+w*t,y+h*.10,fs*.07,0,7);g.fill()});
+    g.restore();
+    bubRR(g,x,y,w,h,fs*.18);g.lineWidth=Math.max(1.5,fs*.05);g.stroke();
+  }else if(sh==="clip"||sh==="list"||sh==="note"||sh==="receipt"||sh==="sticky"){
+    if(sh==="receipt"){
+      g.beginPath();g.moveTo(x,y);g.lineTo(x+w,y);g.lineTo(x+w,y+h*.94);
+      for(var i2=8;i2>=0;i2--)g.lineTo(x+w*i2/8,y+h-(i2%2?fs*.14:0));
+      g.closePath();g.fill();
+    }else{bubRR(g,x,y,w,h,fs*.14);g.fill()}
+    if(sh==="clip"){
+      g.fillStyle=d.fg;bubRR(g,cx-w*.20,y-fs*.10,w*.40,fs*.34,fs*.12);g.fill();
+      g.fillStyle="#ffffff";g.beginPath();g.arc(cx,y+fs*.05,fs*.08,0,7);g.fill();
+    }
+    if(sh==="sticky"){
+      g.fillStyle="rgba(0,0,0,.14)";g.beginPath();
+      g.moveTo(x+w-fs*.5,y+h);g.lineTo(x+w,y+h-fs*.5);g.lineTo(x+w,y+h);g.closePath();g.fill();
+    }
+    g.strokeStyle="rgba(0,0,0,.14)";g.lineWidth=Math.max(1,fs*.04);
+    for(var ly=y+h*.62;ly<y+h*.92;ly+=h*.13){
+      g.beginPath();g.moveTo(x+w*.14,ly);g.lineTo(x+w*.86,ly);g.stroke()}
+  }else if(sh==="frame"){
+    bubRR(g,x,y,w,h,fs*.16);g.fill();
+    g.lineWidth=Math.max(2,fs*.07);g.stroke();
+    bubRR(g,x+fs*.16,y+fs*.16,w-fs*.32,h-fs*.32,fs*.10);
+    g.lineWidth=Math.max(1,fs*.04);g.stroke();
+  }else if(sh==="player"){
+    bubRR(g,x,y,w,h,fs*.35);g.fill();
+    g.strokeStyle=d.fg;g.globalAlpha=.75;g.lineWidth=Math.max(2,fs*.07);
+    g.beginPath();g.moveTo(x+w*.14,y+h*.76);g.lineTo(x+w*.86,y+h*.76);g.stroke();
+    g.globalAlpha=1;g.fillStyle=d.fg;
+    g.beginPath();g.arc(x+w*.5,y+h*.76,fs*.11,0,7);g.fill();
+    g.beginPath();g.moveTo(x+w*.46,y+h*.88);g.lineTo(x+w*.46,y+h*.98);g.lineTo(x+w*.56,y+h*.93);
+    g.closePath();g.fill();
+  }else if(sh==="lower"){
+    g.fillRect(x,y+h*.28,w,h*.44);
+    g.fillStyle="rgba(255,255,255,.9)";g.fillRect(x,y+h*.28,w*.10,h*.44);
+    g.fillStyle=d.bg;g.fillRect(x+w*.10,y+h*.28,fs*.08,h*.44);
+  }else if(sh==="vertical"){
+    bubRR(g,x,y,w,h,fs*.3);g.fill();
+    g.lineWidth=Math.max(2,fs*.08);g.stroke();
+    g.beginPath();g.moveTo(cx-fs*.3,y+h-fs*.55);g.lineTo(cx,y+h-fs*.25);g.lineTo(cx+fs*.3,y+h-fs*.55);
+    g.stroke();
+  }else if(sh==="cat"){
+    bubRR(g,x,y+h*.18,w*.88,h*.64,fs*.4);g.fill();
+    g.beginPath();g.moveTo(x+w*.10,y+h*.22);g.lineTo(x+w*.16,y);g.lineTo(x+w*.30,y+h*.18);
+    g.moveTo(x+w*.58,y+h*.18);g.lineTo(x+w*.72,y);g.lineTo(x+w*.78,y+h*.22);g.closePath();g.fill();
+    g.strokeStyle=d.bg;g.lineWidth=fs*.22;g.beginPath();
+    g.arc(x+w*.94,cy,fs*.34,-1.2,1.4);g.stroke();
+  }else if(sh==="whale"){
+    g.beginPath();g.ellipse(cx-w*.04,cy,w*.44,h*.36,0,0,7);g.fill();
+    g.beginPath();g.moveTo(x+w*.78,cy);g.lineTo(x+w,y+h*.22);g.lineTo(x+w*.97,cy);
+    g.lineTo(x+w,y+h*.78);g.closePath();g.fill();
+    g.fillStyle=d.fg;g.beginPath();g.arc(x+w*.24,y+h*.42,fs*.07,0,7);g.fill();
+  }else{ /* pill / bar */
+    bubRR(g,x,y,w,h,sh==="pill"?h/2:fs*.22);fillStroke(0);
+  }
+  g.restore();
+}
+function bubblePanelHTML(b){
+  var sel=b&&b.style?b.style.bubble:null,tiles="";
+  for(var i=0;i<BUBBLES.length;i++){
+    var d=BUBBLES[i],isSel=i===0?sel==null:sel===i;
+    tiles+='<button type="button" class="txt-tile bub-tile'+(isSel?" sel":"")+'" data-bubble="'+i+'" aria-label="'+
+      esc(i===0?"None — no bubble":(d.sample||d.shape+" bubble"))+
+      '. Tap to wrap your text in this bubble. Press and hold to add to Favorites.">'+
+      (bubbleSaved[i]?'<span class="saved-dot">★</span>':"")+
+      '<canvas class="bub-canvas" data-bubble-canvas="'+i+'" width="176" height="172" aria-hidden="true"></canvas></button>';
+  }
+  return '<div class="txt-scroll" id="txtScroll"><div class="txt-grid bub-grid">'+tiles+'</div></div>';
+}
+function drawBubbleTiles(){
+  document.querySelectorAll("[data-bubble-canvas]").forEach(function(cv){
+    var i=parseInt(cv.dataset.bubbleCanvas,10),d=BUBBLES[i];if(!d)return;
+    var g=cv.getContext("2d");g.clearRect(0,0,176,172);
+    if(i===0){
+      g.strokeStyle="#C9CCD3";g.lineWidth=3;g.beginPath();
+      g.arc(88,86,17,0,7);g.moveTo(76,98);g.lineTo(100,74);g.stroke();return;
+    }
+    var tall=["note","dots","oval","tag","list","clip","receipt","sticky","circle","vertical","window"].indexOf(d.shape)>=0,
+        wide=["bar","brush","tape","ribbon","lower","arrow"].indexOf(d.shape)>=0,
+        w=tall?104:wide?158:146,h=tall?142:wide?58:104;
+    if(d.shape==="vertical"){w=56;h=148}
+    if(d.shape==="circle"){w=118;h=118}
+    drawBubbleShape(g,d,88,86,w,h,20,i*3+1);
+    var txt=d.sample;if(!txt)return;
+    var fs=txt.length>26?13:txt.length>16?15:txt.length>9?17:20;
+    if(d.shape==="vertical")fs=17;
+    g.font=(d.shape==="brush"?"italic ":"")+"800 "+fs+"px Inter, sans-serif";
+    g.textAlign="center";g.textBaseline="middle";g.fillStyle=d.fg;
+    if(d.shape==="lower"){g.textAlign="left"}
+    var maxW=(d.shape==="vertical"?44:w*.78),lines=[],words=txt.split(" "),cur="";
+    words.forEach(function(word){
+      var t=cur?cur+" "+word:word;
+      if(g.measureText(t).width>maxW&&cur){lines.push(cur);cur=word}else cur=t;
+    });
+    if(cur)lines.push(cur);
+    lines=lines.slice(0,4);
+    var lh=fs*1.12,y0=86-(lines.length-1)*lh/2;
+    if(d.shape==="window"||d.shape==="player")y0+=8;
+    if(d.shape==="tag")y0+=10;
+    lines.forEach(function(line,li){
+      g.fillText(line,d.shape==="lower"?22:88,y0+li*lh,maxW+(d.shape==="lower"?90:0))});
+  });
+}
+function wireBubblePanel(){
+  if(state.textTab!=="Bubbles")return;
+  drawBubbleTiles();
+  document.querySelectorAll("[data-bubble]").forEach(function(tile){
+    if(tile._bubWired)return;tile._bubWired=true;
+    var idx=parseInt(tile.dataset.bubble,10),timer=null,held=false;
+    tile.addEventListener("pointerdown",function(){
+      held=false;
+      timer=setTimeout(function(){
+        held=true;
+        if(bubbleSaved[idx])delete bubbleSaved[idx];else bubbleSaved[idx]=true;
+        toast(bubbleSaved[idx]?"Saved to Favorites":"Removed from Favorites");
+        var dot=tile.querySelector(".saved-dot");
+        if(bubbleSaved[idx]&&!dot){dot=document.createElement("span");
+          dot.className="saved-dot";dot.textContent="★";tile.appendChild(dot)}
+        if(!bubbleSaved[idx]&&dot)dot.remove();
+      },560);
+    });
+    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+      tile.addEventListener(ev,function(){if(timer)clearTimeout(timer)})});
+    tile.addEventListener("click",function(){
+      if(held){held=false;return}
+      var d=BUBBLES[idx];if(!d)return;
+      var b=txtEnsureBlock();
+      if(idx===0){delete b.style.bubble}
+      else{b.style.bubble=idx;b.style.bg="none";b.style.color=d.fg}
+      document.querySelectorAll("[data-bubble]").forEach(function(t){
+        t.classList.toggle("sel",parseInt(t.dataset.bubble,10)===idx)});
+      renderLanes();
+      toast(idx===0?"Bubble removed — your words stay":
+        (d.sample||"Bubble")+" bubble applied — edit your words up top");
+    });
+  });
+}
+
 /* ---------- Text > Animations, from Isaac's recordings ----------
    Sub-tabs In / Out / Loop, 4-column ABC123 tiles, name underneath,
    cyan Pro diamond top-right, None first. Every tile loops a preview
@@ -17477,6 +17750,8 @@ function txtPanelHTML(){
     html+=txFxPanelHTML(b);
   }else if(tab==="Animations"){
     html+=animPanelHTML(b);
+  }else if(tab==="Bubbles"){
+    html+=bubblePanelHTML(b);
   }else if(tab==="Styles"){
     html+='<div class="txt-scroll" id="txtScroll">'+stylesPanelHTML(b)+'</div>';
   }else{
@@ -17487,6 +17762,8 @@ function txtPanelHTML(){
     html+='<span class="grow" style="display:block">Press and hold a material to add to Favorites</span>';
   }else if(tab==="Animations"){
     html+='<span class="grow" style="display:block">Tap an animation to apply it — press and hold to favourite</span>';
+  }else if(tab==="Bubbles"){
+    html+='<span class="grow" style="display:block">Press and hold a bubble to add to Favorites</span>';
   }else if(b){
     html+='<span>'+fmt(b.start)+' → '+fmt(b.start+b.dur)+'</span>'+
      '<input type="range" id="txtDur" min="0.3" max="'+Math.max(.3,(totalDur()||9)-b.start).toFixed(1)+'" step="0.1" value="'+b.dur.toFixed(1)+'" aria-label="Text duration">'+
@@ -17800,6 +18077,7 @@ function wireTextPanel(){
   wireFontTiles();
   wireTxFx();
   wireAnimPanel();
+  wireBubblePanel();
   wireStylesPanel();
   var dur=$("txtDur");if(dur)dur.addEventListener("input",function(){
     var b=selTextBlock();if(!b)return;b.dur=parseFloat(dur.value);
@@ -17947,7 +18225,15 @@ function drawTextBlocks(g,W,H,U,now){
     if(animS&&animS.blur>0.4){try{g.filter="blur("+Math.min(18,animS.blur*(U/540))+"px)"}catch(e){}}
     if(animS&&animS.clip<1){g.beginPath();
       g.rect(-maxLW/2-fs*.4,-lines.length*lh/2-fs*.4,(maxLW+fs*.8)*animS.clip,lines.length*lh+fs*.8);g.clip()}
-    if(st.fx==null&&st.bg&&st.bg!=="none"){
+    var bubW=maxLW+fs*.9,bubH=lines.length*lh+fs*.75;
+    if(st.bubble!=null&&BUBBLES[st.bubble]){
+      var bd=BUBBLES[st.bubble];
+      if(["burst","cloud","thought","blob","scallop"].indexOf(bd.shape)>=0){bubW=maxLW+fs*1.7;bubH=lines.length*lh+fs*1.25}
+      if(["bar","brush","tape","ribbon","lower","arrow","pill"].indexOf(bd.shape)>=0){bubW=maxLW+fs*1.5;bubH=Math.max(fs*1.05,lines.length*lh+fs*.45)}
+      if(bd.shape==="vertical"){bubW=maxLW+fs*.8;bubH=lines.length*lh+fs*1.9}
+      if(["note","list","clip","receipt","window","frame","sticky","player"].indexOf(bd.shape)>=0){bubW=maxLW+fs*1.15;bubH=lines.length*lh+fs*1.15}
+      drawBubbleShape(g,bd,0,bd.shape==="speech"||bd.shape==="thought"?-fs*.10:0,bubW,bubH,fs,st.bubble*3+1);
+    }else if(st.fx==null&&st.bg&&st.bg!=="none"){
       var bw=maxLW+fs*.8,bh=lines.length*lh+fs*.55;
       g.shadowBlur=0;g.fillStyle=st.bgColor||"rgba(0,0,0,.82)";
       g.beginPath();
@@ -18020,7 +18306,8 @@ function drawTextBlocks(g,W,H,U,now){
     try{g.letterSpacing="0px"}catch(e){}
     if(b.id===selTextId&&state.tool==="text"&&!(typeof exporting!=="undefined"&&exporting)){
       g.shadowBlur=0;g.strokeStyle="#17D6E0";g.lineWidth=2;
-      g.setLineDash([7,5]);g.strokeRect(-maxLW/2-14,-lines.length*lh/2-12,maxLW+28,lines.length*lh+24);g.setLineDash([]);
+      var selW=st.bubble!=null?bubW:maxLW+28,selH=st.bubble!=null?bubH+fs*.3:lines.length*lh+24;
+      g.setLineDash([7,5]);g.strokeRect(-selW/2,-selH/2,selW,selH);g.setLineDash([]);
     }
     g.restore();
   });
