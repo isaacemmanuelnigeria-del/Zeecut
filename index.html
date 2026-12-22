@@ -2220,6 +2220,11 @@ body[data-view="editor"] .toast.show{transform:translate(-50%,0)}
   .txt-foot .grow{display:none}.txt-foot input[type=range]{flex:1;width:auto}
 }
 @media (prefers-reduced-motion:reduce){.txt-look{animation:none!important}}
+/* Text > Effects — Isaac's recording: category row, then a 4-column
+   grid of dark ART tiles, each ART drawn with its effect, cyan Pro
+   diamond top-right. */
+.txfx-tile{padding:4px}
+.txfx-canvas{display:block;width:100%;height:auto;pointer-events:none}
 /* Fonts inside Text — Isaac's recording: category row, then a
    4-column grid of dark pills, each font name written in its own
    style, download mark top-left, cyan Pro diamond top-right. */
@@ -2811,6 +2816,7 @@ var state={
   textPos:"bottom", textAnim:"pop", textStyle:"classic", textBg:false, textGlow:false,
   textTab:"Templates", textCat:"Trending", textSearch:"", textSearchOpen:false, textProOnly:false, textSavedOnly:false, textPending:"", textExpanded:false,
   fontCat:"Trending", fontSearch:"", fontSearchOpen:false, styleSub:"Text", brandColors:[],
+  txFxCat:"Trending", txFxSearch:"", txFxSearchOpen:false, txFxFavOnly:false,
   sticker:"", stickerSize:100, stickerPos:"top-right",
   captionOn:true, captionStyle:"classic", captionSize:100, script:"",
   captions:"Demo captions — replace with your words\nAdd your photo or video to start clean",
@@ -16718,6 +16724,384 @@ function deleteSelText(){
   selTextId=textBlocks.length?textBlocks[textBlocks.length-1].id:null;
   renderTimeline();buildPanels();toast("Text deleted");
 }
+/* ---------- Text > Effects, from Isaac's recording ----------
+   Trending: 187 ART tiles in recording order, None first, Pro
+   diamonds as shown, ending on the purple-cyan neon. Every tile is
+   drawn by the same canvas renderer that paints the chosen effect
+   on the user's own words in preview and export (drawTextBlocks),
+   so the tile is exactly what lands on the video. Tapping a tile
+   keeps the words and the font; only the effect changes. */
+var TXFX_CATS=["Trending","Christmas 🎄","New Year","Classic","Hits","B.Duck","Animation","Food","Textile","Manuscripts","Metal","Glow","Textured","Mono","Blue","Red","Yellow","Multicolor","Green","Pink","Purple"];
+var txFxSaved={};
+var TXFX_TRENDING=[
+["none", "", "", "", 0, "None"],["glowbg", "#111111", "#ffffff", "", 0, "Black on white glow"],["torn", "#111111", "", "#ffffff", 0, "Black on torn white"],["flame", "#FFE600", "#FF3D00", "", 0, "Flame"],
+["shadow", "#ffffff", "#000000", "", 0, "Bold white shadow"],["box", "#111111", "", "#ffffff", 1, "Black on white box"],["scratchbg", "#111111", "#ffffff", "#F5F5F5", 1, "Black scratch"],["outline", "#E5E7EB", "#111111", "#ffffff", 1, "Outline glow"],
+["flame", "#FFE600", "#FF3D00", "", 1, "Flame"],["neon", "#ffffff", "#22C55E", "", 1, "Green neon"],["brush", "#ffffff", "", "#000000", 0, "White on black brush"],["hollow", "#9CA3AF", "", "", 0, "Grey outline"],
+["roundbox", "#111111", "#000000", "#ffffff", 0, "White box outline"],["metal", "#ffffff", "#6B7280", "#111111", 0, "Silver metal"],["outline", "#ffffff", "#000000", "", 0, "Thick black outline"],["firebg", "#1A0A00", "#FF6A00", "", 0, "Black on fire"],
+["glow", "#ffffff", "#000000", "", 0, "White black glow"],["torn", "#111111", "", "#ffffff", 0, "Torn white"],["torn", "#111111", "", "#ffffff", 0, "Torn white wide"],["scratchtext", "#ffffff", "#000000", "", 0, "White scratch drip"],
+["neon", "#ffffff", "#FF1744", "", 1, "Red neon"],["metal", "#FFE082", "#B8860B", "#5D4037", 1, "Gold"],["metal", "#ffffff", "#6B7280", "#111111", 1, "Silver"],["glowbg", "#ffffff", "#FFEA00", "#000000", 1, "Yellow glow"],
+["shadow", "#ffffff", "#000000", "", 1, "White shadow"],["drip", "#FFD400", "#2563EB", "#22D3EE", 1, "Blue drip"],["drip", "#FF1744", "#000000", "#000000", 1, "Red black drip"],["hearts", "#ffffff", "#111111", "#ffffff", 1, "White hearts"],
+["drip", "#FF7AD9", "#D500F9", "#FF7AD9", 1, "Pink drip"],["splat", "#ffffff", "#ffffff", "#000000", 1, "Black splat"],["glowbg", "#ffffff", "#FF1744", "#000000", 0, "Red glow"],["hollow", "#E5E7EB", "", "", 0, "White outline"],
+["brush", "#ffffff", "", "#000000", 0, "Black brush box"],["shadow", "#ffffff", "#000000", "", 0, "White shadow"],["shadow", "#FFEA00", "#000000", "", 0, "Yellow shadow"],["brush", "#ffffff", "#000000", "#FF8FAB", 0, "Pink brush"],
+["brush", "#111111", "", "#FFD400", 1, "Yellow brush"],["flame", "#7F1D1D", "#FF5722", "", 1, "Dark flame"],["scratchbrush", "#ffffff", "#000000", "", 1, "Black scratch brush"],["drip", "#ffffff", "#00C853", "#00C853", 1, "Green drip"],
+["box", "#E5E7EB", "", "#111111", 1, "Silver on black box"],["drip", "#D50000", "#000000", "#000000", 0, "Red drip"],["hearts", "#ffffff", "#D50000", "#FF1744", 1, "Red hearts"],["bubble", "#FF7AD9", "#ffffff", "#FFD1EC", 0, "Pink bubble hearts"],
+["glow", "#FFF8E1", "#FFC400", "", 1, "Cream glow"],["brush", "#6B7280", "#111111", "#ffffff", 0, "Grey on white brush"],["neon", "#ffffff", "#2962FF", "", 0, "Blue neon"],["bubble", "#FF8FAB", "#FF4081", "#FFD1EC", 0, "Pink bubble"],
+["drip", "#FF40A0", "#00B0FF", "#00E5FF", 0, "Pink cyan drip"],["glowbg", "#111111", "#ffffff", "", 0, "Black outline white glow"],["drip", "#D50000", "#000000", "#000000", 1, "Red black drip"],["glitterbg", "#111111", "#FFD54F", "#FFD54F", 1, "Gold glitter"],
+["torn", "#B71C1C", "", "#ffffff", 1, "Red torn"],["splash", "#00B0FF", "#FFEA00", "#FF4081", 1, "Paint splash"],["glowbg", "#ffffff", "#FF1744", "#000000", 1, "Red glow"],["cloud", "#FF5722", "#FFD400", "#ffffff", 1, "Comic cloud"],
+["metal", "#FFE082", "#8D6E00", "#000000", 1, "Gold outline"],["bubble", "#111111", "#ffffff", "#ffffff", 1, "Black bubble outline"],["bubble", "#FF7AD9", "#ffffff", "#FF4081", 1, "Pink bubble"],["confetti", "#ffffff", "#FF4081", "#7B1FA2", 1, "Pink splatter"],
+["glowbg", "#111111", "#FFEA00", "", 1, "Yellow glow"],["torn", "#EF9A9A", "", "#FFF3E0", 1, "Pink torn paper"],["scratchtext", "#111111", "#ffffff", "", 1, "Black white scratch"],["sparkle", "#FFF8E1", "#FF8F00", "", 1, "Golden sparkle glow"],
+["glowbg", "#111111", "#4FC3F7", "", 1, "Cyan glow"],["outline", "#D50000", "#ffffff", "", 1, "Red white outline"],["glowbg", "#ffffff", "#FF4081", "#000000", 1, "Pink glow"],["sparkle", "#ffffff", "#ffffff", "", 1, "White bow sparkle"],
+["christmas", "#ffffff", "#D50000", "#2E7D32", 1, "Christmas baubles"],["smoke", "#111111", "#ffffff", "", 1, "White smoke"],["smoke", "#111111", "#ffffff", "", 1, "Smoke blur"],["label", "#B71C1C", "#D50000", "#FFF8E1", 0, "Red label"],
+["confetti", "#FF7AD9", "#FF1744", "", 1, "Pink hearts splatter"],["firebg", "#111111", "#FF6A00", "", 1, "Black on fire"],["brush", "#111111", "", "#F48FB1", 1, "Pink brush"],["shadow", "#ffffff", "#000000", "", 1, "White black shadow"],
+["outline", "#111111", "#ffffff", "", 0, "Black white outline"],["metal", "#FFE082", "#B8860B", "#5D4037", 1, "Gold glitter"],["box", "#ffffff", "", "#8E0000", 1, "White on dark red"],["stripe", "#ffffff", "#FF1744", "", 1, "Red stripe"],
+["torn", "#4E342E", "", "#EFEBE9", 1, "Cream torn"],["neon", "#FF7AD9", "#FF4081", "", 1, "Pink neon"],["scratchbg", "#111111", "#111111", "#ffffff", 0, "Scratch stripes"],["outline", "#ffffff", "#ffffff", "#000000", 0, "White outline black glow"],
+["hollow", "#374151", "", "", 0, "Dark outline"],["metal", "#E5E7EB", "#111827", "#000000", 0, "Dark metal"],["threed", "#29B6F6", "#D50000", "#FFEA00", 0, "Blue 3D"],["sparkle", "#111111", "#ffffff", "", 1, "White sparkle glow"],
+["brush", "#FFD400", "", "#111111", 1, "Yellow on black brush"],["glow", "#ffffff", "#FF1744", "", 1, "Red glow"],["outline", "#FFD400", "#000000", "#FFC400", 1, "Gold black outline"],["glitter", "#FFD54F", "#B8860B", "", 1, "Gold glitter text"],
+["torn", "#111111", "", "#ffffff", 0, "Black torn white"],["metal", "#FFECB3", "#B8860B", "#5D4037", 0, "Gold 3D"],["outline", "#111111", "#ffffff", "", 0, "Black white outline"],["metal", "#ffffff", "#6B7280", "#111111", 0, "Silver outline"],
+["outline", "#E5E7EB", "#111111", "#ffffff", 0, "Silver outline glow"],["box", "#ffffff", "#000000", "#D50000", 0, "White on red"],["box", "#111111", "", "#39FF14", 0, "Black on green"],["shadow", "#ffffff", "#000000", "", 0, "White shadow"],
+["glow", "#FF1744", "#B71C1C", "", 0, "Red glow"],["glowbg", "#111111", "#2196F3", "", 0, "Blue glow"],["box", "#ffffff", "", "#000000", 0, "White on black box"],["smoke", "#ffffff", "#000000", "", 0, "White black blur"],
+["scratchtext", "#E5E7EB", "#D50000", "", 0, "Silver red scratch"],["shadow", "#FF1744", "#000000", "", 0, "Red shadow"],["hollow", "#E5E7EB", "", "", 0, "Thin white outline"],["brush", "#ffffff", "", "#000000", 0, "White black brush"],
+["shadow", "#FFEA00", "#000000", "", 0, "Yellow shadow"],["shadow", "#00E676", "#000000", "", 0, "Green shadow"],["torn", "#111111", "", "#FFD54F", 0, "Black on yellow torn"],["neon", "#FFD1EC", "#FF7AD9", "", 1, "Pink neon sparkle"],
+["christmas", "#FF5722", "#FFD400", "#D50000", 1, "Santa Christmas"],["metal", "#FFAB40", "#D84315", "#ffffff", 1, "Orange gradient"],["glowbg", "#111111", "#F8BBD0", "#000000", 1, "Pink glow"],["neon", "#111111", "#FF7AD9", "", 1, "Pink neon outline"],
+["shadow", "#ffffff", "#000000", "", 0, "White shadow"],["flame", "#FFD400", "#FF6A00", "", 0, "Flame swirl"],["sparkle", "#FFD400", "#FF8F00", "", 0, "Gold sparkle"],["scratchtext", "#111111", "#ffffff", "", 0, "Black white scratch"],
+["drip", "#FF1744", "#ffffff", "#ffffff", 0, "Red white icicle"],["flame", "#FFD400", "#FF3D00", "", 0, "Small flame"],["bubble", "#FF7AD9", "#ffffff", "#FF4081", 0, "Pink bubble glow"],["hollow", "#E5E7EB", "", "", 0, "White outline"],
+["flame", "#FF8A00", "#B71C1C", "", 0, "Fire letters"],["neon", "#BBDEFB", "#2979FF", "", 0, "Blue electric"],["metal", "#BBDEFB", "#2979FF", "#FF6A00", 1, "Blue gradient"],["metal", "#FFEA00", "#00C853", "#1B5E20", 1, "Yellow green gradient"],
+["christmas", "#D50000", "#ffffff", "#ffffff", 1, "Snow Christmas"],["metal", "#F8BBD0", "#AD1457", "#880E4F", 1, "Pink gradient"],["hearts", "#D50000", "#ffffff", "#FF1744", 1, "Red sparkle hearts"],["glowbg", "#E5E7EB", "#ffffff", "#000000", 0, "Silver white glow"],
+["neon", "#111111", "#FFEA00", "", 0, "Yellow neon"],["bubble", "#111111", "#ffffff", "#ffffff", 0, "Black bubble"],["metal", "#FFE082", "#B8860B", "#5D4037", 0, "Gold gradient"],["brush", "#111111", "", "#FFB300", 0, "Black on yellow brush"],
+["neon", "#ffffff", "#D500F9", "", 0, "Purple neon"],["shadow", "#FFC400", "#000000", "", 0, "Yellow shadow"],["torn", "#111111", "", "#ffffff", 0, "Black torn"],["metal", "#9CA3AF", "#374151", "#111111", 0, "Grey metal"],
+["torn", "#111111", "", "#ffffff", 0, "Black torn box"],["outline", "#111111", "#ffffff", "#ffffff", 0, "Outline white glow"],["outline", "#ffffff", "#00C853", "", 0, "Green outline"],["glow", "#ffffff", "#ffffff", "", 0, "White blur glow"],
+["glowbg", "#ffffff", "#FF1744", "#000000", 0, "Red glow"],["scratchtext", "#E5E7EB", "#111111", "", 0, "Silver scratch"],["christmas", "#FFE082", "#B8860B", "#2E7D32", 1, "Gold baubles"],["burst", "#FF4081", "#111111", "#FFEA00", 1, "Comic burst"],
+["christmas", "#FF5722", "#FFD400", "#2E7D32", 1, "Holly Christmas"],["sparkle", "#ffffff", "#ffffff", "", 1, "White sparkle"],["box", "#FFD400", "#2E7D32", "#1B5E20", 1, "Christmas pattern"],["brush", "#ffffff", "", "#000000", 0, "White black brush"],
+["outline", "#111111", "#ffffff", "", 0, "Black white outline"],["threed", "#ffffff", "#2962FF", "#0D47A1", 0, "Blue 3D shadow"],["bubble", "#111111", "#ffffff", "#FF8FAB", 0, "Pink flower bubble"],["metal", "#ffffff", "#6B7280", "#111111", 0, "Silver gradient"],
+["confetti", "#F48FB1", "#FF4081", "", 1, "Pink confetti"],["sparkle", "#FFF8E1", "#FFC400", "", 1, "Cream sparkle"],["neon", "#FF7AD9", "#7B1FA2", "", 1, "Pink purple neon"],["outline", "#FF40A0", "#00C853", "", 1, "Pink green outline"],
+["sparkle", "#ffffff", "#00E676", "", 1, "Green sparkle"],["glowbg", "#ffffff", "#FFEA00", "#000000", 0, "Yellow glow"],["brush", "#ffffff", "", "#000000", 0, "White black brush"],["hollow", "#9CA3AF", "", "", 0, "Grey scratch outline"],
+["scratchtext", "#E5E7EB", "#111111", "", 0, "Silver scratch"],["glowbg", "#111111", "#ffffff", "", 0, "Black white glow"],["metal", "#FFECB3", "#8D6E00", "#3E2723", 0, "Gold metal"],["neon", "#ffffff", "#2962FF", "", 0, "Blue neon outline"],
+["scratchbg", "#ffffff", "#ffffff", "#111111", 0, "White scratch frame"],["glow", "#FF1744", "#000000", "", 0, "Red black glow"],["drip", "#E5E7EB", "#1565C0", "#64DD17", 0, "Green drip outline"],["scratchbg", "#111111", "#111111", "#ffffff", 0, "Black scratch box"],
+["confetti", "#FF7AD9", "#FF4081", "", 0, "Pink hearts"],["brush", "#111111", "", "#FFD54F", 0, "Gold brush"],["scratchbrush", "#ffffff", "#000000", "", 0, "Black scratch brush"],["scratchtext", "#E5E7EB", "#111111", "", 0, "Silver drip scratch"],
+["scratchbg", "#111111", "#111111", "#ffffff", 0, "Scratch box"],["torn", "#3E2723", "", "#D7CCC8", 0, "Tan torn paper"],["threed", "#90A4AE", "#E65100", "#37474F", 0, "Orange 3D"],["smoke", "#ffffff", "#D50000", "", 0, "White black red smoke"],
+["outline", "#FF1744", "#ffffff", "", 0, "Red white outline"],["scratchtext", "#E5E7EB", "#FF4081", "", 1, "Graffiti scratch"],["metal", "#4DD0E1", "#FF8F00", "#ffffff", 1, "Cyan orange gradient"],["metal", "#CE93D8", "#7B1FA2", "#ffffff", 1, "Purple gradient"],
+["hollow", "#D7CCC8", "#8D6E63", "", 1, "Brown outline"],["neon", "#7B1FA2", "#FFC400", "", 1, "Purple yellow glow"],["neon", "#E040FB", "#00E5FF", "", 0, "Purple cyan neon"],
+];
+
+function txFxRand(seed){var s=(seed+1)*2654435761%4294967296;return function(){s=(s*1664525+1013904223)%4294967296;return s/4294967296}}
+function drawTxFx(g,def,text,x,y,fs,seed){
+  var kind=def[0],fill=def[1]||"#ffffff",accent=def[2]||"",bg=def[3]||"";
+  var tw=Math.max(10,g.measureText(text).width);
+  var padX=fs*.62,padY=fs*.66,W=Math.ceil(tw+padX*2),H=Math.ceil(fs+padY*2);
+  var off=document.createElement("canvas");off.width=W;off.height=H;
+  var o=off.getContext("2d"),cx=W/2,cy=H/2+fs*.05,rnd=txFxRand(seed||0);
+  o.font=g.font;o.textAlign="center";o.textBaseline="middle";o.lineJoin="round";o.lineCap="round";
+  var bw=tw+fs*.34,bh=fs*.98,bx=cx-bw/2,by=cy-bh/2;
+  function rr(px,py,pw,ph,r){o.beginPath();if(o.roundRect)o.roundRect(px,py,pw,ph,r);else o.rect(px,py,pw,ph)}
+  function jag(px,py,pw,ph,amp){
+    o.beginPath();var n=14,i,xx,yy;
+    for(i=0;i<=n;i++){xx=px+pw*i/n;yy=py+(rnd()-.5)*amp;i?o.lineTo(xx,yy):o.moveTo(xx,yy)}
+    for(i=1;i<=4;i++){xx=px+pw+(rnd()-.5)*amp;yy=py+ph*i/4;o.lineTo(xx,yy)}
+    for(i=n;i>=0;i--){xx=px+pw*i/n;yy=py+ph+(rnd()-.5)*amp;o.lineTo(xx,yy)}
+    for(i=3;i>=1;i--){xx=px+(rnd()-.5)*amp;yy=py+ph*i/4;o.lineTo(xx,yy)}
+    o.closePath();
+  }
+  function blob(px,py,pw,ph,spikes,amp){
+    o.beginPath();var n=spikes*2,i,a,rx,ry;
+    for(i=0;i<=n;i++){a=Math.PI*2*i/n;var k=i%2?1-amp:1;
+      rx=Math.cos(a)*pw/2*k;ry=Math.sin(a)*ph/2*k;
+      i?o.lineTo(px+rx,py+ry):o.moveTo(px+rx,py+ry)}
+    o.closePath();
+  }
+  function brushShape(color){
+    o.fillStyle=color;
+    for(var i=0;i<9;i++){
+      var yy=by+bh*i/8,hh=bh/5.2;
+      o.beginPath();
+      o.moveTo(bx-fs*.06+rnd()*fs*.1,yy);
+      o.lineTo(bx+bw+fs*.06-rnd()*fs*.1,yy+(rnd()-.5)*fs*.06);
+      o.lineTo(bx+bw-rnd()*fs*.16,yy+hh);
+      o.lineTo(bx+rnd()*fs*.16,yy+hh+(rnd()-.5)*fs*.05);
+      o.closePath();o.fill();
+    }
+  }
+  function heart(hx,hy,s,color){
+    o.save();o.translate(hx,hy);o.scale(s,s);o.fillStyle=color;o.beginPath();
+    o.moveTo(0,.34);o.bezierCurveTo(-.62,-.1,-.34,-.62,0,-.3);
+    o.bezierCurveTo(.34,-.62,.62,-.1,0,.34);o.fill();o.restore();
+  }
+  function spark(sx,sy,s,color){
+    o.save();o.translate(sx,sy);o.fillStyle=color;o.beginPath();
+    o.moveTo(0,-s);o.quadraticCurveTo(0,0,s,0);o.quadraticCurveTo(0,0,0,s);
+    o.quadraticCurveTo(0,0,-s,0);o.quadraticCurveTo(0,0,0,-s);o.fill();o.restore();
+  }
+  function flames(baseY,scale,alpha){
+    var cols=["#D50000","#FF6A00","#FFC400"],layer,i,fx,fh,fw;
+    o.save();o.globalAlpha=alpha;
+    for(layer=0;layer<3;layer++){
+      o.fillStyle=cols[layer];
+      var n=Math.max(5,Math.round(tw/(fs*.22)));
+      for(i=0;i<n;i++){
+        fx=cx-tw/2+tw*(i+.5)/n+(rnd()-.5)*fs*.08;
+        fh=fs*(.62-layer*.15)*scale*(0.75+rnd()*.55);fw=fs*(.17-layer*.035)*scale;
+        o.beginPath();o.moveTo(fx-fw,baseY);
+        o.quadraticCurveTo(fx-fw*.7,baseY-fh*.55,fx+(rnd()-.5)*fw,baseY-fh);
+        o.quadraticCurveTo(fx+fw*.8,baseY-fh*.5,fx+fw,baseY);
+        o.closePath();o.fill();
+      }
+    }
+    o.restore();
+  }
+  function speckles(n,cols,area){
+    for(var i=0;i<n;i++){
+      o.fillStyle=cols[Math.floor(rnd()*cols.length)];
+      o.globalAlpha=.35+rnd()*.65;
+      var sx=area?bx+rnd()*bw:cx-tw/2+rnd()*tw,sy=area?by+rnd()*bh:cy-fs*.5+rnd()*fs;
+      o.beginPath();o.arc(sx,sy,Math.max(.7,fs*(.012+rnd()*.03)),0,7);o.fill();
+    }
+    o.globalAlpha=1;
+  }
+  /* ---- background shapes ---- */
+  if(kind==="glowbg"){
+    var gr=o.createRadialGradient(cx,cy,fs*.1,cx,cy,bw*.62);
+    gr.addColorStop(0,accent);gr.addColorStop(.62,accent);gr.addColorStop(1,"rgba(0,0,0,0)");
+    o.save();o.globalAlpha=.92;o.fillStyle=gr;
+    o.beginPath();o.ellipse(cx,cy,bw*.6,bh*.78,0,0,7);o.fill();o.restore();
+  }else if(kind==="box"||kind==="roundbox"){
+    o.fillStyle=bg;rr(bx,by,bw,bh,kind==="roundbox"?fs*.16:fs*.05);o.fill();
+    if(accent&&kind==="box"&&bg==="#1B5E20"){speckles(46,["#FFD54F","#ffffff","#FF8A80"],true)}
+  }else if(kind==="torn"||kind==="glitterbg"){
+    jag(bx,by,bw,bh,fs*.13);o.fillStyle=bg;o.fill();
+    if(kind==="glitterbg")speckles(150,["#FFF8E1","#FFD54F","#B8860B","#ffffff"],true);
+  }else if(kind==="brush"||kind==="scratchbrush"){
+    brushShape(bg||accent);
+    if(kind==="scratchbrush"){o.save();o.globalCompositeOperation="destination-out";
+      o.strokeStyle="rgba(0,0,0,.85)";for(var si=0;si<26;si++){o.lineWidth=1+rnd()*2.4;
+        var sx2=bx+rnd()*bw,sy2=by+rnd()*bh;o.beginPath();o.moveTo(sx2,sy2);
+        o.lineTo(sx2+(rnd()-.5)*fs*.7,sy2+(rnd()-.5)*fs*.24);o.stroke()}o.restore()}
+  }else if(kind==="scratchbg"){
+    o.fillStyle=bg;rr(bx,by,bw,bh,fs*.06);o.fill();
+    o.save();o.globalCompositeOperation="destination-out";o.strokeStyle="rgba(0,0,0,.9)";
+    for(var sj=0;sj<44;sj++){o.lineWidth=.8+rnd()*2.6;var ax=bx+rnd()*bw,ay=by+rnd()*bh;
+      o.beginPath();o.moveTo(ax,ay);o.lineTo(ax+fs*(.14+rnd()*.4),ay+(rnd()-.5)*fs*.1);o.stroke()}
+    o.restore();
+  }else if(kind==="splat"||kind==="burst"){
+    blob(cx,cy,bw*1.14,bh*1.34,kind==="burst"?11:9,kind==="burst"?.3:.2);
+    o.fillStyle=bg;o.fill();
+    if(kind==="splat"&&accent){o.strokeStyle=accent;o.lineWidth=fs*.045;o.stroke()}
+  }else if(kind==="bubble"){
+    o.fillStyle=bg;rr(bx-fs*.04,by-fs*.05,bw+fs*.08,bh+fs*.1,fs*.34);o.fill();
+    o.beginPath();o.arc(bx+fs*.1,by+bh*.16,fs*.17,0,7);o.arc(bx+bw-fs*.08,by+bh*.84,fs*.15,0,7);o.fill();
+  }else if(kind==="cloud"){
+    o.fillStyle=bg;var cn=7;
+    for(var ci=0;ci<cn;ci++){o.beginPath();
+      o.arc(bx+bw*ci/(cn-1),cy+(ci%2?-bh*.2:bh*.14),bh*(.34+((ci*37)%10)/38),0,7);o.fill()}
+    rr(bx,by+bh*.18,bw,bh*.64,fs*.2);o.fill();
+  }else if(kind==="label"){
+    o.fillStyle=bg;rr(bx,by,bw,bh,fs*.05);o.fill();
+    o.strokeStyle=accent;o.lineWidth=Math.max(1.4,fs*.045);o.setLineDash([fs*.11,fs*.08]);
+    o.beginPath();o.moveTo(bx+fs*.06,by+fs*.11);o.lineTo(bx+bw-fs*.06,by+fs*.11);
+    o.moveTo(bx+fs*.06,by+bh-fs*.11);o.lineTo(bx+bw-fs*.06,by+bh-fs*.11);o.stroke();o.setLineDash([]);
+  }else if(kind==="firebg"){
+    var fg=o.createLinearGradient(0,by,0,by+bh);
+    fg.addColorStop(0,"#FFC400");fg.addColorStop(.55,"#FF6A00");fg.addColorStop(1,"#D50000");
+    flames(by+bh*.34,1.05,.95);
+    o.fillStyle=fg;blob(cx,cy+fs*.06,bw*1.1,bh*1.12,9,.14);o.fill();
+  }else if(kind==="splash"){
+    var scols=[accent,bg,"#00B0FF","#FF4081"];
+    for(var pi=0;pi<42;pi++){o.fillStyle=scols[pi%4];o.globalAlpha=.8;
+      var pa=rnd()*Math.PI*2,pr=.34+rnd()*.42;
+      o.beginPath();o.arc(cx+Math.cos(pa)*bw*pr,cy+Math.sin(pa)*bh*pr*1.15,fs*(.03+rnd()*.1),0,7);o.fill()}
+    o.globalAlpha=1;blob(cx,cy,bw*.98,bh*1.06,10,.22);o.fillStyle=accent;o.globalAlpha=.9;o.fill();o.globalAlpha=1;
+  }else if(kind==="stripe"){
+    o.fillStyle=accent;o.fillRect(bx-fs*.12,cy-fs*.13,bw+fs*.24,fs*.26);
+  }
+  if(kind==="flame")flames(cy-fs*.3,1,.96);
+  if(kind==="confetti")speckles(56,[accent,bg||accent,"#ffffff"],true);
+  /* ---- main text ---- */
+  function fillPaint(){
+    if(kind==="metal"||kind==="flame"||kind==="drip"||kind==="cloud"){
+      var lg=o.createLinearGradient(0,cy-fs*.52,0,cy+fs*.52);
+      lg.addColorStop(0,fill);lg.addColorStop(.52,fill);lg.addColorStop(1,accent);
+      return lg;
+    }
+    return fill;
+  }
+  o.save();
+  if(kind==="threed"){
+    o.fillStyle=accent;
+    for(var ti=6;ti>=1;ti--)o.fillText(text,cx+ti*fs*.022,cy+ti*fs*.03);
+  }
+  if(kind==="glow"||kind==="neon"||kind==="sparkle"){
+    o.shadowColor=accent;o.shadowBlur=fs*(kind==="neon"?.42:.5);
+  }else if(kind==="smoke"){
+    o.shadowColor=accent;o.shadowBlur=fs*.55;o.shadowOffsetY=fs*.05;
+  }else if(kind==="shadow"){
+    o.shadowColor=accent;o.shadowBlur=fs*.12;o.shadowOffsetX=fs*.045;o.shadowOffsetY=fs*.06;
+  }else if(kind==="outline"&&bg){
+    o.shadowColor=bg;o.shadowBlur=fs*.34;
+  }
+  var strokeW=kind==="neon"?fs*.15:kind==="outline"?fs*.19:kind==="bubble"||kind==="hearts"?fs*.15:
+    kind==="drip"?fs*.15:kind==="flame"?fs*.09:kind==="metal"?fs*.07:kind==="threed"&&bg?fs*.05:0;
+  if(kind==="hollow"){
+    o.strokeStyle=fill;o.lineWidth=Math.max(1.2,fs*.038);
+    if(accent){o.shadowColor=accent;o.shadowBlur=fs*.16}
+    o.strokeText(text,cx,cy);
+  }else{
+    if(strokeW){
+      o.strokeStyle=kind==="metal"||kind==="threed"?(bg||accent):kind==="flame"?"#7F1D1D":
+        kind==="drip"?(bg||accent):accent;
+      o.lineWidth=strokeW;o.strokeText(text,cx,cy);
+    }
+    o.fillStyle=fillPaint();o.fillText(text,cx,cy);
+    if(kind==="glow"||kind==="neon")o.fillText(text,cx,cy);
+  }
+  o.restore();
+  if(kind==="glitter"){
+    o.save();o.globalCompositeOperation="source-atop";
+    speckles(170,["#FFF8E1","#ffffff","#B8860B","#FFD54F"],true);o.restore();
+  }
+  if(kind==="scratchtext"){
+    o.save();o.globalCompositeOperation="destination-out";o.strokeStyle="rgba(0,0,0,.92)";
+    for(var sk=0;sk<40;sk++){o.lineWidth=.8+rnd()*2.2;var kx=cx-tw/2+rnd()*tw,ky=cy-fs*.46+rnd()*fs*.92;
+      o.beginPath();o.moveTo(kx,ky);o.lineTo(kx+fs*(.1+rnd()*.34),ky+(rnd()-.5)*fs*.16);o.stroke()}
+    o.restore();
+  }
+  if(kind==="drip"){
+    o.strokeStyle=bg||accent;o.fillStyle=bg||accent;
+    var dn=Math.max(4,Math.round(tw/(fs*.3)));
+    for(var di=0;di<dn;di++){
+      var dx=cx-tw/2+tw*(di+.24+rnd()*.5)/dn,dl=fs*(.16+rnd()*.4);
+      o.lineWidth=fs*(.045+rnd()*.035);
+      o.beginPath();o.moveTo(dx,cy+fs*.4);o.lineTo(dx,cy+fs*.4+dl);o.stroke();
+      o.beginPath();o.arc(dx,cy+fs*.4+dl,o.lineWidth*.62,0,7);o.fill();
+    }
+  }
+  if(kind==="hearts"||kind==="confetti"){
+    var hcol=kind==="hearts"?(bg||accent):accent;
+    heart(cx-tw/2-fs*.1,cy-fs*.44,fs*.3,hcol);
+    heart(cx+tw/2+fs*.1,cy+fs*.4,fs*.26,hcol);
+    heart(cx+tw/2+fs*.02,cy-fs*.5,fs*.2,hcol);
+    if(kind==="confetti")heart(cx-tw/2-fs*.02,cy+fs*.46,fs*.2,hcol);
+  }
+  if(kind==="sparkle"||kind==="neon"){
+    spark(cx-tw/2-fs*.14,cy-fs*.46,fs*.17,accent||"#ffffff");
+    spark(cx+tw/2+fs*.14,cy-fs*.34,fs*.13,accent||"#ffffff");
+    spark(cx+tw/2+fs*.06,cy+fs*.48,fs*.11,"#ffffff");
+  }
+  if(kind==="christmas"){
+    o.fillStyle="#ffffff";
+    var sn=Math.max(3,Math.round(tw/(fs*.42)));
+    for(var sni=0;sni<sn;sni++){o.beginPath();
+      o.ellipse(cx-tw/2+tw*(sni+.5)/sn,cy-fs*.5,fs*.2,fs*.11,0,0,7);o.fill()}
+    o.fillStyle="#2E7D32";
+    o.beginPath();o.ellipse(cx-tw/2-fs*.08,cy-fs*.42,fs*.17,fs*.08,-.6,0,7);o.fill();
+    o.beginPath();o.ellipse(cx+tw/2+fs*.08,cy-fs*.42,fs*.17,fs*.08,.6,0,7);o.fill();
+    o.fillStyle="#D50000";
+    [[cx-tw/2-fs*.1,cy+fs*.48],[cx+tw/2+fs*.1,cy+fs*.48]].forEach(function(p){
+      o.beginPath();o.arc(p[0],p[1],fs*.13,0,7);o.fill();
+      o.fillStyle="#FFD54F";o.fillRect(p[0]-fs*.045,p[1]-fs*.19,fs*.09,fs*.07);o.fillStyle="#D50000";});
+    spark(cx-tw/2-fs*.16,cy,fs*.12,"#FFD54F");spark(cx+tw/2+fs*.16,cy,fs*.12,"#FFD54F");
+  }
+  if(kind==="bubble"&&bg==="#FF8FAB"){
+    o.fillStyle="#FF4081";
+    [[cx-tw/2-fs*.06,cy-fs*.42],[cx+tw/2+fs*.06,cy+fs*.42]].forEach(function(p){
+      for(var fi=0;fi<5;fi++){var fa=fi*Math.PI*2/5;o.beginPath();
+        o.arc(p[0]+Math.cos(fa)*fs*.09,p[1]+Math.sin(fa)*fs*.09,fs*.075,0,7);o.fill()}
+      o.fillStyle="#FFEA00";o.beginPath();o.arc(p[0],p[1],fs*.06,0,7);o.fill();o.fillStyle="#FF4081";});
+  }
+  g.save();g.shadowBlur=0;g.shadowOffsetX=0;g.shadowOffsetY=0;
+  g.drawImage(off,x-W/2,y-H/2);g.restore();
+}
+function txFxName(i){return TXFX_TRENDING[i][5]}
+function txFxPanelHTML(b){
+  var cat=state.txFxCat||"Trending",selFx=b&&b.style?b.style.fx:null;
+  var html='<div class="txt-cats" aria-label="Text effect categories">'+
+   '<button type="button" class="txt-cat-icon'+(state.txFxSearchOpen?" on":"")+'" id="txFxSearchBtn" aria-label="Search text effects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button>'+
+   '<button type="button" class="txt-cat-icon'+(state.txFxFavOnly?" on":"")+'" id="txFxFavBtn" aria-label="Show favourite text effects" aria-pressed="'+!!state.txFxFavOnly+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12V21l-6-4.2L6 21z"/></svg></button>'+
+   TXFX_CATS.map(function(c){
+     return '<button type="button" class="txt-cat'+(c===cat?" on":"")+'" data-txfx-cat="'+c+'">'+c+'</button>'}).join("")+'</div>';
+  if(state.txFxSearchOpen)html+='<div class="txt-search-row"><input class="txt-search" id="txFxSearch" type="search" placeholder="Search effects — flame, neon, drip, brush…" value="'+esc(state.txFxSearch||"")+'" aria-label="Search text effects"></div>';
+  html+='<div class="txt-scroll" id="txtScroll">';
+  if(cat!=="Trending"){
+    html+='<div class="txt-grid"><div class="txt-empty">No '+esc(cat.replace(" 🎄",""))+' text effects yet.<br>Trending is ready now — tap it above.</div></div>';
+  }else{
+    var q=(state.txFxSearch||"").trim().toLowerCase(),tiles="";
+    for(var i=0;i<TXFX_TRENDING.length;i++){
+      var d=TXFX_TRENDING[i];
+      if(state.txFxFavOnly&&!txFxSaved[i])continue;
+      if(q&&(d[5]+" "+d[0]).toLowerCase().indexOf(q)<0)continue;
+      var isSel=i===0?selFx==null:selFx===i;
+      tiles+='<button type="button" class="txt-tile txfx-tile'+(isSel?" sel":"")+'" data-txfx="'+i+'" aria-label="'+
+        esc(d[5])+(d[4]?", Pro":"")+' text effect. Tap to apply to your text. Press and hold to favourite.">'+
+        (txFxSaved[i]?'<span class="saved-dot">★</span>':"")+
+        (d[4]?'<span class="pro-dia" aria-hidden="true">◆</span>':"")+
+        '<canvas class="txfx-canvas" data-txfx-canvas="'+i+'" width="176" height="150" aria-hidden="true"></canvas></button>';
+    }
+    html+='<div class="txt-grid txfx-grid">'+(tiles||'<div class="txt-empty">No text effects match that search.<br>Press and hold an effect to favourite it.</div>')+'</div>';
+  }
+  html+='</div>';
+  return html;
+}
+function drawTxFxTiles(){
+  document.querySelectorAll("[data-txfx-canvas]").forEach(function(cv){
+    var i=parseInt(cv.dataset.txfxCanvas,10),d=TXFX_TRENDING[i];if(!d)return;
+    var g=cv.getContext("2d");g.clearRect(0,0,cv.width,cv.height);
+    if(d[0]==="none"){
+      g.strokeStyle="#C9CCD3";g.lineWidth=3;g.beginPath();
+      g.arc(88,75,17,0,7);g.moveTo(76,87);g.lineTo(100,63);g.stroke();return;
+    }
+    g.font="italic 900 47px 'Archivo Black', Inter, sans-serif";
+    drawTxFx(g,d,"ART",88,76,47,i);
+  });
+}
+function wireTxFx(){
+  drawTxFxTiles();
+  document.querySelectorAll("[data-txfx-cat]").forEach(function(btn){
+    btn.onclick=function(){state.txFxCat=btn.dataset.txfxCat;buildPanels();
+      var on=document.querySelector("[data-txfx-cat].on");
+      if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest",inline:"center"})}});
+  var sb=$("txFxSearchBtn");if(sb)sb.onclick=function(){
+    state.txFxSearchOpen=!state.txFxSearchOpen;buildPanels();
+    var f=$("txFxSearch");if(f)f.focus();};
+  var fb=$("txFxFavBtn");if(fb)fb.onclick=function(){state.txFxFavOnly=!state.txFxFavOnly;buildPanels()};
+  var search=$("txFxSearch");if(search)search.addEventListener("input",function(){
+    state.txFxSearch=search.value;
+    var sc=$("txtScroll");if(!sc)return;
+    var keep=state.txFxSearchOpen;
+    var tmp=document.createElement("div");tmp.innerHTML=txFxPanelHTML(selTextBlock());
+    var fresh=tmp.querySelector("#txtScroll");
+    if(fresh){sc.innerHTML=fresh.innerHTML;wireTxFxTilesOnly()}
+    state.txFxSearchOpen=keep;
+  });
+  wireTxFxTilesOnly();
+}
+function wireTxFxTilesOnly(){
+  drawTxFxTiles();
+  document.querySelectorAll("[data-txfx]").forEach(function(tile){
+    if(tile._txFxWired)return;tile._txFxWired=true;
+    var idx=parseInt(tile.dataset.txfx,10),timer=null,held=false;
+    tile.addEventListener("pointerdown",function(){
+      held=false;
+      timer=setTimeout(function(){
+        held=true;
+        if(txFxSaved[idx])delete txFxSaved[idx];else txFxSaved[idx]=true;
+        toast(txFxSaved[idx]?"Saved to Favourites":"Removed from Favourites");
+        var dot=tile.querySelector(".saved-dot");
+        if(txFxSaved[idx]&&!dot){dot=document.createElement("span");dot.className="saved-dot";dot.textContent="★";tile.appendChild(dot)}
+        if(!txFxSaved[idx]&&dot)dot.remove();
+      },560);
+    });
+    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+      tile.addEventListener(ev,function(){if(timer)clearTimeout(timer)})});
+    tile.addEventListener("click",function(){
+      if(held){held=false;return}
+      var d=TXFX_TRENDING[idx];if(!d)return;
+      if(d[4]&&typeof proGate==="function"&&proGate(d[5]+" text effect"))return;
+      var b=txtEnsureBlock();
+      if(idx===0)delete b.style.fx;else b.style.fx=idx;
+      document.querySelectorAll("[data-txfx]").forEach(function(t){
+        t.classList.toggle("sel",parseInt(t.dataset.txfx,10)===idx)});
+      renderLanes();
+      toast(idx===0?"Effect removed — your words and font stay":d[5]+" effect applied");
+    });
+  });
+}
 function txtPanelHTML(){
   var b=selTextBlock(),tab=state.textTab||"Templates";
   var enterVal=b?b.text:(state.textPending||"");
@@ -16753,13 +17137,17 @@ function txtPanelHTML(){
         (c[0]==="New Year"?'<span class="font-cat-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2 3m2-3l2 3M12 22l-2-3m2 3l2-3"/></svg></span>':"")+'</button>'}).join("")+'</div>';
     if(state.fontSearchOpen)html+='<div class="txt-search-row"><input class="txt-search" id="fontSearch" type="search" placeholder="Search fonts" value="'+esc(state.fontSearch||"")+'" aria-label="Search fonts"></div>';
     html+='<div class="txt-scroll" id="txtScroll"><div class="font-grid" id="fontGrid">'+fontGridHTML()+'</div></div>';
+  }else if(tab==="Effects"){
+    html+=txFxPanelHTML(b);
   }else if(tab==="Styles"){
     html+='<div class="txt-scroll" id="txtScroll">'+stylesPanelHTML(b)+'</div>';
   }else{
     html+='<div class="txt-scroll" id="txtScroll">'+txtTabHTML(tab,b)+'</div>';
   }
   html+='<div class="txt-foot">';
-  if(b){
+  if(tab==="Effects"){
+    html+='<span class="grow" style="display:block">Press and hold a material to add to Favorites</span>';
+  }else if(b){
     html+='<span>'+fmt(b.start)+' → '+fmt(b.start+b.dur)+'</span>'+
      '<input type="range" id="txtDur" min="0.3" max="'+Math.max(.3,(totalDur()||9)-b.start).toFixed(1)+'" step="0.1" value="'+b.dur.toFixed(1)+'" aria-label="Text duration">'+
      '<span id="txtDurOut">'+b.dur.toFixed(1)+'s</span>'+
@@ -17070,6 +17458,7 @@ function wireTextPanel(){
     grid.innerHTML=fontGridHTML();wireFontTiles();
   });
   wireFontTiles();
+  wireTxFx();
   wireStylesPanel();
   var dur=$("txtDur");if(dur)dur.addEventListener("input",function(){
     var b=selTextBlock();if(!b)return;b.dur=parseFloat(dur.value);
@@ -17191,7 +17580,7 @@ function drawTextBlocks(g,W,H,U,now){
     }
     var maxLW=0;lines.forEach(function(line){maxLW=Math.max(maxLW,g.measureText(line).width)});
     g.translate(b.x*W+dx,b.y*H+dy);g.scale(sc*(st.scaleX||1),sc);
-    if(st.bg&&st.bg!=="none"){
+    if(st.fx==null&&st.bg&&st.bg!=="none"){
       var bw=maxLW+fs*.8,bh=lines.length*lh+fs*.55;
       g.shadowBlur=0;g.fillStyle=st.bgColor||"rgba(0,0,0,.82)";
       g.beginPath();
@@ -17207,6 +17596,9 @@ function drawTextBlocks(g,W,H,U,now){
       g.shadowOffsetY=(st.shadowY==null?3:st.shadowY)*(U/540)}
     else{g.shadowColor="rgba(0,0,0,.65)";g.shadowBlur=fs*.22;g.shadowOffsetX=0;g.shadowOffsetY=0}
     function paintLine(line,x,y){
+      if(st.fx!=null&&TXFX_TRENDING[st.fx]){
+        drawTxFx(g,TXFX_TRENDING[st.fx],line,x,y,fs,st.fx);return;
+      }
       if(f.effect==="outline"){
         g.lineWidth=Math.max(1.5,fs*.045);g.strokeStyle=st.color;g.strokeText(line,x,y);
       }else{
@@ -20986,6 +21378,7 @@ function render(now){
       ctx.restore();
     }
   }
+  drawTextBlocks(ctx,W,H,U,now);
   if(exporting&&exportWatermark){
     /* The free-plan watermark, exactly as previewed in the export
        sheet: "ZEECUT" over "FREE PLAN", bottom-right corner, on a
