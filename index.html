@@ -3294,6 +3294,38 @@ var VFX_RETRO=[
 "TV Scanlines|rttvscanlines|0","Newspaper Texture|rtnewspapertexture|0","Retro Vignette|rtretrovignette|0","Carpet Static|rtcarpetstatic|1",
 "Prague|rtprague|1","Retro Pulse|rtretropulse|1","Bleached CRT|rtbleachedcrt|1","Rust Erosion|rtrusterosion|0",
 "Grainy Static|rtgrainystatic|0","Archive Fade|rtarchivefade|0"];
+/* ---------- Video effects - Glitch (from Isaac's recording) ----------
+   Every tile in his recording, in order, duplicates and Pro diamonds
+   kept, ending at Glitch Strobe where his recording ends. RGB split,
+   slice displacement and pixel-block rendering, strong in tile,
+   preview and export alike. */
+var VFX_GLITCH=[
+"None|none|0","LED Year Glitch|glledyearglitch|1","Signal Cuts|glsignalcuts|0","Chroma Damage|glchromadamage|1",
+"Gelsin Glitch|glgelsinglitch|1","BW Glitch Burn|glbwglitchburn|1","Glitch Shift|glglitchshift|1","Glitch Countdown|glglitchcountdown|1",
+"Offset Slices|gloffsetslices|1","Psychedelic Flashback|glpsychedelicflashback|1","Glitch Scrub|glglitchscrub|1","Glitch Landscape|glglitchlandscape|1",
+"Laser Disruption|gllaserdisruption|1","Hacking System|glhackingsystem|1","Hacked Site|glhackedsite|1","Geyser Burst|glgeyserburst|1",
+"Green Rage|glgreenrage|1","Pixel Creation|glpixelcreation|1","Crashing Neon|glcrashingneon|1","Bad Frequency|glbadfrequency|1",
+"VHS Glitch|glvhsglitch|1","Grainy Scan|glgrainyscan|1","Digital Mass|gldigitalmass|1","Old TV|gloldtv|1",
+"Grid Tile Split|glgridtilesplit|0","Color Echo Blur|glcolorechoblur|0","Pixel Jitter|glpixeljitter|0","Tape Distortion|gltapedistortion|0",
+"Signal Storm|glsignalstorm|1","Code Glitch|glcodeglitch|1","Glitchy Cyberscape|glglitchycyberscape|1","Subtle Glitch|glsubtleglitch|1",
+"Dusty Quake|gldustyquake|1","Pixel Splinter|glpixelsplinter|1","Quantum Blocks|glquantumblocks|1","Ripped Memory|glrippedmemory|1",
+"Neon Scanlines|glneonscanlines|1","Fire Sparks|glfiresparks|1","Displaced VHS|gldisplacedvhs|1","Horizontal Glitch|glhorizontalglitch|1",
+"Crystal Glitch|glcrystalglitch|1","Minimal Glitch|glminimalglitch|1","Pink Glitch|glpinkglitch|1","Pixel Frenzy|glpixelfrenzy|1",
+"Vintage Flash|glvintageflash|1","Scroll Preview|glscrollpreview|1","Brick Mosaic|glbrickmosaic|1","Unstable Signal|glunstablesignal|1",
+"Mosaic Glitch|glmosaicglitch|0","Neon Imprints|glneonimprints|0","Slice Jitter|glslicejitter|0","Chromatic|glchromatic|1",
+"Misalign Flash|glmisalignflash|1","Signal Fracture|glsignalfracture|1","Noir Grunge|glnoirgrunge|1","Display Glitch|gldisplayglitch|1",
+"Split Merge|glsplitmerge|0","BST_FatalError|glbstfatalerror|1","Digital Glitch|gldigitalglitch|1","Glitch Light Sweep|glglitchlightsweep|1",
+"Copier Glitch|glcopierglitch|1","Movie Accident|glmovieaccident|1","Vertical Slashes|glverticalslashes|1","Square Puzzle|glsquarepuzzle|1",
+"Static Noise|glstaticnoise|1","Pixelated Mess|glpixelatedmess|1","Hologram Rain|glhologramrain|1","Digital Glitch|gldigitalglitch2|1",
+"Chromatic Ghost|glchromaticghost|1","Cyberpunk Cracks|glcyberpunkcracks|1","TV Disruption|gltvdisruption|1","Trippy Sound|gltrippysound|1",
+"Tech Decay|gltechdecay|1","Old Display|glolddisplay|1","Fever Haze|glfeverhaze|1","Pixel Grid|glpixelgrid|0",
+"X-Signal|glxsignal|0","Blurred Shake|glblurredshake|0","Exposed Blue|glexposedblue|1","Grid Strobe|glgridstrobe|1",
+"ECG Shock|glecgshock|1","Subject Error|glsubjecterror|1","Pulse Glitch|glpulseglitch|1","Glitch Bend|glglitchbend|1",
+"Pixel Collapse|glpixelcollapse|1","Contour Clones|glcontourclones|1","Outline Misalignment|gloutlinemisalignment|1","Eye Rifts|gleyerifts|1",
+"Harsh Chroma|glharshchroma|1","Misalign Tech|glmisaligntech|1","RGB Split Sway|glrgbsplitsway|1","Interfered Signal|glinterferedsignal|1",
+"RGB Peel|glrgbpeel|1","Dissonant Shake|gldissonantshake|1","Modeling Error|glmodelingerror|1","Blue Pixel Fade|glbluepixelfade|1",
+"Glitch Warp|glglitchwarp|1","Small Error|glsmallerror|1","Video Glitch|glvideoglitch|0","Signal Breakup|glsignalbreakup|0",
+"Glitch Strobe|glglitchstrobe|0"];
 var VFX_KIND={};
 VFX_TRENDING.forEach(function(s,i){VFX_KIND["vfx"+i]=s.split("|")[1]});
 VFX_NEWYEAR.forEach(function(s,i){VFX_KIND["nyfx"+i]=s.split("|")[1]});
@@ -3308,6 +3340,7 @@ VFX_MOTION.forEach(function(s,i){VFX_KIND["mtfx"+i]=s.split("|")[1]});
 VFX_3D.forEach(function(s,i){VFX_KIND["tdfx"+i]=s.split("|")[1]});
 VFX_LIGHT.forEach(function(s,i){VFX_KIND["ltfx"+i]=s.split("|")[1]});
 VFX_RETRO.forEach(function(s,i){VFX_KIND["rtfx"+i]=s.split("|")[1]});
+VFX_GLITCH.forEach(function(s,i){VFX_KIND["glfx"+i]=s.split("|")[1]});
 var vfxTmp=document.createElement("canvas"),vfxTmp2=document.createElement("canvas");
 function vfxBell(p){return Math.sin(Math.min(1,Math.max(0,p))*Math.PI)}
 function drawVideoFx(g,W,H,kind,p,k,seed,base,src){
@@ -4228,6 +4261,105 @@ function drawVideoFx(g,W,H,kind,p,k,seed,base,src){
     if(tint)ov(tint,tintA);
     if(scratchN)rtScratch(scratchN,"rgba(255,255,255,.8)",.55);
     grain(grainN||900,.42);vig(vigA==null?.78:vigA);}
+
+  /* ---- Glitch painters: RGB split, slices, pixel blocks ---- */
+  function glRGB(filter,amp){
+    var a=W*(amp||.045)*(.45+bell)*k;
+    base({dx:-a,alpha:.66,scale:1.14,filter:"hue-rotate(-62deg) saturate(2.6) contrast(1.25)"});
+    base({dx:a,alpha:.66,scale:1.14,filter:"hue-rotate(128deg) saturate(2.6) contrast(1.25)"});
+    base({scale:1.12,filter:filter||"saturate(1.65) contrast(1.28)"});
+    g.save();g.globalCompositeOperation="screen";
+    g.globalAlpha=.30*k;g.fillStyle="#FF0055";g.fillRect(-a,H*.18,W,H*.16);
+    g.globalAlpha=.26*k;g.fillStyle="#00E5FF";g.fillRect(a,H*.58,W,H*.18);
+    g.restore();}
+  function glSlices(n,filter,vert,amp){
+    for(var j=0;j<n;j++){g.save();g.beginPath();
+      if(vert)g.rect(W*j/n,0,W/n+1,H);else g.rect(0,H*j/n,W,H/n+1);g.clip();
+      var off=Math.sin(p*17+j*2.39)*(amp||.075)*W*k*(j%3===0?1.5:.65);
+      base({dx:vert?0:off,dy:vert?off*.55:Math.cos(p*13+j)*H*.012,
+        scale:1.2,filter:j%4===1?"hue-rotate(120deg) saturate(2.3) contrast(1.3)":
+          j%4===3?"hue-rotate(-70deg) saturate(2.3) contrast(1.3)":filter});
+      g.restore();}
+    g.save();g.globalCompositeOperation="screen";g.globalAlpha=.5*k;
+    for(var q=0;q<7;q++){g.fillStyle=q%2?"#00E5FF":"#FF0055";
+      var yy=((rnd()+p*.7)%1)*H;g.fillRect((rnd()-.5)*W*.3,yy,W,H*.012+rnd()*H*.03)}
+    g.restore();}
+  function glBlocks(cols,n,alpha,big){
+    g.save();g.globalCompositeOperation="screen";
+    for(var j=0;j<n;j++){g.globalAlpha=(alpha||.55)*(.45+rnd()*.55)*k;
+      g.fillStyle=cols[j%cols.length];
+      var bw=U*(.035+rnd()*(big?.22:.11)),bh=U*(.025+rnd()*(big?.16:.07));
+      g.fillRect(((rnd()+p*(j%3*.13))%1.12-.06)*W,rnd()*H,bw,bh)}
+    g.restore();}
+  function glScan(col,a,gap){
+    rtScan(a||.3,gap||4);
+    g.save();g.globalCompositeOperation="screen";g.globalAlpha=.65*k;
+    g.fillStyle=col||"#22D3EE";
+    var y=((p*1.7)%1.2-.1)*H;g.fillRect(0,y,W,Math.max(3,H*.014));
+    g.globalAlpha=.35*k;g.fillRect(0,y+H*.09,W,Math.max(2,H*.008));g.restore();}
+  function glPixel(cell,filter){
+    if(src){var mw=Math.max(8,cell||22),mh=Math.max(8,Math.round(mw*H/W));
+      vfxTmp.width=mw;vfxTmp.height=mh;
+      var mg=vfxTmp.getContext("2d");mg.drawImage(src,0,0,mw,mh);
+      g.save();g.imageSmoothingEnabled=false;
+      if(filter){try{g.filter=filter}catch(e){}}
+      g.drawImage(vfxTmp,-W*.03,-H*.03,W*1.06,H*1.06);g.restore();
+      try{g.filter="none"}catch(e){}}
+    else base({scale:1.16,filter:filter||"contrast(1.45) saturate(1.8)"});}
+  function glGrid(cols,rows,filter){
+    for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
+      g.save();g.beginPath();g.rect(W*c/cols,H*r/rows,W/cols+1,H/rows+1);g.clip();
+      base({dx:((r+c)%2?1:-1)*W*.035*k*(0.4+bell),dy:Math.sin(p*11+r*2+c)*H*.014,
+        scale:1.22,filter:(r+c)%5===0?"hue-rotate(115deg) saturate(2.2)":filter});
+      g.restore();}
+    g.save();g.strokeStyle="rgba(0,0,0,.65)";g.lineWidth=3;
+    for(var x=1;x<cols;x++){g.beginPath();g.moveTo(W*x/cols,0);g.lineTo(W*x/cols,H);g.stroke()}
+    for(var y=1;y<rows;y++){g.beginPath();g.moveTo(0,H*y/rows);g.lineTo(W,H*y/rows);g.stroke()}
+    g.restore();}
+  function glCount(col,filter){
+    glRGB(filter,.05);ov("#000",.28*k);
+    var num=String(9-Math.min(8,Math.floor(p*9))),ph=(p*9)%1;
+    g.save();g.translate(W/2,H*.46);var sc=.82+.34*Math.sin(ph*Math.PI);g.scale(sc,sc);
+    g.font="900 "+Math.round(U*.72)+"px Archivo, sans-serif";
+    g.textAlign="center";g.textBaseline="middle";
+    g.globalAlpha=.75;g.fillStyle="#FF0055";g.fillText(num,-U*.035,0);
+    g.fillStyle="#00E5FF";g.fillText(num,U*.035,0);
+    g.globalAlpha=1;g.shadowColor=col;g.shadowBlur=42*k;g.fillStyle=col;
+    g.fillText(num,0,0);g.shadowBlur=0;g.fillStyle="#fff";g.fillText(num,0,0);
+    g.restore();glBlocks(["#FF0055","#00E5FF","#FACC15"],22,.5);}
+  function glCode(col,filter){
+    base({scale:1.14,filter:filter||"brightness(.72) saturate(1.5) contrast(1.3)"});
+    g.save();g.font="700 "+Math.round(U*.045)+"px 'Courier New',monospace";
+    g.fillStyle=col;g.shadowColor=col;g.shadowBlur=10;
+    var chars="01<>/\\#@$%&*+=;:[]{}";
+    for(var c=0;c<7;c++){var x=W*(.06+c*.14),off=((p*(.5+c*.09)+rnd())%1)*H;
+      for(var r=0;r<16;r++){g.globalAlpha=.35+.6*rnd();
+        g.fillText(chars[Math.floor(rnd()*chars.length)],x,(off+r*H*.07)%H)}}
+    g.restore();glSlices(9,filter,false,.045);}
+  function glRain(col,filter){
+    base({scale:1.14,filter:filter});
+    g.save();g.strokeStyle=col;g.lineCap="round";g.shadowColor=col;g.shadowBlur=12;
+    for(var j=0;j<90;j++){g.globalAlpha=.25+.65*rnd();g.lineWidth=1+rnd()*3;
+      var x=rnd()*W,y=((rnd()+p*.85)%1)*H,l=H*(.05+rnd()*.16);
+      g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-.5)*8,y+l);g.stroke()}
+    g.restore();}
+  function glCrack(col,filter){
+    base({scale:1.16,filter:filter});
+    g.save();g.strokeStyle=col;g.lineCap="round";g.shadowColor=col;g.shadowBlur=18;
+    for(var j=0;j<11;j++){var ang=j/11*6.283+p*.7,x=W/2,y=H*.46;
+      g.lineWidth=2+rnd()*5;g.beginPath();g.moveTo(x,y);
+      for(var q=0;q<5;q++){x+=Math.cos(ang+(rnd()-.5)*.8)*U*(.08+rnd()*.1);
+        y+=Math.sin(ang+(rnd()-.5)*.8)*U*(.08+rnd()*.1);g.lineTo(x,y)}
+      g.stroke()}
+    g.restore();}
+  function glStrobe(col,rate,filter){
+    var on=Math.sin(p*Math.PI*2*(rate||7))>-.15;
+    if(on){glRGB(filter,.06);if(col)ov(col,.38*k)}
+    else{base({scale:1.18,filter:"grayscale(.85) contrast(1.7) brightness(.42)"});
+      ov("#000",.55*k);glBlocks(["#fff","#FF0055","#00E5FF"],26,.7)}}
+  function glLook(filter,tint,tintA){
+    glRGB(filter,.038);if(tint)ov(tint,tintA==null?.3:tintA);
+    glScan("#22D3EE",.24,5);grain(900,.4);}
   switch(kind){
     case "none":base();break;
     case "rgbghost":
@@ -7735,6 +7867,107 @@ function drawVideoFx(g,W,H,kind,p,k,seed,base,src){
     case "rtrusterosion":rtLook("sepia(.78) contrast(1.16) saturate(.82) brightness(.94)","#3F2D16",.24,1500,.86,22);break;
     case "rtgrainystatic":rtRoll("grayscale(.92) contrast(1.32) brightness(.96)");rtStatic(.4);break;
     case "rtarchivefade":base({scale:1.11,filter:"sepia(.36) saturate(.62) contrast(.92) brightness(1.14)"});gradOv([[0,"rgba(255,251,235,.92)"],[1,"rgba(255,255,255,0)"]],.72,true);grain(800,.38);vig(.58);break;
+    /* ---- Glitch (Isaac's recording, in order) ---- */
+    case "glledyearglitch":glCount("#FACC15","saturate(1.9) contrast(1.35)");break;
+    case "glsignalcuts":glSlices(13,"saturate(1.7) contrast(1.35)",false,.11);glBlocks(["#FF0055","#00E5FF","#22C55E"],30,.65);break;
+    case "glchromadamage":glLook("hue-rotate(-28deg) saturate(2.2) contrast(1.3) brightness(1.12)","#FB923C",.42);glBlocks(["#FF0055","#FACC15","#fff"],34,.6,true);break;
+    case "glgelsinglitch":glSlices(10,"saturate(1.8) contrast(1.3)",true,.07);glRGB("saturate(1.7) contrast(1.25)",.03);break;
+    case "glbwglitchburn":base({scale:1.16,filter:"grayscale(1) contrast(1.75) brightness(1.08)"});glBlocks(["#22C55E","#A3E635","#EC4899","#fff"],64,.72,true);glScan("#A3E635",.3,4);break;
+    case "glglitchshift":glSlices(15,"saturate(1.65) contrast(1.3)",false,.09);break;
+    case "glglitchcountdown":glCount("#fff","grayscale(.25) saturate(1.7) contrast(1.35)");break;
+    case "gloffsetslices":glSlices(8,"saturate(1.9) contrast(1.35)",true,.13);glBlocks(["#2563EB","#22C55E","#FF0055"],36,.7,true);break;
+    case "glpsychedelicflashback":glStrobe("#FACC15",5,"hue-rotate(65deg) saturate(2.5) contrast(1.35)");gradOv([[0,"rgba(250,204,21,.55)"],[1,"rgba(236,72,153,.45)"]],.85,false);break;
+    case "glglitchscrub":glSlices(22,"saturate(1.55) contrast(1.28)",false,.055);glScan("#F472B6",.28,5);break;
+    case "glglitchlandscape":glRGB("hue-rotate(42deg) saturate(2.2) contrast(1.35)",.065);glBlocks(["#22C55E","#EC4899","#22D3EE"],58,.68,true);break;
+    case "gllaserdisruption":base({scale:1.15,filter:"saturate(1.6) contrast(1.35) brightness(.9)"});glScan("#7C3AED",.34,6);g.save();g.globalCompositeOperation="screen";for(i=0;i<7;i++){g.globalAlpha=.75*k;g.fillStyle=i%2?"#22D3EE":"#7C3AED";g.fillRect(0,H*(.12+i*.12)+Math.sin(p*18+i)*8,W,H*.035)}g.restore();break;
+    case "glhackingsystem":glCode("#22C55E","brightness(.68) saturate(1.7) hue-rotate(28deg)");break;
+    case "glhackedsite":glCode("#F472B6","brightness(.82) saturate(1.9) contrast(1.35)");glBlocks(["#EC4899","#22D3EE","#fff"],34,.6);break;
+    case "glgeyserburst":ov("#DC2626",.92);base({scale:1.08+.25*bell,alpha:.55,filter:"grayscale(.7) contrast(1.6) brightness(1.25)"});glCrack("#fff","contrast(1.5)");parts("ball",42,["#fff","#FECACA","#F87171"],U*.026,true);break;
+    case "glgreenrage":glLook("hue-rotate(58deg) saturate(2.4) contrast(1.4) brightness(.95)","#16A34A",.48);glBlocks(["#A3E635","#052E16","#FACC15"],40,.65,true);break;
+    case "glpixelcreation":glPixel(13,"saturate(1.9) contrast(1.35)");glBlocks(["#0EA5E9","#111827","#EC4899"],30,.55,true);break;
+    case "glcrashingneon":glRGB("hue-rotate(-38deg) saturate(2.3) contrast(1.4)",.07);glScan("#EC4899",.32,4);glBlocks(["#EC4899","#22D3EE","#A78BFA"],42,.65);break;
+    case "glbadfrequency":glSlices(18,"saturate(1.7) contrast(1.32)",false,.075);rtSpectrum(["#FF0055","#FACC15","#22D3EE","#A3E635"]);break;
+    case "glvhsglitch":rtRoll("saturate(1.45) contrast(1.28)");glRGB("saturate(1.55) contrast(1.25)",.035);rtLabel("PLAY","#fff");break;
+    case "glgrainyscan":base({scale:1.14,filter:"saturate(1.35) contrast(1.3) brightness(.94)"});glScan("#fff",.36,4);grain(2400,.52);glSlices(9,"saturate(1.4) contrast(1.25)",false,.04);break;
+    case "gldigitalmass":glPixel(30,"hue-rotate(18deg) saturate(2.1) contrast(1.4) brightness(.92)");rtHalftone("rgba(37,99,235,.95)");glBlocks(["#2563EB","#22D3EE","#EC4899"],44,.6);break;
+    case "gloldtv":rtCRT("saturate(1.35) contrast(1.3) brightness(1.02)","rgba(255,255,255,.5)");glSlices(7,"saturate(1.4) contrast(1.25)",false,.05);break;
+    case "glgridtilesplit":glGrid(4,6,"saturate(1.65) contrast(1.3)");glBlocks(["#0EA5E9","#111827","#fff"],18,.45);break;
+    case "glcolorechoblur":mtEcho(4,.028,"hue-rotate(90deg) saturate(2.1) blur(3px)");glRGB("saturate(1.7) contrast(1.25)",.028);break;
+    case "glpixeljitter":glPixel(38,"saturate(1.65) contrast(1.32)");glSlices(12,"saturate(1.6) contrast(1.3)",false,.06);break;
+    case "gltapedistortion":rtRoll("saturate(1.5) contrast(1.3)");glSlices(11,"saturate(1.55) contrast(1.28)",false,.08);glScan("#FACC15",.3,5);break;
+    case "glsignalstorm":glRGB("hue-rotate(-52deg) saturate(2.5) contrast(1.4)",.085);glBlocks(["#EC4899","#22D3EE","#FACC15","#7C3AED"],76,.75,true);glScan("#EC4899",.34,4);break;
+    case "glcodeglitch":glCode("#FACC15","brightness(.86) saturate(1.8) contrast(1.35)");break;
+    case "glglitchycyberscape":glLook("hue-rotate(74deg) saturate(2.4) contrast(1.4)","#22C55E",.34);glBlocks(["#22C55E","#EC4899","#22D3EE"],52,.68,true);break;
+    case "glsubtleglitch":base({dx:Math.sin(p*21)*W*.012*k,scale:1.13,filter:"saturate(1.5) contrast(1.25)"});glBlocks(["#FF0055","#00E5FF"],14,.42);glScan("#fff",.18,6);break;
+    case "gldustyquake":mtCam(1.2,.045,.035,.05,24,"saturate(1.45) contrast(1.3) brightness(.94)");grain(1700,.5);glBlocks(["#D6C7A8","#78716C","#fff"],30,.45);break;
+    case "glpixelsplinter":glPixel(24,"saturate(1.7) contrast(1.35)");glBlocks(["#111827","#22D3EE","#EC4899"],58,.72);glSlices(10,"saturate(1.6) contrast(1.3)",true,.05);break;
+    case "glquantumblocks":glGrid(6,8,"brightness(.78) saturate(1.7) contrast(1.45)");glBlocks(["#0EA5E9","#111827","#A78BFA"],42,.6,true);break;
+    case "glrippedmemory":glSlices(7,"grayscale(.35) saturate(1.45) contrast(1.4) brightness(.9)",true,.12);grain(1500,.48);vig(.82);break;
+    case "glneonscanlines":base({scale:1.15,filter:"saturate(1.85) contrast(1.35)"});glScan("#FACC15",.38,5);g.save();g.globalCompositeOperation="screen";["#FF0055","#FACC15","#22D3EE","#A3E635"].forEach(function(c,j){g.globalAlpha=.55*k;g.fillStyle=c;g.fillRect(0,H*(.18+j*.19)+Math.sin(p*14+j)*10,W,H*.025)});g.restore();break;
+    case "glfiresparks":glLook("sepia(.45) saturate(2) contrast(1.32) brightness(1.08)","#F97316",.38);parts("spark",54,["#FACC15","#F97316","#fff"],U*.026,true);glBlocks(["#F97316","#FACC15"],26,.55);break;
+    case "gldisplacedvhs":glSlices(12,"grayscale(.45) saturate(1.35) contrast(1.42) brightness(.86)",false,.1);rtBand("rgba(255,255,255,.9)",.62,1.5);grain(1300,.46);break;
+    case "glhorizontalglitch":glSlices(20,"saturate(1.75) contrast(1.35)",false,.12);break;
+    case "glcrystalglitch":glRGB("hue-rotate(-34deg) saturate(2.2) contrast(1.4) brightness(1.08)",.055);parts("spark",64,["#fff","#F9A8D4","#22D3EE","#A78BFA"],U*.03,false);glBlocks(["#EC4899","#fff","#22D3EE"],34,.62);break;
+    case "glminimalglitch":base({scale:1.13,filter:"saturate(1.55) contrast(1.28)"});glBlocks(["#FF0055","#00E5FF"],10,.5);glScan("#fff",.16,7);break;
+    case "glpinkglitch":glStrobe("#EC4899",6,"hue-rotate(-42deg) saturate(2.5) contrast(1.35)");ov("#EC4899",.34*k);glBlocks(["#F9A8D4","#fff","#7C3AED"],38,.65,true);break;
+    case "glpixelfrenzy":glPixel(20,"saturate(1.85) contrast(1.42)");glBlocks(["#111827","#fff","#FF0055","#00E5FF"],86,.78);break;
+    case "glvintageflash":rtLook("sepia(.55) saturate(1.55) contrast(1.28) brightness(1.08)","#F59E0B",.26,1100,.72,8);if(Math.sin(p*25)>0.45)ov("#FFF7ED",.62*k);glBlocks(["#FACC15","#fff"],18,.45);break;
+    case "glscrollpreview":base({scale:1.16,filter:"brightness(.72) saturate(1.4)"});for(i=0;i<4;i++)cutoutCard(W*.16,H*(.16+i*.23),W*.24,H*.19,0,.96,"saturate(1.7) contrast(1.3)");glRGB("saturate(1.85) contrast(1.32)",.045);break;
+    case "glbrickmosaic":glGrid(5,7,"hue-rotate(12deg) saturate(1.9) contrast(1.35)");glPixel(42,"saturate(1.7) contrast(1.3)");break;
+    case "glunstablesignal":glSlices(14,"saturate(1.6) contrast(1.34) brightness(.94)",false,.1);glScan("#22D3EE",.34,4);grain(1200,.44);break;
+    case "glmosaicglitch":glPixel(17,"hue-rotate(-24deg) saturate(2.2) contrast(1.4)");glBlocks(["#EC4899","#22D3EE","#7C3AED"],54,.68,true);break;
+    case "glneonimprints":mtEcho(3,.045,"hue-rotate(130deg) saturate(2.4)");ov("#EC4899",.26*k);glScan("#22D3EE",.3,5);break;
+    case "glslicejitter":glSlices(16,"grayscale(.9) contrast(1.65) brightness(1.06)",false,.13);glBlocks(["#fff","#111827"],24,.55);break;
+    case "glchromatic":glRGB("saturate(2.1) contrast(1.38)",.075);glBlocks(["#FF0055","#00E5FF","#FACC15"],30,.58);break;
+    case "glmisalignflash":glStrobe("#F97316",7,"hue-rotate(-18deg) saturate(2.3) contrast(1.4)");glSlices(9,"saturate(1.9) contrast(1.35)",false,.09);break;
+    case "glsignalfracture":glCrack("#22D3EE","saturate(1.75) contrast(1.38) brightness(.94)");glSlices(10,"saturate(1.7) contrast(1.32)",true,.07);break;
+    case "glnoirgrunge":base({scale:1.16,filter:"grayscale(.92) contrast(1.62) brightness(.72)"});grain(2300,.55);glBlocks(["#111827","#fff","#7C2D12"],34,.55,true);vig(.92);break;
+    case "gldisplayglitch":glRGB("hue-rotate(24deg) saturate(2.2) contrast(1.42) brightness(.96)",.06);glScan("#22D3EE",.4,4);glBlocks(["#22D3EE","#EC4899","#fff"],48,.66);break;
+    case "glsplitmerge":glSlices(2,"saturate(1.8) contrast(1.35)",true,.16);g.save();g.fillStyle="#fff";g.globalAlpha=.8*k;g.fillRect(W/2-2,0,4,H);g.restore();glBlocks(["#FF0055","#00E5FF"],24,.55);break;
+    case "glbstfatalerror":base({scale:1.15,filter:"brightness(.66) saturate(1.7) contrast(1.45)"});ov("#7F1D1D",.42*k);rtLabel("BST_FATAL_ERROR","#FCA5A5");glCode("#EF4444","brightness(.7) saturate(1.8) contrast(1.4)");break;
+    case "gldigitalglitch":glSlices(17,"saturate(1.85) contrast(1.38)",false,.095);glBlocks(["#FF0055","#00E5FF","#22C55E"],52,.7);break;
+    case "glglitchlightsweep":glRGB("saturate(1.75) contrast(1.34)",.05);ltLeak("#22D3EE","saturate(1.7) contrast(1.3)",1);glScan("#fff",.3,5);break;
+    case "glcopierglitch":base({scale:1.15,filter:"grayscale(.55) contrast(1.55) brightness(1.05)"});rtBand("rgba(255,255,255,.95)",.78,1.9);glSlices(8,"grayscale(.4) contrast(1.45)",false,.06);grain(900,.4);break;
+    case "glmovieaccident":rtCRT("hue-rotate(-30deg) saturate(2.1) contrast(1.38)","rgba(236,72,153,.65)");glBlocks(["#EC4899","#FACC15","#22D3EE"],40,.65,true);glSlices(8,"saturate(1.8) contrast(1.32)",false,.07);break;
+    case "glverticalslashes":base({scale:1.15,filter:"saturate(1.65) contrast(1.34) brightness(.94)"});g.save();g.globalCompositeOperation="screen";for(i=0;i<12;i++){g.globalAlpha=.55+.4*rnd();g.fillStyle=i%3?"#fff":"#22D3EE";var x=((rnd()+p*.12)%1)*W;g.fillRect(x,0,2+rnd()*7,H)}g.restore();glSlices(9,"saturate(1.6) contrast(1.3)",true,.05);break;
+    case "glsquarepuzzle":glGrid(4,5,"saturate(1.75) contrast(1.34)");glBlocks(["#22D3EE","#EC4899","#FACC15"],22,.5,true);break;
+    case "glstaticnoise":base({scale:1.14,filter:"saturate(1.35) contrast(1.34) brightness(.94)"});rtStatic(.52);glBlocks(["#fff","#111827","#22D3EE"],36,.55);break;
+    case "glpixelatedmess":glPixel(11,"saturate(2.2) contrast(1.48)");glBlocks(["#111827","#FF0055","#00E5FF","#FACC15"],72,.75,true);break;
+    case "glhologramrain":glRain("#22D3EE","hue-rotate(18deg) saturate(2) contrast(1.34) brightness(.94)");glScan("#22D3EE",.34,5);break;
+    case "gldigitalglitch2":glRGB("hue-rotate(36deg) saturate(2.15) contrast(1.4)",.068);glSlices(12,"saturate(1.8) contrast(1.35)",false,.07);break;
+    case "glchromaticghost":mtEcho(4,.04,"hue-rotate(115deg) saturate(2.3)");glRGB("saturate(1.8) contrast(1.32)",.04);break;
+    case "glcyberpunkcracks":glCrack("#EC4899","hue-rotate(-28deg) saturate(2.2) contrast(1.4) brightness(.92)");glBlocks(["#EC4899","#22D3EE","#FACC15"],38,.62);break;
+    case "gltvdisruption":rtCRT("brightness(1.18) saturate(.72) contrast(1.28)","rgba(34,211,238,.6)");glSlices(13,"brightness(1.12) saturate(1.2) contrast(1.3)",false,.1);rtStatic(.36);break;
+    case "gltrippysound":mtCam(1.22,.035,.028,.06,15,"hue-rotate(70deg) saturate(2.4) contrast(1.35)");rtSpectrum(["#EC4899","#22D3EE","#FACC15","#A3E635"]);glBlocks(["#EC4899","#22D3EE"],34,.6);break;
+    case "gltechdecay":glPixel(26,"grayscale(.35) saturate(1.55) contrast(1.42) brightness(.94)");glCode("#A5F3FC","brightness(.82) saturate(1.55) contrast(1.35)");grain(1300,.46);break;
+    case "glolddisplay":base({scale:1.15,filter:"hue-rotate(14deg) saturate(1.65) contrast(1.34)"});glScan("#22D3EE",.42,5);rtHalftone("rgba(14,165,233,.8)");break;
+    case "glfeverhaze":glLook("hue-rotate(-46deg) saturate(2.45) contrast(1.38) brightness(1.05)","#EC4899",.4);gradOv([[0,"rgba(236,72,153,.5)"],[.55,"rgba(250,204,21,.34)"],[1,"rgba(34,211,238,.42)"]],.9,false);break;
+    case "glpixelgrid":glPixel(34,"grayscale(.88) contrast(1.55) brightness(1.04)");glGrid(7,9,"grayscale(.85) contrast(1.5)");break;
+    case "glxsignal":glRGB("saturate(1.7) contrast(1.34)",.055);g.save();g.strokeStyle="#22D3EE";g.lineWidth=5;g.shadowColor="#22D3EE";g.shadowBlur=18;g.beginPath();g.moveTo(W*.12,H*.12);g.lineTo(W*.88,H*.88);g.moveTo(W*.88,H*.12);g.lineTo(W*.12,H*.88);g.stroke();g.restore();break;
+    case "glblurredshake":mtCam(1.2,.05,.04,.055,26,"blur(4px) saturate(1.65) contrast(1.3)");glBlocks(["#FF0055","#00E5FF"],24,.55);break;
+    case "glexposedblue":base({scale:1.15,filter:"brightness(1.55) saturate(.72) contrast(1.18) hue-rotate(18deg)"});ov("#22D3EE",.5*k);glScan("#fff",.34,5);glBlocks(["#fff","#0EA5E9"],30,.6,true);break;
+    case "glgridstrobe":glStrobe("#22D3EE",8,"saturate(1.9) contrast(1.38)");glGrid(4,6,"saturate(1.75) contrast(1.34)");break;
+    case "glecgshock":base({scale:1.15,filter:"saturate(1.6) contrast(1.36) brightness(.94)"});g.save();g.strokeStyle="#22C55E";g.lineWidth=5;g.shadowColor="#22C55E";g.shadowBlur=20;g.beginPath();for(i=0;i<=40;i++){var x=W*i/40,y=H*.5+((i%10===4)?-H*.2:(i%10===6)?H*.14:Math.sin(i*1.7+p*20)*8);if(i===0)g.moveTo(x,y);else g.lineTo(x,y)}g.stroke();g.restore();glBlocks(["#22C55E","#fff"],22,.55);break;
+    case "glsubjecterror":glPixel(18,"grayscale(.72) contrast(1.62) brightness(.92)");glBlocks(["#111827","#EF4444","#fff"],64,.72,true);glSlices(10,"grayscale(.6) contrast(1.5)",false,.07);break;
+    case "glpulseglitch":mtPunch(6,.22,"saturate(1.9) contrast(1.38)","rgba(236,72,153,.55)");glRGB("saturate(1.8) contrast(1.34)",.045);ioRing(mtBeat(6),"rgba(34,211,238,.85)",U*.018);break;
+    case "glglitchbend":glSlices(24,"hue-rotate(52deg) saturate(2.15) contrast(1.38)",false,.06);ov("#22C55E",.28*k);break;
+    case "glpixelcollapse":glPixel(15,"brightness(.62) saturate(1.55) contrast(1.55)");glBlocks(["#000","#111827","#22D3EE"],76,.8,true);vig(.9);break;
+    case "glcontourclones":mtEcho(5,.038,"grayscale(.82) contrast(1.62) brightness(.9)");ioRing(bell,"rgba(165,243,252,.75)",U*.016);glScan("#A5F3FC",.3,5);break;
+    case "gloutlinemisalignment":glRGB("grayscale(.28) saturate(1.85) contrast(1.45)",.085);frameCorners("#fff",U*.06,4);glBlocks(["#FF0055","#00E5FF"],26,.58);break;
+    case "gleyerifts":base({scale:1.16,filter:"hue-rotate(-24deg) saturate(1.9) contrast(1.42) brightness(.9)"});g.save();[[.5,.2,1.25],[.16,.48,.8],[.84,.72,1]].forEach(function(e){g.save();g.translate(W*e[0],H*e[1]);g.scale(e[2],e[2]);g.fillStyle="#111827";g.beginPath();g.ellipse(0,0,U*.15,U*.055,0,0,6.29);g.fill();g.fillStyle="#EF4444";g.shadowColor="#EF4444";g.shadowBlur=24;g.beginPath();g.ellipse(0,0,U*.075,U*.04,0,0,6.29);g.fill();g.fillStyle="#000";g.beginPath();g.arc(0,0,U*.025,0,6.29);g.fill();g.restore()});g.restore();glScan("#EF4444",.28,5);break;
+    case "glharshchroma":glRGB("hue-rotate(-58deg) saturate(2.7) contrast(1.48) brightness(.94)",.09);ov("#EC4899",.34*k);glBlocks(["#FF0055","#22C55E","#00E5FF"],44,.68,true);break;
+    case "glmisaligntech":glSlices(9,"saturate(1.9) contrast(1.4)",false,.15);glBlocks(["#111827","#FF0055","#00E5FF","#FACC15"],42,.66);break;
+    case "glrgbsplitsway":glRGB("saturate(2.05) contrast(1.4)",.065+.035*Math.sin(p*12.56));glScan("#A3E635",.26,5);break;
+    case "glinterferedsignal":glSlices(19,"saturate(1.65) contrast(1.36) brightness(.96)",false,.085);rtStatic(.42);glScan("#22D3EE",.34,4);break;
+    case "glrgbpeel":glSlices(6,"saturate(2.1) contrast(1.4)",true,.11);gradOv([[0,"rgba(255,0,85,.42)"],[.5,"rgba(34,197,94,.3)"],[1,"rgba(0,229,255,.42)"]],.88,false);break;
+    case "gldissonantshake":mtCam(1.21,.055,.045,.06,29,"saturate(1.85) contrast(1.4)");glRGB("saturate(1.8) contrast(1.36)",.05);rtSpectrum(["#FF0055","#FACC15","#00E5FF"]);break;
+    case "glmodelingerror":glGrid(5,7,"hue-rotate(-32deg) saturate(2) contrast(1.42)");glBlocks(["#EC4899","#7C3AED","#22D3EE"],38,.62,true);break;
+    case "glbluepixelfade":glPixel(28,"hue-rotate(20deg) saturate(1.9) contrast(1.34) brightness(1.04)");ov("#0EA5E9",.3*k);glBlocks(["#BAE6FD","#0284C7","#fff"],42,.6);break;
+    case "glglitchwarp":mtCam(1.24,.06,.035,.09,18,"saturate(1.9) contrast(1.4)");glSlices(13,"saturate(1.85) contrast(1.38)",false,.11);break;
+    case "glsmallerror":base({dx:Math.sin(p*31)*W*.016*k,scale:1.14,filter:"saturate(1.65) contrast(1.34)"});glBlocks(["#FACC15","#FF0055","#00E5FF"],18,.62);rtLabel("ERR_01","#FACC15");break;
+    case "glvideoglitch":glSlices(16,"saturate(1.7) contrast(1.36)",false,.09);glScan("#22D3EE",.4,4);rtLabel("PLAY","#fff");break;
+    case "glsignalbreakup":glSlices(21,"saturate(1.6) contrast(1.38) brightness(.94)",false,.13);glBlocks(["#111827","#fff","#22D3EE","#EC4899"],66,.74,true);rtStatic(.44);break;
+    case "glglitchstrobe":glStrobe("#fff",10,"grayscale(.55) saturate(1.9) contrast(1.5)");glSlices(11,"saturate(1.8) contrast(1.4)",false,.08);break;
     default:base({filter:"saturate(1.45) contrast(1.15)"});
       gradOv([[0,"rgba(124,58,237,.4)"],[1,"rgba(236,72,153,.3)"]],.8,false);
       parts("spark",18,["#fff","#FDE68A"],U*.026,false);break;
@@ -8400,7 +8633,7 @@ function wireTransPicker(){
   };
 }
 
-var EFFECT_CATS=["Trending","New Year","Classic","Magic cutout","Hits","B.Duck","Intro & Outro","Wild Pics","Party","Motion","3D","Light","Motion","Retro","Edits","Glitch","Distortion","Decor","Pet","Screen","Spark","Impact"]; /* Video effects tabs from Isaac's recordings; Impact kept after them */
+var EFFECT_CATS=["Trending","New Year","Classic","Magic cutout","Hits","B.Duck","Intro & Outro","Wild Pics","Party","Motion","3D","Light","Motion","Retro","Edits","Glitch","Distortion","Decor","Pet","Screen","Sparkle","Texture","Impact"]; /* Video effects tabs from Isaac's recordings; Impact kept after them */
 var EFFECT_DEFS=[
  ["kenburns","Slow zoom","Gentle push-in while the block runs",false,"Video effects"],
  ["vignette","Vignette","Darkened cinema edges",false,"Video effects"],
@@ -8568,6 +8801,15 @@ VFX_RETRO.forEach(function(s,i){
     parts[1]==="none"?"No effect — tap to clear effects at the playhead"
       :"Retro video effect — lands as a block on the EFFECTS track",
     parts[2]==="1","Retro"]);
+});
+/* Glitch video effects from Isaac's recording, in his order —
+   duplicates and Pro diamonds preserved. */
+VFX_GLITCH.forEach(function(s,i){
+  var parts=s.split("|");
+  EFFECT_DEFS.push(["glfx"+i,parts[0],
+    parts[1]==="none"?"No effect — tap to clear effects at the playhead"
+      :"Glitch video effect — lands as a block on the EFFECTS track",
+    parts[2]==="1","Glitch"]);
 });
 var junctionTrans=[]; /* junctionTrans[i] = transition between clip i and i+1 */
 var fxBlocks=[];      /* {id,key,start,dur,intensity} on the EFFECTS track */
@@ -12595,6 +12837,8 @@ function buildPanels(){
          ?'<p class="sub">'+VFX_WILDPICS.length+' Wild Pics video effects, in the order from your recording. Collages and photo walls built from your own frame — tap one and it lands on the EFFECTS track at the playhead, strong in preview and export. Tap None to clear effects at the playhead.</p>'
          :state.fxCat==="Party"
          ?'<p class="sub">'+VFX_PARTY.length+' Party video effects, in the order from your recording. Strobe, shake, bounce and cycling colour, strong in preview and export — tap one and it lands on the EFFECTS track at the playhead. Tap None to clear effects at the playhead.</p>'
+         :state.fxCat==="Glitch"
+         ?'<p class="sub">'+VFX_GLITCH.length+' Glitch video effects, in the order from your recording. RGB split, torn slices and pixel blocks, strong in preview and export — tap one and it lands on the EFFECTS track at the playhead. Tap None to clear effects at the playhead.</p>'
          :state.fxCat==="Retro"
          ?'<p class="sub">'+VFX_RETRO.length+' Retro video effects, in the order from your recording. Film grain, VHS tracking, sepia, noir and heavy vignette, strong in preview and export — tap one and it lands on the EFFECTS track at the playhead. Tap None to clear effects at the playhead.</p>'
          :state.fxCat==="Light"
@@ -15099,7 +15343,7 @@ function render(now){
     ctx.fillRect(0,0,W,H*.125*lvLetter);ctx.fillRect(0,H-H*.125*lvLetter,W,H*.125*lvLetter);
   }
   /* Video-effect blocks (Trending / New Year / Classic / Magic cutout /
-     Hits / B.Duck / Intro & Outro / Wild Pics / Party / Motion / 3D / Light / Retro) — same
+     Hits / B.Duck / Intro & Outro / Wild Pics / Party / Motion / 3D / Light / Retro / Glitch) — same
      renderer as the tiles, on the
      same canvas the export records, so they bake into the file. */
   fxBlocks.forEach(function(vb){
