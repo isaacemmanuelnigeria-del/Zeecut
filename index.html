@@ -2002,26 +2002,55 @@ a.g-btn{text-decoration:none;box-sizing:border-box;margin-top:0}
 .xa-ed-actions{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 12px}
 .xa-ed-actions .btn{flex:1 1 130px;padding:11px 10px;min-height:44px}
 .xa-chips{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 12px}
+/* Dedicated AUDIO track, directly below the main video lane: always
+   visible and labelled, so extracted audio and added music are seen
+   sitting under the video clips — never hidden inside a clip. */
 #audioLane{margin-right:50px;min-width:0}
-.xa-lane{position:relative;height:46px;border-radius:8px;background:#1B1B1F;border:1px solid #26262C;overflow:hidden;cursor:pointer}
+.audio-track{border-radius:9px;background:#141417;box-shadow:inset 0 0 0 1px #26262C;padding:3px 0 5px}
+.audio-track.has-audio{box-shadow:inset 0 0 0 1px rgba(43,220,232,.45);background:#10181A}
+.audio-track-head{display:flex;align-items:center;gap:8px;min-height:19px;padding:0 8px 2px}
+.at-label{flex:none;color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:1.6px}
+.at-sel{flex:1;min-width:0;color:#B9BDC5;font-size:10.5px;font-weight:600;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.at-btn{flex:none;border:0;background:transparent;color:var(--cyan);font-size:11px;font-weight:800;
+  padding:2px 4px;min-height:19px;cursor:pointer;white-space:nowrap}
+.at-btn:active{color:#fff}
+.xa-lane{position:relative;height:44px;border-radius:7px;background:#1B1B1F;
+  box-shadow:inset 0 0 0 1px #26262C;overflow:hidden;cursor:pointer}
+.audio-track.has-audio .xa-lane{box-shadow:inset 0 0 0 1px rgba(43,220,232,.35)}
+.xa-lane.xa-empty{height:36px}
+.xa-lane.xa-music-lane{height:28px;margin-top:4px}
 .xa-lane-hint{position:absolute;inset:0;display:flex;align-items:center;padding:4px 12px;color:var(--dim);
-  font-size:12.5px;white-space:nowrap;overflow:hidden;pointer-events:none}
-.xa-music{margin-top:5px;width:100%}
-.xaudio-block{position:absolute;top:4px;bottom:4px;min-width:30px;border-radius:7px;overflow:hidden;cursor:grab;
-  border:1px solid rgba(23,214,224,.65);background:linear-gradient(180deg,rgba(23,214,224,.20),rgba(23,214,224,.08));
+  font-size:12px;white-space:nowrap;overflow:hidden;pointer-events:none}
+.xa-music-block{position:absolute;inset:3px;border-radius:6px;border:1px solid rgba(167,139,250,.7);
+  background:linear-gradient(180deg,rgba(124,58,237,.42),rgba(124,58,237,.20));color:#fff;
+  display:flex;align-items:center;gap:7px;padding:0 12px;font-size:11.5px;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;text-align:left}
+.xa-music-block .dot{background:var(--cyan)}
+.xaudio-block{position:absolute;top:3px;bottom:3px;min-width:28px;border-radius:7px;overflow:hidden;cursor:grab;
+  border:1.5px solid rgba(43,220,232,.8);background:linear-gradient(180deg,rgba(23,214,224,.30),rgba(23,214,224,.13));
   touch-action:none;user-select:none;-webkit-user-select:none}
 .xaudio-block::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
   background:linear-gradient(90deg,rgba(10,12,14,.62),transparent var(--fi,0%),transparent calc(100% - var(--fo,0%)),rgba(10,12,14,.62))}
-.xaudio-block.sel{border-color:#fff;box-shadow:0 0 0 2px var(--cyan);z-index:3}
+.xaudio-block.sel{border-color:#fff;box-shadow:0 0 0 2.5px var(--cyan),0 4px 14px rgba(0,199,214,.35);z-index:3}
+.xaudio-block.just-extracted{animation:xaLand .65s ease-out}
+@keyframes xaLand{0%{transform:translateY(-7px);box-shadow:0 0 0 5px rgba(43,220,232,.75)}
+  100%{transform:translateY(0);box-shadow:0 0 0 2.5px var(--cyan)}}
+@media (prefers-reduced-motion:reduce){.xaudio-block.just-extracted{animation:none}}
 .xaudio-block:active{cursor:grabbing}
 .xa-wave{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-.xa-name{position:absolute;left:18px;right:18px;top:3px;z-index:3;color:#fff;font-size:10.5px;font-weight:700;
+.xa-name{position:absolute;left:23px;right:23px;top:3px;z-index:3;color:#fff;font-size:10.5px;font-weight:700;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 5px rgba(0,0,0,.85);pointer-events:none}
-.xa-trim{position:absolute;top:0;bottom:0;width:16px;z-index:4;display:grid;place-items:center;cursor:ew-resize;
-  color:#062A2E;font-weight:900;font-size:12px;background:rgba(43,220,232,.92)}
+.xa-trim{position:absolute;top:0;bottom:0;width:20px;z-index:4;display:grid;place-items:center;cursor:ew-resize;
+  color:#062A2E;font-weight:900;font-size:13px;background:rgba(43,220,232,.95)}
 .xa-trim.l{left:0;border-radius:6px 0 0 6px}
 .xa-trim.r{right:0;border-radius:0 6px 6px 0}
 .tl-act.extract-on{color:var(--cyan)}
+/* Editor toasts sit over the top of the preview, never over the
+   timeline — "Audio extracted below" must not hide the block itself. */
+body[data-view="editor"] .toast{bottom:auto;top:calc(64px + env(safe-area-inset-top,0px));
+  transform:translate(-50%,-80px)}
+body[data-view="editor"] .toast.show{transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -2523,7 +2552,7 @@ var state={
   halo:false, outline:false, spotlight:false, pulse:false, rgb:false,
   selTrans:-1, fxMode:"effects", transCat:"Trending", transSearch:"", transSaved:false, fxCat:"Trending", fxTop:"Video effects", selFx:0,
   grain:false, letterbox:false, sparkles:false, shake:false, kenburns:true,
-  volume:80, muted:false, audioName:"", audioTrack:"none", beatSync:true, selAudio:null, audioFocus:false, extractMuteOrig:true, extractBusy:false, extractMsg:"", extractErr:false, warmth:0, exportRes:"720",
+  volume:80, muted:false, audioName:"", audioTrack:"none", beatSync:true, selAudio:null, audioFocus:false, extractMuteOrig:true, extractBusy:false, extractMsg:"", extractErr:false, justExtractedId:null, warmth:0, exportRes:"720",
   selClip:0, copiedGrade:null, copiedGradeFrom:"", tool:"", freeExportsUsed:0, aiTrialsUsed:0, autocutUsed:0, clipperUsed:0, aigenUsed:0, captionMode:"captions", timedLines:[], enhanced:false, user:null, aiPrompt:"", aiPlan:[], removeBg:false, retouchSmooth:0, retouchSkin:0, retouchGlow:0, retouchTeeth:0, retouchBlemish:0, aiSample:null, aiMineName:"", aiAnalysing:false, aiSampleLink:"", aiLinkMsg:null,
   beatMarkers:null, musicSlot:""
 };
@@ -17031,12 +17060,42 @@ function extractFail(name,url,el){
     buildPanels();renderTimeline();
   });
 }
+/* Where a video clip starts on the timeline — extracted audio is laid
+   exactly under its source clip, CapCut-style, not at the playhead. */
+function clipTimelineStart(clip){
+  var t=0;
+  for(var i=0;i<clips.length;i++){
+    if(clips[i]===clip||(clip&&clips[i].id===clip.id))return t;
+    t+=clipLen(clips[i]);
+  }
+  return null;
+}
+/* Reveal the AUDIO lane after extraction: close the sheet that was
+   covering the timeline, put the playhead at the extracted block,
+   scroll the timeline so the block is in view, and refit the preview
+   so preview + timeline + toolbar still share the phone screen. */
+function revealExtractedAudio(clip){
+  state.time=clip.start;
+  if(typeof closeTool==="function")closeTool();
+  renderTimeline();buildPanels();syncMedia(true);
+  requestAnimationFrame(function(){
+    if(typeof setAspect==="function")setAspect(state.aspect);
+    var sc=$("tlScroll");
+    if(sc&&sc.clientWidth&&sc.scrollWidth>sc.clientWidth+4){
+      var px=clip.start*tlCurPPS();
+      var max=Math.max(0,sc.scrollWidth-sc.clientWidth);
+      sc.scrollLeft=Math.max(0,Math.min(max,px-sc.clientWidth*.22));
+    }
+    var el=document.querySelector('[data-xaudio="'+clip.id+'"]');
+    if(el&&el.scrollIntoView)el.scrollIntoView({block:"nearest",inline:"nearest"});
+  });
+}
 function addExtractedClip(buffer,name,opts){
   opts=opts||{};
   var tot=totalDur();
   if(tot<=0){
     state.extractBusy=false;
-    extractStatus("Add a photo or video to the timeline first — extracted audio lands on the audio track at the playhead.",true);
+    extractStatus("Add a photo or video to the timeline first — extracted audio lands on the AUDIO track below your clips.",true);
     buildPanels();return null;
   }
   var pk=computePeaks(buffer);
@@ -17047,7 +17106,12 @@ function addExtractedClip(buffer,name,opts){
   }
   var offset=Math.max(0,Math.min(opts.offset||0,Math.max(0,buffer.duration-.1)));
   var duration=Math.min(opts.duration||buffer.duration-offset,buffer.duration-offset);
-  var start=Math.max(0,Math.min(state.time,Math.max(0,tot-.1)));
+  /* Aligned under the source clip when extracting from the timeline;
+     a picked video file lands at the playhead. Either way it is a
+     separate block on the AUDIO track below the video, never inside
+     the video clip itself. */
+  var start=(opts.start!=null)?opts.start:state.time;
+  start=Math.max(0,Math.min(start,Math.max(0,tot-.1)));
   if(start+duration>tot)duration=tot-start;
   if(duration<.1){start=Math.max(0,tot-.1);duration=Math.min(.1,buffer.duration-offset)}
   if(typeof pushHistory==="function")pushHistory();
@@ -17056,14 +17120,21 @@ function addExtractedClip(buffer,name,opts){
     sourceClipId:opts.sourceClip?opts.sourceClip.id:null};
   audioClips.push(clip);
   state.selAudio=clip.id;state.audioFocus=true;state.extractBusy=false;
+  state.justExtractedId=clip.id;
   var mutedNote="";
   if(opts.sourceClip&&state.extractMuteOrig&&!opts.sourceClip.muted){
     opts.sourceClip.muted=true;
     mutedNote=" Original clip muted so the sound doesn't play twice — unmute it any time in Audio.";
   }
-  extractStatus("Extracted “"+name+"” · "+duration.toFixed(1)+"s on the audio track at "+fmt(start)+
-    ". Tap it to trim, move, split or fade it."+mutedNote,false);
-  applyVolume();renderTimeline();buildPanels();syncExtracted(true);
+  state.extractMsg="Audio extracted below — “"+name+"” · "+duration.toFixed(1)+
+    "s on the AUDIO track under your video at "+fmt(start)+
+    ". Tap it, then Split or Delete above; drag it or its edges to move and trim."+mutedNote;
+  state.extractErr=false;
+  applyVolume();revealExtractedAudio(clip);syncExtracted(true);
+  toast("Audio extracted below");
+  setTimeout(function(){
+    if(state.justExtractedId===clip.id){state.justExtractedId=null;renderTimeline()}
+  },900);
   logHistory("Audio extracted",name+" · "+duration.toFixed(1)+"s at "+fmt(start));
   return clip;
 }
@@ -17094,14 +17165,15 @@ function extractFromSelectedClip(){
     return r.arrayBuffer();
   }).then(function(buf){
     return extractFromArrayBuffer(buf,c.name,
-      {offset:c.trimStart,duration:clipLen(c),sourceClip:c},c.src,c.el);
+      {offset:c.trimStart,duration:clipLen(c),sourceClip:c,
+       start:clipTimelineStart(c)},c.src,c.el);
   }).catch(function(){return extractFail(c.name,c.src,c.el)});
 }
 function extractFromFile(file){
   if(!file||state.extractBusy)return;
   var name=(file.name||"Video").replace(/\.[^.]+$/,"")||"Video";
   if(totalDur()<=0){
-    extractStatus("Add a photo or video to the timeline first — extracted audio lands on the audio track at the playhead.",true);
+    extractStatus("Add a photo or video to the timeline first — extracted audio lands on the AUDIO track below your clips.",true);
     buildPanels();openTool("audio");return;
   }
   if(file.size>250*1024*1024){
@@ -17199,37 +17271,62 @@ function paintWave(canvasEl,a){
 function musicLaneLabel(){
   var hasAudio=state.audioTrack!=="none"||!!state.audioName;
   return hasAudio
-    ?'<span class="dot" style="background:var(--cyan)"></span>'+
-     (state.audioTrack!=="none"&&state.audioTrack!=="file"
-      ?((state.musicSlot?"🎵 Music slot · ":"")+(TRACK_LABEL[state.audioTrack]||"Built-in beat")+" · "+TRACK_BPM[state.audioTrack]+" BPM")
+    ?(state.audioTrack!=="none"&&state.audioTrack!=="file"
+      ?((state.musicSlot?"Music slot · ":"")+(TRACK_LABEL[state.audioTrack]||"Built-in beat")+" · "+TRACK_BPM[state.audioTrack]+" BPM")
       :esc(state.audioName))
-    :'<b style="color:var(--ink)">+</b>&nbsp; Add audio';
+    :'+ Add audio';
 }
+/* The AUDIO track sits directly below the main video lane and is
+   always there, labelled: extracted blocks (waveform, aligned under
+   their source clip) in the main row, added music as its own block
+   in the same track, and an empty hint until either exists. */
 function renderAudioLane(){
   var lane=$("audioLane");if(!lane)return;
   var tot=Math.max(.1,totalDur());
   var hasMusic=state.audioTrack!=="none"||!!state.audioName;
-  if(!audioClips.length){
-    lane.innerHTML='<button class="lane-flat" data-open-audio="1" aria-label="Add or change audio" style="margin-right:0;width:100%">'+
-      musicLaneLabel()+'</button>';
-    return;
+  var sel=selAudioClip();
+  var focused=!!(state.audioFocus&&sel);
+  ["splitBtn","delBtn"].forEach(function(id){
+    var b=$(id);if(b)b.classList.toggle("extract-on",focused);
+  });
+  var head='<div class="audio-track-head"><span class="at-label">♪ AUDIO</span>'+
+    (focused
+      ?'<span class="at-sel" title="'+esc(sel.name)+' selected — Split and Delete above act on it">🎧 '+esc(sel.name)+'</span>'+
+       '<button class="at-btn" data-open-audio="1" aria-label="Volume and fade for selected audio">Volume / fade ›</button>'
+      :'<span class="at-sel">'+(audioClips.length?"Tap a block to cut it":"Under your video")+'</span>'+
+       '<button class="at-btn" data-open-audio="1" aria-label="Add or change audio">+ Add audio</button>')+
+    '</div>';
+  var body="";
+  if(audioClips.length){
+    var blocks=audioClips.map(function(a){
+      var fi=a.duration?Math.min(50,a.fadeIn/a.duration*100):0;
+      var fo=a.duration?Math.min(50,a.fadeOut/a.duration*100):0;
+      return '<div class="xaudio-block'+(a.id===state.selAudio?" sel":"")+
+        (a.id===state.justExtractedId?" just-extracted":"")+'" data-xaudio="'+a.id+'" role="button" tabindex="0" '+
+        'style="left:'+Math.min(100,a.start/tot*100)+'%;width:'+Math.min(100,a.duration/tot*100)+'%;--fi:'+fi+'%;--fo:'+fo+'%" '+
+        'aria-label="Extracted audio '+esc(a.name)+', '+a.duration.toFixed(1)+' seconds at '+fmt(a.start)+
+        ', below the video. Tap to select, drag to move, drag the edges to trim" title="'+esc(a.name)+' · '+a.duration.toFixed(1)+'s — tap to select, drag to move, edges trim">'+
+        '<canvas class="xa-wave"></canvas>'+
+        '<span class="xa-name">'+esc(a.name)+' · '+a.duration.toFixed(1)+'s</span>'+
+        '<span class="xa-trim l" data-xa-trim="l" aria-hidden="true">‹</span>'+
+        '<span class="xa-trim r" data-xa-trim="r" aria-hidden="true">›</span></div>';
+    }).join("");
+    body+='<div class="xa-lane" aria-label="Extracted audio, below the video">'+blocks+'</div>';
   }
-  var blocks=audioClips.map(function(a){
-    var fi=a.duration?Math.min(50,a.fadeIn/a.duration*100):0;
-    var fo=a.duration?Math.min(50,a.fadeOut/a.duration*100):0;
-    return '<div class="xaudio-block'+(a.id===state.selAudio?" sel":"")+'" data-xaudio="'+a.id+'" role="button" tabindex="0" '+
-      'style="left:'+Math.min(100,a.start/tot*100)+'%;width:'+Math.min(100,a.duration/tot*100)+'%;--fi:'+fi+'%;--fo:'+fo+'%" '+
-      'aria-label="Extracted audio '+esc(a.name)+', '+a.duration.toFixed(1)+' seconds at '+fmt(a.start)+
-      '. Drag to move, drag the edges to trim, tap to edit" title="'+esc(a.name)+' · '+a.duration.toFixed(1)+'s — drag to move, edges trim">'+
-      '<canvas class="xa-wave"></canvas>'+
-      '<span class="xa-name">🎧 '+esc(a.name)+' · '+a.duration.toFixed(1)+'s</span>'+
-      '<span class="xa-trim l" data-xa-trim="l" aria-hidden="true">‹</span>'+
-      '<span class="xa-trim r" data-xa-trim="r" aria-hidden="true">›</span></div>';
-  }).join("");
-  lane.innerHTML='<div class="xa-lane" data-open-audio="1" aria-label="Extracted audio track">'+
-    (audioClips.length?"":'<span class="xa-lane-hint">Extracted audio lands here</span>')+blocks+'</div>'+
-    (hasMusic?'<button class="lane-flat xa-music" data-open-audio="1" aria-label="Add or change music" style="margin-right:0">'+
-      musicLaneLabel()+'</button>':"");
+  if(hasMusic){
+    body+='<div class="xa-lane'+(audioClips.length?" xa-music-lane":"")+'" aria-label="Added music, below the video">'+
+      '<button class="xa-music-block" data-open-audio="1" aria-label="Added music: '+
+      esc(state.audioTrack!=="none"&&state.audioTrack!=="file"
+        ?(TRACK_LABEL[state.audioTrack]||"Built-in beat"):state.audioName)+
+      '. Tap to change it"><span aria-hidden="true">🎵</span>'+musicLaneLabel()+'</button></div>';
+  }
+  if(!audioClips.length&&!hasMusic){
+    body+='<div class="xa-lane xa-empty" data-open-audio="1" role="button" tabindex="0" '+
+      'aria-label="Audio track, empty. Tap to add audio or extract sound from a video">'+
+      '<span class="xa-lane-hint">Extracted audio &amp; music land here — tap to add</span></div>';
+  }
+  lane.innerHTML='<div class="audio-track'+(audioClips.length||hasMusic?" has-audio":"")+'">'+
+    head+body+'</div>';
   lane.querySelectorAll("[data-xaudio]").forEach(function(el){
     var a=audioClips.filter(function(x){return x.id===parseInt(el.dataset.xaudio,10)})[0];
     var cv=el.querySelector(".xa-wave");
@@ -17276,8 +17373,9 @@ function extractPanelHTML(sel){
   var html='<div class="extract-box"><div class="ex-title">'+
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3"/></svg>'+
     'Extract audio</div>'+
-    '<p class="ex-sub">Pull the sound out of a video and lay it on the audio track at the playhead ('+fmt(state.time)+
-    ') as its own clip — trim it, move it, split it, fade it. It plays in the preview and is baked into your export.</p>'+
+    '<p class="ex-sub">Pull the sound out of a video and it drops onto the AUDIO track directly below your video clip, '+
+    'aligned under it as its own block — not inside the video. Tap it there to split, trim, move or delete it. '+
+    'A picked video file lands at the playhead ('+fmt(state.time)+'). It plays in the preview and is baked into your export.</p>'+
     '<div class="ex-actions">'+
     '<button class="btn btn-lime" id="extractSelBtn" aria-disabled="'+(canSel&&!state.extractBusy?"false":"true")+'">'+
     (state.extractBusy?"Extracting…":"Extract from selected clip"+(canSel?" · "+esc(sel.name):""))+'</button>'+
@@ -17293,7 +17391,7 @@ function extractPanelHTML(sel){
       '" role="status" aria-live="polite">'+esc(state.extractMsg)+'</div>':"")+
     '</div>';
   if(audioClips.length){
-    html+='<div class="field"><label>Extracted audio on the track</label><div class="xa-chips">'+
+    html+='<div class="field"><label>Extracted audio below your video</label><div class="xa-chips">'+
       audioClips.map(function(x){
         return '<button class="chip'+(x.id===state.selAudio?" on":"")+'" data-xa-pick="'+x.id+'">🎧 '+
           esc(x.name)+' · '+x.duration.toFixed(1)+'s</button>'}).join("")+'</div></div>';
@@ -17305,7 +17403,7 @@ function extractPanelHTML(sel){
     var fadeMax=Math.max(.1,Math.min(3,a.duration/2));
     html+='<div class="xa-editor"><div class="xa-ed-title">🎧 '+esc(a.name)+'</div>'+
       '<div class="xa-ed-sub">'+fmt(a.start)+' → '+fmt(a.start+a.duration)+' · '+a.duration.toFixed(1)+
-      's of '+a.sourceDur.toFixed(1)+'s source. Drag the block on the audio track to move it; drag its ‹ › edges to trim.</div>'+
+      's of '+a.sourceDur.toFixed(1)+'s source, on the AUDIO track below your video. Drag the block to move it; drag its ‹ › edges to trim; Split and Delete in the timeline toolbar cut it at the playhead.</div>'+
       rangeField("Start on timeline (seconds)","xaStart",0,Math.max(0,tot-a.duration).toFixed(1),a.start.toFixed(1),"s",0.1)+
       rangeField("Length (seconds)","xaLen",0.1,Math.max(.1,Math.min(a.sourceDur-a.offset,tot-a.start)).toFixed(1),a.duration.toFixed(1),"s",0.1)+
       rangeField("Clip volume","xaVolume",0,100,a.volume,"%")+
@@ -17404,13 +17502,20 @@ function wireExtractPanel(){
   lane.addEventListener("click",function(e){
     if(suppressClick){suppressClick=false;return}
     var el=e.target.closest("[data-xaudio]");
-    if(el){selectAudioClip(parseInt(el.dataset.xaudio,10),true);return}
-    if(e.target.closest("[data-open-audio]"))openTool("audio");
+    /* Tap selects the block in place — Split and Delete in the
+       timeline toolbar now act on it, edges trim, drag moves.
+       Volume / fade opens from the AUDIO track head, so the sheet
+       never covers the block you just tapped. */
+    if(el){selectAudioClip(parseInt(el.dataset.xaudio,10),false);return}
+    if(e.target.closest("[data-open-audio]")){buildPanels();openTool("audio")}
   });
   lane.addEventListener("keydown",function(e){
     var el=e.target.closest("[data-xaudio]");
     if(el&&(e.key==="Enter"||e.key===" ")){
-      e.preventDefault();selectAudioClip(parseInt(el.dataset.xaudio,10),true);
+      e.preventDefault();selectAudioClip(parseInt(el.dataset.xaudio,10),false);
+    }else if(e.target.closest&&e.target.closest("[data-open-audio]")&&
+      (e.key==="Enter"||e.key===" ")){
+      e.preventDefault();buildPanels();openTool("audio");
     }
   });
 })();
