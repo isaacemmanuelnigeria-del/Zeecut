@@ -3898,6 +3898,219 @@ var VFX_SPLIT=[
 "Floral Sunset 4x|spxfloralsunset4x|0","Bathroom Tiles|spxbathroomtiles|0","9-clone Intro|spx9cloneintro|0","Negative Bars|spxnegativebars|0",
 "RGB Split|spxrgbsplit|0","Cutting Strips|spxcuttingstrips|0","Pincer Move|spxpincermove|1","Metal Grids|spxmetalgrids|1"
 ];
+/* Graffiti video effects from Isaac's recording, in his order —
+   duplicates and Pro diamonds preserved. Same renderer
+   (drawVideoFx) as the other categories: tile sample, editor
+   preview and export. */
+var VFX_GRAFFITI=[
+"None|none|0","IAI AI|gfiaiai|1","Chaotic Pose|gfchaoticpose|1","Ball Kick|gfballkick|1",
+"Please Follow|gfpleasefollow|1","Math Mindscape|gfmathmindscape|1","Digital Marks|gfdigitalmarks|1","Broken Heart|gfbrokenheart|1",
+"Recorder Sketch|gfrecordersketch|1","Street Graffiti|gfstreetgraffiti|1","Analog Haunting|gfanaloghaunting|1","Doodle Outline|gfdoodleoutline|1",
+"Doodle Wobble|gfdoodlewobble|1","Gold Ray Sweep|gfgoldraysweep|1","Splash Impact|gfsplashimpact|1","Rainbow Border|gfrainbowborder|1",
+"Burst Toon 3|gfbursttoon3|1","New-Year Hurray|gfnewyearhurray|1","Red Smoke|gfredsmoke|1","Scrapbook Art|gfscrapbookart|1",
+"Cartoon Paint-In|gfcartoonpaintin|1","Fire Storm|gffirestorm|1","Kid's Drawing|gfkidsdrawing|1","Doodled Sky|gfdoodledsky|1",
+"Pixel Lightning|gfpixellightning|0","Chef Flame Wipe|gfchefflamewipe|0","Wacky Focus|gfwackyfocus|1","Doodle Border|gfdoodleborder|1",
+"Doodle Frame|gfdoodleframe|1","Bloody|gfbloody|1","Cartoon OK|gfcartoonok|1","Jittery Symbols|gfjitterysymbols|1",
+"CAPS LOCK Energy|gfcapslockenergy|1","Neon Ribbon|gfneonribbon|1","Arrows|gfarrows|1","Carbon Red|gfcarbonred|1",
+"Glass Strokes|gfglassstrokes|1","Popping Bars|gfpoppingbars|1","Neon Punch Hole|gfneonpunchhole|1","Marker Frame|gfmarkerframe|1",
+"Pink Stitch|gfpinkstitch|1","Love Outline|gfloveoutline|1","Landscape Mode|gflandscapemode|1","Frame Skip Art|gfframeskipart|1",
+"Crayon Cam|gfcrayoncam|1","BW Graffiti|gfbwgraffiti|1","Negative Graffiti|gfnegativegraffiti|0","Graffiti Impulse|gfgraffitiimpulse|0",
+"RGB Number Slam|gfrgbnumberslam|0","Color Fill|gfcolorfill|1","BW Scribbles|gfbwscribbles|1","Coolwater Splash|gfcoolwatersplash|1",
+"Christmas Tree Draw|gfchristmastreedraw|1","Heart Doodle|gfheartdoodle|1","Fruity Doodle|gffruitydoodle|1","Cut & Paste Stars|gfcutpastestars|1",
+"Obsession|gfobsession|1","Little Doodles|gflittledoodles|1","Cute Sticker|gfcutesticker|1","Little Shapes|gflittleshapes|1",
+"Red Wrap|gfredwrap|1","Highschool Diary|gfhighschooldiary|1","Laser Bloodshot|gflaserbloodshot|0","Glow Doodles|gfglowdoodles|1",
+"Licking Flames|gflickingflames|0","Lightning Wires|gflightningwires|0","Crayon Backdrop|gfcrayonbackdrop|1","Neon Spill|gfneonspill|1",
+"Paint The Move|gfpaintthemove|1","Ghostly Merge|gfghostlymerge|1","Textbook Doodle|gftextbookdoodle|1","Four Scratches|gffourscratches|1",
+"Hidden Brush|gfhiddenbrush|1","Grunge Scribble|gfgrungescribble|1","Surreal Cut|gfsurrealcut|1","Pill Shapes|gfpillshapes|1",
+"Soccer Sketch|gfsoccersketch|1","Box Sketch|gfboxsketch|1","Prism Quantum|gfprismquantum|1","Doodle Expose|gfdoodleexpose|1",
+"Shape Stroke|gfshapestroke|1","Fuzzy Smooth|gffuzzysmooth|1","Marker Trace|gfmarkertrace|1","Whiteout Doodle|gfwhiteoutdoodle|1",
+"Outline Pulse|gfoutlinepulse|1","Random Sketch|gfrandomsketch|1","Color Focus|gfcolorfocus|0","Energy Glow|gfenergyglow|0",
+"Negative Graffiti|gfnegativegraffiti2|1","Old DNA Report|gfolddnareport|1","Bubblegum Swirls|gfbubblegumswirls|1","Doodling Blue|gfdoodlingblue|1",
+"Graph Motion|gfgraphmotion|1","Sketch Doodle|gfsketchdoodle|1","Crayon Freeze|gfcrayonfreeze|1","Knock Out|gfknockout|0",
+"Fresh Twinkle|gffreshtwinkle|1","Rainbow Loop|gfrainbowloop|1","Weather Doodle|gfweatherdoodle|1","Heat Codes|gfheatcodes|1",
+"Scribble Error|gfscribbleerror|1","Bubbly Trace-out|gfbubblytraceout|1","Zap & Boom|gfzapboom|1","Quirky Shapes|gfquirkyshapes|1",
+"Pink Drops|gfpinkdrops|1","Scientific Thoughts|gfscientificthoughts|0","Matte Sunday|gfmattesunday|1","Doodle Strokes|gfdoodlestrokes|1",
+"Newspaper Print|gfnewspaperprint|1","Messy Paint|gfmessypaint|1","Dial Overlay|gfdialoverlay|1","Ghost Jelly|gfghostjelly|1",
+"Cutesy Halloween|gfcutesyhalloween|1","Microchip Glow|gfmicrochipglow|1","Music Whirlwind|gfmusicwhirlwind|1","Chroma Blots|gfchromablots|1",
+"Rad Flicks|gfradflicks|1","Neon Art Frame|gfneonartframe|1","Pastel Doodles|gfpasteldoodles|1","Crayon Scribble|gfcrayonscribble|1",
+"Cut-out Contrast|gfcutoutcontrast|1","Red Galaxy|gfredgalaxy|1","Cupid Burst|gfcupidburst|1","Frequency Frame|gffrequencyframe|1",
+"Sketch Filter|gfsketchfilter|1","Pixel Outline|gfpixeloutline|1","Scribble Sketch|gfscribblesketch|0","Retro Blotch|gfretroblotch|0",
+"Wild Laughter|gfwildlaughter|1","Firework Doodles|gffireworkdoodles|1","Doodle Pulse|gfdoodlepulse|1","Ink Spill|gfinkspill|1",
+"Oil-paint Cross|gfoilpaintcross|1","Blood Streaks|gfbloodstreaks|1","Doodle Mask|gfdoodlemask|1","Graffiti Wiggle|gfgraffitiwiggle|1",
+"Pastel Hearts|gfpastelhearts|1","Signal Weave|gfsignalweave|1","Neon Outline|gfneonoutline|1","Carbon Message|gfcarbonmessage|0",
+"Specter Pass|gfspecterpass|1","Spectrum Frequency|gfspectrumfrequency|1","Kid's Drawing|gfkidsdrawing2|1","Splash Burst|gfsplashburst|1",
+"Graffiti Wall|gfgraffitiwall|1","Tiny Doodles|gftinydoodles|1","Abstract Things|gfabstractthings|1","Peach Doodle|gfpeachdoodle|1",
+"Mini Fireworks|gfminifireworks|1","Damaged Archive|gfdamagedarchive|0","Doboing|gfdoboing|1","3D Graffiti|gf3dgraffiti|1",
+"Amoeba Highway|gfamoebahighway|1","Indigo Comets|gfindigocomets|1","Doodle Glow|gfdoodleglow|1","Red Ink Spill|gfredinkspill|1",
+"Glass Drops|gfglassdrops|1","Glass Bloom|gfglassbloom|1","Paint Splash|gfpaintsplash|1","Fire Border|gffireborder|1",
+"Thermal Scrape|gfthermalscrape|1","Neon Lightning|gfneonlightning|1","Blue Collage|gfbluecollage|1","Graffiti Paint|gfgraffitipaint|1",
+"Thunderbolt 3|gfthunderbolt3|1","Noisy Laughter|gfnoisylaughter|1","Layering Up|gflayeringup|1","Pencil Frames|gfpencilframes|1",
+"Ribbon Stars|gfribbonstars|1","Poster Pop|gfposterpop|1","Violet Frequency|gfvioletfrequency|0","Control Glow|gfcontrolglow|0",
+"Neon Contour|gfneoncontour|1","Dusty Passion|gfdustypassion|1","Energy Paint|gfenergypaint|1","Purple Fog|gfpurplefog|1",
+"Old Rewind|gfoldrewind|1","Smoke Disperses|gfsmokedisperses|0","Sketched Heartbeat|gfsketchedheartbeat|1","RGB Splatter|gfrgbsplatter|0",
+"Alien Hands|gfalienhands|0","Pink Exposure|gfpinkexposure|0","Flash Steel|gfflashsteel|0","Punch Glass|gfpunchglass|0",
+"Kid's Drawing|gfkidsdrawing3|1","Chalk Marks|gfchalkmarks|1","Love BG|gflovebg|1","Jagged Hole|gfjaggedhole|1",
+"Heart Petal Pop|gfheartpetalpop|1","Love Doodle|gflovedoodle|1","Phone Doodle|gfphonedoodle|1","Snugglers|gfsnugglers|1",
+"Comic Scaling|gfcomicscaling|1","Color Wind|gfcolorwind|1","Pop Art Lines|gfpopartlines|1","Graffiti Blaze|gfgraffitiblaze|1",
+"Brush Speed|gfbrushspeed|1","Lonesome Doodle|gflonesomedoodle|1","Trace Art|gftraceart|1","Rainbow Wipe|gfrainbowwipe|1",
+"Spectrum Outline|gfspectrumoutline|1","Chalk Smudge|gfchalksmudge|1","Neon Teasers|gfneonteasers|1","Inverted Blood|gfinvertedblood|1",
+"Geotile Arc|gfgeotilearc|0","Film Frame Doodle|gffilmframedoodle|0","Toxic Lightning|gftoxiclightning|0","Prism Ghosting|gfprismghosting|0",
+"Battlefield Flashback|gfbattlefieldflashback|0","Film Papasan|gffilmpapasan|0","Chalk Scribble|gfchalkscribble|0","Helix Sketchy|gfhelixsketchy|0",
+"Turbulence Echo|gfturbulenceecho|0","Chalky Sketch|gfchalkysketch|0","Past Turbulence|gfpastturbulence|0","Blood Splash|gfbloodsplash|0",
+"Painted Stars|gfpaintedstars|0","Punk Collage|gfpunkcollage|0","Artsy Backdrop|gfartsybackdrop|0","Glow Ring Pulse|gfglowringpulse|0",
+"Y2K Math Class|gfy2kmathclass|0","Spray Paint|gfspraypaint|0","Odd Chemical|gfoddchemical|1","Love Pulse|gflovepulse|1",
+"Chalk Scribble|gfchalkscribble2|1","Kawaii Doodle|gfkawaiidoodle|1","Collage Outline|gfcollageoutline|1","Graffiti Spread|gfgraffitispread|1",
+"Color Outline|gfcoloroutline|1","Cartoon Fire|gfcartoonfire|1","Real Line|gfrealline|0","Cartoon Wake Up|gfcartoonwakeup|1",
+"Arcade Fight|gfarcadefight|1","Wiggle Ripple|gfwiggleripple|1","Doodle Pancakes|gfdoodlepancakes|1","Watercolor Doodle|gfwatercolordoodle|1",
+"Red Noise|gfrednoise|1","Dotson Outline|gfdotsonoutline|1","Dust Graffiti|gfdustgraffiti|1","Plus Pulse|gfpluspulse|1",
+"Melancholy|gfmelancholy|1","Film Doodle|gffilmdoodle|1","Rough Noise|gfroughnoise|1","Instant Scrapbook|gfinstantscrapbook|0",
+"Paper Scream|gfpaperscream|0","Wall Erosion|gfwallerosion|0","Leaf Border|gfleafborder|0","Inking In|gfinkingin|0",
+"Hand Paint Pop|gfhandpaintpop|0","Glow Silhouette|gfglowsilhouette|0","Hourglass Doodle|gfhourglassdoodle|0","Scarlet Turmoil|gfscarletturmoil|0",
+"Contour Shake|gfcontourshake|0","Border Scrawl|gfborderscrawl|0","Paper Tear Slide|gfpapertearslide|0","Heart Ripple|gfheartripple|0",
+"2D Fire|gf2dfire|0","Street Doodle|gfstreetdoodle|1","Math Spill|gfmathspill|1","Cartoon Explosion|gfcartoonexplosion|1",
+"Perplexity|gfperplexity|1","Blue Sketch|gfbluesketch|1","Wild Sketch|gfwildsketch|1","Comic Riot|gfcomicriot|1",
+"Colorful Dessert|gfcolorfuldessert|1","Scribble Over|gfscribbleover|1","Green Frequency|gfgreenfrequency|0","Urban Walls|gfurbanwalls|1",
+"Scribble Over|gfscribbleover2|1","Lightning Arcs|gflightningarcs|1","Pink Volt Frame|gfpinkvoltframe|1","Color Battle|gfcolorbattle|1",
+"Dot Burst|gfdotburst|1","Graffiti Wave|gfgraffitiwave|1","Chalk Stars|gfchalkstars|1","Christmas Song|gfchristmassong|1",
+"Doodling Yellow|gfdoodlingyellow|1","Colored Smoke|gfcoloredsmoke|1","Graffiti Line 2|gfgraffitiline2|1","Valentine's Window|gfvalentineswindow|1",
+"Halloween Poet|gfhalloweenpoet|1","Cartoon Doodles|gfcartoondoodles|0","Screen Graffiti|gfscreengraffiti|0","Pink Voltage|gfpinkvoltage|0",
+"Handdrawn Border 3|gfhanddrawnborder3|0","Brush Streaks|gfbrushstreaks|0","Editorial Test|gfeditorialtest|0","Pink Pulse|gfpinkpulse|0",
+"What?|gfwhat|1","Formula Motion|gfformulamotion|1","Twisted Mockery|gftwistedmockery|1","We Are Open|gfweareopen|1",
+"Drawing Timelapse|gfdrawingtimelapse|0","Berry Whimsy|gfberrywhimsy|1","Wicked Cutie|gfwickedcutie|1","Art Class|gfartclass|1",
+"Kick Graffiti|gfkickgraffiti|1","Pencil Overlap|gfpenciloverlap|1","UFO Chaos|gfufochaos|1","Outline Colorized|gfoutlinecolorized|1",
+"Uncrumpled Note|gfuncrumplednote|1","Cheeky Doodle|gfcheekydoodle|1","Chalk Lines|gfchalklines|1","Lovehate Graffiti|gflovehategraffiti|1",
+"Schoolday Doodle|gfschooldaydoodle|1","Poppy Scribbles|gfpoppyscribbles|1","Shaky Vandal|gfshakyvandal|1","Halloween Hues|gfhalloweenhues|1",
+"Neon Influence|gfneoninfluence|0","Chalkboard Beat|gfchalkboardbeat|1","Dramatic Splash|gfdramaticsplash|0","Dark Memory|gfdarkmemory|1",
+"Graffiti Rush|gfgraffitirush|0","Fairylight Tracing|gffairylighttracing|0","Clean Paper Cut|gfcleanpapercut|0","False Graffiti|gffalsegraffiti|1",
+"Wire|gfwire|0","Chalky Doodle|gfchalkydoodle|0","Dynamic Scribble|gfdynamicscribble|0","Jun Scribble|gfjunscribble|0",
+"RGB Rage|gfrgbrage|0","Monster Teeth|gfmonsterteeth|0","Lightning Shock|gflightningshock|1","Chalky Spear|gfchalkyspear|1",
+"Glitter Heart|gfglitterheart|1","Doodle Shake|gfdoodleshake|1","Crayon Bliss|gfcrayonbliss|1","Colored Wisp|gfcoloredwisp|1",
+"Shadow Fuzz|gfshadowfuzz|1","Electric Current|gfelectriccurrent|1","Sharpie Doodle|gfsharpiedoodle|1","Heartbreak Rant|gfheartbreakrant|0",
+"Watercolor Flash|gfwatercolorflash|0","Ink Splash|gfinksplash|0","Clumsy Frame|gfclumsyframe|0","Pinkish Retro|gfpinkishretro|0",
+"Neon Traces|gfneontraces|0","Pixel Scatter|gfpixelscatter|0","Graffiti Frames|gfgraffitiframes|0","Thinking Cloud|gfthinkingcloud|1",
+"Arrow Graffiti|gfarrowgraffiti|0","Wiggly Outline|gfwigglyoutline|0","Neon Mist|gfneonmist|0","Chroma Volt|gfchromavolt|0",
+"Pink Neon Swirl|gfpinkneonswirl|0","Music Doodles|gfmusicdoodles|0","Whiteout Doodle|gfwhiteoutdoodle2|0","Doodle Goggles|gfdoodlegoggles|0",
+"Highlighter Doodle|gfhighlighterdoodle|0","Inversion Brush|gfinversionbrush|0","White Graffiti|gfwhitegraffiti|0","Bear Text Pop|gfbeartextpop|0",
+"Dudu Flash Pop|gfduduflashpop|0","Messy Lines|gfmessylines|0","Sticker Bounce|gfstickerbounce|1","Love Rock|gfloverock|0",
+"Outline Dialoguing|gfoutlinedialoguing|0","Sinister Arts|gfsinisterarts|0","Diary Doodle|gfdiarydoodle|0","Brush Tones|gfbrushtones|0",
+"Flower Scribble|gfflowerscribble|1","Wavy Streamers|gfwavystreamers|0","Red Graffiti|gfredgraffiti|0","Frost Expansion|gffrostexpansion|0",
+"Neon Doodle|gfneondoodle|0","B.Duck Emoji|gfbduckemoji|0","Graffiti Worms|gfgraffitiworms|0","Paint Frame Pop|gfpaintframepop|1",
+"Chalky Actions|gfchalkyactions|0","Marker Sketch|gfmarkersketch|0","Thread Script|gfthreadscript|0","Feather Flicker|gffeatherflicker|0",
+"Scrapbook Tear|gfscrapbooktear|0","Wispy Vein|gfwispyvein|0","Ink Bloom|gfinkbloom|0","Car Night Ride|gfcarnightride|1",
+"Graffiti Bites|gfgraffitibites|0","Neon Line Clone|gfneonlineclone|1","Red Thanks|gfredthanks|0","Red Frame|gfredframe|0",
+"Grim Drawing|gfgrimdrawing|0","Color Layer|gfcolorlayer|0","Faint Ink|gffaintink|0","Smoky Focus|gfsmokyfocus|0",
+"Playful Stickers|gfplayfulstickers|0","Sketch Bokeh|gfsketchbokeh|0","Doodle Arrows|gfdoodlearrows|0","Outward Arrows|gfoutwardarrows|0",
+"Wave Line Slide|gfwavelineslide|0","Ink Pixelation|gfinkpixelation|0"
+];
+/* Celebrate video effects from Isaac's recording, in his order —
+   duplicates and Pro diamonds preserved. Same renderer
+   (drawVideoFx) as the other categories. */
+var VFX_CELEBRATE=[
+"None|none|0","Rage Boom|cbrageboom|1","Lava Eruption|cblavaeruption|1","Money Rush|cbmoneyrush|1",
+"Xmas Gift Rise|cbxmasgiftrise|1","Countdown Burst|cbcountdownburst|1","Plain Frame|cbplainframe|1","Gold Confetti|cbgoldconfetti|1",
+"Cam Star Boom|cbcamstarboom|1","Confetti Shower|cbconfettishower|1","Jubilant Claps|cbjubilantclaps|1","Soccer Quantum|cbsoccerquantum|1",
+"Bday Firework|cbbdayfirework|1","Pumpkin Fire|cbpumpkinfire|1","Balloons Float|cbballoonsfloat|1","Magic Giftbox|cbmagicgiftbox|1",
+"Kaleo Boom|cbkaleoboom|1","Magic Rattle Effect|cbmagicrattleeffect|1","Confetti Blast|cbconfettiblast|0","Puff Confetti|cbpuffconfetti|1",
+"Ribbon Party|cbribbonparty|1","Balloons|cbballoons|1","Floral Burst|cbfloralburst|1","Confetti Shower|cbconfettishower2|1",
+"Dust Spread|cbdustspread|1","Gold Sequins|cbgoldsequins|1","Snowflakes|cbsnowflakes|1","Fireworks 2|cbfireworks2|1",
+"Confetti Fall|cbconfettifall|1","Festive Poof|cbfestivepoof|1","Holiday Frame|cbholidayframe|1","Pop Confetti|cbpopconfetti|1",
+"Pine Snow Frame|cbpinesnowframe|1","Fancy Clapping|cbfancyclapping|1","Sparkling Confetti|cbsparklingconfetti|1","Balloon Joy|cbballoonjoy|1",
+"Neon Fountain|cbneonfountain|1","Pinky Below|cbpinkybelow|1","Confetti Toss|cbconfettitoss|1","Confetti Pop|cbconfettipop|1",
+"Bittersweet Confetti|cbbittersweetconfetti|1","Party Graphic|cbpartygraphic|1","Neon Flake Fall|cbneonflakefall|1","Bokeh Rain|cbbokehrain|1",
+"Treasure Joys|cbtreasurejoys|1","Golden Gestures|cbgoldengestures|1","Knit Frame|cbknitframe|1","Scattered Hearts|cbscatteredhearts|0",
+"Confetti Pop|cbconfettipop2|0","Happy Birthday|cbhappybirthday|0","Starburst Cannon|cbstarburstcannon|1","Gold Shower|cbgoldshower|1",
+"Fireworks|cbfireworks|1","Glass Frame|cbglassframe|1","Spark Burst|cbsparkburst|1","Party Countdown|cbpartycountdown|1",
+"Balloon Party|cbballoonparty|1","Silver Drop|cbsilverdrop|1","Teen Fireworks II|cbteenfireworksii|1","Confetti Shower|cbconfettishower3|1",
+"Retro Sunbeam|cbretrosunbeam|1","Flying Balloons|cbflyingballoons|1","Ornamental Xmas|cbornamentalxmas|1","Fireworks|cbfireworks3|1",
+"Snow Globe|cbsnowglobe|1","Gold Sparkles|cbgoldsparkles|1","Confetti Rain|cbconfettirain|1","Balloon Joy|cbballoonjoy2|1",
+"Confetti Moments|cbconfettimoments|1","Soccer Warp|cbsoccerwarp|1","Holiday Charms|cbholidaycharms|1","Candy Cane Trail|cbcandycanetrail|0",
+"Ornamental Corners|cbornamentalcorners|0","Paper Village|cbpapervillage|0","Firework|cbfirework|0","Firework Point|cbfireworkpoint|1",
+"Barcode Burst|cbbarcodeburst|1","Cam Star Blast|cbcamstarblast|1","Angpao Shower|cbangpaoshower|1","Flying Balloons|cbflyingballoons2|1",
+"Gold Streamers|cbgoldstreamers|1","Ambitious NewYear|cbambitiousnewyear|1","Celebrating|cbcelebrating|1","Countdown 3|cbcountdown3|1",
+"Laser Text Frame|cblasertextframe|1","Fortune Temple|cbfortunetemple|1","Confetti Parade|cbconfettiparade|1","Nova Gira|cbnovagira|1",
+"Ribbon Party|cbribbonparty2|1","Holiday Player|cbholidayplayer|1","Mistletoe Frame|cbmistletoeframe|1","Fortune Breeze|cbfortunebreeze|1",
+"Neon Confetti|cbneonconfetti|1","Gold Sand|cbgoldsand|1","Fireworks 3|cbfireworks32|1","Fireworks|cbfireworks4|0",
+"Citrus Fall|cbcitrusfall|1","Firework Shower|cbfireworkshower|1","Confetti Wind|cbconfettiwind|1","Star Confetti|cbstarconfetti|0",
+"Firework Show|cbfireworkshow|0","Balloon Pop|cbballoonpop|0","Garland Frame|cbgarlandframe|1","Glitter Cosmic|cbglittercosmic|1",
+"Team Color Confetti|cbteamcolorconfetti|1","Wonderland|cbwonderland|1","Snow|cbsnow|1","Cover Fans|cbcoverfans|1",
+"Gold Leaf|cbgoldleaf|1","Crystal Rush|cbcrystalrush|1","Gold Glitter 3|cbgoldglitter3|1","Fortune Gate|cbfortunegate|1",
+"Golden Petals|cbgoldenpetals|1","Color Pools|cbcolorpools|1","New Year Timer|cbnewyeartimer|1","Firework Show|cbfireworkshow2|1",
+"Firework Sparkle|cbfireworksparkle|1","Firework Pulse|cbfireworkpulse|1","Firework 2x|cbfirework2x|1","Sparkle Shot|cbsparkleshot|0",
+"Feather Fiesta|cbfeatherfiesta|1","Intense Fireworks|cbintensefireworks|0","Dotted Bling|cbdottedbling|1","Xmas Details|cbxmasdetails|1",
+"Cartoon Confetti 3|cbcartoonconfetti3|1","Bouncing Snow|cbbouncingsnow|1","Party Poppers|cbpartypoppers|1","Snowstorm|cbsnowstorm|1",
+"Golden Victory|cbgoldenvictory|1","Jubilant Claps|cbjubilantclaps2|1","Church Bell|cbchurchbell|1","Fortune Frame|cbfortuneframe|1",
+"Golden Dragon|cbgoldendragon|1","Foil Confetti|cbfoilconfetti|1","Holiday Doodles|cbholidaydoodles|1","Festive Burst|cbfestiveburst|1",
+"Technicolor Confetti|cbtechnicolorconfetti|1","Firework Rings|cbfireworkrings|0","Polar Snow|cbpolarsnow|0","Football Clash|cbfootballclash|0",
+"Chroma Organza|cbchromaorganza|1","New Year Sparkle|cbnewyearsparkle|1","2026 Fireworks|cb2026fireworks|1","Spring Festival|cbspringfestival|1",
+"Gold Firework|cbgoldfirework|1","Warm Fireworks|cbwarmfireworks|1","Christmas Decor|cbchristmasdecor|1","Merry Christmas|cbmerrychristmas|1",
+"Sparkle|cbsparkle|1","Lights|cblights|1","Confetti 3|cbconfetti3|1","Firework Burst|cbfireworkburst|1",
+"2026 Dash|cb2026dash|1","Golden Orbit|cbgoldenorbit|1","Confetti Butterflies|cbconfettibutterflies|1","Fireworks|cbfireworks5|1",
+"Confetti Depth|cbconfettidepth|1","Atomic Rise|cbatomicrise|1","Calendar Expand|cbcalendarexpand|1","Confetti Launch|cbconfettilaunch|1",
+"Firework Bloom|cbfireworkbloom|0","Confetti Spin|cbconfettispin|0","Xmas Notebook|cbxmasnotebook|0","Red Fan Memory|cbredfanmemory|1",
+"Angpao Spin|cbangpaospin|1","Curly Streamers|cbcurlystreamers|1","Floating Dots|cbfloatingdots|1","Party Bliss|cbpartybliss|1",
+"Firework Love|cbfireworklove|1","Red Knot Bells|cbredknotbells|1","Spark Fountain|cbsparkfountain|1","Gift Shower|cbgiftshower|1",
+"Confetti Pop|cbconfettipop3|1","Lucky Countdown|cbluckycountdown|1","Drifting Confetti|cbdriftingconfetti|1","Confetti String|cbconfettistring|1",
+"Pink Fireworks|cbpinkfireworks|1","Holiday Mantel|cbholidaymantel|1","Firework Burst|cbfireworkburst2|1","Angpao Sparks|cbangpaosparks|1",
+"Spark Ring|cbsparkring|1","Pine Forest|cbpineforest|1","Sparkler Glow|cbsparklerglow|1","Love Fireworks|cblovefireworks|0",
+"Golden Sparkles|cbgoldensparkles|0","Heart Overlap|cbheartoverlap|0","Fireworks Pop|cbfireworkspop|0","Cam Star Rise|cbcamstarrise|0",
+"Daisy Confetti|cbdaisyconfetti|1","Confetti Rain|cbconfettirain2|1","Falling Dots|cbfallingdots|1","Star Spiral Up|cbstarspiralup|1",
+"Lanterns Sway|cblanternssway|1","Xmas Stars|cbxmasstars|1","Confetti Pool|cbconfettipool|1","Snowfall|cbsnowfall|1",
+"Pink Fireworks|cbpinkfireworks2|1","New Year Banner|cbnewyearbanner|1","Firework Spray|cbfireworkspray|1","Falling Cards|cbfallingcards|1",
+"Neon Xmas|cbneonxmas|1","Fire Sparkle|cbfiresparkle|1","Party Paper|cbpartypaper|1","Christmas Hats|cbchristmashats|1",
+"Silver Baubles|cbsilverbaubles|1","Cozy Party|cbcozyparty|0","Snowfall Globe|cbsnowfallglobe|0","Rainbow Shots|cbrainbowshots|0",
+"Chocolate Love|cbchocolatelove|0","Gold Dust|cbgolddust|1","Musical Burst|cbmusicalburst|1","Popping Confetti|cbpoppingconfetti|1",
+"Firework Doodles|cbfireworkdoodles|1","Sparkle Cascade|cbsparklecascade|1","Powder Splat|cbpowdersplat|1","Snow Glimmer|cbsnowglimmer|1",
+"Glow Nexus|cbglownexus|1","Shiny Xmas|cbshinyxmas|1","WC Gala|cbwcgala|1","Xmas Pennants|cbxmaspennants|1",
+"Lava Bubbles|cblavabubbles|1","Celebration|cbcelebration|0","Pink Sack Aura|cbpinksackaura|1","Little Newyear|cblittlenewyear|1",
+"Hearts Fill|cbheartsfill|1","Silver Coins|cbsilvercoins|1","Green Eid|cbgreeneid|1","Christmas Candy|cbchristmascandy|1",
+"Confetti Float|cbconfettifloat|1","Confetti Float|cbconfettifloat2|0","Golden Fly|cbgoldenfly|0","Sparkle Splash|cbsparklesplash|0",
+"Sparkle Heart|cbsparkleheart|1","Celebration|cbcelebration2|1","Immortal Love|cbimmortallove|1","Rolling Sparks|cbrollingsparks|1",
+"New-Year Mistletoe|cbnewyearmistletoe|1","Confetti Flash|cbconfettiflash|1","Snowflake Blast|cbsnowflakeblast|1","Dark Firework|cbdarkfirework|1",
+"Firefall|cbfirefall|1","Glitter Parade|cbglitterparade|1","Gliding Snow|cbglidingsnow|1","Reindeer Sleigh|cbreindeersleigh|1",
+"Gift Snowfall|cbgiftsnowfall|1","Popping Balloon|cbpoppingballoon|1","Laser Galaxy|cblasergalaxy|1","Fancy Chocolate|cbfancychocolate|1",
+"Gold Flake Fall|cbgoldflakefall|1","Neon Firework|cbneonfirework|1","Snow Globe Pop|cbsnowglobepop|1","Pumpkin Keeper|cbpumpkinkeeper|0",
+"Heart Spark|cbheartspark|0","Firework Spark|cbfireworkspark|0","Xmas Stamp Drop|cbxmasstampdrop|0","Fireworks Overlay|cbfireworksoverlay|1",
+"Holiday Sparkles|cbholidaysparkles|1","Confetti Burst|cbconfettiburst|1","Christmas Glow|cbchristmasglow|1","Gold Dust|cbgolddust2|1",
+"Artist Smear|cbartistsmear|1","Sparkle Stroke|cbsparklestroke|1","Firework Distance|cbfireworkdistance|1","Christmas Bells|cbchristmasbells|1",
+"Firefly Release|cbfireflyrelease|1","Spark Fountain|cbsparkfountain2|1","Confetti Spirit|cbconfettispirit|1","Reindeer Union|cbreindeerunion|1",
+"Snowflakes|cbsnowflakes2|1","Confetti Mass|cbconfettimass|1","Blush Confetti|cbblushconfetti|1","Basic Firework|cbbasicfirework|1",
+"Firework Love|cbfireworklove2|0","Confetti Snow|cbconfettisnow|0","Golden Candles|cbgoldencandles|1","Tree Cutout|cbtreecutout|0",
+"Golden Cells|cbgoldencells|1","Firework Sparks|cbfireworksparks|1","Party Pop|cbpartypop|1","Snow Crystals|cbsnowcrystals|1",
+"Coin Coins|cbcoincoins|1","Gold Buzz Wave|cbgoldbuzzwave|1","Firework Flash|cbfireworkflash|1","Firegold Rain|cbfiregoldrain|1",
+"Blink Firework|cbblinkfirework|1","Golden Crystal|cbgoldencrystal|1","Silent Rays|cbsilentrays|1","Xmas Storm|cbxmasstorm|1",
+"Petal Drift|cbpetaldrift|1","Square Prism|cbsquareprism|1","Snowman Frame|cbsnowmanframe|1","Ascending Sparks|cbascendingsparks|1",
+"Glow Tree|cbglowtree|1","Gold Particles|cbgoldparticles|0","Blossom Burst|cbblossomburst|0","Dangling Antlers|cbdanglingantlers|0",
+"Raining Gold|cbraininggold|0","Firework Blast|cbfireworkblast|1","Winter Begins|cbwinterbegins|1","Wreath Lights|cbwreathlights|1",
+"Mass Fireworks|cbmassfireworks|1","Refine 2|cbrefine2|1","Gold Dust|cbgolddust3|0","Firespark Sprinkle|cbfiresparksprinkle|1",
+"Easter Confetti|cbeasterconfetti|1","Christmas Magic|cbchristmasmagic|1","Firework Show 2|cbfireworkshow22|1","Magic Wand|cbmagicwand|0",
+"Basic Confetti|cbbasicconfetti|1","Magenta Confetti|cbmagentaconfetti|1","Confetti Twinkle|cbconfettitwinkle|1","Sparkle|cbsparkle2|0",
+"Refine|cbrefine|0","Fireworks 3|cbfireworks33|0","Fairy Snowburst|cbfairysnowburst|0","Fireworks|cbfireworks6|0",
+"Lily Garden|cblilygarden|0","Unlock|cbunlock|0","Celestial Love|cbcelestiallove|0","Snowing|cbsnowing|0",
+"Confetti|cbconfetti|0","Christmas Star|cbchristmasstar|0","Flying Confetti|cbflyingconfetti|0","Laser Battle|cblaserbattle|0",
+"Xmas Cosmos|cbxmascosmos|0","Text Fireworks|cbtextfireworks|0","Velvet Christmas|cbvelvetchristmas|0","Confetti Wave|cbconfettiwave|0",
+"Snowflakes|cbsnowflakes3|0","Confetti Deco|cbconfettideco|0","Christmas Party|cbchristmasparty|0","Charcoal Ash|cbcharcoalash|0",
+"Faint Fireworks|cbfaintfireworks|0","Bokeh Sparkle|cbbokehsparkle|0","New Year Blast|cbnewyearblast|0","Shaving Sparkles|cbshavingsparkles|0",
+"Golden Showers|cbgoldenshowers|0","Confetti Flurry|cbconfettiflurry|0","Xmas Sprinkle|cbxmassprinkle|0","Flag Banners|cbflagbanners|0",
+"Kaleidoscope|cbkaleidoscope|0","Confetti Toss|cbconfettitoss2|0","Flaky Confetti|cbflakyconfetti|0","Instant Snowman|cbinstantsnowman|0",
+"Cartoon Confetti 2|cbcartoonconfetti2|0","Confetti Ribbons|cbconfettiribbons|0","Light Streak|cblightstreak|0","Neon Bloom|cbneonbloom|0",
+"Kaleidoscope 2|cbkaleidoscope2|0","Frame Fireworks|cbframefireworks|0","Xmas Leaves|cbxmasleaves|0","Sweet Xmas|cbsweetxmas|0",
+"Golden Festival|cbgoldenfestival|0","Pastel Gems|cbpastelgems|0","Holiday Sparkles|cbholidaysparkles2|0","Xmas Tree|cbxmastree|0",
+"Balloon Party|cbballoonparty2|0","Christmas|cbchristmas|0","Red Sea|cbredsea|0","Circular Prism|cbcircularprism|0",
+"Wonderful Snow|cbwonderfulsnow|0","Confetti Pop|cbconfettipop4|0","Gift Shower|cbgiftshower2|0","Casino Chips|cbcasinochips|0",
+"Confetti Flakes|cbconfettiflakes|0","Fireworks Everywhere|cbfireworkseverywhere|0","Glow Poofs 2|cbglowpoofs2|0","Color Glow|cbcolorglow|0",
+"Space Junk|cbspacejunk|1","Color Shots|cbcolorshots|0","Color Confetti|cbcolorconfetti|0","Hot Sparkle|cbhotsparkle|0",
+"Confetti Worms|cbconfettiworms|0","Firework Sparkle|cbfireworksparkle2|0","Romantic Winter|cbromanticwinter|0","Galaxy Flake|cbgalaxyflake|0",
+"Confetti Fizz|cbconfettifizz|0","Icon Bubble|cbiconbubble|1","Sticker Flakes|cbstickerflakes|0","Confetti Sweep|cbconfettisweep|0",
+"Lucky Decor|cbluckydecor|0","Fireworks 2|cbfireworks22|0","Fleece Frame|cbfleeceframe|0","New Year|cbnewyear|0",
+"Popping Pool|cbpoppingpool|0","Streamer Spiral|cbstreamerspiral|0","Scrap Piece|cbscrappiece|0","Firework Spiral|cbfireworkspiral|1",
+"Red Christmas|cbredchristmas|0","Confetti Popper|cbconfettipopper|0","Faint Radial|cbfaintradial|0","Ember Meteors|cbembermeteors|0",
+"Confetti Rise|cbconfettirise|0","Confetti Shower|cbconfettishower4|0","Balloon Fade|cbballoonfade|0","Confetti Float|cbconfettifloat3|0",
+"Love Firework|cblovefirework|0","Love Firework|cblovefirework2|0","Close-up Confetti|cbcloseupconfetti|0","Confetti Dust|cbconfettidust|0",
+"Confetti Orbit|cbconfettiorbit|0","Glitter Fall|cbglitterfall|0","Confetti Warmth|cbconfettiwarmth|0","Confetti Storm|cbconfettistorm|1",
+"LED Sun Flare|cbledsunflare|0","Flake Nebula|cbflakenebula|0","Christmas Frame|cbchristmasframe|0","Spark Present|cbsparkpresent|0",
+"Winter's Day|cbwintersday|0","Irregular Shards|cbirregularshards|1","Sequin Scoop|cbsequinscoop|0","Shape Confetti|cbshapeconfetti|1",
+"Winter Hues|cbwinterhues|1","Christmas Tree|cbchristmastree|1","Firework|cbfirework2|0"
+];
 var VFX_KIND={};
 VFX_TRENDING.forEach(function(s,i){VFX_KIND["vfx"+i]=s.split("|")[1]});
 VFX_NEWYEAR.forEach(function(s,i){VFX_KIND["nyfx"+i]=s.split("|")[1]});
@@ -3920,6 +4133,8 @@ VFX_SPARKLE.forEach(function(s,i){VFX_KIND["skfx"+i]=s.split("|")[1]});
 VFX_TEXTURE.forEach(function(s,i){VFX_KIND["txfx"+i]=s.split("|")[1]});
 VFX_COMICS.forEach(function(s,i){VFX_KIND["cmfx"+i]=s.split("|")[1]});
 VFX_SPLIT.forEach(function(s,i){VFX_KIND["spfx"+i]=s.split("|")[1]});
+VFX_GRAFFITI.forEach(function(s,i){VFX_KIND["gffx"+i]=s.split("|")[1]});
+VFX_CELEBRATE.forEach(function(s,i){VFX_KIND["cbfx"+i]=s.split("|")[1]});
 var vfxTmp=document.createElement("canvas"),vfxTmp2=document.createElement("canvas");
 function vfxBell(p){return Math.sin(Math.min(1,Math.max(0,p))*Math.PI)}
 function drawVideoFx(g,W,H,kind,p,k,seed,base,src){
@@ -6077,6 +6292,410 @@ function drawVideoFx(g,W,H,kind,p,k,seed,base,src){
     if(has("vignette","dark","noir","shadow","black"))vig(.92);
     else vig(.4);
   }
+  /* ---- Graffiti painters: doodle / scribble / spray / outline ----
+     Every Graffiti tile (kind gf*) renders through gfPaint: the clip
+     under hand-drawn scribbles, spray paint, arrows, hearts and
+     wobbly marker frames chosen from the effect's own name. Same
+     renderer for tile, preview and export. */
+  function gfPaint(kind){
+    function has(){for(var j=0;j<arguments.length;j++)if(kind.indexOf(arguments[j])>=0)return true;return false}
+    var hsh=pickerHash(kind);
+    var cols=has("pink","love","heart","kawaii","cute","fruity","bubblegum","peach")?["#EC4899","#F472B6","#FDE68A","#fff"]
+      :has("blue","ice","frost","cyan","aqua","pool","water","glass","crystal","snow","winter")?["#22D3EE","#2563EB","#BAE6FD","#fff"]
+      :has("gold","yellow","amber","sun","warm","honey")?["#F59E0B","#FACC15","#FDE68A","#fff"]
+      :has("green","acid","toxic","matrix","mint","lime")?["#22C55E","#A3E635","#FACC15","#fff"]
+      :has("red","blood","fire","flame","lava","rage","crimson","scarlet")?["#EF4444","#F97316","#FACC15","#fff"]
+      :has("violet","purple","indigo","cosmic","galaxy","neon")?["#7C3AED","#EC4899","#22D3EE","#FACC15"]
+      :has("rainbow","color","chroma","prism","spectrum","palette")?["#EC4899","#FACC15","#22D3EE","#A3E635"]
+      :[["#EC4899","#FACC15","#22D3EE","#fff"],["#22D3EE","#A3E635","#EC4899","#fff"],
+        ["#F97316","#FACC15","#7C3AED","#fff"],["#A78BFA","#EC4899","#FDE68A","#fff"]][hsh%4];
+    var sketchy=has("sketch","chalk","pencil","draw","scribble","doodle","ink","graphite","charcoal","crayon","marker","handdrawn","notebook","diary","textbook","schoolday");
+    var filt=has("bw","noir","mono","gray","grey","black","carbon","graphite","charcoal","grim","dark","shadow","melancholy","damaged")
+      &&!has("color","pink","blue","gold","red","green","neon","rainbow")?"grayscale(1) contrast(1.55) brightness(1.08)"
+      :has("negative","invert","inversion")?"invert(.9) hue-rotate(170deg) saturate(2.2) contrast(1.3)"
+      :has("pink","love","heart")?"saturate(2.1) contrast(1.3) brightness(1.1) hue-rotate(-12deg)"
+      :has("blue","ice","cyan")?"saturate(2) contrast(1.3) hue-rotate(16deg)"
+      :has("gold","yellow","warm","sunset")?"sepia(.45) saturate(2) contrast(1.3) brightness(1.06)"
+      :has("green","acid","toxic")?"saturate(2.1) contrast(1.32) hue-rotate(36deg)"
+      :has("red","blood","fire","flame")?"saturate(2.2) contrast(1.35) hue-rotate(-14deg)"
+      :has("blur","fuzzy","soft","ghost","smoke","fog","wispy","whiteout")?"saturate(1.5) contrast(1.12) brightness(1.2) blur(1.4px)"
+      :"saturate(1.95) contrast(1.32) brightness(1.06)";
+    if(has("pixel","mosaic","pixelation"))glPixel(20,filt);
+    else base({scale:has("zoom","close","punch","impact","burst","slam")?1.16+.1*Math.abs(Math.sin(p*9)):1.12,
+      dx:has("wobble","wiggle","shake","jitter","shaky","tremor","vandal")?Math.sin(p*30)*W*.022*k:0,
+      dy:has("bounce","jump","kick","float")?-Math.abs(Math.sin(p*9))*H*.02:0,filter:filt});
+    gradOv([[0,cols[0]+"38"],[1,cols[1]+"2A"]],.85,false);
+    var fr=pickerRand(pickerHash(kind+"|gf"));
+    function scribble(n,lw,a){
+      g.save();g.lineCap="round";g.lineJoin="round";g.globalAlpha=a;
+      for(var j=0;j<n;j++){
+        g.strokeStyle=cols[j%cols.length];g.lineWidth=lw*(0.7+fr()*.7);
+        g.shadowColor=g.strokeStyle;g.shadowBlur=U*.02;
+        var y0=H*(0.08+fr()*.84),amp=U*(0.02+fr()*.05),ph=fr()*6.28;
+        g.beginPath();
+        for(var x=-10;x<=W+10;x+=14){
+          var y=y0+Math.sin(x/W*9+ph+p*7)*amp+Math.sin(x/W*23+ph*2)*amp*.35;
+          if(x===-10)g.moveTo(x,y);else g.lineTo(x,y);
+        }
+        g.stroke();
+      }
+      g.restore();
+    }
+    function spray(n){
+      g.save();
+      for(var j=0;j<n;j++){
+        var cx=fr()*W,cy=fr()*H;
+        g.fillStyle=cols[j%cols.length];
+        for(var q=0;q<14;q++){
+          g.globalAlpha=.25+fr()*.65;
+          var a=fr()*6.29,r=fr()*U*.05;
+          g.beginPath();g.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,1+fr()*3.2,0,6.29);g.fill();
+        }
+      }
+      g.restore();
+    }
+    function splat(cx,cy,R,col){
+      g.save();g.fillStyle=col;g.globalAlpha=.9;
+      g.beginPath();
+      for(var j=0;j<14;j++){
+        var a=j/14*6.283,r=R*(j%2?0.45+fr()*.3:0.85+fr()*.45);
+        var x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;
+        if(j===0)g.moveTo(x,y);else g.lineTo(x,y);
+      }
+      g.closePath();g.fill();
+      for(var q=0;q<10;q++){var a2=fr()*6.29,r2=R*(1.1+fr()*.8);
+        g.beginPath();g.arc(cx+Math.cos(a2)*r2,cy+Math.sin(a2)*r2,2+fr()*5,0,6.29);g.fill();}
+      g.restore();
+    }
+    function arrow(x,y,ang,len,col){
+      g.save();g.translate(x,y);g.rotate(ang);
+      g.strokeStyle=col;g.fillStyle=col;g.lineWidth=U*.02;g.lineCap="round";
+      g.shadowColor=col;g.shadowBlur=U*.025;
+      g.beginPath();g.moveTo(-len/2,Math.sin(p*8+x)*U*.02);
+      g.quadraticCurveTo(0,-len*.18,len/2,0);g.stroke();
+      g.beginPath();g.moveTo(len/2,0);g.lineTo(len/2-U*.07,-U*.05);
+      g.lineTo(len/2-U*.055,U*.055);g.closePath();g.fill();g.restore();
+    }
+    function wobblyFrame(inset,col,lw){
+      g.save();g.strokeStyle=col;g.lineWidth=lw;g.lineCap="round";g.lineJoin="round";
+      g.shadowColor=col;g.shadowBlur=U*.03;g.globalAlpha=.95;
+      var x0=inset,y0=inset,x1=W-inset,y1=H-inset,seg=9,j,t;
+      g.beginPath();
+      for(j=0;j<=seg;j++){t=j/seg;var x=x0+(x1-x0)*t,y=y0+Math.sin(t*17+p*6)*U*.012;
+        if(j===0)g.moveTo(x,y);else g.lineTo(x,y);}
+      for(j=1;j<=seg;j++){t=j/seg;g.lineTo(x1+Math.sin(t*15+p*6)*U*.012,y0+(y1-y0)*t);}
+      for(j=1;j<=seg;j++){t=j/seg;g.lineTo(x1-(x1-x0)*t,y1+Math.sin(t*17+p*6)*U*.012);}
+      for(j=1;j<=seg;j++){t=j/seg;g.lineTo(x0+Math.sin(t*15+p*6)*U*.012,y1-(y1-y0)*t);}
+      g.closePath();g.stroke();g.restore();
+    }
+    function hatch(n,col){
+      g.save();g.strokeStyle=col;g.lineCap="round";g.globalAlpha=.5;
+      for(var j=0;j<n;j++){
+        g.lineWidth=1.6+fr()*2.4;
+        var x=fr()*W,y=fr()*H,l=U*(0.06+fr()*.16),a=-0.7+fr()*.5;
+        g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke();
+      }
+      g.restore();
+    }
+    function word(txt,col,fs,yFrac){
+      g.save();g.translate(W/2,H*(yFrac||0.84));g.rotate(-.05+Math.sin(p*8)*.03);
+      var sc=.9+.16*Math.abs(Math.sin(p*9));g.scale(sc,sc);
+      g.font="900 "+Math.round(fs||U*.16)+"px Archivo, sans-serif";
+      g.textAlign="center";g.textBaseline="middle";g.lineJoin="round";
+      g.lineWidth=U*.032;g.strokeStyle="#111";g.strokeText(txt,0,0);
+      g.fillStyle=col;g.fillText(txt,0,0);g.restore();
+    }
+    function outlineFigure(col){
+      g.save();g.strokeStyle=col;g.lineWidth=U*.018;g.lineCap="round";
+      g.shadowColor=col;g.shadowBlur=U*.045;g.globalAlpha=.95;
+      var cx=W/2,cy=H*.44,r=U*.3*(1+.05*Math.sin(p*9));
+      g.beginPath();
+      for(var j=0;j<=28;j++){
+        var a=j/28*6.283,rr=r*(1+.16*Math.sin(a*3+p*5));
+        var x=cx+Math.cos(a)*rr*.78,y=cy+Math.sin(a)*rr*1.18;
+        if(j===0)g.moveTo(x,y);else g.lineTo(x,y);
+      }
+      g.closePath();g.stroke();
+      g.strokeStyle="#fff";g.lineWidth=U*.007;g.stroke();g.restore();
+    }
+    /* strong doodle dressing on every Graffiti tile */
+    wobblyFrame(U*.05,cols[0],U*.02);
+    wobblyFrame(U*.085,cols[1]==="#fff"?cols[2]:cols[1],U*.009);
+    scribble(4,U*.016,.9);
+    spray(16);
+    if(sketchy){ov("rgba(255,255,255,.16)");hatch(46,"rgba(17,17,17,.85)");hatch(22,"#ffffff");
+      if(typeof rtScratch==="function")rtScratch(18,"rgba(20,20,20,.8)",.5);}
+    if(has("outline","contour","trace","silhouette","stitch","neon","glow","aura","halo"))
+      {outlineFigure(cols[0]);outlineFigure(cols[2]);}
+    if(has("arrow","arrows","outward","pointer","direction")){
+      arrow(W*.24,H*.2,.5,U*.34,cols[0]);arrow(W*.78,H*.24,2.6,U*.34,cols[1]);
+      arrow(W*.22,H*.78,-.5,U*.3,cols[2]);arrow(W*.8,H*.8,3.6,U*.3,cols[0]);}
+    if(has("heart","love","romance","valentine","kiss"))
+      {dcFall("heart",34,["#EF4444","#EC4899","#F9A8D4","#fff"],U*.042,true);
+       g.save();g.strokeStyle="#fff";g.lineWidth=U*.016;g.shadowColor="#EC4899";g.shadowBlur=20;
+       pickerHeart(g,W/2,H*.4,U*.15);g.restore();}
+    if(has("star","sparkle","glitter","twinkle","shine","stellar","cosmic"))
+      parts("spark",44,cols,U*.036,false);
+    if(has("fire","flame","fiery","burn","lava","rage","infernal","ember")){
+      g.save();
+      for(var j2=0;j2<24;j2++){var fx=W*(j2+.5)/24+Math.sin(p*13+j2*2)*U*.02;
+        var fh=H*(.13+.2*Math.abs(Math.sin(p*10+j2*1.6)));
+        g.globalAlpha=.8;g.fillStyle=j2%3?"#F97316":"#FACC15";
+        g.beginPath();g.moveTo(fx-U*.045,H);g.quadraticCurveTo(fx-U*.02,H-fh*.6,fx,H-fh);
+        g.quadraticCurveTo(fx+U*.03,H-fh*.55,fx+U*.045,H);g.closePath();g.fill();}
+      g.restore();parts("spark",26,["#F97316","#FACC15","#EF4444"],U*.03,true);}
+    if(has("lightning","electric","thunder","bolt","zap","volt","shock"))
+      {bolt(W*.24,cols[1],U*.016);bolt(W*.76,"#FACC15",U*.014);bolt(W*.5,cols[0],U*.011);}
+    if(has("ink","spill","splash","splat","stain","blotch","paint","spray","graffiti","street","wall","urban","vandal","tag")){
+      splat(W*.18,H*.16,U*.13,cols[0]);splat(W*.84,H*.78,U*.16,cols[1]);
+      splat(W*.82,H*.18,U*.09,cols[2]);spray(22);}
+    if(has("math","formula","equation","school","textbook","class","homework","numbers","number")){
+      g.save();g.font="900 "+Math.round(U*.09)+"px Archivo, sans-serif";
+      g.textAlign="center";g.textBaseline="middle";
+      var syms=["A+B=?","x²","π","√9","1+1","%","÷","∞"];
+      for(var s2=0;s2<8;s2++){g.save();
+        g.translate(W*(0.14+ (s2%4)*0.24),H*(s2<4?0.14:0.88));
+        g.rotate(Math.sin(p*7+s2)*.18);g.fillStyle=cols[s2%cols.length];
+        g.shadowColor="rgba(0,0,0,.7)";g.shadowBlur=8;g.fillText(syms[s2],0,0);g.restore();}
+      g.restore();}
+    if(has("music","song","note","beat","rhythm","melody"))
+      {g.save();g.font="900 "+Math.round(U*.13)+"px Archivo, sans-serif";g.textAlign="center";
+       for(var m2=0;m2<9;m2++){g.fillStyle=cols[m2%cols.length];
+         g.globalAlpha=.9;g.fillText(m2%2?"♫":"♪",W*(0.1+fr()*.8),
+           ((fr()+1-p*.35)%1)*H);}g.restore();}
+    if(has("soccer","ball","kick","goal","football")){
+      g.save();g.translate(W/2,H*.4);g.rotate(p*4);
+      g.fillStyle="#fff";g.strokeStyle="#111";g.lineWidth=U*.012;
+      g.beginPath();g.arc(0,0,U*.2,0,6.29);g.fill();g.stroke();g.fillStyle="#111";
+      for(var b2=0;b2<5;b2++){var ba=b2/5*6.283;
+        g.beginPath();g.arc(Math.cos(ba)*U*.12,Math.sin(ba)*U*.12,U*.05,0,6.29);g.fill();}
+      g.beginPath();g.arc(0,0,U*.065,0,6.29);g.fill();g.restore();}
+    if(has("christmas","xmas","tree","holiday","winter","snow"))
+      dcFall("snow",70,["#fff","#E0F2FE"],U*.026,false);
+    if(has("ghost","haunt","spooky","halloween","skull","monster","teeth","demon","dark"))
+      {vig(.9);dcFall("spark",20,["#fff","#A78BFA"],U*.03,true);}
+    if(has("sticker","emoji","kawaii","cute","duck","bear","cat","dudu","playful"))
+      dcFall("emoji",22,["#FACC15","#FDE68A","#F9A8D4"],U*.045,true);
+    if(has("flower","floral","fruity","fruit","petal","bloom","garden"))
+      {dcFall("flower",24,["#EC4899","#F472B6","#fff","#FACC15"],U*.04,false);
+       dcFall("petal",26,["#EC4899","#F9A8D4","#fff"],U*.034,false);}
+    if(has("bubble","bokeh","foam","soap"))
+      dcFall("bubble",30,cols,U*.05,true);
+    if(has("rainbow","color","chroma","spectrum","prism"))
+      gradOv([[0,"rgba(236,72,153,.4)"],[.5,"rgba(250,204,21,.28)"],[1,"rgba(34,211,238,.4)"]],.85,false);
+    if(has("phone","landscape","screen","frame","border","window","box","panel","poster","diary","notebook"))
+      {wobblyFrame(U*.14,"#ffffff",U*.014);wobblyFrame(U*.17,cols[0],U*.008);}
+    if(has("ufo","alien","space","galaxy","cosmic","planet"))
+      {g.save();g.translate(W/2,H*.2+Math.sin(p*6)*U*.02);
+       g.fillStyle="#94A3B8";g.beginPath();g.ellipse(0,0,U*.24,U*.07,0,0,6.29);g.fill();
+       g.fillStyle="#22D3EE";g.beginPath();g.ellipse(0,-U*.045,U*.11,U*.07,0,Math.PI,0);g.fill();
+       g.fillStyle="#FACC15";
+       for(var u2=-2;u2<=2;u2++){g.beginPath();g.arc(u2*U*.09,U*.02,U*.018,0,6.29);g.fill();}
+       g.restore();parts("spark",30,cols,U*.03,false);}
+    if(has("iaiai","haha","laugh","funny","joke"))word("HAHA!",cols[0],U*.17);
+    else if(has("what"))word("What?",cols[0],U*.16);
+    else if(has("cartoonfire","fireword"))word("FIRE","#F97316",U*.19);
+    else if(has("follow"))word("FOLLOW",cols[0],U*.13);
+    else if(has("knock","ko"))word("K.O.!",cols[0],U*.19);
+    else if(has("open"))word("OPEN",cols[0],U*.16);
+    else if(has("rage","angry"))word("RAGE","#EF4444",U*.17);
+    else if(has("wow"))word("WOW!",cols[0],U*.18);
+    else if(has("love","heart")&&has("word","text","pop"))word("LOVE","#EC4899",U*.16);
+    if(has("flash","strobe","blink","pulse","beat","flicker"))
+      ov("#ffffff",Math.max(0,Math.sin(p*42))*.36*k);
+    if(has("dark","noir","night","shadow","grim","melancholy"))vig(.9);
+    else vig(.42);
+    grain(has("grain","noise","rough","grunge","dust","sand")?1600:650,.3);
+  }
+  /* ---- Celebrate painters: confetti / fireworks / balloons / snow --
+     Every Celebrate tile (kind cb*) renders through cbPaint: the
+     clip under falling confetti, bursting fireworks, rising
+     balloons, snow and party frames chosen from the effect's own
+     name. Same renderer for tile, preview and export. */
+  function cbPaint(kind){
+    function has(){for(var j=0;j<arguments.length;j++)if(kind.indexOf(arguments[j])>=0)return true;return false}
+    var hsh=pickerHash(kind);
+    var cols=has("gold","golden","amber","champagne","luxury")?["#F59E0B","#FACC15","#FDE68A","#fff"]
+      :has("pink","rose","magenta","blush")?["#EC4899","#F472B6","#F9A8D4","#fff"]
+      :has("blue","ice","frost","cyan","winter","snow","crystal")?["#22D3EE","#BAE6FD","#fff","#2563EB"]
+      :has("red","crimson","scarlet","ruby")?["#EF4444","#F97316","#FACC15","#fff"]
+      :has("green","eid","mint","emerald","pine","christmas","xmas","tree")?["#22C55E","#A3E635","#FACC15","#EF4444"]
+      :has("violet","purple","galaxy","cosmic","neon","laser")?["#7C3AED","#EC4899","#22D3EE","#FACC15"]
+      :[["#EC4899","#FACC15","#22D3EE","#A3E635"],["#F59E0B","#EC4899","#7C3AED","#22D3EE"],
+        ["#EF4444","#FACC15","#22C55E","#fff"],["#22D3EE","#EC4899","#FDE68A","#A78BFA"]][hsh%4];
+    var filt=has("bw","mono","noir","gray","silver")&&!has("color","gold","pink","rainbow")
+      ?"grayscale(.7) contrast(1.35) brightness(1.1)"
+      :has("dark","night","midnight")?"saturate(1.8) contrast(1.4) brightness(.82)"
+      :has("snow","winter","frost","ice")?"saturate(1.35) contrast(1.18) brightness(1.16)"
+      :has("gold","golden","warm")?"sepia(.35) saturate(2) contrast(1.3) brightness(1.07)"
+      :"saturate(1.9) contrast(1.3) brightness(1.07)";
+    base({scale:has("burst","blast","boom","explosion","pop","zoom")?1.13+.09*Math.abs(Math.sin(p*8)):1.11,
+      dy:has("rise","rising","float","launch","up")?-Math.abs(Math.sin(p*6))*H*.015:0,filter:filt});
+    gradOv([[0,cols[0]+"36"],[1,cols[1]+"26"]],.85,false);
+    var fr=pickerRand(pickerHash(kind+"|cb"));
+    function confettiFall(n,size,round){
+      for(var j=0;j<n;j++){
+        var px=fr()*W,py=((fr()+p*.55)%1)*H,s=size*(0.55+fr()*.9);
+        g.save();g.translate(px,py);g.rotate(p*7+j*1.7);
+        g.globalAlpha=.75+.25*fr();g.fillStyle=cols[j%cols.length];
+        if(round||j%5===0){g.beginPath();g.arc(0,0,s*.5,0,6.29);g.fill();}
+        else g.fillRect(-s,-s*.38,s*2,s*.76);
+        g.restore();
+      }
+    }
+    function firework(cx,cy,R,col,phase){
+      var t=((p*1.6+phase)%1),r=R*(0.25+0.75*t),a=1-t*.75;
+      g.save();g.globalAlpha=a;g.lineCap="round";
+      for(var j=0;j<26;j++){
+        var ang=j/26*6.283+phase*3;
+        g.strokeStyle=j%3?col:"#ffffff";g.lineWidth=Math.max(2,U*.008*(1-t*.5));
+        g.shadowColor=col;g.shadowBlur=U*.035;
+        g.beginPath();
+        g.moveTo(cx+Math.cos(ang)*r*.45,cy+Math.sin(ang)*r*.45);
+        g.lineTo(cx+Math.cos(ang)*r,cy+Math.sin(ang)*r+ t*t*U*.06);
+        g.stroke();
+        g.fillStyle=j%3?col:"#FDE68A";
+        g.beginPath();g.arc(cx+Math.cos(ang)*r,cy+Math.sin(ang)*r+t*t*U*.06,
+          Math.max(1.6,U*.011*(1-t*.4)),0,6.29);g.fill();
+      }
+      g.globalAlpha=a*.9;g.fillStyle="#fff";
+      g.beginPath();g.arc(cx,cy,U*.02*(1-t*.5),0,6.29);g.fill();
+      g.restore();
+    }
+    function balloon(x,y,s,col){
+      g.save();g.translate(x,y+Math.sin(p*6+x)*U*.015);
+      g.strokeStyle="rgba(255,255,255,.85)";g.lineWidth=2;
+      g.beginPath();g.moveTo(0,s*.95);
+      g.quadraticCurveTo(s*.3,s*1.5,Math.sin(p*8+x)*s*.25,s*2.1);g.stroke();
+      g.fillStyle=col;g.shadowColor=col;g.shadowBlur=U*.03;
+      g.beginPath();g.ellipse(0,0,s*.78,s,0,0,6.29);g.fill();
+      g.shadowBlur=0;g.fillStyle="rgba(255,255,255,.75)";
+      g.beginPath();g.ellipse(-s*.3,-s*.38,s*.2,s*.34,-.5,0,6.29);g.fill();
+      g.fillStyle=col;g.beginPath();g.moveTo(-s*.14,s*.95);g.lineTo(s*.14,s*.95);
+      g.lineTo(0,s*1.18);g.closePath();g.fill();g.restore();
+    }
+    function streamers(n){
+      g.save();g.lineCap="round";
+      for(var j=0;j<n;j++){
+        g.strokeStyle=cols[j%cols.length];g.lineWidth=U*.013;g.globalAlpha=.9;
+        var x0=W*(j+.5)/n,y0=-U*.05;
+        g.beginPath();g.moveTo(x0,y0);
+        for(var q=1;q<=8;q++)
+          g.lineTo(x0+Math.sin(q*1.4+p*9+j)*U*.05,H*.34*q/8);
+        g.stroke();
+      }
+      g.restore();
+    }
+    function partyFrame(){
+      g.save();
+      for(var j=0;j<34;j++){
+        var t=j/34,x,y;
+        if(t<.25){x=W*t*4;y=U*.045;}
+        else if(t<.5){x=W-U*.045;y=H*(t-.25)*4;}
+        else if(t<.75){x=W-W*(t-.5)*4;y=H-U*.045;}
+        else{x=U*.045;y=H-H*(t-.75)*4;}
+        g.fillStyle=cols[j%cols.length];
+        g.shadowColor=g.fillStyle;g.shadowBlur=U*.035;
+        g.globalAlpha=.65+.35*Math.abs(Math.sin(p*10+j));
+        g.beginPath();g.arc(x,y,U*.02,0,6.29);g.fill();
+      }
+      g.restore();
+    }
+    function giftBox(x,y,s,col){
+      g.save();g.translate(x,y);g.rotate(Math.sin(p*7+x)*.12);
+      g.fillStyle=col;g.fillRect(-s,-s*.7,s*2,s*1.4);
+      g.fillStyle="#fff";g.fillRect(-s*.16,-s*.7,s*.32,s*1.4);
+      g.fillStyle=cols[1];g.fillRect(-s*1.08,-s*.92,s*2.16,s*.3);
+      g.strokeStyle="#fff";g.lineWidth=U*.012;
+      g.beginPath();g.ellipse(-s*.34,-s*1.08,s*.34,s*.2,-.6,0,6.29);g.stroke();
+      g.beginPath();g.ellipse(s*.34,-s*1.08,s*.34,s*.2,.6,0,6.29);g.stroke();
+      g.restore();
+    }
+    function xmasTree(cx,cy,s){
+      g.save();g.translate(cx,cy);
+      g.fillStyle="#7C2D12";g.fillRect(-s*.09,s*.72,s*.18,s*.34);
+      for(var j=0;j<3;j++){
+        g.fillStyle=j%2?"#15803D":"#16A34A";
+        var w=s*(1.05-j*.26),y=s*.78-j*s*.5;
+        g.beginPath();g.moveTo(-w/2,y);g.lineTo(w/2,y);g.lineTo(0,y-s*.72);
+        g.closePath();g.fill();
+      }
+      for(var q=0;q<16;q++){
+        g.fillStyle=cols[q%cols.length];g.shadowColor=g.fillStyle;g.shadowBlur=12;
+        g.beginPath();g.arc((fr()-.5)*s*.75,s*.55-fr()*s*1.25,U*.016,0,6.29);g.fill();
+      }
+      g.shadowBlur=18;g.shadowColor="#FACC15";g.fillStyle="#FACC15";
+      pickerSparkle(g,0,-s*1.32,U*.09);g.restore();
+    }
+    function word(txt,col,fs,yFrac){
+      g.save();g.translate(W/2,H*(yFrac||0.86));g.rotate(-.04+Math.sin(p*8)*.025);
+      var sc=.92+.14*Math.abs(Math.sin(p*9));g.scale(sc,sc);
+      g.font="900 "+Math.round(fs||U*.13)+"px Archivo, sans-serif";
+      g.textAlign="center";g.textBaseline="middle";g.lineJoin="round";
+      g.lineWidth=U*.03;g.strokeStyle="#111";g.strokeText(txt,0,0);
+      g.fillStyle=col;g.fillText(txt,0,0);g.restore();
+    }
+    /* strong celebration dressing on every Celebrate tile */
+    confettiFall(64,U*.03,false);
+    parts("spark",26,["#fff","#FDE68A",cols[0]],U*.03,false);
+    if(has("firework","spark","burst","blast","boom","explosion","cannon","flare","rocket","pyro","ignite","fuse")){
+      firework(W*.26,H*.24,U*.34,cols[0],0);
+      firework(W*.74,H*.18,U*.28,cols[1],.38);
+      firework(W*.55,H*.42,U*.4,cols[2],.68);
+      if(has("mass","everywhere","show","intense","grand","finale"))
+        {firework(W*.16,H*.55,U*.26,cols[3],.2);firework(W*.86,H*.52,U*.3,cols[0],.55);}
+    }
+    if(has("balloon","float","rising","rise","party","birthday","celebrat")){
+      for(var b2=0;b2<6;b2++)
+        balloon(W*(0.12+b2*0.155),H*(0.72-((fr()+p*.3)%1)*0.55),U*(0.055+fr()*.03),cols[b2%cols.length]);
+    }
+    if(has("snow","winter","frost","ice","flake","christmas","xmas","holiday","tree","wreath","reindeer","santa","mistletoe","garland","pine")){
+      dcFall("snow",84,["#fff","#E0F2FE"],U*.027,false);
+      if(has("tree","christmas","xmas","holiday"))xmasTree(W*.82,H*.78,U*.3);
+      if(has("frame","wreath","garland","border"))partyFrame();
+    }
+    if(has("confetti","shower","rain","fall","toss","popper","cannon","blast","storm","flurry","cascade"))
+      confettiFall(80,U*.034,has("round","dot","bubble","coin"));
+    if(has("gold","golden","glitter","sequin","sparkle","shimmer","glam","luxury"))
+      {confettiFall(52,U*.026,true);parts("spark",40,["#FACC15","#FDE68A","#fff"],U*.034,false);}
+    if(has("heart","love","romance","valentine","kiss"))
+      dcFall("heart",36,["#EF4444","#EC4899","#F9A8D4","#fff"],U*.042,true);
+    if(has("star","stellar","galaxy","cosmic","celestial"))
+      {parts("spark",48,cols,U*.038,false);firework(W*.5,H*.3,U*.42,cols[0],.15);}
+    if(has("ribbon","streamer","banner","flag","bunting"))streamers(7);
+    if(has("gift","present","box","surprise","unwrap"))
+      {giftBox(W*.2,H*.8,U*.11,cols[0]);giftBox(W*.82,H*.84,U*.09,cols[1]);
+       giftBox(W*.5,H*.9,U*.075,cols[2]);}
+    if(has("frame","border","window","mantel","notebook","album","photo"))partyFrame();
+    if(has("rainbow","color","chroma","prism","kaleidoscope","spectrum"))
+      gradOv([[0,"rgba(236,72,153,.42)"],[.5,"rgba(250,204,21,.3)"],[1,"rgba(34,211,238,.42)"]],.85,false);
+    if(has("music","musical","song","melody","rhythm","beat"))
+      {g.save();g.font="900 "+Math.round(U*.13)+"px Archivo, sans-serif";g.textAlign="center";
+       for(var m2=0;m2<9;m2++){g.fillStyle=cols[m2%cols.length];g.globalAlpha=.92;
+         g.fillText(m2%2?"♫":"♪",W*(0.1+fr()*.8),((fr()+1-p*.35)%1)*H);}g.restore();}
+    if(has("petal","flower","floral","blossom","rose","garden","lily","daisy"))
+      {dcFall("flower",24,["#EC4899","#F472B6","#fff","#FACC15"],U*.04,false);
+       dcFall("petal",30,["#EC4899","#F9A8D4","#fff"],U*.034,false);}
+    if(has("bubble","bokeh","foam","champagne","fizz"))
+      dcFall("bubble",34,cols,U*.05,true);
+    if(has("pumpkin","halloween","spooky","ghost"))
+      {vig(.85);dcFall("spark",22,["#F97316","#FACC15"],U*.032,true);}
+    if(has("countdown","timer","newyear","new-year","midnight","clock")){
+      var num=p<.34?"3":p<.67?"2":p<.88?"1":"★";
+      word(num,"#FACC15",U*.34,0.42);
+      firework(W*.24,H*.2,U*.3,cols[0],.1);firework(W*.78,H*.22,U*.3,cols[1],.55);}
+    if(has("birthday","bday","cake"))word("HAPPY BIRTHDAY","#EC4899",U*.105);
+    else if(has("merry","christmas","xmas")&&has("word","text","greeting","card"))
+      word("MERRY CHRISTMAS","#22C55E",U*.1);
+    else if(has("happynewyear","newyear","new-year"))word("HAPPY NEW YEAR","#FACC15",U*.11);
+    if(has("flash","strobe","blink","flicker","pulse"))
+      ov("#ffffff",Math.max(0,Math.sin(p*42))*.36*k);
+    if(has("dark","night","midnight"))vig(.88);
+    else vig(.4);
+    grain(520,.26);
+  }
+  if(kind.slice(0,2)==="gf"){gfPaint(kind);return}
+  if(kind.slice(0,2)==="cb"){cbPaint(kind);return}
   if(kind.slice(0,3)==="spx"){spPaint(kind);return}
   if(kind.slice(0,2)==="tx"){txPaint(kind);return}
   if(kind.slice(0,2)==="cm"){cmPaint(kind);return}
@@ -10598,6 +11217,24 @@ VFX_SPLIT.forEach(function(s,i){
       :"Split video effect — lands as a block on the EFFECTS track",
     parts[2]==="1","Split"]);
 });
+/* Graffiti video effects from Isaac's recording, in his order —
+   duplicates and Pro diamonds preserved. */
+VFX_GRAFFITI.forEach(function(s,i){
+  var parts=s.split("|");
+  EFFECT_DEFS.push(["gffx"+i,parts[0],
+    parts[1]==="none"?"No effect — tap to clear effects at the playhead"
+      :"Graffiti video effect — lands as a block on the EFFECTS track",
+    parts[2]==="1","Graffiti"]);
+});
+/* Celebrate video effects from Isaac's recording, in his order —
+   duplicates and Pro diamonds preserved. */
+VFX_CELEBRATE.forEach(function(s,i){
+  var parts=s.split("|");
+  EFFECT_DEFS.push(["cbfx"+i,parts[0],
+    parts[1]==="none"?"No effect — tap to clear effects at the playhead"
+      :"Celebrate video effect — lands as a block on the EFFECTS track",
+    parts[2]==="1","Celebrate"]);
+});
 var junctionTrans=[]; /* junctionTrans[i] = transition between clip i and i+1 */
 var fxBlocks=[];      /* {id,key,start,dur,intensity} on the EFFECTS track */
 function transDef(type){
@@ -14640,6 +15277,10 @@ function buildPanels(){
          ?'<p class="sub">'+VFX_COMICS.length+' Comics video effects, in the order from your recording. Halftone, speed lines, sketch and pop-art panels, strong in preview and export — tap one and it lands on the EFFECTS track at the playhead. Tap None to clear effects at the playhead.</p>'
          :state.fxCat==="Split"
          ?'<p class="sub">'+VFX_SPLIT.length+' Split video effects, in the order from your recording. Clone grids, mirrors and split panels built from copies of your own frame, strong in preview and export — tap one and it lands on the EFFECTS track at the playhead. Tap None to clear effects at the playhead.</p>'
+         :state.fxCat==="Graffiti"
+         ?'<p class="sub">'+VFX_GRAFFITI.length+' Graffiti video effects, in the order from your recording. Doodle scribbles, spray paint, arrows and wobbly marker outlines over your clip, strong in preview and export — tap one and it lands on the EFFECTS track at the playhead. Tap None to clear effects at the playhead.</p>'
+         :state.fxCat==="Celebrate"
+         ?'<p class="sub">'+VFX_CELEBRATE.length+' Celebrate video effects, in the order from your recording. Confetti, fireworks, balloons and snow celebration overlays, strong in preview and export — tap one and it lands on the EFFECTS track at the playhead. Tap None to clear effects at the playhead.</p>'
          :state.fxCat==="Retro"
          ?'<p class="sub">'+VFX_RETRO.length+' Retro video effects, in the order from your recording. Film grain, VHS tracking, sepia, noir and heavy vignette, strong in preview and export — tap one and it lands on the EFFECTS track at the playhead. Tap None to clear effects at the playhead.</p>'
          :state.fxCat==="Light"
