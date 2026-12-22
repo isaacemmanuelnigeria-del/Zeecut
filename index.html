@@ -2332,6 +2332,7 @@ body[data-view="editor"] .toast.show{transform:translate(-50%,0)}
 .stk-cat{flex:none;border:0;background:transparent;color:#8A8F98;font-size:15.5px;font-weight:600;
   padding:8px 1px;min-height:38px;white-space:nowrap;display:flex;align-items:center;gap:6px}
 .stk-cat.on{color:#fff}
+.stk-new{flex:none;background:#E8112D;color:#fff;border-radius:4px;padding:1px 4px;font-size:8px;font-weight:900;letter-spacing:.4px}
 .stk-hot{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;
   background:radial-gradient(circle at 35% 30%,#FDE68A,#F59E0B 70%);color:#7C2D12;
   font-size:7.5px;font-weight:900;letter-spacing:.2px}
@@ -18590,8 +18591,161 @@ var VB_STICKERS=[];
 VB_ROWS.forEach(function(row){row.split(";").forEach(function(t){
   var p=t.split(":");VB_STICKERS.push({kind:p[0],label:p[1],pro:p[2]==="1"});
 })});
+/* Stickers > Animal Meme (NEW badge), from Isaac's recording:
+   hamster point / grin cat / pixel cat / HAHA cat opening, the
+   long meme feed in his exact order with its repeated sections
+   kept as shown, ending knife cat / orange paws / angry cat /
+   I CAN'T, then chicken / dog / blue bubble / bunny kitten.
+   Stickers > NEW (NEW badge), from his recording: red arrows,
+   ?! burst, heart thought, Subscribe buttons, ATTENTION,
+   countdown, poop, NEXT, NEW POST, clown, LOVE, thrift w/ me!,
+   SWIPE UP, tic-tac-toe, moon, ending sparkler / bacon /
+   fireworks / glitch heart. Classic and Summer are placeholders
+   after NEW. Every tile is a recreated canvas sticker; tapping
+   adds a block that drags, resizes and animates like the rest. */
+var AM_ROWS=[
+"animal:hamster point grin:0;cat:orange grin teeth cat:1;cat:pixel cat:1;cat:HAHA cat:1",
+"cat:orange laughing cat:0;cat:crying screaming cat:0;cat:wide eyes orange cat:0;face:laugh point tear:0",
+"face:pleading shush:0;cat:heart eyes cats pair:0;cat:thinking black white cat:0;dog:husky paws head shocked:1",
+"skull:skull shush:1;cat:OMG cat paws:0;face:blue angry face:0;cat:wink cat hearts blush:1",
+"dog:white dog grin teeth:1;animal:hamster crying tear:1;cat:white cat smile:1;face:troll grin:0",
+"face:blue laugh thumbs up:1;face:brown troll side-eye:1;face:wink point:1;cat:tabby cat stare:1",
+"cat:grey grin teeth cat crying:1;face:blue pleading blob:1;face:blue shocked wide eyes:1;cat:white shocked cat:1",
+"cat:kitten closeup pleading:1;text:countdown number:0;skull:crown skull:1;animal:hamster shocked paws head:1",
+"cat:AAAA scream cat:1;face:blue crown screaming:1;face:purple angry blob:1;dog:dog face:1",
+"face:laugh crying tear:1;cat:lips cat pink:1;cat:yawning cat shocked:1;cat:peace kitten paws:1",
+"cat:side-eye cat hand head:0;cat:grumpy cat yellow paws:1;dog:shocked dog:1;dog:HAHAHA dog grin:1",
+"skull:skull crossbones:1;dog:dog point shocked:1;cat:scream cat open mouth:1;face:blue bubble point:1",
+"face:side-eye thinking:1;cat:smirk cat tongue:1;cat:wink cat yellow paw:1;face:laugh open grin:1",
+"face:laugh point tear:1;cat:scream white cat:1;cat:smug cat closeup:1;cat:orange kitten question:1",
+"cat:crying grey cat tear:1;cat:cat hat pink blush:1;object:pixel sunglasses:1;cat:scream cat yellow fist point:1",
+"cat:white grin cat teeth:1;dog:dog yellow paws:1;cat:keffiyeh cat:1;dog:dog cover mouth yellow hand:1",
+"dog:grin dog flower:1;dog:dog pray yellow:1;face:sunglasses grin thumbs:1;cat:bow cat ok paw:1",
+"cat:fluffy cat loaf:1;cat:scream tabby cat star:1;monkey:balaclava monkey knife:1;face:laugh grin teeth:1",
+"face:blue crown side-eye:1;dog:dog yellow point:1;face:troll grin round:1;dog:chihuahua party hat shocked:1",
+"animal:sausage dog dance:1;face:pleading blob beige:1;cat:crying cat streams tear:1;face:blue side-eye face:1",
+"cat:sunglasses cat:1;dog:dog thumbs up tongue:1;cat:kitten paws pleading:1;cat:money lips cat:1",
+"skull:skull mask small:1;face:side-eye thinking point:1;dog:HE HE HE dog grin:1;dog:dog thumbs up:1",
+"cat:loading black white cat:1;cat:shush cat yellow hand:1;skull:crown skull pink:1;cat:cat yellow point bow:1",
+"face:thinking thought emoji:1;cat:orange cat phone:1;dog:chihuahua pink shirt:1;monkey:monkey side-eye sleep:1",
+"cat:wink cat hearts yellow paw:1;dog:corgi point paw:1;cat:pink bow kitten blush:1;cat:cat question marks:1",
+"cat:white shocked cat:1;cat:tabby wink heart paw:1;cat:cats pink sunglasses pair:1;cat:pink cat:1",
+"monkey:monkey grin laugh:1;cat:laughing kitten paws:1;cat:crying laughing cat tear:1;dog:dog yellow fist point:1",
+"dog:dog wave yellow hand:1;face:tongue crazy wide eyes:1;cat:cat tongue yellow ok:1;cat:orange cat stare:1",
+"cat:tabby cat thumbs up:1;cat:white side-eye cat:1;dog:dog cheeks yellow hands:1;dog:dog peace tongue:1",
+"cat:keffiyeh moustache cat:1;cat:sunglasses cat:1;text:OKAY stick figure:1;animal:green bunny keychain:1",
+"cat:white cat paw:1;cat:shocked cat paws cheeks:1;cat:pink kitten blush:1;face:sad kiss pleading:1",
+"dog:dog yellow fist point:1;cat:laughing orange cat round:1;cat:kitten hug cat:1;dog:dog yellow arms cross:1",
+"cat:pink crown cat sunglasses:1;cat:sunglasses cat thumbs up:1;face:blue face small:1;cat:Santa orange cat:1",
+"face:pleading flower hearts:1;animal:owl raccoon small:1;cat:shocked white cat:1;cat:kitten hat:1",
+"couple:anime boy line:1;dog:dog photo frame:1;cat:thumbs up cat:1;cat:headset cat:1",
+"face:salute wink point:1;cat:tabby cat wave yellow hand:1;cat:shush white cat:1;cat:wave grey cat paw:1",
+"cat:point grey kitten paw:1;cat:muscle flex cat yellow arms:1;face:troll grin eyes:1;cat:grey cat hoodie:1",
+"cat:tongue white cat side:1;cat:red scream cat AAAA:1;dog:dog wave yellow hands:1;dog:corgi loading:1",
+"cat:black white side-eye cat:1;cat:crying kitten tear:1;animal:lion:1;cat:wide eyes tabby cat:1",
+"face:LIKE SUBSCRIBE grin:1;cat:shocked white cat:1;cat:orange cat sitting:1;cat:black cat sitting:1",
+"cat:tongue white cat:1;cat:shocked tabby cat:1;face:blue crown kiss:1;cat:crown sunglasses cat:1",
+"face:blue crown shush point:1;cat:heart eyes pink cat:1;cat:bunny hood kitten:1;cat:Santa kitten:1",
+"cat:peace wink cat:1;dog:balaclava dog:1;dog:masked dog sparkles:1;cat:cowboy cat salute:1",
+"cat:thumbs up grey cat:1;cat:orange cat paws up:1;cat:knife cat point:1;text:I CANT stick figure:0",
+"cat:megaphone cat:1;face:blue angry point:1;lips:lips face pink:1;cat:money cat:1",
+"face:laugh grin emoji:1;cat:Santa cat lips:1;cat:hearts shocked kitten:1;cat:shocked kitten:1",
+"cat:angry wink cat:1;dog:happy dog kitten:1;animal:chicken scream:1;cat:crying orange cat tear:1",
+"animal:brown bear back:1;cat:black cat small:1;cat:kiss pink cat lollipop:1;face:red shocked blob point:1",
+"cat:tabby cat:1;cat:sunglasses tabby cat:1;cat:orange kitten:1;cat:orange cat sparkle paws:1",
+"cat:squint orange cat:1;cat:angry red cat:1;dog:crying dog tear:1;cat:dancing tabby cat:1",
+"dog:white dog grin teeth:1;face:pleading emoji yellow hand:1;dog:dog laugh tongue:1;dog:dog shush:1",
+"dog:dog facepalm yellow hand:1;cat:white cat wave yellow hand:1;cat:orange laughing cat:1;cat:orange cat sparkle paws:1",
+"cat:squint orange cat:1;cat:angry red cat:1;animal:hamster point grin:1;cat:orange grin teeth cat:1",
+"cat:pixel cat:1;face:blue angry face:1;cat:orange laughing cat:1;face:pleading shush:1",
+"face:laugh point tear:1;cat:heart eyes cats pair:1;skull:skull shush:1;cat:OMG cat paws:1",
+"cat:HAHA cat:1;dog:white dog grin teeth:1;cat:thinking black white cat:1;dog:husky paws head shocked:1",
+"cat:grey grin teeth cat crying:1;face:blue pleading blob:1;cat:wink cat hearts blush:1;face:blue laugh thumbs up:1",
+"animal:hamster crying tear:1;face:troll grin:1;face:wink point:1;cat:white cat smile:1",
+"cat:tabby cat stare:1;face:brown troll side-eye:1;cat:kitten closeup pleading:1;animal:hamster shocked paws head:1",
+"text:countdown number:0;cat:AAAA scream cat:1;face:blue shocked wide eyes:1;cat:crying screaming cat:1",
+"cat:white shocked cat:1;dog:shocked dog:1;face:purple angry blob:1;face:blue crown screaming:1",
+"face:laugh crying tear:1;dog:dog face:1;cat:side-eye cat hand head:1;face:side-eye emoji wide:1",
+"dog:HAHAHA dog grin:1;cat:smirk cat tongue:1;skull:crown skull:1;cat:yawning cat shocked:1",
+"cat:lips cat pink:1;cat:peace kitten paws:1;cat:scream white cat:1;object:pixel sunglasses:1",
+"dog:dog cover mouth yellow hand:1;cat:white grin cat teeth:1;cat:keffiyeh cat:1;dog:dog yellow paws:1",
+"face:laugh point tear:1;cat:grumpy cat yellow paws:1;cat:scream cat yellow fist point:1;dog:grin dog flower:1",
+"cat:smug cat closeup:1;cat:orange kitten question:1;cat:crying grey cat tear:1;skull:skull crossbones:1",
+"monkey:balaclava monkey knife:1;face:blue side-eye face:1;face:blue crown side-eye:1;cat:crying cat streams tear:1",
+"dog:dog point shocked:1;face:blue bubble point:1;face:troll grin round:1;cat:cat hat pink blush:1",
+"cat:sunglasses cat:1;dog:dog yellow point:1;dog:dog thumbs up tongue:1;cat:wide eyes orange cat:1",
+"cat:pink bow kitten blush:1;dog:HE HE HE dog grin:1;cat:loading black white cat:1;cat:shush cat yellow hand:1",
+"cat:bow cat ok paw:1;cat:scream cat open mouth:1;animal:sausage dog dance:1;dog:chihuahua party hat shocked:1",
+"dog:dog yellow fist point:1;cat:cat question marks:1;dog:dog wave yellow hand:1;face:tongue crazy wide eyes:1",
+"face:pleading blob beige:1;cat:scream tabby cat star:1;face:side-eye thinking point:1;face:thinking thought emoji:1",
+"cat:orange cat stare:1;cat:cat tongue yellow ok:1;cat:white side-eye cat:1;dog:dog yellow fist point:1",
+"monkey:monkey side-eye sleep:1;cat:orange cat phone:1;cat:fluffy cat loaf:1;dog:white puppy dog:1",
+"dog:dog cheeks yellow hands:1;dog:dog peace tongue:1;cat:keffiyeh moustache cat:1;dog:dog pray yellow:1",
+"cat:kitten paws pleading:1;cat:money lips cat:1;face:laugh open grin:1;cat:grey cat wave paw:1",
+"dog:dog wave yellow hands:1;dog:corgi loading:1;cat:tabby wink heart paw:1;cat:cats pink sunglasses pair:1",
+"face:sunglasses grin thumbs:1;skull:skull mask small:1;face:laugh crying tear:1;cat:crying laughing cat tear:1",
+"cat:tabby cat thumbs up:1;cat:tongue white cat:1;cat:sunglasses cat:1;text:OKAY stick figure:1",
+"cat:shocked cat paws cheeks:1;animal:green bunny keychain:1;cat:white cat paw:1;cat:pink kitten blush:1",
+"face:sad kiss pleading:1;cat:laughing orange cat round:1;cat:pink cat:1;cat:cat yellow point bow:1",
+"dog:corgi point paw:1;cat:pink crown cat sunglasses:1;cat:kitten hug cat:1;dog:dog yellow arms cross:1",
+"animal:owl raccoon small:1;cat:shocked white cat:1;face:pleading flower hearts:1;cat:kitten hat:1",
+"dog:dog photo frame:1;cat:thumbs up cat:1;skull:crown skull pink:1;cat:sunglasses cat thumbs up:1",
+"face:blue face small:1;cat:wink cat hearts yellow paw:1;face:salute wink point:1;cat:tabby cat wave yellow hand:1",
+"cat:headset cat:1;cat:shush white cat:1;cat:Santa orange cat:1;cat:muscle flex cat yellow arms:1",
+"cat:point grey kitten paw:1;face:troll grin eyes:1;cat:wave grey cat paw:1;cat:tongue white cat side:1",
+"cat:peace wink cat:1;dog:masked dog sparkles:1;cat:heart eyes pink kitten:1;cat:grey cat hoodie:1",
+"cat:Santa orange cat:1;cat:muscle flex cat yellow arms:1;cat:point grey kitten paw:1;face:troll grin eyes:1",
+"cat:wave grey cat paw:1;cat:tongue white cat side:1;cat:peace wink cat:1;dog:masked dog sparkles:1",
+"cat:heart eyes pink kitten:1;cat:grey cat hoodie:1;cat:white shocked cat crown:1;cat:thinking black white cat:1",
+"cat:crying kitten paws tear:1;animal:lion:1;monkey:monkey grin teeth:1;monkey:monkey laugh grin:1",
+"face:LIKE SUBSCRIBE grin:1;cat:shocked white cat:1;cat:orange cat sitting:1;cat:black cat sitting:1",
+"cat:shocked tabby cat:1;face:blue crown kiss:1;couple:anime boy line:1;cat:crown sunglasses cat:1",
+"cat:red scream cat AAAA:1;cat:cowboy cat salute:1;cat:wide eyes tabby cat:1;cat:Santa kitten:1",
+"cat:megaphone cat:1;lips:lips face pink:1;dog:balaclava dog:1;cat:thumbs up grey cat:1",
+"cat:knife cat point:1;cat:orange cat paws up:1;cat:angry wink cat:1;text:I CANT stick figure:0",
+"animal:chicken scream:1;dog:happy dog kitten:1;face:blue bubble point:1;cat:bunny hood kitten:1"
+];
+var AM_STICKERS=[];
+AM_ROWS.forEach(function(row){row.split(";").forEach(function(t){
+  var p=t.split(":");AM_STICKERS.push({kind:p[0],label:p[1],pro:p[2]==="1"});
+})});
+var NEW_ROWS=[
+"arrow:red arrow down-left burst:1;burst:question exclaim burst:1;arrow:red arrow down:1;arrow:red arrow right:1",
+"heart:heart thought bubble:1;arrow:red arrow up:1;hand:point hand up:1;bar:leopard chain bar:1",
+"burst:loading ring:1;btn:CHECK arrow red:1;btn:Subscribe bell red:1;heart:pink hearts float:1",
+"bar:leopard chain bar:1;hand:cursor hand white:1;btn:Subscribe pink:1;hand:cursor pink point:1",
+"text:ATTENTION sign yellow:1;burst:loading ring segmented:1;arrow:yellow arrow box:1;face:smile emoji:1",
+"couple:anime boy angry:1;arrow:blue arrow burst:1;hand:cursor outline point:1;bar:red bar exclaim:1",
+"arrow:dotted arrow curve:1;hand:cursor hand point:1;heart:pixel heart white:1;btn:Shop Now red:1",
+"face:worried emoji:1;text:countdown timer:1;text:cute message bubble:1;bar:reaction bar emojis:1",
+"hand:cursor sparkle point:1;star:star swoosh gold:1;text:zZ sleep:1;heart:heart outlines pair:1",
+"object:graph chart red:1;face:grin squint emoji:1;heart:heart outline chalk:1;arrow:dotted arrow small:1",
+"animal:poop tongue:1;arrow:yellow arrow down burst:1;cloud:storm cloud:1;heart:white heart:1",
+"arrow:pink refresh arrows:1;face:laugh open emoji:1;face:red angry face:1;face:sad emoji:1",
+"face:star eyes laugh emoji:1;btn:NEXT arrow red:1;spark:gold sparkles:1;burst:fireworks green:1",
+"couple:anime boy laugh:1;burst:explosion cloud:1;couple:anime boy line:1;couple:anime girl angry:1",
+"pixel:glitch static circle:1;circle:pink oval ring:1;text:NEW POST pink:1;face:sad face outline:1",
+"animal:poop smile:1;arrow:red graph arrow up:1;spark:sparkles dark:1;arrow:dotted arrow curve:1",
+"face:smile emoji yellow:1;star:star character crown:1;circle:white oval ring:1;face:worried face yellow:1",
+"face:clown face:1;face:wink tongue emoji:1;hand:phone hand tap:1;text:FEEDBACK:1",
+"burst:fireworks colourful:1;burst:fireworks red:1;face:shocked emoji:1;face:smiley chalk circle:1",
+"bar:pink speech box outline:1;heart:grey heart:1;heart:pink glitter heart:1;heart:pink heart stripe:1",
+"btn:SUBSCRIBER blue:1;paper:red name card:1;object:telephone doodle:1;heart:LOVE purple heart:1",
+"burst:gold fireworks:1;flower:pink tulips bouquet:1;heart:lollipop heart pink:1;circle:oval balloon string:1",
+"animal:poop smile:1;burst:fireworks ring:1;face:red shocked blob:1;object:envelope heart:1",
+"text:thrift w me:1;spark:red sparkle burst:1;pin:location pin heart:1;heart:white heart question:1",
+"btn:SWIPE UP white:1;text:dark dots text:1;object:tic tac toe grid:1;arrow:red arrow box outline:1",
+"moon:pink moon:1;heart:heart outline scribble:1;heart:white heart:1;object:burger outline:1",
+"burst:sparkler fireworks:1;object:bacon strip:1;burst:fireworks small:1;heart:glitch heart colour:1"
+];
+var NEW_STICKERS=[];
+NEW_ROWS.forEach(function(row){row.split(";").forEach(function(t){
+  var p=t.split(":");NEW_STICKERS.push({kind:p[0],label:p[1],pro:p[2]==="1"});
+})});
 function stkList(){
-  return (state.stkCat||"Trending")==="Vision Board"?VB_STICKERS:STICKERS;
+  var c=state.stkCat||"Trending";
+  return c==="Vision Board"?VB_STICKERS:c==="Animal Meme"?AM_STICKERS:
+    c==="NEW"?NEW_STICKERS:(c==="Classic"||c==="Summer")?[]:STICKERS;
 }
 var stkSaved={},stickerBlocks=[],selStickerId=null;
 function selStickerBlock(){return stickerBlocks.filter(function(b){return b.id===selStickerId})[0]||null}
@@ -18692,12 +18846,22 @@ function drawStickerArt(g,def,size,t,seed){
       [-16,0,16].forEach(function(x){g.beginPath();g.moveTo(x*u,-30*u);g.lineTo(x*u,-18*u);g.stroke()})}
     if(/orange|ginger/.test(l)){g.strokeStyle="rgba(180,90,20,.5)";g.lineWidth=3*u;
       [-16,0,16].forEach(function(x){g.beginPath();g.moveTo(x*u,-30*u);g.lineTo(x*u,-18*u);g.stroke()})}
-    eye(-15*u,-2*u,/closed|sleep/.test(l)?"closed":"open");
-    eye(15*u,-2*u,/wink/.test(l)?"closed":"open");
+    var eyeStyle=/heart eyes/.test(l)?"heart":/closed|sleep|squint/.test(l)?"closed":
+      /laugh|grin/.test(l)?"happy":"open";
+    eye(-15*u,-2*u,eyeStyle);
+    eye(15*u,-2*u,/wink/.test(l)?"closed":eyeStyle);
+    if(/angry/.test(l)){g.strokeStyle="#26221A";g.lineWidth=4*u;
+      g.beginPath();g.moveTo(-26*u,-20*u);g.lineTo(-6*u,-10*u);g.stroke();
+      g.beginPath();g.moveTo(26*u,-20*u);g.lineTo(6*u,-10*u);g.stroke()}
     g.fillStyle="#FF7A93";g.beginPath();
     g.moveTo(-5*u,10*u);g.lineTo(5*u,10*u);g.lineTo(0,16*u);g.closePath();g.fill();
     g.strokeStyle="#5B4636";g.lineWidth=2.4*u;
-    if(/tongue|scream|aaaa|shocked|laugh/.test(l)){
+    if(/grin teeth|grin cat|white grin/.test(l)){
+      g.fillStyle="#fff";stkRR(g,-22*u,14*u,44*u,20*u,9*u);g.fill();
+      g.strokeStyle="#5B4636";g.lineWidth=2*u;stkRR(g,-22*u,14*u,44*u,20*u,9*u);g.stroke();
+      [-11,0,11].forEach(function(x){g.beginPath();g.moveTo(x*u,15*u);g.lineTo(x*u,33*u);g.stroke()});
+      g.beginPath();g.moveTo(-21*u,24*u);g.lineTo(21*u,24*u);g.stroke();
+    }else if(/tongue|scream|aaaa|shocked|laugh/.test(l)){
       g.fillStyle="#8A2A1B";g.beginPath();g.ellipse(0,24*u,10*u,8*u,0,0,7);g.fill();
       if(/tongue/.test(l)){g.fillStyle="#FF8FA8";stkRR(g,-6*u,26*u,12*u,16*u,6*u);g.fill()}
     }else{g.beginPath();g.arc(-5*u,17*u,5*u,0,Math.PI);g.stroke();
@@ -18731,6 +18895,50 @@ function drawStickerArt(g,def,size,t,seed){
       g.beginPath();g.arc(0,0,42*u,Math.PI*.95,Math.PI*2.05);g.stroke()}
     if(/lips/.test(l)){g.fillStyle="#E8112D";
       g.beginPath();g.ellipse(0,24*u,13*u,7*u,0,0,7);g.fill()}
+    if(/santa/.test(l)){g.fillStyle="#E8112D";
+      g.beginPath();g.moveTo(-30*u,-28*u);g.quadraticCurveTo(0,-58*u,34*u,-34*u);
+      g.quadraticCurveTo(10*u,-24*u,-30*u,-28*u);g.fill();
+      g.fillStyle="#fff";stkRR(g,-32*u,-32*u,66*u,11*u,5*u);g.fill();
+      g.beginPath();g.arc(34*u,-34*u,8*u,0,7);g.fill()}
+    if(/pixel/.test(l)){for(var py2=0;py2<6;py2++)for(var px2=0;px2<6;px2++){
+      g.fillStyle=(px2+py2)%2?"rgba(40,40,48,.55)":"rgba(255,255,255,.35)";
+      g.fillRect((-42+px2*14)*u,(-42+py2*14)*u,14*u,14*u)}}
+    if(/haha/.test(l)){g.fillStyle="#fff";g.strokeStyle="#111";g.lineWidth=4*u;
+      g.font="900 "+17*u+"px Inter,sans-serif";
+      g.strokeText("HAHAHA",0,-40*u);g.fillText("HAHAHA",0,-40*u);
+      g.strokeText("HAHA",0,44*u);g.fillText("HAHA",0,44*u)}
+    if(/omg/.test(l)){g.fillStyle="#E8112D";stkRR(g,-24*u,-52*u,48*u,20*u,4*u);g.fill();
+      g.fillStyle="#fff";g.font="900 "+15*u+"px Inter,sans-serif";g.fillText("OMG!",0,-41*u)}
+    if(/question/.test(l)&&!/\?\?\?/.test(l)){g.fillStyle="#E8112D";
+      g.font="900 "+22*u+"px Inter,sans-serif";g.fillText("???",30*u,-40*u)}
+    if(/muscle|flex/.test(l)){g.fillStyle="#F5C542";
+      [-42,42].forEach(function(x){g.beginPath();g.arc(x*u,18*u,13*u,0,7);g.fill();
+        stkRR(g,(x>0?x-4:x-22)*u,24*u,26*u,11*u,5*u);g.fill()})}
+    if(/headset/.test(l)){g.strokeStyle="#111";g.lineWidth=7*u;
+      g.beginPath();g.arc(0,-4*u,42*u,Math.PI*1.02,Math.PI*1.98);g.stroke();
+      g.fillStyle="#111";stkRR(g,-48*u,-14*u,14*u,26*u,6*u);g.fill();
+      stkRR(g,34*u,-14*u,14*u,26*u,6*u);g.fill();
+      g.strokeStyle="#111";g.lineWidth=4*u;g.beginPath();
+      g.moveTo(40*u,12*u);g.quadraticCurveTo(34*u,30*u,16*u,30*u);g.stroke()}
+    if(/cowboy/.test(l)){g.fillStyle="#8A5A3B";
+      g.beginPath();g.ellipse(0,-34*u,42*u,10*u,0,0,7);g.fill();
+      stkRR(g,-22*u,-52*u,44*u,22*u,8*u);g.fill()}
+    if(/bunny hood/.test(l)){g.fillStyle="#FFB7C9";
+      [-20,20].forEach(function(x){g.beginPath();
+        g.ellipse(x*u,-52*u,10*u,22*u,x>0?.25:-.25,0,7);g.fill()})}
+    if(/knife/.test(l)){g.fillStyle="#C9CCD3";
+      g.beginPath();g.moveTo(-46*u,-44*u);g.lineTo(-30*u,-10*u);g.lineTo(-42*u,-6*u);
+      g.closePath();g.fill();g.fillStyle="#5B4636";g.fillRect(-44*u,-8*u,7*u,22*u)}
+    if(/megaphone/.test(l)){g.fillStyle="#F5C542";
+      g.beginPath();g.moveTo(24*u,18*u);g.lineTo(50*u,2*u);g.lineTo(50*u,38*u);
+      g.lineTo(24*u,28*u);g.closePath();g.fill()}
+    if(/thumbs up/.test(l)){g.fillStyle="#F2C49B";
+      g.beginPath();g.arc(38*u,28*u,12*u,0,7);g.fill();g.fillRect(32*u,2*u,8*u,20*u)}
+    if(/wave/.test(l)){g.fillStyle="#F2C49B";
+      g.beginPath();g.ellipse(42*u,6*u,11*u,17*u,.3,0,7);g.fill()}
+    if(/yellow/.test(l)&&/paw|hand|fist|arms/.test(l)){g.fillStyle="#FDE047";
+      g.beginPath();g.ellipse(36*u,30*u,12*u,15*u,-.4,0,7);g.fill();
+      g.beginPath();g.ellipse(-36*u,30*u,12*u,15*u,.4,0,7);g.fill()}
   }
   function dogDraw(fur){
     g.fillStyle=fur;g.strokeStyle="rgba(0,0,0,.25)";g.lineWidth=2*u;
@@ -18832,7 +19040,10 @@ function drawStickerArt(g,def,size,t,seed){
     var fc=/blue/.test(l)?"#1D9BF0":/purple/.test(l)?"#8B5CF6":
       /grey|gray/.test(l)?"#D7DEE8":/black/.test(l)?"#26262B":
       /gold/.test(l)?"#E8B93D":/red troll/.test(l)?"#B91C1C":"#FFC93D";
-    faceBase(fc);
+    faceBase(/clown/.test(l)?"#FFFFFF":/red angry|red shocked/.test(l)?"#E8112D":fc);
+    if(/clown/.test(l)){g.fillStyle="#E8112D";
+      [-40,40].forEach(function(x){g.beginPath();g.arc(x*u,-16*u,13*u,0,7);g.fill()});
+      g.beginPath();g.arc(0,6*u,10*u,0,7);g.fill()}
     if(/crown/.test(l))crownDraw(0,-42*u,26*u);
     if(/bow/.test(l)){g.fillStyle="#FF5CA8";
       [-1,1].forEach(function(sgn){g.beginPath();
@@ -18913,11 +19124,71 @@ function drawStickerArt(g,def,size,t,seed){
     if(/earrings/.test(l)){g.strokeStyle="#F5C542";g.lineWidth=3*u;
       [-42,42].forEach(function(x){g.beginPath();g.arc(x*u,16*u,7*u,0,7);g.stroke()})}
   }
-  else if(kind==="cat")catDraw(/black white/.test(l)?"#E8E8EC":/orange|ginger/.test(l)?"#F2A65A":
-    /pink/.test(l)?"#F9C6D8":/grey|gray|tabby/.test(l)?"#B8BDC7":"#F3E2D3");
-  else if(kind==="dog")dogDraw(/green/.test(l)?"#A7D97C":/brown|grin/.test(l)?"#C98A5A":"#E8D3B8");
+  else if(kind==="cat")catDraw(/red scream|angry red/.test(l)?"#E8112D":
+    /pink/.test(l)?"#F9C6D8":/black cat/.test(l)?"#3A3A42":
+    /black white/.test(l)?"#E8E8EC":/orange|ginger/.test(l)?"#F2A65A":
+    /grey|gray|tabby/.test(l)?"#B8BDC7":/white/.test(l)?"#F7F3EC":"#F3E2D3");
+  else if(kind==="dog")dogDraw(/husky|white dog/.test(l)?"#E8E8EC":
+    /green/.test(l)?"#A7D97C":/brown|grin/.test(l)?"#C98A5A":"#E8D3B8");
   else if(kind==="animal"){
-    if(/hamster/.test(l)){catDraw("#F3E2D3")}
+    if(/poop/.test(l)){
+      g.fillStyle="#8A5A3B";
+      [[0,26,34],[0,6,26],[0,-14,17]].forEach(function(q){
+        g.beginPath();g.ellipse(q[0]*u,q[1]*u,q[2]*u,20*u,0,0,7);g.fill()});
+      g.beginPath();g.moveTo(-4*u,-28*u);g.quadraticCurveTo(10*u,-48*u,20*u,-34*u);
+      g.quadraticCurveTo(6*u,-24*u,-4*u,-28*u);g.fill();
+      eye(-11*u,2*u,"open");eye(11*u,2*u,"open");
+      if(/tongue/.test(l)){g.fillStyle="#FF8FA8";stkRR(g,-6*u,16*u,12*u,16*u,6*u);g.fill()}
+      else{g.strokeStyle="#5B3A1A";g.lineWidth=3*u;
+        g.beginPath();g.arc(0,10*u,11*u,Math.PI*.15,Math.PI*.85);g.stroke()}
+    }
+    else if(/lion/.test(l)){
+      g.fillStyle="#B45309";g.beginPath();g.arc(0,0,44*u,0,7);g.fill();
+      g.fillStyle="#E8B98F";g.beginPath();g.arc(0,2*u,30*u,0,7);g.fill();
+      eye(-11*u,-4*u,"open");eye(11*u,-4*u,"open");
+      g.fillStyle="#7C3A12";g.beginPath();g.ellipse(0,10*u,7*u,5*u,0,0,7);g.fill();
+      g.strokeStyle="#7C3A12";g.lineWidth=2.6*u;
+      g.beginPath();g.arc(0,14*u,10*u,Math.PI*.15,Math.PI*.85);g.stroke();
+    }
+    else if(/chicken/.test(l)){
+      g.fillStyle="#fff";g.beginPath();g.ellipse(0,14*u,26*u,34*u,0,0,7);g.fill();
+      g.beginPath();g.arc(0,-28*u,17*u,0,7);g.fill();
+      g.fillStyle="#E8112D";g.beginPath();g.arc(0,-46*u,8*u,0,7);g.fill();
+      g.fillStyle="#F59E0B";g.beginPath();
+      g.moveTo(-7*u,-26*u);g.lineTo(7*u,-26*u);g.lineTo(0,-14*u);g.closePath();g.fill();
+      eye(-7*u,-32*u,"open");eye(7*u,-32*u,"open");
+    }
+    else if(/owl|raccoon/.test(l)){
+      g.fillStyle="#8A7A6A";g.beginPath();g.ellipse(0,2*u,34*u,40*u,0,0,7);g.fill();
+      g.fillStyle="#F3E9D2";
+      [-14,14].forEach(function(x){g.beginPath();g.arc(x*u,-10*u,14*u,0,7);g.fill()});
+      eye(-14*u,-10*u,"open");eye(14*u,-10*u,"open");
+      g.fillStyle="#F59E0B";g.beginPath();
+      g.moveTo(-6*u,4*u);g.lineTo(6*u,4*u);g.lineTo(0,14*u);g.closePath();g.fill();
+    }
+    else if(/bunny/.test(l)){
+      g.fillStyle="#B8E986";
+      [-16,16].forEach(function(x){g.beginPath();
+        g.ellipse(x*u,-34*u,10*u,24*u,x>0?.2:-.2,0,7);g.fill()});
+      g.beginPath();g.arc(0,10*u,30*u,0,7);g.fill();
+      eye(-11*u,4*u,"open");eye(11*u,4*u,"open");
+      g.fillStyle="#FF8FAB";g.beginPath();g.ellipse(0,16*u,6*u,4*u,0,0,7);g.fill();
+      if(/keychain/.test(l)){g.strokeStyle="#C9CCD3";g.lineWidth=3*u;
+        g.beginPath();g.arc(0,-54*u,6*u,0,7);g.stroke()}
+    }
+    else if(/sausage/.test(l)){dogDraw("#C98A5A");
+      g.fillStyle="#F2C49B";[-40,40].forEach(function(x){
+        g.beginPath();g.arc(x*u,6*u,10*u,0,7);g.fill()})}
+    else if(/bear/.test(l)){
+      g.fillStyle="#8A5A3B";
+      [-28,28].forEach(function(x){g.beginPath();g.arc(x*u,-30*u,14*u,0,7);g.fill()});
+      g.beginPath();g.arc(0,2*u,38*u,0,7);g.fill();
+      g.fillStyle="#E8C87A";g.beginPath();g.ellipse(0,16*u,18*u,13*u,0,0,7);g.fill();
+      eye(-13*u,-8*u,"open");eye(13*u,-8*u,"open");
+    }
+    else if(/hamster/.test(l)){catDraw(/grey/.test(l)?"#B8BDC7":"#F3E2D3");
+      if(/point/.test(l)){g.fillStyle="#F2C49B";
+        g.beginPath();g.arc(-40*u,18*u,11*u,0,7);g.fill();g.fillRect(-44*u,-8*u,7*u,20*u)}}
     else if(/dove/.test(l)){
       g.fillStyle="#fff";
       g.beginPath();g.ellipse(0,8*u,24*u,17*u,-.3,0,7);g.fill();
@@ -18951,7 +19222,14 @@ function drawStickerArt(g,def,size,t,seed){
   else if(kind==="heart"){
     var hc=/pink/.test(l)?"#FF5CA8":/purple/.test(l)?"#7C3AED":
       /black/.test(l)?"#17171C":/silver|white/.test(l)?"#E5E7EB":"#E8112D";
-    if(/rain|float|confetti/.test(l)){
+    if(/pixel/.test(l)){
+      g.fillStyle="#FFFFFF";stkHeartPath(g,0,0,40*u);g.fill();
+      for(var py3=0;py3<7;py3++)for(var px3=0;px3<7;px3++){
+        g.fillStyle=(px3+py3)%2?"rgba(180,190,205,.55)":"rgba(255,255,255,.25)";
+        g.fillRect((-42+px3*12)*u,(-42+py3*12)*u,12*u,12*u)}
+      g.strokeStyle="rgba(120,130,145,.6)";g.lineWidth=2*u;
+      stkHeartPath(g,0,0,40*u);g.stroke();
+    }else if(/rain|float|confetti/.test(l)){
       for(var i=0;i<16;i++){
         var hx=((i*37+seed*13)%84-42)*u,
             hy=(((i*23)%80)-40-((t*14+i*7)%26))*u;
@@ -19208,6 +19486,53 @@ function drawStickerArt(g,def,size,t,seed){
       g.fillStyle="#E8112D";stkHeartPath(g,2*u,-18*u,17*u);g.fill();
       g.fillStyle="#fff";g.font="900 "+38*u+"px Inter,sans-serif";
       g.strokeText("YOU",0,24*u);g.fillText("YOU",0,24*u);
+    }else if(/attention/.test(l)){
+      g.fillStyle="#FDE047";stkRR(g,-46*u,-26*u,92*u,52*u,6*u);g.fill();
+      g.fillStyle="#111";g.font="900 "+17*u+"px Inter,sans-serif";
+      g.fillText("⚠ ATTENTION",0,-8*u,88*u);
+      g.font="700 "+11*u+"px Inter,sans-serif";g.fillText("PLEASE READ THIS",0,14*u,88*u);
+    }else if(/countdown timer/.test(l)){
+      g.fillStyle="#111";stkRR(g,-46*u,-28*u,92*u,56*u,8*u);g.fill();
+      g.fillStyle="#FDE047";g.font="900 "+38*u+"px monospace";
+      g.fillText("0:0"+(4-Math.floor(t%5)),0,2*u);
+    }else if(/countdown number/.test(l)){
+      g.fillStyle="#fff";g.strokeStyle="#111";g.lineWidth=3*u;
+      g.font="900 "+72*u+"px Inter,sans-serif";
+      var cn=String(3-Math.floor(t%3));g.strokeText(cn,0,2*u);g.fillText(cn,0,2*u);
+    }else if(/new post/.test(l)){
+      g.fillStyle="#EC4899";g.font="900 "+34*u+"px Inter,sans-serif";
+      g.fillText("NEW",0,-18*u);g.fillText("POST",0,20*u);
+      g.fillStyle="#FDE047";stkStar(g,-40*u,-34*u,8*u,t);g.fill();
+      stkStar(g,40*u,34*u,8*u,t);g.fill();
+    }else if(/thrift/.test(l)){
+      g.font="italic 900 "+30*u+"px Georgia,serif";
+      g.fillStyle="#FF8FAB";g.fillText("thrift",0,-16*u);
+      g.fillStyle="#FDE047";g.fillText("w/ me!",0,18*u);
+      g.fillStyle="#E8112D";stkHeartPath(g,34*u,38*u,9*u);g.fill();
+    }else if(/zz sleep/.test(l)){
+      g.fillStyle="#fff";g.font="900 "+40*u+"px Inter,sans-serif";
+      g.fillText("z",-26*u,22*u);g.font="900 "+52*u+"px Inter,sans-serif";
+      g.fillText("Z",4*u,6*u);g.font="900 "+64*u+"px Inter,sans-serif";
+      g.fillText("Z",34*u,-18*u);
+    }else if(/okay|i cant/.test(l)){
+      g.strokeStyle="#fff";g.lineWidth=4*u;
+      g.beginPath();g.arc(-14*u,-12*u,24*u,0,7);g.stroke();
+      eye(-22*u,-16*u,"open");eye(-6*u,-16*u,"open");
+      g.beginPath();g.moveTo(-24*u,2*u);g.lineTo(-4*u,2*u);g.stroke();
+      g.beginPath();g.moveTo(-14*u,12*u);g.lineTo(-14*u,42*u);g.stroke();
+      g.fillStyle="#fff";g.font="900 "+15*u+"px Inter,sans-serif";
+      g.fillText(/okay/.test(l)?"OKAY.":"I CAN'T",26*u,-12*u,44*u);
+    }else if(/feedback/.test(l)){
+      g.fillStyle="#fff";g.font="900 "+20*u+"px Inter,sans-serif";
+      g.fillText("FEEDBACK↗",0,0,94*u);
+    }else if(/message bubble/.test(l)){
+      g.fillStyle="#fff";stkRR(g,-44*u,-24*u,88*u,48*u,14*u);g.fill();
+      g.fillStyle="#EC4899";stkHeartPath(g,-28*u,-8*u,9*u);g.fill();
+      g.fillStyle="#111";g.font="900 "+20*u+"px Inter,sans-serif";
+      g.fillText("˘ ᵕ ˘",8*u,2*u);
+    }else if(/dark dots/.test(l)){
+      g.fillStyle="#4B5563";g.font="900 "+26*u+"px Inter,sans-serif";
+      g.fillText("• • •",0,0);
     }else{
       g.fillStyle=tc;g.shadowColor="rgba(0,0,0,.6)";g.shadowBlur=6*u;
       var lines=/thanks/.test(l)?["Thanks","FOR","WATCHING"]:
@@ -19413,6 +19738,11 @@ function drawStickerArt(g,def,size,t,seed){
         g.moveTo(fx-11*u,42*u);g.quadraticCurveTo(fx-13*u,42*u-fh,fx,42*u-fh-24*u);
         g.quadraticCurveTo(fx+13*u,42*u-fh,fx+11*u,42*u);g.closePath();g.fill()}
       g.fillStyle="#FDE047";g.beginPath();g.ellipse(0,30*u,24*u,18*u,0,0,7);g.fill();
+    }else if(/question exclaim/.test(l)){
+      g.strokeStyle="#fff";g.lineWidth=4*u;g.fillStyle="#26262B";
+      stkStar(g,0,0,44*u,.2);g.fill();g.stroke();
+      g.fillStyle="#fff";g.font="900 "+44*u+"px Inter,sans-serif";
+      g.fillText("?!",0,2*u);
     }else if(/loading/.test(l)){
       for(var li=0;li<12;li++){
         var la=li/12*Math.PI*2,alpha=.15+.85*((li/12+t*.7)%1);
@@ -19912,6 +20242,51 @@ function drawStickerArt(g,def,size,t,seed){
         stkRR(g,-20*u,-48*u,40*u,52*u,4*u);g.stroke();
         g.fillStyle="#4B7A4B";g.font="900 "+20*u+"px Georgia,serif";
         g.fillText("$",0,-20*u);g.restore()}
+    }else if(/bacon/.test(l)){
+      g.save();g.rotate(-.5);
+      g.fillStyle="#C0392B";stkRR(g,-52*u,-16*u,104*u,32*u,14*u);g.fill();
+      g.strokeStyle="#F3C6C6";g.lineWidth=8*u;
+      g.beginPath();g.moveTo(-48*u,-4*u);
+      g.bezierCurveTo(-20*u,-16*u,0,8*u,48*u,-4*u);g.stroke();
+      g.beginPath();g.moveTo(-48*u,10*u);
+      g.bezierCurveTo(-20*u,-2*u,0,20*u,48*u,10*u);g.stroke();g.restore();
+    }else if(/graph chart/.test(l)){
+      g.fillStyle="#fff";stkRR(g,-42*u,-38*u,84*u,76*u,5*u);g.fill();
+      g.strokeStyle="#D1D5DB";g.lineWidth=2*u;
+      [-24,-8,8,24].forEach(function(y){g.beginPath();
+        g.moveTo(-42*u,y*u);g.lineTo(42*u,y*u);g.stroke()});
+      g.strokeStyle="#E8112D";g.lineWidth=5*u;g.beginPath();
+      g.moveTo(-34*u,26*u);g.lineTo(-12*u,6*u);g.lineTo(6*u,14*u);
+      g.lineTo(32*u,-26*u);g.stroke();
+    }else if(/tic tac/.test(l)){
+      g.strokeStyle="#374151";g.lineWidth=5*u;
+      [-16,16].forEach(function(x){g.beginPath();
+        g.moveTo(x*u,-44*u);g.lineTo(x*u,44*u);g.stroke();
+        g.beginPath();g.moveTo(-44*u,x*u);g.lineTo(44*u,x*u);g.stroke()});
+      g.strokeStyle="#E8112D";g.lineWidth=6*u;
+      [[-32,-32],[0,-32],[32,0]].forEach(function(q){
+        g.beginPath();g.moveTo((q[0]-9)*u,(q[1]-9)*u);g.lineTo((q[0]+9)*u,(q[1]+9)*u);
+        g.moveTo((q[0]+9)*u,(q[1]-9)*u);g.lineTo((q[0]-9)*u,(q[1]+9)*u);g.stroke()});
+      g.strokeStyle="#FDE047";
+      [[0,0],[32,-32],[-32,32]].forEach(function(q){
+        g.beginPath();g.arc(q[0]*u,q[1]*u,11*u,0,7);g.stroke()});
+    }else if(/envelope/.test(l)){
+      g.strokeStyle="#fff";g.lineWidth=4*u;
+      stkRR(g,-44*u,-28*u,88*u,56*u,6*u);g.stroke();
+      g.beginPath();g.moveTo(-44*u,-28*u);g.lineTo(0,8*u);g.lineTo(44*u,-28*u);g.stroke();
+      g.fillStyle="#E8112D";stkHeartPath(g,0,12*u,11*u);g.fill();
+    }else if(/telephone/.test(l)){
+      g.strokeStyle="#fff";g.lineWidth=5*u;g.beginPath();
+      g.arc(0,0,34*u,Math.PI*.75,Math.PI*1.85);g.stroke();
+      g.fillStyle="#fff";
+      g.beginPath();g.ellipse(-26*u,22*u,13*u,9*u,.7,0,7);g.fill();
+      g.beginPath();g.ellipse(24*u,-26*u,13*u,9*u,.7,0,7);g.fill();
+      g.font="900 "+13*u+"px Inter,sans-serif";g.fillText("☎",30*u,34*u);
+    }else if(/burger/.test(l)){
+      g.strokeStyle="#fff";g.lineWidth=4*u;
+      g.beginPath();g.ellipse(0,-12*u,42*u,24*u,0,Math.PI,0);g.stroke();
+      g.beginPath();g.moveTo(-42*u,2*u);g.quadraticCurveTo(0,16*u,42*u,2*u);g.stroke();
+      g.beginPath();g.ellipse(0,20*u,42*u,16*u,0,0,Math.PI);g.stroke();
     }else if(/piggy/.test(l)){
       g.fillStyle="#FFB7C9";g.beginPath();g.ellipse(0,12*u,38*u,28*u,0,0,7);g.fill();
       g.beginPath();g.arc(34*u,8*u,14*u,0,7);g.fill();
@@ -19933,7 +20308,6 @@ function drawStickerArt(g,def,size,t,seed){
 function stkFiltered(){
   var q=(state.stkSearch||"").trim().toLowerCase(),cat=state.stkCat||"Trending";
   var out=[],list=stkList();
-  if(cat==="Animal Meme")return out; /* placeholder until Isaac's recording */
   for(var i=0;i<list.length;i++){
     var d=list[i],l=d.label.toLowerCase();
     if(state.stkSavedOnly&&!stkSaved[cat+":"+i])continue;
@@ -19946,7 +20320,7 @@ function stkFiltered(){
 }
 function stkPanelHTML(){
   var tab=state.stkTab||"Stickers",cat=state.stkCat||"Trending";
-  var cats=["Trending","Vision Board","Animal Meme"];
+  var cats=["Trending","Vision Board","Animal Meme","NEW","Classic","Summer"];
   var html='<div class="panel'+(state.tool==="stickers"?" on":"")+'" id="panel-stickers">'+
    '<div class="stk-top" role="tablist" aria-label="Sticker source">'+
    ["Stickers","GIPHY"].map(function(t){
@@ -19965,7 +20339,7 @@ function stkPanelHTML(){
    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></button>'+
    '<button type="button" class="stk-cat-icon'+(state.stkEmojiOnly?" on":"")+'" id="stkEmojiBtn" aria-label="Show emoji face stickers" aria-pressed="'+!!state.stkEmojiOnly+'">😄</button>'+
    cats.map(function(c){
-     var badge=c==="Trending"?'<span class="stk-hot">HOT</span>':c==="Vision Board"?'<span aria-hidden="true">🖼</span>':'<span aria-hidden="true">🐱</span>';
+     var badge=c==="Trending"?'<span class="stk-hot">HOT</span>':c==="Vision Board"?'<span aria-hidden="true">🖼</span>':c==="Animal Meme"?'<span aria-hidden="true">🐱</span><span class="stk-new">NEW</span>':c==="NEW"?'<span class="stk-new">NEW</span>':c==="Classic"?'<span aria-hidden="true">🎞</span>':'<span aria-hidden="true">☀️</span>';
      return '<button type="button" class="stk-cat'+(c===cat?" on":"")+'" data-stk-cat="'+c+'">'+badge+c+'</button>'}).join("")+
    '</div>';
   var list=stkFiltered();
@@ -19978,7 +20352,7 @@ function stkPanelHTML(){
   }else{
     html+='<div class="stk-scroll" id="stkScroll"><div class="stk-grid">'+
       (list.length?list.map(stkTileHTML).join(""):
-       (cat==="Animal Meme"?'<div class="stk-empty">Animal Meme stickers are coming next.<br>Send the Animal Meme recording and they will land here, exact.</div>':'<div class="stk-empty">No stickers here yet.<br>Press and hold a sticker to save it, or clear the search.</div>'))+
+       ((cat==="Classic"||cat==="Summer")?'<div class="stk-empty">'+cat+' stickers are coming next.<br>Send the '+cat+' recording and they will land here, exact.</div>':'<div class="stk-empty">No stickers here yet.<br>Press and hold a sticker to save it, or clear the search.</div>'))+
       '</div></div>';
   }
   var b=selStickerBlock();
