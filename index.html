@@ -3605,6 +3605,186 @@ var VFX_SPARKLE=[
 "Retro Twinkles|skretrotwinkles|1","Ember Fog|skemberfog|1","Chroma Stars|skchromastars|1","Galaxy Wave|skgalaxywave|1",
 "Star Sprinkler|skstarsprinkler|0","Mini Stars 3|skministars3|0","Shiny Shower|skshinyshower|0"
 ];
+var VFX_TEXTURE=[
+"None|none|0","Water On Glass|txwateronglass|1","Bad News|txbadnews|1","Sloppy Brush|txsloppybrush|1", 
+"Plastic Wrap|txplasticwrap|1","Loading Fill|txloadingfill|1","Print|txprint|1","Antique Film|txantiquefilm|1", 
+"Scrapbook Sticker|txscrapbooksticker|1","Mono Plastic|txmonoplastic|1","Color Blanc|txcolorblanc|1","Creepy Carbon|txcreepycarbon|1", 
+"Green Dither|txgreendither|1","Halftone Grid|txhalftonegrid|1","Paint Frenzy|txpaintfrenzy|1","Pulp Frame|txpulpframe|1", 
+"Lost Footage|txlostfootage|1","Wrinkled Violet|txwrinkledviolet|1","Newspaper Grime|txnewspapergrime|1","Layered Tear|txlayeredtear|1", 
+"Crayon Print|txcrayonprint|1","Loading Tape|txloadingtape|1","Folds 5|txfolds5|1","Torn Frames|txtornframes|1", 
+"Old Printer|txoldprinter|0","Alien Archive|txalienarchive|0","Crumpled Noir|txcrumplednoir|0","Dark Concrete|txdarkconcrete|0", 
+"Paper Texture|txpapertexture|1","Retro Heart Pulse|txretroheartpulse|1","Sunset Wave|txsunsetwave|1","Graph Paper|txgraphpaper|1", 
+"Gemstone Painting|txgemstonepainting|1","Racing Trails|txracingtrails|1","Frost Texture|txfrosttexture|1","Thread Frame|txthreadframe|1", 
+"Antique Chalk|txantiquechalk|1","Smear Lines|txsmearlines|1","Digital Ketupat|txdigitalketupat|1","Sepia Vignette|txsepiavignette|1", 
+"Paper Tear|txpapertear|1","Snow Daze|txsnowdaze|1","Bleach Plain|txbleachplain|1","Worn-out Paper|txwornoutpaper|1", 
+"Halftone Tear|txhalftonetear|1","Halftone Circle-In|txhalftonecirclein|1","Analog Frames|txanalogframes|1","Vintage Grid|txvintagegrid|1", 
+"Violet Canvas|txvioletcanvas|0","Canvas Impasto|txcanvasimpasto|0","Diagonal Rain|txdiagonalrain|0","Speedlines|txspeedlines|1", 
+"Color Patch|txcolorpatch|1","Fire Overlay|txfireoverlay|1","Noisy Sketch|txnoisysketch|1","Noisy Strokes|txnoisystrokes|1", 
+"Text Overlay|txtextoverlay|1","Paper Motion|txpapermotion|1","Scrub Shuffle|txscrubshuffle|1","Glass Patching|txglasspatching|1", 
+"Paper Overlay|txpaperoverlay|1","Light Noise|txlightnoise|1","Texture Flicker|txtextureflicker|1","Cryptic Rock|txcrypticrock|1", 
+"Textured Strobe|txtexturedstrobe|1","Paper Slideshow|txpaperslideshow|1","Purple Speed|txpurplespeed|1","Handdrawn Rain|txhanddrawnrain|1", 
+"Cellular Swim|txcellularswim|1","Paper Tears|txpapertears|1","Paper Tiles|txpapertiles|1","Plastic Wrap|txplasticwrapdup|1", 
+"Cracked Soil|txcrackedsoil|1","Chalk Doodles|txchalkdoodles|1","Painting|txpainting|1","Common Signal|txcommonsignal|0", 
+"Blue Mosaic|txbluemosaic|0","Old|txold|0","Radiant Wisp|txradiantwisp|1","Painter Grunge|txpaintergrunge|1", 
+"Ring Scan|txringscan|1","Unstable Grid|txunstablegrid|1","Scrap Overlap|txscrapoverlap|1","Ice Vortex|txicevortex|1", 
+"Marble Impurities|txmarbleimpurities|1","Clone Squad|txclonesquad|1","Grunge Grime|txgrungegrime|1","Old Notebook|txoldnotebook|1", 
+"Filter Grid|txfiltergrid|1","Glitter Drizzle|txglitterdrizzle|1","Color Grit|txcolorgrit|1","Pale Vignette|txpalevignette|1", 
+"Paper Merging|txpapermerging|1","Plastic 3|txplastic3|1","Grunge Impurities|txgrungeimpurities|1","Paint Motion|txpaintmotion|1", 
+"Scrubbed Vision|txscrubbedvision|1","Sandy Sepia|txsandysepia|1","City Drive|txcitydrive|0","Paper Wrinkles|txpaperwrinkles|0", 
+"Tire Marks|txtiremarks|0","Grainy Crackle|txgrainycrackle|1","Poison Green|txpoisongreen|1","Acidic Flash|txacidicflash|1", 
+"Grain|txgrain|0","Magic Shockwave|txmagicshockwave|0","Noise Dust|txnoisedust|0","Paper Tear|txpapertear2|0", 
+"Heated Flash|txheatedflash|0","Sparkle Formation|txsparkleformation|1","Dot Screen|txdotscreen|1","Halftone Invert|txhalftoneinvert|1", 
+"Chroma Hex Grid|txchromahexgrid|1","Wispy Frame|txwispyframe|1","Chalk Border|txchalkborder|1","Wrinkled Paper|txwrinkledpaper|1", 
+"Dotted Print|txdottedprint|1","Print Dots|txprintdots|1","Stone Texture|txstonetexture|1","Rainbow Veil|txrainbowveil|1", 
+"Flash Spasm|txflashspasm|1","Gritty Scrap|txgrittyscrap|1","Plastic Wrap 2|txplasticwrap2|1","Dot Response|txdotresponse|1", 
+"Polaroid Cut|txpolaroidcut|1","Noise Fabric|txnoisefabric|1","Slide Texture|txslidetexture|1","Misalignment|txmisalignment|0", 
+"Gray Wrapper|txgraywrapper|1","Halftone Bling|txhalftonebling|1","Wrinkled Scrapbook|txwrinkledscrapbook|0","Paper On Bricks|txpaperonbricks|0", 
+"Spider Daze|txspiderdaze|1","Coloring Scroll|txcoloringscroll|1","Dot Matrix|txdotmatrix|1","Grunge Print|txgrungeprint|1", 
+"Rough Wall|txroughwall|1","Wet Chalk Stain|txwetchalkstain|1","Dark Smoke|txdarksmoke|1","Burned Memory|txburnedmemory|1", 
+"Chalky Noise|txchalkynoise|1","Frizz Texture|txfrizztexture|1","Halftone Ash|txhalftoneash|1","Painted Motion|txpaintedmotion|1", 
+"Hard Texture|txhardtexture|1","Paintbrushed Wind|txpaintbrushedwind|1","Grimy Scrap|txgrimyscrap|1","LED Pulse|txledpulse|1", 
+"Gritty Crackle|txgrittycrackle|1","Dust Flicker|txdustflicker|1","Halftone Flash|txhalftoneflash|1","Halftone Shock|txhalftoneshock|0", 
+"Cross-stitch Dye|txcrossstitchdye|1","Paper Backdrop|txpaperbackdrop|1","BW Archive|txbwarchive|0","Inverted Grunge|txinvertedgrunge|1", 
+"Doodle Diary|txdoodlediary|1","Grimy Noise|txgrimynoise|1","Charcoal Shading|txcharcoalshading|1","Halftone Tear|txhalftonetear2|1", 
+"Scrapbook Rampage|txscrapbookrampage|1","Black Leather|txblackleather|1","Torn Layers|txtornlayers|1","Teal Watercolor|txtealwatercolor|1", 
+"Textured Print|txtexturedprint|1","Paper Bloom|txpaperbloom|0","Outline Static|txoutlinestatic|0","Odd Octagon|txoddoctagon|0", 
+"Matte Spread|txmattespread|1","Print 2|txprint2|0","Red Stripes|txredstripes|1","Stripey Framing|txstripeyframing|1", 
+"Light Wave|txlightwave|1","Stripe Cover|txstripecover|0","Light Stretch|txlightstretch|0","Pixel Ring Glow|txpixelringglow|0", 
+"Urban Grime|txurbangrime|0","Folds|txfolds|0","Plastic|txplastic|1","Doodle Rain|txdoodlerain|1", 
+"Noir Print|txnoirprint|1","Crinkled Paper|txcrinkledpaper|1","Halftone Mask|txhalftonemask|1","Layered Grain|txlayeredgrain|1", 
+"Sepia Wave|txsepiawave|1","Band Sweep|txbandsweep|1","BSOD Cutout|txbsodcutout|1","Scrap Marks|txscrapmarks|0", 
+"Powder Texture|txpowdertexture|1","Wisp Leak|txwispleak|1","Matrix Code|txmatrixcode|1","Soft Noise|txsoftnoise|1", 
+"Net Shimmer|txnetshimmer|1","Grunge Dust|txgrungedust|1","Rotating Lines|txrotatinglines|1","Rough Carbon|txroughcarbon|1", 
+"Inverted Noise|txinvertednoise|1","Train Garden-In|txtraingardenin|0","Wall Decor|txwalldecor|0","Texture Strobe|txtexturestrobe|0", 
+"Ink Scratch|txinkscratch|0","Vignette Grain|txvignettegrain|1","Lava Rock Crack|txlavarockcrack|1","Brush In|txbrushin|1", 
+"Heat Texture|txheattexture|1","Knit Pixel Look|txknitpixellook|1","Fabric Doodle|txfabricdoodle|1","Watercolor Mess|txwatercolormess|1", 
+"Homework Doodle|txhomeworkdoodle|1","Grunge Frame|txgrungeframe|1","Dot Silkscreen|txdotsilkscreen|0","Aged Paper|txagedpaper|0", 
+"Chrome Glow|txchromeglow|0","Halftone Rip|txhalftonerip|0","Static Grain|txstaticgrain|0","Noir Glitch|txnoirglitch|0", 
+"Kraft Borders|txkraftborders|0","Snow Ice|txsnowice|0","Folds 3|txfolds3|0","Vignette Stars|txvignettestars|0", 
+"Textured Print|txtexturedprint2|0","Vintage Crease|txvintagecrease|0","Fabric Tear Wipe|txfabrictearwipe|0","Watercolor Flow|txwatercolorflow|0", 
+"Sheet Music|txsheetmusic|0","Scanner Bar|txscannerbar|0","Inversion Study|txinversionstudy|0","Dual Tone|txdualtone|0", 
+"Linocut Print|txlinocutprint|0","Particle Drift|txparticledrift|0","Color Contrast|txcolorcontrast|0","Halftone Jolt|txhalftonejolt|0", 
+"Color Patterns|txcolorpatterns|0","Copycat|txcopycat|0","Ink Swell|txinkswell|0","Texture Wave|txtexturewave|0", 
+"Raindrop on Glass|txraindroponglass|0","Canvas Doodle|txcanvasdoodle|0","Painted Frame|txpaintedframe|0","Grunge Drips|txgrungedrips|0", 
+"Dot Grid Reveal|txdotgridreveal|0","Moving Canvas|txmovingcanvas|0","Spray Doodle|txspraydoodle|0","Recolor Scan|txrecolorscan|0", 
+"Impressionist|tximpressionist|0","Paper Crinkling|txpapercrinkling|0","Silver Etching|txsilveretching|0","Scanline Waves|txscanlinewaves|0", 
+"Chalk Paste|txchalkpaste|0","Bokeh BG|txbokehbg|0","Paint Bloom|txpaintbloom|0","Dot Frame Pulse|txdotframepulse|0", 
+"Ink Blot Expand|txinkblotexpand|0","Blue Halo Glow|txbluehaloglow|0","Chaotic Lines|txchaoticlines|0","Print Flicker|txprintflicker|0", 
+"Plaster Relief|txplasterrelief|0","Color Scanline|txcolorscanline|0","Prism Grid Glow|txprismgridglow|0","Shadow Fold|txshadowfold|0", 
+"Dust Ghosting|txdustghosting|0","Print Overlay|txprintoverlay|0","Buzz Dust|txbuzzdust|0","Paint Blotch|txpaintblotch|0", 
+"Tire Print Roll|txtireprintroll|0","Parchment Grain|txparchmentgrain|0","Rustic Palette|txrusticpalette|0","Gold Emboss|txgoldemboss|0", 
+"Halftone Shift|txhalftoneshift|0","Grid Overlay|txgridoverlay|0","Frosted Edges|txfrostededges|0","Halftone Ripple|txhalftoneripple|0", 
+"Pattern Static|txpatternstatic|0","Woven Light|txwovenlight|0","Erode Open|txerodeopen|0","Neon Grid Rain|txneongridrain|0", 
+"Soft Flicker|txsoftflicker|0","Cracked Screen|txcrackedscreen|0","Snowfall Cover|txsnowfallcover|0","Bright Fuzz|txbrightfuzz|0", 
+"Snow Crackle|txsnowcrackle|0","Retro Ghosting|txretroghosting|0","Vintage Print|txvintageprint|0","Halftone Dots|txhalftonedots|0", 
+"Candy Wiggle|txcandywiggle|0","Liquid Marble|txliquidmarble|0","Spray Stains|txspraystains|0","Halftone Surge|txhalftonesurge|0", 
+"Wrinkled Paper|txwrinkledpaper2|0","Claymation Look|txclaymationlook|0","Ceramic Cracks|txceramiccracks|0","Fine Scanlines|txfinescanlines|0", 
+"Vintage Noise|txvintagenoise|0","Grid Shock|txgridshock|0","Monochromatic Grain|txmonochromaticgrain|1","Solid Cracks|txsolidcracks|1", 
+"Paper Texture|txpapertexture2|0","Ripple Warp|txripplewarp|0","Pink Glow Waves|txpinkglowwaves|0","Silver Speckles|txsilverspeckles|0", 
+"Folds 2|txfolds2|0","Fiber Flash|txfiberflash|0","Halftone Wash|txhalftonewash|0","Comet Glide|txcometglide|0", 
+"Inverted Grid|txinvertedgrid|0","Aged Texture|txagedtexture|0","Plankton Glow|txplanktonglow|0","Golden Relief|txgoldenrelief|0", 
+"Honeycomb Pulse|txhoneycombpulse|0","Ghost Exposure|txghostexposure|0","Noise Weaver|txnoiseweaver|0","Blue Shard Wipe|txblueshardwipe|0", 
+"Vintage Noise|txvintagenoise2|0","Indigo Denim|txindigodenim|0","Pattern Overlay|txpatternoverlay|0","Grid Vanish|txgridvanish|0", 
+"Grid Blur|txgridblur|0","Retro Texture|txretrotexture|0","Gauzy Illusion|txgauzyillusion|1","Grid Disruption|txgriddisruption|0", 
+"Dark Plaid|txdarkplaid|0","Somber Texture|txsombertexture|0","Burn Edges|txburnedges|0","Woodblock Print|txwoodblockprint|0", 
+"Green Dot Zoom|txgreendotzoom|0","Lava Acid Frame|txlavaacidframe|0","Magnetic Grid|txmagneticgrid|0","Halo Ribbons|txhaloribbons|0", 
+"Glass Cracking|txglasscracking|0","Halftone Slice|txhalftoneslice|0","Mono Halftone|txmonohalftone|0","Plaster Texture|txplastertexture|0", 
+"Concrete Smoke|txconcretesmoke|0","Ridged Glass|txridgedglass|0","Black Crumple|txblackcrumple|0","Faint Cracks|txfaintcracks|0", 
+"Woven Net|txwovennet|0","Folds 4|txfolds4|1","Brush Slash|txbrushslash|0","Rough Texture|txroughtexture|0", 
+"Glitter Flow|txglitterflow|0","Grain Drift|txgraindrift|0","Frost Patterns|txfrostpatterns|0","Blue Film Noise|txbluefilmnoise|0", 
+"Paper Influence|txpaperinfluence|1","Grid Halftone|txgridhalftone|0","Radiation|txradiation|0","Jelly Glass|txjellyglass|0", 
+"Pop Dot Pulse|txpopdotpulse|0","Texture Graphic|txtexturegraphic|0","Stripe Matrix|txstripematrix|0","Gouache Poster|txgouacheposter|0", 
+"Releasing Particles|txreleasingparticles|0","Grain Warp|txgrainwarp|0","Aged Paper Fade|txagedpaperfade|0","Red Ash Fade|txredashfade|0", 
+"Neon Morph|txneonmorph|0","Retro Scan Wipe|txretroscanwipe|0","Soft Grid Glow|txsoftgridglow|0","Blue Pixel Flow|txbluepixelflow|0", 
+"Green Stripes|txgreenstripes|0","Oval Print|txovalprint|0","Plastic 2|txplastic2|0","Blue Halftone|txbluehalftone|0", 
+"Poster Print|txposterprint|0","Palette Filter|txpalettefilter|1","Gravelly Grain|txgravellygrain|0","Emerging Particles|txemergingparticles|0", 
+"Gold Dust Morph|txgolddustmorph|0","Paint Rot|txpaintrot|0","Red Ink Texture|txredinktexture|0","TV Static Warp|txtvstaticwarp|0", 
+"Ink Spread|txinkspread|0","Strange Signs|txstrangesigns|0","Textured Closeup|txtexturedcloseup|0","Box System|txboxsystem|0", 
+"Grid Ripple|txgridripple|0","Ice Spread|txicespread|0","Retro Ripple|txretroripple|0","Dewy Glass|txdewyglass|0", 
+"Comic Ray Burst|txcomicrayburst|0","Paper Flicker|txpaperflicker|0","Newsprint Fade|txnewsprintfade|0","LowRes Rhythm|txlowresrhythm|0", 
+"Halftone Scan|txhalftonescan|0","Chalky Scream|txchalkyscream|1","Green Dot Sweep|txgreendotsweep|0","Torn Strips|txtornstrips|0", 
+"Smog Frame|txsmogframe|0","Watercolor Paper|txwatercolorpaper|0","Cyanotype Print|txcyanotypeprint|0","Posterized Grunge|txposterizedgrunge|0", 
+"Halftone Hold Beat|txhalftoneholdbeat|0","Halftone Mode|txhalftonemode|0","Celluloid Noise|txcelluloidnoise|0","Wavy Grid|txwavygrid|0", 
+"Gold Paper Fade|txgoldpaperfade|0","Peach Burst|txpeachburst|0","Old Machine|txoldmachine|0","Frost Wipe|txfrostwipe|0", 
+"CRT Noise|txcrtnoise|0","Muted Tear|txmutedtear|0","LED Sequin|txledsequin|0","Dot Grid|txdotgrid|0", 
+"Dark Dust Haze|txdarkdusthaze|0","Scratches|txscratches|0","Striped Motion|txstripedmotion|0","Mindless Scribble|txmindlessscribble|1", 
+"Icy Glass Fade|txicyglassfade|0","Lattice Points Pulse|txlatticepointspulse|0","Crumple Distort|txcrumpledistort|0","Woozy Bleach|txwoozybleach|0", 
+"Blue Rays|txbluerays|0","Lined Error|txlinederror|0","Submarino Light|txsubmarinolight|1","Checkered Flow|txcheckeredflow|0", 
+"Geometric Weave|txgeometricweave|0","Dot Grid Wobble|txdotgridwobble|0","Woven Texture|txwoventexture|0","Memphis Strokes|txmemphisstrokes|0", 
+"Dot Waves|txdotwaves|0","Parchment Fade|txparchmentfade|0","Velvet Sheen|txvelvetsheen|0","Blueprint Lines|txblueprintlines|0", 
+"Icy Glass|txicyglass|0","Pale Night|txpalenight|0","Halftone Pulse|txhalftonepulse|0","Soft Light Sweep|txsoftlightsweep|0", 
+"Blue Scan Flash|txbluescanflash|0","Crystal Spread|txcrystalspread|0","Woven Waves|txwovenwaves|0","Golden Sparkle|txgoldensparkle|0", 
+"Plastic Wrapper|txplasticwrapper|0","Bleach Stain|txbleachstain|0","Wrinkled Paper|txwrinkledpaper3|0","Peach Grid|txpeachgrid|0", 
+"Pool Caustics|txpoolcaustics|0","Mosaic Cracks|txmosaiccracks|0","Random Noise|txrandomnoise|1","Noise Traces|txnoisetraces|0", 
+"Hexa Beats|txhexabeats|0","Moving Terrain|txmovingterrain|0","Plaster Overlay|txplasteroverlay|0","Chroma Pulse|txchromapulse|0", 
+"Bright Static|txbrightstatic|0","Starburst Paper|txstarburstpaper|0","Paper Cut|txpapercut|0","Secret Crime|txsecretcrime|0", 
+"Woozy Optic|txwoozyoptic|0","Polygonal Warp|txpolygonalwarp|0","Blueprint Draft|txblueprintdraft|0","Dynamic Notes|txdynamicnotes|0", 
+"Cloud Dust|txclouddust|0","Wispy Paint|txwispypaint|0","Creepy Grime|txcreepygrime|0","Pixel Sparkle|txpixelsparkle|0", 
+"Golden Veins|txgoldenveins|0","Snowy Static|txsnowystatic|0","Hexa LED Blink|txhexaledblink|0","Print Burst|txprintburst|0", 
+"Hex Flash|txhexflash|0","Aqua Texture|txaquatexture|0","Pinpoint Rays|txpinpointrays|0","Textured Scan|txtexturedscan|0", 
+"Wrinkled Paper|txwrinkledpaper4|0","Crystal Flicker|txcrystalflicker|0","Photo Mosaic|txphotomosaic|0","Hazy Scanlines|txhazyscanlines|0", 
+"Paper Bleach|txpaperbleach|0","Tinted Red|txtintedred|0","Parchment Cover|txparchmentcover|0","Razor Strips|txrazorstrips|0", 
+"Gold Grain Fade|txgoldgrainfade|0","Fabric Ripple|txfabricripple|0","Concrete Texture|txconcretetexture|0","Batik Tone Wipe|txbatiktonewipe|0", 
+"Stained Glass Glow|txstainedglassglow|0","Honeycomb Cells|txhoneycombcells|0","Crimson Etching|txcrimsonetching|0","Thorn Frame|txthornframe|0", 
+"Liquid Static|txliquidstatic|0","Tile Fade|txtilefade|0","Dust Shatter|txdustshatter|0","Crayon Replica|txcrayonreplica|0", 
+"Striped Glass|txstripedglass|1","Dot Grid Sweep|txdotgridsweep|0","Red Flakes|txredflakes|0","Halftone Pop|txhalftonepop|0", 
+"Gold Wave Wipe|txgoldwavewipe|0","Panel System|txpanelsystem|0","Inverted Net|txinvertednet|0","Acrylic Paint|txacrylicpaint|0", 
+"Print Halftone|txprinthalftone|0","BW Plaid BG|txbwplaidbg|0","Crystal Overlay|txcrystaloverlay|0","Textile Motion|txtextilemotion|0", 
+"Grunge Texture|txgrungetexture|0","Dimming Blocks|txdimmingblocks|0","Dot Wave|txdotwave|0","Scaffold Tiles|txscaffoldtiles|0", 
+"Chromo Digital|txchromodigital|0"
+];
+var VFX_COMICS=[
+"None|none|0","Anime Shock|cmanimeshock|1","Anime Rage|cmanimerage|1","O-I|cmoi|1", 
+"Noir Dash|cmnoirdash|1","Speed Streaks|cmspeedstreaks|1","Hell Feline|cmhellfeline|1","Bear Roar|cmbearroar|1", 
+"Anime Shock|cmanimeshock2|1","Disaster Earth|cmdisasterearth|1","Line Sketches|cmlinesketches|1","Evening Flash|cmeveningflash|1", 
+"Shock Lines|cmshocklines|1","Cyclops Dragon|cmcyclopsdragon|1","Wolf Soul|cmwolfsoul|1","Comic Blast|cmcomicblast|1", 
+"Trad Graphic|cmtradgraphic|1","Hand Love-In|cmhandlovein|1","Heartbreak Copy|cmheartbreakcopy|1","B&W Comic 2|cmbwcomic2|1", 
+"Manga Halftone|cmmangahalftone|1","Quick Math|cmquickmath|1","WOW|cmwow|1","Couple Memoji|cmcouplememoji|1", 
+"Textured Out|cmtexturedout|1","Speed Dash|cmspeeddash|1","Background Fade|cmbackgroundfade|1","BW Comic|cmbwcomic|0", 
+"Loud Comic|cmloudcomic|1","Speed Dash|cmspeeddash2|1","Fiery Soccer|cmfierysoccer|1","Tunnel Passage|cmtunnelpassage|1", 
+"Manga Shock|cmmangashock|1","Comic Pulse|cmcomicpulse|1","Passionate|cmpassionate|1","Circus Madness|cmcircusmadness|1", 
+"One-Eye Titan|cmoneeyetitan|1","Hail Rage|cmhailrage|1","Pink Starburst|cmpinkstarburst|1","Pink Shock|cmpinkshock|1", 
+"Notebook Sketch|cmnotebooksketch|1","Dotted Tremor|cmdottedtremor|1","Comic Rage|cmcomicrage|1","B&W Sketch|cmbwsketch|0", 
+"Golem Punch|cmgolempunch|1","Warning|cmwarning|1","Eagle's Flight|cmeaglesflight|1","Comic Rage|cmcomicrage2|1", 
+"Sketchy Beat|cmsketchybeat|1","BW Fabric|cmbwfabric|0","Energy|cmenergy|1","Stylized Portrait|cmstylizedportrait|1", 
+"Super Like|cmsuperlike|1","Discolor Flash|cmdiscolorflash|1","Dramatic Anime|cmdramaticanime|1","Colorful Goal|cmcolorfulgoal|0", 
+"Saturation|cmsaturation|1","Dolts|cmdolts|1","Earth Shatters|cmearthshatters|1","Simply Cartoon|cmsimplycartoon|1", 
+"Soccer Paint|cmsoccerpaint|1","Brick Paneling|cmbrickpaneling|1","Anime Dash|cmanimedash|1","Neon Speedlines|cmneonspeedlines|1", 
+"Unchained|cmunchained|1","Cartoon Show|cmcartoonshow|1","Soccer Fiesta|cmsoccerfiesta|1","Comic Flipphone|cmcomicflipphone|1", 
+"Like|cmlike|1","Electro|cmelectro|1","Stagger Spiral|cmstaggerspiral|1","Comic Speedlines|cmcomicspeedlines|1", 
+"Oh My God|cmohmygod|1","Comic Shock|cmcomicshock|1","Noir Dust|cmnoirdust|1","Comic Crack|cmcomiccrack|1", 
+"Synth Contour|cmsynthcontour|1","Sawtooth Waves|cmsawtoothwaves|1","Pop Art Split|cmpopartsplit|1","Comic 3D|cmcomic3d|1", 
+"Pop Art Panels|cmpopartpanels|1","Anime Bigbang|cmanimebigbang|1","Comic Dash|cmcomicdash|1","Art Rave|cmartrave|1", 
+"Dark Haze|cmdarkhaze|1","Violet Blaze|cmvioletblaze|1","Comic Energy|cmcomicenergy|1","Winged Demon|cmwingeddemon|1", 
+"Comic Ink Beat|cmcomicinkbeat|1","Black Spider|cmblackspider|1","Radial Neon|cmradialneon|1","Pink Lightyear|cmpinklightyear|1", 
+"Identity Reveal|cmidentityreveal|1","Spidey Symbol|cmspideysymbol|1","Shock Lines|cmshocklines2|1","Heart Impact|cmheartimpact|1", 
+"Radial Burst|cmradialburst|1","Flames 2|cmflames2|1","Fire Edges|cmfireedges|1","Mosaic|cmmosaic|1", 
+"Comic Intro|cmcomicintro|1","Retro Cartoon|cmretrocartoon|1","Death Colossal|cmdeathcolossal|1","FAHHH|cmfahhh|1", 
+"Halftone Acid|cmhalftoneacid|1","Cartoon Fire|cmcartoonfire|1","Pop|cmpop|1","Sad 2|cmsad2|1", 
+"Intense Anime|cmintenseanime|1","Radial Energy|cmradialenergy|1","Crowd Pointing|cmcrowdpointing|1","Boom|cmboom|1", 
+"Memoji Lovers|cmmemojilovers|1","Dragon Dusk|cmdragondusk|1","Comic Panels|cmcomicpanels|1","Soccer Hit|cmsoccerhit|1", 
+"Pale BW|cmpalebw|1","Step On Gum|cmstepongum|1","Duotone Scale|cmduotonescale|1","Stellar Fantasia|cmstellarfantasia|1", 
+"Scrapbook Hit|cmscrapbookhit|1","Neon|cmneon|1","Explosion|cmexplosion|1","B&W Comic|cmbwcomicdup|0", 
+"Skull Kingdom|cmskullkingdom|0","Comic Shock|cmcomicshock2|1","Mirror Memoji|cmmirrormemoji|1","Prism Pulse|cmprismpulse|1", 
+"Infernal|cminfernal|1","Lovely Halftone|cmlovelyhalftone|1","Spider Sense|cmspidersense|1","Piercing Suction|cmpiercingsuction|1", 
+"Halftone Scrap|cmhalftonescrap|1","3-hue Negative|cm3huenegative|1","Vintage Doom|cmvintagedoom|1","Comic Swap|cmcomicswap|1", 
+"Lined Heart|cmlinedheart|1","Street Rage|cmstreetrage|1","Heart Ray Burst|cmheartrayburst|1","Mono Cartoon|cmmonocartoon|1", 
+"Comic Shock|cmcomicshock3|1","Toxic Factory|cmtoxicfactory|1","Cobweb Impact|cmcobwebimpact|1","Manga Burst|cmmangaburst|1", 
+"Speed Lines 2|cmspeedlines2|1","Cartoon Bonfire|cmcartoonbonfire|1","Halftone Flash|cmhalftoneflash|1","Komodo Crawl|cmkomodocrawl|0", 
+"Pop Panels|cmpoppanels|1","Galactic Speed|cmgalacticspeed|1","Tripping Rainbow|cmtrippingrainbow|1","Heart Reproduce|cmheartreproduce|1", 
+"Comic Texture|cmcomictexture|1","Spidey Alert|cmspideyalert|1","Pinky Spider|cmpinkyspider|1","Inflating Heart|cminflatingheart|1", 
+"Ray Burst|cmrayburst|1","Halftone Cube|cmhalftonecube|1","Halftone Love|cmhalftonelove|1","Blueprint|cmblueprint|1", 
+"Solar Digital|cmsolardigital|1","Heart Spam|cmheartspam|1","Pink Wings|cmpinkwings|1","WC Frame|cmwcframe|1", 
+"Pigeon Laser|cmpigeonlaser|1","Quad Sketch|cmquadsketch|1","BW Pixel|cmbwpixel|1","Dark Shine|cmdarkshine|1", 
+"Cosmic Overlay|cmcosmicoverlay|1","Horse's Year|cmhorsesyear|1","Radial Zoom|cmradialzoom|1","Flames|cmflames|1", 
+"Ray Zoom|cmrayzoom|0","Question Marks|cmquestionmarks|1","Spider Charge|cmspidercharge|1","Ink Wash Print|cminkwashprint|1", 
+"Halftone Glow|cmhalftoneglow|1","Anime Rain|cmanimerain|1","Comic Pop Burst|cmcomicpopburst|1","Contour Pulse|cmcontourpulse|1", 
+"Graphite Horror|cmgraphitehorror|1","Halftone Splitting|cmhalftonesplitting|1","Sunburst Rays|cmsunburstrays|1","Raging|cmraging|1", 
+"Chalkville|cmchalkville|1","Pop Art Stripes|cmpopartstripes|1","Comic Heart Pop|cmcomicheartpop|1","Quarter Print|cmquarterprint|1", 
+"Halftone Print|cmhalftoneprint|1","Halftone Stars|cmhalftonestars|1","Invert Outline|cminvertoutline|1","Halftone Zoom|cmhalftonezoom|1", 
+"Contour Grit|cmcontourgrit|1","Fiery Rage|cmfieryrage|0","Comic Speed Lines|cmcomicspeedlines2|0","Comic Dash|cmcomicdash2|0", 
+"Fireball|cmfireball|0"
+];
 var VFX_KIND={};
 VFX_TRENDING.forEach(function(s,i){VFX_KIND["vfx"+i]=s.split("|")[1]});
 VFX_NEWYEAR.forEach(function(s,i){VFX_KIND["nyfx"+i]=s.split("|")[1]});
@@ -3624,6 +3804,8 @@ VFX_DISTORTION.forEach(function(s,i){VFX_KIND["dsfx"+i]=s.split("|")[1]});
 VFX_DECOR.forEach(function(s,i){VFX_KIND["dcfx"+i]=s.split("|")[1]});
 VFX_SCREEN.forEach(function(s,i){VFX_KIND["sxfx"+i]=s.split("|")[1]});
 VFX_SPARKLE.forEach(function(s,i){VFX_KIND["skfx"+i]=s.split("|")[1]});
+VFX_TEXTURE.forEach(function(s,i){VFX_KIND["txfx"+i]=s.split("|")[1]});
+VFX_COMICS.forEach(function(s,i){VFX_KIND["cmfx"+i]=s.split("|")[1]});
 var vfxTmp=document.createElement("canvas"),vfxTmp2=document.createElement("canvas");
 function vfxBell(p){return Math.sin(Math.min(1,Math.max(0,p))*Math.PI)}
 function drawVideoFx(g,W,H,kind,p,k,seed,base,src){
@@ -5238,6 +5420,230 @@ function drawVideoFx(g,W,H,kind,p,k,seed,base,src){
       fy=((rnd()+p*.2)%1)*H;g.save();g.fillStyle="#FDE68A";g.shadowColor="#FACC15";g.shadowBlur=22;
       g.beginPath();g.arc(fx,fy,U*.014,0,6.29);g.fill();g.restore();}}
   }
+  /* ---- Texture painters: grain, paper, halftone, plastic ------
+     Every Texture tile (kind tx*) renders through txPaint: the clip
+     under a strong surface texture chosen from the effect's own
+     name. Same renderer for tile, preview and export. */
+  function txPaint(kind){
+    function has(){for(var j=0;j<arguments.length;j++)if(kind.indexOf(arguments[j])>=0)return true;return false}
+    var hsh=pickerHash(kind);
+    var cols=has("pink","peach","candy")?["#EC4899","#F9A8D4","#fff"]
+      :has("blue","ice","frost","snow","cyan","aqua","pool","water","glass","crystal")?["#22D3EE","#BAE6FD","#fff"]
+      :has("gold","yellow","amber","sunset","warm")?["#F59E0B","#FDE68A","#fff"]
+      :has("green","acid","poison","toxic","matrix")?["#22C55E","#A3E635","#ECFCCB"]
+      :has("red","crimson","fire","lava","ember")?["#EF4444","#F97316","#FDE68A"]
+      :has("violet","purple","indigo","plankton")?["#7C3AED","#C4B5FD","#EC4899"]
+      :has("rainbow","chroma","color","prism","iridescent","palette","memphis")?["#EC4899","#FACC15","#22D3EE","#A3E635"]
+      :[["#F59E0B","#FDE68A","#fff"],["#EC4899","#F9A8D4","#fff"],
+        ["#22D3EE","#BAE6FD","#fff"],["#A78BFA","#7C3AED","#fff"]][hsh%4];
+    var filt=has("bw","noir","mono","gray","grey","black","carbon","charcoal","graphite","ink","newspaper","newsprint","linocut","woodblock","outline","silkscreen","photocopy")?"grayscale(1) contrast(1.45) brightness(1.04)"
+      :has("invert","negative","inversion","bsod")?"invert(.92) hue-rotate(180deg) saturate(1.8) contrast(1.2)"
+      :has("sepia","antique","vintage","retro","old","aged","parchment","kraft","rustic","sandy","bronze","gold")?"sepia(.65) saturate(1.35) contrast(1.22) brightness(1.02)"
+      :has("blue","ice","frost","cyan","aqua","denim","blueprint","cyanotype")?"saturate(1.7) contrast(1.25) brightness(1.06) hue-rotate(14deg)"
+      :has("pink","peach","candy")?"saturate(1.9) contrast(1.18) brightness(1.1) hue-rotate(-10deg)"
+      :has("green","acid","poison","matrix")?"saturate(2) contrast(1.3) hue-rotate(38deg)"
+      :has("red","crimson","fire","lava")?"saturate(2) contrast(1.3) hue-rotate(-16deg) brightness(1.04)"
+      :has("blur","haze","fog","smoke","gauzy","soft","dreamy","ghost","bleach","pale","faint","wispy")?"saturate(1.25) contrast(1.05) brightness(1.22) blur(1.6px)"
+      :"saturate(1.75) contrast(1.28) brightness(1.05)";
+    if(has("pixel","mosaic","lowres","dither","knitpixel")){glPixel(has("mosaic")?30:18,filt);}
+    else if(has("wave","ripple","warp","wavy","wiggle","distort","woozy","swim","liquid","jelly","melt")){
+      for(var s2=0;s2<14;s2++){g.save();g.beginPath();
+        g.rect(0,H*s2/14,W,H/14+1);g.clip();
+        base({dx:Math.sin(p*10+s2*1.15)*W*.045*k,scale:1.16,filter:filt});g.restore();}
+    }
+    else base({scale:has("zoom","closeup")?1.3:1.1,dx:has("drift","motion","slideshow","scroll","drive","swipe")?Math.sin(p*6.28)*W*.04:0,filter:filt});
+    gradOv([[0,cols[0]+"4D"],[1,cols[1]+"33"]],.8,false);
+    var fr=pickerRand(pickerHash(kind+"|"+Math.floor(p*14)));
+    function fGrain(n,a,sz){g.save();g.globalAlpha=a;
+      for(var j=0;j<n;j++){g.fillStyle=fr()>.5?"#fff":"#000";
+        g.fillRect(fr()*W,fr()*H,sz||2.2,sz||2.2)}g.restore();}
+    function creases(n,col,a){g.save();g.globalAlpha=a;g.strokeStyle=col;g.lineCap="round";
+      for(var j=0;j<n;j++){g.lineWidth=1+fr()*2.4;var x=fr()*W,y=fr()*H;
+        g.beginPath();g.moveTo(x,y);
+        for(var q=0;q<4;q++){x+=(fr()-.5)*W*.55;y+=(fr()-.5)*H*.4;g.lineTo(x,y)}g.stroke()}
+      g.restore();}
+    function blotches(n,col,a,rMax){g.save();
+      for(var j=0;j<n;j++){g.globalAlpha=a*(0.4+fr()*.6);g.fillStyle=col;
+        g.beginPath();g.ellipse(fr()*W,fr()*H,U*(.04+fr()*(rMax||.14)),U*(.03+fr()*.09),fr()*3,0,6.29);g.fill()}
+      g.restore();}
+    function sheen(n){g.save();g.globalCompositeOperation="screen";
+      for(var j=0;j<n;j++){var x=((fr()+p*.35)%1.3-.15)*W;
+        var gr=g.createLinearGradient(x-U*.16,0,x+U*.16,H*.4);
+        gr.addColorStop(0,"rgba(255,255,255,0)");gr.addColorStop(.5,"rgba(255,255,255,.5)");
+        gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;
+        g.save();g.translate(x,0);g.rotate(.5);g.fillRect(-U*.16,-H*.2,U*.32,H*1.4);g.restore();}
+      g.restore();}
+    function drops(n){g.save();
+      for(var j=0;j<n;j++){var x=fr()*W,y=((fr()+p*.22)%1)*H,r=U*(.012+fr()*.03);
+        g.globalAlpha=.5;g.strokeStyle="#fff";g.lineWidth=1.6;
+        g.beginPath();g.arc(x,y,r,0,6.29);g.stroke();
+        g.globalAlpha=.85;g.fillStyle="#fff";
+        g.beginPath();g.arc(x-r*.35,y-r*.35,r*.28,0,6.29);g.fill();}
+      g.restore();}
+    function stripes(col,a,gap,diag){g.save();g.globalAlpha=a;g.fillStyle=col;
+      if(diag){g.translate(W/2,H/2);g.rotate(-.6);
+        for(var x=-W;x<W;x+=(gap||26))g.fillRect(x,-H,(gap||26)*.42,H*2);}
+      else for(var y=0;y<H;y+=(gap||22))g.fillRect(0,y,W,(gap||22)*.4);
+      g.restore();}
+    function frameIn(col,lw,inset){g.save();g.strokeStyle=col;g.lineWidth=lw||U*.028;
+      g.shadowColor="rgba(0,0,0,.55)";g.shadowBlur=10;
+      g.strokeRect(inset||U*.05,inset||U*.05,W-2*(inset||U*.05),H-2*(inset||U*.05));g.restore();}
+    if(has("halftone","dot","dotted","screen","matrix","lattice","pinpoint","sequin","led","popdot"))
+      {rtHalftone(cols[0]);rtHalftone("#000000");}
+    if(has("grid","tile","tiles","panel","scaffold","checker","checkered","plaid","woven","weave","fabric","knit","net","mesh","honeycomb","hexa","hex"))
+      {stripes(cols[0],.3,U*.075,false);stripes(cols[1],.26,U*.075,true);}
+    if(has("paper","crumple","wrinkle","fold","tear","scrap","parchment","kraft","cardboard","tissue","page","notebook","diary","homework","sheet","newsprint","newspaper"))
+      {blotches(16,"#FFF7E0",.32,.16);creases(9,"rgba(60,40,10,.85)",.5);creases(7,"#ffffff",.55);}
+    if(has("plastic","wrap","wrapper","glass","water","pool","dewy","raindrop","jelly","cellophane","laminate"))
+      {sheen(4);drops(42);}
+    if(has("chalk","sketch","doodle","draw","scribble","crayon","pencil","charcoal","graphite","ink","brush","paint","watercolor","gouache","acrylic","spray","stain","blotch","splash","smear","strokes"))
+      {rtScratch(26,cols[1],.55);blotches(12,cols[0],.4,.12);}
+    if(has("scanline","scan","led","crt","tv","screen","static","signal","digital","data","code","binary"))
+      {rtScan(.34,5);glScan(cols[0],.3,5);}
+    if(has("crack","cracked","shatter","broken","fracture","ceramic","soil","dry"))
+      {creases(16,"rgba(0,0,0,.9)",.75);creases(10,"#ffffff",.5);}
+    if(has("stripe","striped","lines","lined","band","bars","slats","ridged","groove"))
+      stripes(cols[0],.34,U*.06,has("diagonal","slant"));
+    if(has("frame","border","polaroid","window","mirror","sticker","patch","tile","panel","box","octagon","oval","circle"))
+      frameIn(has("gold")?"#F59E0B":cols[0],U*.032,U*.055);
+    if(has("snow","frost","ice","winter","flake"))dcFall("snow",70,["#fff","#E0F2FE"],U*.026,false);
+    if(has("fire","flame","ember","lava","burn","heat","ash","smoke"))
+      {gradOv([[0,"rgba(0,0,0,0)"],[1,"rgba(249,115,22,.65)"]],.9,false);
+       parts("spark",34,["#F97316","#FACC15","#EF4444"],U*.03,true);}
+    if(has("heart","love"))dcFall("heart",26,["#EC4899","#F472B6","#fff"],U*.04,true);
+    if(has("star","sparkle","glitter","shine","glow","shimmer","sequin","diamond","crystal","gemstone","prism"))
+      parts("spark",40,cols,U*.034,false);
+    if(has("bubble","bokeh","foam","soda"))dcFall("bubble",30,cols,U*.05,true);
+    if(has("loading","progress","buffer"))
+      {g.save();g.fillStyle="rgba(255,255,255,.28)";g.fillRect(W*.14,H*.92,W*.72,U*.038);
+       g.fillStyle=cols[0];g.fillRect(W*.14,H*.92,W*.72*Math.max(.06,p),U*.038);g.restore();}
+    if(has("strobe","flicker","flash","blink","pulse","beat","spasm","shock"))
+      ov("#ffffff",Math.max(0,Math.sin(p*44))*.42*k);
+    if(has("vignette","dark","noir","shadow","somber","gloomy","night"))vig(.88);
+    else vig(.42);
+    fGrain(has("grain","noise","static","dust","sand","grit","grunge","rough","coarse","speckle","powder","ash")?2400:950,
+      has("grain","noise","static")?.5:.34,2.2);
+    if(has("text","word","type","letter","caption","news","headline"))
+      {g.save();g.font="900 "+Math.round(U*.11)+"px Archivo, sans-serif";
+       g.textAlign="center";g.globalAlpha=.9;g.fillStyle="#fff";
+       g.shadowColor="rgba(0,0,0,.8)";g.shadowBlur=12;
+       g.fillText(has("news")?"NEWS":"TEXT",W/2,H*.9);g.restore();}
+  }
+  /* ---- Comics painters: halftone, speed lines, sketch, pop art --
+     Every Comics tile (kind cm*) renders through cmPaint: the clip
+     redrawn as a strong comic panel chosen from the effect's own
+     name. Same renderer for tile, preview and export. */
+  function cmPaint(kind){
+    function has(){for(var j=0;j<arguments.length;j++)if(kind.indexOf(arguments[j])>=0)return true;return false}
+    var hsh=pickerHash(kind);
+    var cols=has("pink","love","heart","lovely","inflating")?["#EC4899","#F472B6","#FDE68A"]
+      :has("blue","ice","electric","spidey","spider","cobweb","web")?["#2563EB","#22D3EE","#fff"]
+      :has("gold","yellow","fire","flame","rage","infernal","boom","explosion")?["#F59E0B","#EF4444","#FDE68A"]
+      :has("green","toxic","poison","acid")?["#22C55E","#A3E635","#FACC15"]
+      :has("violet","purple","violet","cosmic","galactic","synth")?["#7C3AED","#EC4899","#22D3EE"]
+      :has("red","crimson","rage","blood")?["#EF4444","#F97316","#fff"]
+      :[["#F59E0B","#EF4444","#22D3EE"],["#EC4899","#FACC15","#2563EB"],
+        ["#22D3EE","#A3E635","#EC4899"],["#7C3AED","#FACC15","#EF4444"]][hsh%4];
+    var filt=has("bw","noir","mono","sketch","manga","graphite","chalk","ink","pencil","notebook","fabric","pixel","cartoon","outline","contour")
+      &&!has("color","pink","blue","gold","red","green","violet","neon","pop","rainbow","galactic","cosmic")
+      ?"grayscale(1) contrast(1.65) brightness(1.12)"
+      :has("invert","negative","synth","neon","duotone","3hue")?"invert(.88) hue-rotate(165deg) saturate(2.4) contrast(1.3)"
+      :has("pink","love","heart")?"saturate(2.2) contrast(1.3) brightness(1.1) hue-rotate(-12deg)"
+      :has("blue","ice","electric")?"saturate(2.1) contrast(1.32) hue-rotate(16deg)"
+      :has("dark","death","demon","skull","horror","hell","shadow","unchained","golem","titan","dragon","wolf")
+      ?"saturate(1.7) contrast(1.5) brightness(.78)"
+      :"saturate(2.3) contrast(1.38) brightness(1.07)";
+    var zoom=has("zoom","dash","rush","charge","punch","impact","burst","shock","rage")?1.14+.14*Math.abs(Math.sin(p*9)):1.12;
+    base({scale:zoom,dx:has("dash","speed","streak","zoom","shake","tremor","wiggle")?Math.sin(p*26)*W*.02:0,filter:filt});
+    gradOv([[0,cols[0]+"40"],[1,cols[1]+"2E"]],.85,false);
+    function speedLines(col,n,a,cx,cy){g.save();g.globalAlpha=a;g.strokeStyle=col;g.lineCap="round";
+      cx=cx==null?W/2:cx;cy=cy==null?H*.44:cy;
+      for(var j=0;j<n;j++){var ang=j/n*6.283+Math.sin(p*7+j)*.03;
+        var r0=U*(.3+.14*Math.sin(p*11+j*2.3)),r1=U*(.85+.3*Math.abs(Math.sin(j*1.7+p*5)));
+        g.lineWidth=Math.max(2,U*(.006+.012*Math.abs(Math.sin(j*2.1))));
+        g.beginPath();g.moveTo(cx+Math.cos(ang)*r0,cy+Math.sin(ang)*r0);
+        g.lineTo(cx+Math.cos(ang)*r1,cy+Math.sin(ang)*r1);g.stroke();}
+      g.restore();}
+    function burstShape(cx,cy,R,col){g.save();g.fillStyle=col;g.strokeStyle="#111";g.lineWidth=U*.012;
+      g.beginPath();
+      for(var j=0;j<24;j++){var ang=j/24*6.283,r=j%2?R*.62:R*(0.92+.16*Math.sin(p*10+j));
+        var x=cx+Math.cos(ang)*r,y=cy+Math.sin(ang)*r;
+        if(j===0)g.moveTo(x,y);else g.lineTo(x,y);}
+      g.closePath();g.fill();g.stroke();g.restore();}
+    function word(txt,col,fs){g.save();g.translate(W/2,H*.82);g.rotate(-.05+Math.sin(p*8)*.03);
+      var sc=.9+.18*Math.abs(Math.sin(p*9));g.scale(sc,sc);
+      g.font="900 "+Math.round(fs||U*.17)+"px Archivo, sans-serif";
+      g.textAlign="center";g.textBaseline="middle";g.lineJoin="round";
+      g.lineWidth=U*.03;g.strokeStyle="#111";g.strokeText(txt,0,0);
+      g.fillStyle=col;g.fillText(txt,0,0);g.restore();}
+    function panels(n){g.save();g.strokeStyle="#111";g.lineWidth=U*.02;
+      for(var j=1;j<n;j++){g.beginPath();g.moveTo(W*j/n,0);g.lineTo(W*j/n,H);g.stroke();
+        g.beginPath();g.moveTo(0,H*j/n);g.lineTo(W,H*j/n);g.stroke();}
+      g.strokeStyle="#fff";g.lineWidth=U*.008;g.strokeRect(U*.03,U*.03,W-U*.06,H-U*.06);g.restore();}
+    function web(cx,cy,R){g.save();g.strokeStyle="rgba(255,255,255,.92)";g.lineWidth=2.4;
+      for(var j=0;j<10;j++){var ang=j/10*6.283;
+        g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(ang)*R,cy+Math.sin(ang)*R);g.stroke();}
+      for(var r=.22;r<=1;r+=.2){g.beginPath();
+        for(var q=0;q<=10;q++){var a2=q/10*6.283;
+          var x=cx+Math.cos(a2)*R*r,y=cy+Math.sin(a2)*R*r*.92;
+          if(q===0)g.moveTo(x,y);else g.lineTo(x,y);}
+        g.stroke();}
+      g.restore();}
+    function flames(){g.save();
+      for(var j=0;j<26;j++){var x=W*(j+.5)/26+Math.sin(p*13+j*2)*U*.02;
+        var fh=H*(.14+.2*Math.abs(Math.sin(p*10+j*1.6)));
+        g.globalAlpha=.75;g.fillStyle=j%3?"#F97316":"#FACC15";
+        g.beginPath();g.moveTo(x-U*.045,H);g.quadraticCurveTo(x-U*.02,H-fh*.6,x,H-fh);
+        g.quadraticCurveTo(x+U*.03,H-fh*.55,x+U*.045,H);g.closePath();g.fill();}
+      g.restore();}
+    if(has("halftone","manga","pop","dot","dotted","print","screen","comic","cartoon","anime"))
+      {rtHalftone(cols[0]);rtHalftone("rgba(0,0,0,.9)");}
+    if(has("speed","dash","streak","lines","radial","ray","burst","zoom","shock","rage","impact","energy","charge","rush","flash","starburst","sunburst","galactic","spiral"))
+      {speedLines("#ffffff",42,.85);speedLines(cols[0],30,.6);}
+    if(has("sketch","draw","pencil","notebook","chalk","ink","graphite","outline","contour","line"))
+      {ov("rgba(255,255,255,.34)");rtScratch(30,"rgba(20,20,20,.9)",.6);rtScratch(16,"#ffffff",.5);}
+    if(has("panel","frame","brick","grid","split","quad","box","window","flipphone","phone","wc"))
+      panels(has("quad")?2:3);
+    if(has("pop","wow","oh","boom","fahhh","sad","like","subscribe","question","warning","alert","text","word","scream","shout"))
+      {burstShape(W/2,H*.82,U*.34,cols[1]==="#fff"?"#FACC15":cols[1]);
+       word(has("wow")?"WOW!":has("boom")?"BOOM!":has("fahhh")?"FAHHH":has("sad")?"SAD"
+         :has("like")?"LIKE":has("question")?"???":has("warning","alert")?"!"
+         :has("ohmygod")?"OH MY GOD":"OH!",cols[0],has("ohmygod")?U*.13:U*.19);}
+    if(has("heart","love","lovely","inflating","memojilovers"))
+      {dcFall("heart",30,["#EF4444","#EC4899","#fff"],U*.045,true);
+       burstShape(W/2,H*.4,U*.2,"rgba(236,72,153,.85)");pickerHeart(g,W/2,H*.4,U*.13);}
+    if(has("fire","flame","fiery","infernal","bonfire","fireball","burn","lava","rage"))
+      {flames();parts("spark",30,["#F97316","#FACC15","#EF4444"],U*.032,true);}
+    if(has("spider","spidey","cobweb","web")){web(W*.86,H*.12,U*.55);web(W*.1,H*.9,U*.42);}
+    if(has("lightning","electric","electro","thunder","storm","bolt","laser","energy"))
+      {bolt(W*.22,cols[1],U*.016);bolt(W*.78,"#FACC15",U*.014);}
+    if(has("soccer","ball","goal","fiesta"))
+      {g.save();g.translate(W/2,H*.4);g.rotate(p*4);
+       g.fillStyle="#fff";g.strokeStyle="#111";g.lineWidth=U*.012;
+       g.beginPath();g.arc(0,0,U*.21,0,6.29);g.fill();g.stroke();
+       g.fillStyle="#111";
+       for(var j=0;j<5;j++){var ang=j/5*6.283;
+         g.beginPath();g.arc(Math.cos(ang)*U*.13,Math.sin(ang)*U*.13,U*.055,0,6.29);g.fill();}
+       g.beginPath();g.arc(0,0,U*.07,0,6.29);g.fill();g.restore();}
+    if(has("dragon","wolf","bear","feline","eagle","horse","titan","demon","skull","golem","monster","creature","roar","claw"))
+      {g.save();g.strokeStyle="rgba(255,255,255,.95)";g.lineCap="round";g.lineWidth=U*.02;
+       g.shadowColor=cols[0];g.shadowBlur=18;
+       for(var c2=0;c2<3;c2++){g.beginPath();
+         g.moveTo(W*(.22+c2*.16),H*.16);g.quadraticCurveTo(W*(.34+c2*.16),H*.45,W*(.2+c2*.16),H*.78);g.stroke();}
+       g.restore();vig(.8);}
+    if(has("star","sparkle","glitter","shine","stellar","cosmic","galactic"))
+      parts("spark",42,cols,U*.036,false);
+    if(has("snow","ice","frost","hail","winter"))dcFall("snow",60,["#fff","#BAE6FD"],U*.028,false);
+    if(has("rainbow","color","chroma","prism","tripping","duotone","palette","rave","party","circus","carnival"))
+      gradOv([[0,"rgba(236,72,153,.42)"],[.5,"rgba(250,204,21,.3)"],[1,"rgba(34,211,238,.42)"]],.85,false);
+    if(has("strobe","flash","flicker","blink","pulse","beat","spasm"))
+      ov("#ffffff",Math.max(0,Math.sin(p*46))*.4*k);
+    if(has("dark","death","horror","hell","shadow","night","dusk","doom"))vig(.92);
+    else vig(.45);
+    grain(has("grain","noise","grit","rough","texture","fabric","paper")?1800:700,.3);
+  }
+  if(kind.slice(0,2)==="tx"){txPaint(kind);return}
+  if(kind.slice(0,2)==="cm"){cmPaint(kind);return}
   if(kind.slice(0,2)==="sk"){skPaint(kind);return}
   if(kind.slice(0,2)==="sx"){sxPaint(kind);return}
   if(kind.slice(0,2)==="ds"){dsPaint(kind);return}
@@ -9729,6 +10135,24 @@ VFX_SPARKLE.forEach(function(s,i){
       :"Sparkle video effect — lands as a block on the EFFECTS track",
     parts[2]==="1","Sparkle"]);
 });
+/* Texture video effects from Isaac's recording, in his order —
+   duplicates and Pro diamonds preserved. */
+VFX_TEXTURE.forEach(function(s,i){
+  var parts=s.split("|");
+  EFFECT_DEFS.push(["txfx"+i,parts[0],
+    parts[1]==="none"?"No effect — tap to clear effects at the playhead"
+      :"Texture video effect — lands as a block on the EFFECTS track",
+    parts[2]==="1","Texture"]);
+});
+/* Comics video effects from Isaac's recording, in his order —
+   duplicates and Pro diamonds preserved. */
+VFX_COMICS.forEach(function(s,i){
+  var parts=s.split("|");
+  EFFECT_DEFS.push(["cmfx"+i,parts[0],
+    parts[1]==="none"?"No effect — tap to clear effects at the playhead"
+      :"Comics video effect — lands as a block on the EFFECTS track",
+    parts[2]==="1","Comics"]);
+});
 var junctionTrans=[]; /* junctionTrans[i] = transition between clip i and i+1 */
 var fxBlocks=[];      /* {id,key,start,dur,intensity} on the EFFECTS track */
 function transDef(type){
@@ -13765,6 +14189,10 @@ function buildPanels(){
          ?'<p class="sub">'+VFX_SCREEN.length+' Screen video effects, in the order from your recording. Phone, window and viewfinder frames with chat, call, game and loading UI overlays, strong in preview and export — tap one and it lands on the EFFECTS track at the playhead. Tap None to clear effects at the playhead.</p>'
          :state.fxCat==="Sparkle"
          ?'<p class="sub">'+VFX_SPARKLE.length+' Sparkle video effects, in the order from your recording. Stars, glitter, snow, fireflies and glow overlays, strong in preview and export — tap one and it lands on the EFFECTS track at the playhead. Tap None to clear effects at the playhead.</p>'
+         :state.fxCat==="Texture"
+         ?'<p class="sub">'+VFX_TEXTURE.length+' Texture video effects, in the order from your recording. Grain, paper, halftone and plastic texture overlays, strong in preview and export — tap one and it lands on the EFFECTS track at the playhead. Tap None to clear effects at the playhead.</p>'
+         :state.fxCat==="Comics"
+         ?'<p class="sub">'+VFX_COMICS.length+' Comics video effects, in the order from your recording. Halftone, speed lines, sketch and pop-art panels, strong in preview and export — tap one and it lands on the EFFECTS track at the playhead. Tap None to clear effects at the playhead.</p>'
          :state.fxCat==="Retro"
          ?'<p class="sub">'+VFX_RETRO.length+' Retro video effects, in the order from your recording. Film grain, VHS tracking, sepia, noir and heavy vignette, strong in preview and export — tap one and it lands on the EFFECTS track at the playhead. Tap None to clear effects at the playhead.</p>'
          :state.fxCat==="Light"
