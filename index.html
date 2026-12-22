@@ -1936,6 +1936,45 @@ a.g-btn{text-decoration:none;box-sizing:border-box;margin-top:0}
 }
 .gate [hidden]{display:none!important}
 .gate-logo{box-shadow:none}
+
+/* Zeecut's own sign-in identity: original Z-cut mark in a violet-to-cyan
+   gradient squircle, gradient wordmark tail, tagline, soft violet/cyan
+   accent glows on clean white. Same mark in the app sidebar. */
+.gate{overflow:hidden;background:
+  radial-gradient(440px 330px at 6% -6%,rgba(124,58,237,.17),transparent 65%),
+  radial-gradient(480px 350px at 104% 106%,rgba(34,211,238,.20),transparent 65%),
+  radial-gradient(260px 200px at 94% 6%,rgba(236,72,153,.09),transparent 65%),
+  #fff}
+.gate-card{background:transparent;position:relative}
+.gate-brand{gap:12px;margin:40px 0 20px}
+.gate-brand-sm{margin:14px 0 14px}
+.gate-logo{width:72px;height:72px;border-radius:21px;
+  background:linear-gradient(135deg,#7C3AED 8%,#9333EA 42%,#0891B2 88%,#22D3EE 115%);
+  box-shadow:0 16px 34px rgba(124,58,237,.34),0 6px 14px rgba(8,145,178,.22)}
+.gate-brand-sm .gate-logo{width:58px;height:58px;border-radius:17px}
+.gate-wordmark{font-size:38px;letter-spacing:-.035em}
+.gate-wordmark>span{background:linear-gradient(92deg,#7C3AED,#0891B2);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.gate-brand-sm .gate-wordmark{font-size:29px}
+.gate-tagline{font-size:15px;font-weight:600;color:#5B6B7A;letter-spacing:.01em;margin-top:-4px}
+.gate-tagline::after{content:"";display:block;width:46px;height:4px;border-radius:99px;
+  margin:14px auto 0;background:linear-gradient(92deg,#7C3AED,#22D3EE)}
+.gate-card .sub{margin-top:2px}
+.g-btn{transition:border-color .15s,background .15s,box-shadow .15s}
+.g-btn:hover{border-color:#C4B5FD;background:#FAF8FF;box-shadow:0 8px 20px rgba(124,58,237,.10)}
+.g-btn:focus-visible{outline:3px solid rgba(124,58,237,.35);outline-offset:2px}
+.g-btn-dark{background:linear-gradient(92deg,#7C3AED,#0E7490);border-color:transparent}
+.g-btn-dark:hover{background:linear-gradient(92deg,#8B5CF6,#0891B2);border-color:transparent;
+  box-shadow:0 10px 24px rgba(124,58,237,.28)}
+.gate-link{color:#7C3AED}
+.gate-text-btn{color:#7C3AED}
+.gate-points span{background:rgba(255,255,255,.72);border-color:#E3D8FB;color:#5B4A8A}
+.gate-field input:focus{border-color:#7C3AED;box-shadow:0 0 0 3px rgba(124,58,237,.20)}
+.logo-mark{background:linear-gradient(135deg,#7C3AED 8%,#9333EA 42%,#0891B2 88%,#22D3EE 115%);
+  box-shadow:0 8px 18px rgba(124,58,237,.30)}
+.logo>span>span{background:linear-gradient(92deg,#7C3AED,#0891B2);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+@media (max-width:560px){.gate-brand{margin-top:44px}}
 </style>
 </head>
 <body>
@@ -1952,7 +1991,7 @@ a.g-btn{text-decoration:none;box-sizing:border-box;margin-top:0}
   <aside class="desk-side" aria-label="Main">
     <button class="logo side-logo" id="logoHome" aria-label="Go to Edit home">
       <span class="logo-mark" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 4l14 8-14 8V4z" fill="#ffffff"/></svg>
+        <svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><defs><mask id="zcutSide"><rect width="48" height="48" fill="#fff"/><path d="M31 6L17 42" stroke="#000" stroke-width="3" stroke-linecap="round"/></mask></defs><path mask="url(#zcutSide)" fill="#fff" d="M11 9h26v7.5L20.5 31.5H37V39H11v-7.5L27.5 16.5H11z"/></svg>
       </span>
       <span>ZEE<span>CUT</span><small>ADVANCED VIDEO EDITING</small></span>
     </button>
@@ -2330,9 +2369,10 @@ a.g-btn{text-decoration:none;box-sizing:border-box;margin-top:0}
    <div id="gateMain">
     <div class="gate-brand" aria-hidden="true">
       <span class="gate-logo">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 19M8.5 16.5L20 5"/></svg>
+        <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><defs><mask id="zcutGate"><rect width="48" height="48" fill="#fff"/><path d="M31 6L17 42" stroke="#000" stroke-width="3" stroke-linecap="round"/></mask></defs><path mask="url(#zcutGate)" fill="#fff" d="M11 9h26v7.5L20.5 31.5H37V39H11v-7.5L27.5 16.5H11z"/></svg>
       </span>
-      <span class="gate-wordmark">Zeecut</span>
+      <span class="gate-wordmark">Zee<span>cut</span></span>
+      <span class="gate-tagline">Edit fast. Shine bright.</span>
     </div>
     <p class="sub">Sign in to start creating. Every creator gets a free account — your projects, templates and
     <b style="color:var(--ink)">10 clean exports</b> and <b style="color:var(--ink)">5 free AI Edit trials</b> stay tied to your account, so they are always yours.</p>
@@ -2342,7 +2382,7 @@ a.g-btn{text-decoration:none;box-sizing:border-box;margin-top:0}
     </button>
     <a class="g-btn" id="gmailLink" href="#" target="_blank" rel="noopener" hidden>Open Google sign-in</a>
     <button class="g-btn" id="emailBtn" type="button">
-      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="#101418"/><path d="M3.5 6.5L12 13l8.5-6.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" fill="#7C3AED"/><path d="M3.5 6.5L12 13l8.5-6.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Sign in with email
     </button>
     <div class="gate-err" id="gateErr" role="alert"></div>
@@ -2356,9 +2396,9 @@ a.g-btn{text-decoration:none;box-sizing:border-box;margin-top:0}
    <div id="gateEmail" hidden>
     <div class="gate-brand gate-brand-sm" aria-hidden="true">
       <span class="gate-logo">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 19M8.5 16.5L20 5"/></svg>
+        <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><defs><mask id="zcutGateSm"><rect width="48" height="48" fill="#fff"/><path d="M31 6L17 42" stroke="#000" stroke-width="3" stroke-linecap="round"/></mask></defs><path mask="url(#zcutGateSm)" fill="#fff" d="M11 9h26v7.5L20.5 31.5H37V39H11v-7.5L27.5 16.5H11z"/></svg>
       </span>
-      <span class="gate-wordmark">Zeecut</span>
+      <span class="gate-wordmark">Zee<span>cut</span></span>
     </div>
     <h2 class="gate-email-title" id="gateEmailTitle">Sign in with email</h2>
     <div class="seg gate-mode-seg" role="group" aria-label="Sign in or create account">
@@ -2397,9 +2437,9 @@ a.g-btn{text-decoration:none;box-sizing:border-box;margin-top:0}
    <div id="gateDone" hidden>
     <div class="gate-brand" aria-hidden="true">
       <span class="gate-logo">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 19M8.5 16.5L20 5"/></svg>
+        <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><defs><mask id="zcutDone"><rect width="48" height="48" fill="#fff"/><path d="M31 6L17 42" stroke="#000" stroke-width="3" stroke-linecap="round"/></mask></defs><path mask="url(#zcutDone)" fill="#fff" d="M11 9h26v7.5L20.5 31.5H37V39H11v-7.5L27.5 16.5H11z"/></svg>
       </span>
-      <span class="gate-wordmark">Zeecut</span>
+      <span class="gate-wordmark">Zee<span>cut</span></span>
     </div>
     <h2 id="gateDoneTitle">You're signed in.</h2>
     <p class="sub" id="gateDoneMsg">Return to Zeecut — it will already be signed in there. This tab closes
