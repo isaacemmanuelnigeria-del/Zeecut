@@ -2238,6 +2238,38 @@ body[data-view="editor"] .toast.show{transform:translate(-50%,0)}
 .font-cat-badge{display:inline-grid;place-items:center;vertical-align:-2px;margin-left:5px;color:#7DD3FC}
 .font-cat-badge svg{width:14px;height:14px}
 @media (max-width:560px){.font-tile{height:50px;padding:6px 10px;border-radius:9px}.font-grid{gap:6px}}
+/* Text > Styles — Isaac's recording: Aa preset row, sub-tab row, then controls */
+.sty-presets{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px}
+.sty-presets::-webkit-scrollbar,.sty-subs::-webkit-scrollbar,.sty-swatches::-webkit-scrollbar{display:none}
+.sty-aa{flex:none;width:44px;height:38px;border:0;border-radius:9px;background:#2B2B2F;color:#fff;
+  font-size:17px;font-weight:800;display:grid;place-items:center;position:relative}
+.sty-aa.on{box-shadow:inset 0 0 0 2px #fff}
+.sty-aa .pro-dia{position:absolute;top:2px;right:4px;color:var(--cyan);font-size:9px}
+.sty-subs{display:flex;gap:17px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 10px}
+.sty-sub{flex:none;border:0;background:transparent;color:#8A8F98;font-size:14.5px;font-weight:600;padding:2px 0}
+.sty-sub.on{color:#fff}
+.sty-swatches{display:flex;gap:11px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 10px;align-items:center}
+.sty-sw{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid #3A3A42;padding:0;position:relative}
+.sty-sw.on{border-color:#fff;box-shadow:0 0 0 2px #161619,0 0 0 3.5px #fff}
+.sty-sw.none-sw{background:#2B2B2F;color:#C9CCD3;font-size:17px;display:grid;place-items:center}
+.sty-sw.eye{background:#2B2B2F;color:#E8E9EC;display:grid;place-items:center}
+.sty-sw.eye svg{width:17px;height:17px}
+.sty-wheel{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid #3A3A42;padding:0;overflow:hidden;
+  background:conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);cursor:pointer}
+.sty-wheel input{opacity:0;width:100%;height:100%;cursor:pointer}
+.sty-slider{display:flex;align-items:center;gap:14px;padding:7px 2px;color:#C9CCD3;font-size:13.5px}
+.sty-slider label{flex:none;width:74px}
+.sty-slider input[type=range]{flex:1;accent-color:var(--cyan)}
+.sty-wide-row{display:flex;gap:8px;padding:2px 0 8px}
+.sty-wide{flex:1;height:46px;border:0;border-radius:10px;background:#2B2B2F;color:#fff;font-size:16px;
+  font-weight:700;display:grid;place-items:center;position:relative;padding:0 6px}
+.sty-wide.on{box-shadow:inset 0 0 0 2px #fff}
+.sty-wide .pro-dia{position:absolute;top:4px;right:7px;color:var(--cyan);font-size:10px}
+.sty-align-row{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:2px 0 8px}
+.sty-note{color:#8A8F98;font-size:13.5px;line-height:1.5;padding:2px 2px 10px}
+.sty-add{flex:none;height:38px;border:1px dashed #4A4A52;border-radius:10px;background:transparent;color:#E8E9EC;
+  font-size:13.5px;font-weight:600;padding:0 14px}
+
 </style>
 </head>
 <body>
@@ -2778,7 +2810,7 @@ var state={
   text:"POV: your edit finally looks expensive", textSize:44, textColor:"#ffffff",
   textPos:"bottom", textAnim:"pop", textStyle:"classic", textBg:false, textGlow:false,
   textTab:"Templates", textCat:"Trending", textSearch:"", textSearchOpen:false, textProOnly:false, textSavedOnly:false, textPending:"", textExpanded:false,
-  fontCat:"Trending", fontSearch:"", fontSearchOpen:false,
+  fontCat:"Trending", fontSearch:"", fontSearchOpen:false, styleSub:"Text", brandColors:[],
   sticker:"", stickerSize:100, stickerPos:"top-right",
   captionOn:true, captionStyle:"classic", captionSize:100, script:"",
   captions:"Demo captions — replace with your words\nAdd your photo or video to start clean",
@@ -16431,7 +16463,7 @@ var FONT_TRENDING=["SYSTEM", "Slime Drip", "RESOLVE", "Italic", "Larken", "Class
 var FONT_TRENDING_PRO="01100000011111111111111100011111100011111111111100011111111111111100011111111110111000111111111111101000111111111111111000111111111111111111000111101111111111000111111111111111000111111111111111100111";
 var FONT_NEWYEAR=["SYSTEM", "Kak", "Lovetto", "SNOW ELVE", "Merry Christmas", "BLACKMAZEEN", "SCOREBOARD", "GRAINSFORM", "Becks", "PHOTO SHADOW", "Hopeless", "CC-Bubble", "Elegant", "Italianno", "Cartography", "Glitta", "THINKER-RJ", "CC-SnowCandles", "Merchandise Sky", "CC-Snowwhite", "Seaside", "YS-Line Dept", "WINTER NIGHT", "ECLECTIC", "WONDER", "TRAPEZE", "Luminaire", "Koh-I-Noor", "CC-Star", "Aspire", "Spiders", "Rimelat", "Royalty", "UGLY SWEATER", "CC-meltingSnow", "CC-Jolly", "trees", "Dreamer", "Snowy Night", "CC-JingleStars", "Lolies", "CC-Punch Sf", "CC-Blocks", "CC-DenScript", "BallicRS", "Catherine Rose", "Angel Randall", "CC-Telegram", "CC-Building Block", "CC-Contrast", "CC-AestheticLine", "CC-CrossStitch", "CC-WovenPixel", "Signature"];
 var FONT_NEWYEAR_PRO="011111111110001111111100011111111111111100111111111110";
-var FONT_CATS=["My fonts","Brand fonts","Trending","New Year","Classic","Flourish","Retro","Hits","Headings","Elegant","Bold","Handwriting","Cartoon","Creative","Basic","Festive"];
+var FONT_CATS=[["My fonts","My fonts"],["Brand fonts","Brand fonts"],["Trending","Trending"],["New Year","New Year"],["Classic","Classic"],["Flourish","Flourish"],["Retro","Retro"],["Hits","Hits"],["Headings","Headings"],["Elegant","Elegant"],["Bold","Bold"],["Handwriting","Handwriting"],["Cartoon","Cartoon"],["Creative","Creative"],["Basic","Basic"],["Festive","Festive"],["Headings#2","Headings"]];
 function fontArchetype(name,idx){
   var l=name.toLowerCase(),h=0,i;
   for(i=0;i<name.length;i++)h=(h*31+name.charCodeAt(i)+idx*7)%997;
@@ -16521,16 +16553,54 @@ registerFontCatalog(FONT_TRENDING,FONT_TRENDING_PRO,"f");
 var FONT_CLASSIC=["SYSTEM", "Rubik", "Oswald", "Lalezar", "BEBASNEUE", "Lucette", "Poppins-Bd", "PT Sans", "Playfair Display", "OpenSans", "Asul", "Public Sans", "Noto Serif", "SinkinSans", "Montserrat", "Inter-SB", "Aoboshi", "Amble", "Quicksand", "Cantarell", "Readex Pro", "PlayfairDisplay-Bd", "Kalnia", "Arvo", "DouyinSans", "Noto Serif", "Oswald", "IBMPlexSans", "클래식 타입", "Spline Sans-Bd", "STAATLICHES-RG", "لطيف", "코트라 볼드체", "Noto Sans", "Stilu-SeBd", "OpenSans", "روبيك", "카페24 단정해", "Lucette-It", "Noto Sans Tai", "特黑体", "Nobile", "Özgür Gündem", "Newsreader10pt-Rg", "COPPERPLATE CC-BD", "GothicOne", "SecularOne-Rg", "Noto Sans", "Montserrat-Rg", "الإسكندرية", "Red Hat", "Source Sans Pro", "Noto Sans", "XanhMono", "سعودي", "Epilogue-Lt", "سعودي", "WorkSans-Display-Bd", "اوبو", "IBM Plex Sans-Rg", "FiraSans", "القاهرة-Bd", "IBM Plex Sans-Bd", "Metropolis-Md", "PontanoSans", "JetBrainsMono-11", "SpaceGrotesk", "Georama-Rg", "Cabin-Rg", "企黑", "JetBrainsMono", "경기천년제목B", "WorkSans-Md", "Stilu-Re", "PublicSans-Rg", "KoHo-Md", "IBM Plex Sans", "لطيف", "Georama-Rg", "思源黑体", "카페24 단정해", "스포카", "Thó", "WorkSans-Rg", "كلاسيك-Bd", "스포카", "モトヤ太字", "سينما-Bd", "IBM Plex Sans", "المسند", "楷体太字", "Bd-القاهرة", "نوتو كوفي", "الوان", "IBM Plex Sans", "냥냥", "해바라기", "ロックンロール", "IBM Plex Sans", "클래식체B", "سنونو-Bd", "المسند-Bd", "المسند", "ايل", "المسند-Rg", "마루부리", "オムジャ", "IBM Plex Sans-Bd", "IBM Plex Sans", "스포카", "المسند", "思源黑体", "서울한강체", "المسند-Rg", "كلاسيك-Rg", "고딕", "レゲエ", "서울한강체 B", "المسند-Rg", "IBM Plex Sans", "الإسكندرية-Rg", "스포카", "瀬戸フォント", "SB-القاهرة", "القاهرة", "ouwus", "IBM Plex Sans-Rg", "IBM Plex Sans", "나눔스퀘어", "オールP明朝", "ゴシック", "Rg-المسند", "스포카", "Md-تحول", "思源", "서울한강체", "스포카", "المسند", "المسند-Bd", "IBM Plex Sans", "Md-القاهرة", "BIZ UDゴシック", "المسند", "ラジオニュー", "列雨", "스포카", "المسند", "キーダライト", "ハチマル", "클래식체", "思源黑体", "さわらび", "ナヌム", "思源黑体", "IBM Plex Sans", "المسند", "스포카", "삼체", "IBM Plex Sans", "스포카", "IBM Plex Sans-Rg", "스포카", "Rg-المسند", "IBM Plex Sans", "思源黑体", "스포카", "المسند", "Rg-المسند"];
 registerFontCatalog(FONT_NEWYEAR,FONT_NEWYEAR_PRO,"n");
 registerFontCatalog(FONT_CLASSIC,"000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","c");
+/* Flourish..Festive + second Headings, from Isaac's combined recording:
+   every tile in recording order, duplicates kept, Pro diamonds as shown. */
+var FONT_CATALOGS={Trending:{names:FONT_TRENDING,prefix:"f"},"New Year":{names:FONT_NEWYEAR,prefix:"n"},Classic:{names:FONT_CLASSIC,prefix:"c"}};
+var FONT_FL=["SYSTEM", "Ice Dance", "Sylvaur", "Beast", "MEDFITALIC", "Soulish", "Mozart", "AdDeco", "Rhythm", "Broadnote", "Fight", "Crayon", "StarDeco", "Star", "Joyous", "Bulb", "Milk", "Hyatt", "Dotline", "Ampersand", "Mosaic", "Muzzy", "Button", "FlexVine", "Jano", "PaParanoid", "Monster Energy", "Flourish", "Eyraud", "Wine", "Dance", "Curl", "without", "Yell", "Twirly"];
+registerFontCatalog(FONT_FL,"01100011111011111111100011111111100","fl");
+FONT_CATALOGS["Flourish"]={names:FONT_FL,prefix:"fl"};
+var FONT_RT=["SYSTEM", "EVELETH", "Flowmantic", "Stories", "PHOTO SHADOW", "California", "Antiquarian", "Biro", "POSTPRINT", "GRAINSTORM", "Calligraphy", "CC-Stone", "Forsaken", "CC-Sand", "ECLECTIC", "AlexBrush", "CC-Bubble Bd", "CC-3DScan", "CC-Dail", "Gordin", "DynamicEN", "RANDOMFONT", "HYMNALEN", "KABELTOUW", "CC-Telegram", "Mount Rough", "CC-LineStars", "OperaCake", "CC-TRANSISTOR", "CC-Swale", "CC-CrossStitch", "CC-MemoPrint", "CC-Rough", "CC-Distressed Bd", "Playbill Antique", "CC-DenScript", "Polyline", "Merchande-Rgh", "AgileEN", "CC-RibbonedVintage", "Badamine", "Dirty Stains", "Space Pixel EN", "Briegel Rund", "CC-Scratchy", "CC-PixelBlock", "CC-Epitaph", "CC-ABRASION", "CC-Hand Sans", "CC-Rub Film", "CC-InkBurst", "CC-Ghosty", "CC-GrittyGraffiti", "CC-WoodBlock", "CC-PixelBubbles", "CC-Raven", "CC-PixelSerif", "CC-Marionette"];
+registerFontCatalog(FONT_RT,"0111011111111001111111001111110000011110111111101111111000","rt");
+FONT_CATALOGS["Retro"]={names:FONT_RT,prefix:"rt"};
+var FONT_HT=["SYSTEM", "ELEGANT", "EVELETH", "Sona", "Stranger", "BLACKMAZEEN", "Brush", "Awelier", "SCOREBOARD", "Mellow", "Lovetto", "صمت", "ScribbleOn", "KNUCKLE-LT", "SNOW ELVE", "Anton", "SPORTSANS", "JELLY", "СПОРТСАНС", "Ice Dance", "Blocks", "DOODLE", "NOSTALGIA", "VINTAGE", "Lumdash", "Sylvaur", "Sticky", "MassiveEN", "Sylvaur", "Sailor Moon", "Rhythm", "Rock&Roll", "Lira", "SPEEDLINES", "Sneaky", "NOSIFER-RG", "Vox", "Intuition", "CC-Pickle", "AdDeco", "Cute", "Mozart", "CC-BumpBag", "Kindle", "Hellings", "Right", "Antonov", "Populus", "Broadnote", "BLOOP", "Beast", "FULBO", "FUNNYCUTE", "Crayon", "Lelice", "Snowy Night", "SIGNIST CLEANZ", "Milk", "Kirbe", "UGLY SWEATER", "TRAPEZE", "Josephine", "CC-DenScript", "Rimelat", "CC-ThawingSans", "Childish", "Липкий", "Juno", "MEDFITALIC", "BEBASNEUE", "Chewy-Rg", "Rucola", "CC-BARADDUR", "Ampersand", "Colorful Soft", "CC-TRANSISTOR", "Bulb", "Ampersand", "StarDeco", "Милый", "Dotline", "Eyraud", "Wine", "Jesus", "PaParanoid", "がくどう", "Grotesque", "Outfit", "WINTER NIGHT", "Dawn", "Mosaic", "Purr", "without", "Monster Energy", "Curl", "Anggun-Rg", "Cormorant", "Ultra-Rg", "Flourish", "てがみ", "Love Letter", "Блоки", "Praho-Blk", "StoryScript-Rg", "Volgin", "Good Vibes-Rg", "LUCKIESTGUY-RG", "The Vintage-Rg", "Godia", "Allura-Rg", "RockSalt-Rg", "Sail-Rg", "Soulish", "CC-Cheese", "CC-Whiffletree", "GridSplice", "Oregano-Rg", "CC-HATTERAS", "PERLER", "Juno", "Charm-Rg", "Cardo-Rg", "CaveatBrush-Rg", "Muzzy", "Satisfyer-Rg", "CC-Ruby Serif", "Button", "CC-CircleTangency", "Twirly", "FlexVine", "콩콩체"];
+registerFontCatalog(FONT_HT,"01111111111111101011111111111111110110111111111111000111111111111111100111111111111111100111111000111000000000000000000100000000000","ht");
+FONT_CATALOGS["Hits"]={names:FONT_HT,prefix:"ht"};
+var FONT_HD=["SYSTEM", "Italic", "Chunky", "Drippy", "Rumble", "Jumbo", "HERVEN", "Classic Serif", "Power Chord", "Classic Serif", "PILLOW", "Dot Dot", "Jukebox", "Graffiti", "Speedline", "Fang", "Majesty", "Stark", "Pudding", "Pudgy", "Apex", "Rumble", "Puffball", "CC-TRANSISTOR", "Gummy", "Puffy Pop", "Strike", "UFO", "Sector", "Chomp", "Eclipse", "Dynamo", "Headliner", "Chonky", "ChunkFive", "Velour", "Bumper", "Diva", "Block Party", "Editorial", "Riot Pop", "Riot Gear", "Woodblock", "Slice", "Funhouse", "All Star", "Circuit", "Chunky", "CAPSULE", "Nexus", "CC-Mellow", "Jukebox", "Preface", "Chomp", "CC-Yap", "Tubular", "Blade Cut", "Chunky Round", "Rune Stone", "Aged Print", "GUMMY", "Blade", "Kapow", "Starburst", "Cyber Pop", "Sonnet", "Papercut", "Circuit", "Aperture", "Shred", "Analogue", "Marshmallow", "Fable", "Bold Stamp", "Concrete Jungle", "Signal", "Pearl", "Runestone", "Jukebox", "Swish", "Talebook", "Chunky Slab", "Tangent", "Jumbo", "Chunky Slab", "CC-Pickle", "Metro", "Oswald", "BEBASNEUE", "Worn Print", "Retro Serif", "Diva", "SpellBound", "Biotech", "Swanky", "Scanline", "Jukebox", "Mythic", "Bite", "Chomp", "Sonnet", "Fillet", "Jungle", "Lava Flow", "Poetica", "Aura", "Cameo", "TypewriterITC", "Bellbottom", "Psyche", "CC-Bitpop", "Groovy", "Biscuit", "Rock Smash", "Pudding", "Capsule", "Couture", "Prism", "Tiki Time", "Mirage", "Gooey Pop", "Kapow", "Cosmic", "Philosopher", "Gooey", "Optima", "Fang", "Dot Dot", "Showtime", "BLADE", "Mirage", "Genie", "Graffiti", "Barbol", "Bramble", "Marquee", "Muse", "Metropolis", "Bunker", "Claw", "Groovy", "Belizio", "Runway", "Groovy", "Portal", "GOOEY", "Runeblade", "Chunky Rounded", "CC-Twinkle", "Wicked", "Slash", "Ironclad", "Scanline", "Gummy Pop", "Totem", "Mirage", "CC-Bubble gum", "Jelly", "Lightbox", "Palatino", "Maine", "Monument", "Street Beat", "Triangle Sans", "GitHub", "Saga", "Serenade", "Marble", "Groovy", "CC-Cookie", "Shapely", "Gooey", "Graffiti", "Ribbon", "Chronicle", "Chunky Print", "Cako", "CC-Scratchy", "RacingSansOne-Rg", "Shard", "Orbit", "Eclipse", "Marquee", "Venn", "Cameo", "Vortex", "Transistor", "Chunk Square", "Fangs", "Tango", "BLOCK POP", "Lava", "CC-Daisette", "Pebble", "Belleza", "Chonburi", "CC-Scratchy", "Nocturne", "Poetica", "Lava Lamp"];
+registerFontCatalog(FONT_HD,"00011111111111101011111111111111111011111111101011110111111111111111111111111111111111100011101111111111100011111111111111101001011111111111111111111111111111100111111111111111111111110111111111001111","hd");
+FONT_CATALOGS["Headings"]={names:FONT_HD,prefix:"hd"};
+var FONT_EL=["SYSTEM", "Ingenious", "NeoRomantic", "Classic Serif", "Classic Serif", "Rondo", "Larken", "Pudgy", "Caslon", "SansitaSwashed", "VINTAGE", "Monogram", "Roman Order", "Serein", "EVANGEL", "Editorial", "Hollow Serif", "Fable", "Majesty", "Italianno", "Blossom", "Worn Print", "Mio", "Gambol", "Inkblot", "Runway", "Lira", "Inkwell", "Thornly", "Old Press", "Interlude", "TUXEDO", "Starlight", "Rodeo", "Fable", "Sonnet", "PlayfairDisplay", "VOGUE", "Arno", "Ocarina Link", "Helings", "Lore", "Biscuit", "Arcadia", "Hushful", "Glimmer", "TUXEDO", "Starlight", "Intuition", "Chunky Slab", "Pearl", "Chiseled", "Fable", "Retro Serif", "Cants", "Velour", "Mecha", "Swanky", "Mythic", "Tumble", "Marble", "grande", "Serenade", "Rough Stamp", "Starspell", "Sonnet", "Oracle", "Chronicle", "Chronicle", "Preface", "Bevan", "Serenade", "Glimmer", "Poetica", "Bioserif", "Muse", "Caviar", "Couture", "Muse", "Marquee", "Muse", "Retroforge", "Vernoq", "Showtime", "CC-Dail", "Oryvn", "Cameo", "TimesNR", "ECLECTIC", "Religioso", "Fable", "Geoserif", "Tango", "Evermore", "Stroke", "Poetica", "MYSTIC", "Virell", "Relaxed Serif", "Sigil", "Giraffe", "Dancing", "Fable", "CC-BARADDUR", "Sage", "WARGOD", "Corben", "Tuzon", "Cameo", "Ornable", "CC-Santa", "Ivyvine", "Bookmark", "Nocturne", "Nirala", "Columna", "Grimoire", "Dot Curl", "Mirage", "Trooper", "SpellBound", "Poetica", "WONDER", "Ballet", "Centaur", "Lym", "Serenade", "Poetic", "Muse", "Oryth", "Enchant", "Verdant", "Allure", "Rodeo", "Serenade", "PILLAR", "Locket", "SPRING NOTE", "Gala", "Marquee", "Bree Serif", "Lucette", "ENGRY", "CC-Jolly", "After Party", "Genie", "Ripple", "Noble", "Runway", "Fable", "Premiere", "Ripple", "Posh", "Flourish", "Mirage", "Savvian", "Bellbottom", "Fable", "Asul", "ClassicoGallic", "Runway", "Fable", "Fable", "NicolasCochin", "Monarchy", "Memphis", "ALEGREYA", "Benguiat", "Evangelina", "Stardust", "GIVENY", "Galliard", "Volgin", "Spur", "Bodoni", "Didot", "Albura", "RozhaOne", "Pacific", "Tangerine", "SHRINE", "Goldenbook", "OpenSerif-Bd", "Arvo", "IBMPlexSans", "IM FELL", "BodoniClassico", "Clearface", "Ravenly", "Grenze", "Ramaraja", "Granjon", "Trocchi", "Lucette-It", "OpenSerif-Lt", "Masvis", "OpenTech"];
+registerFontCatalog(FONT_EL,"01111111011111111110111111111111111100011111111111111100111111111111100111111111111111000111111111111111000101111111111111000111111111111111000111101111111111001110000000000000000000000000000000000","el");
+FONT_CATALOGS["Elegant"]={names:FONT_EL,prefix:"el"};
+var FONT_BO=["SYSTEM", "ELEGANT", "Block", "RESOLVE", "Starry", "FLEXIBLE", "JOVIAL", "Montserrat-Blk", "Rumble", "Rubik", "Chunky", "Pudgy", "Power Chord", "Odyssey", "BUNGEE", "Jumbo", "Gummy", "PILLOW", "Bubbly", "Waggy", "Wet Paint", "Pudgy", "Diva", "Gummy", "BANGERS", "SPORTSANS", "Stark", "Riot Gear", "Pudding", "ELEGANT-BLK", "Sector", "DYNAMO", "Real Sans", "Starlight", "Jellybean", "Gummy", "Chunky", "ULTRA BLACK", "Wiggly", "Y2K", "BARLOW", "Chronicle", "Headliner", "Block Party", "Bumper", "GUMMY", "Jiggly", "Chunky Round", "All Star", "Blade", "Innocent", "Tubular", "Tidal", "Slice", "Mischief", "Genie", "BACK ALLEY", "Apex", "Marshmallow", "CoreSans", "GIZMO", "Jumbo", "Rift", "Plump", "Diva", "Jukebox", "DANCE!", "Jumper", "Montserrat-ExtraBold", "Condense", "Monument", "Bold Stamp", "Slasher", "Tenor", "Bellbottom", "Jellybean", "Chubby Rounded", "Fable", "Capsule", "Lava Flow", "Tendril", "PT Sans", "Potion", "Groovy", "TOTEM", "Chunky Rounded", "Blade", "Block Party", "Chompy", "PUZZIS", "Capsule", "Pudding", "Doughy", "Bunker", "Speedway", "Tumble", "Roboto-BlkCn", "AlfaSlabOne", "RacingSansOne-Rg", "Orbit", "Twirly", "Armor", "Chunky Print", "Lava Groove", "Groovy", "Wakawaka", "RoundNut", "GOOEY", "POWER UP", "Chunk Square", "Boogie", "Jelly Jam", "Batwing", "SQUISHY", "Alligre", "Fugaz One", "Stilu-Bd", "Lava Lamp", "Pooh Bear", "Pebble", "Peeky", "Liquid Jam", "StoneCut", "Stampede", "LEVO", "GIZMO", "Groovy", "Wiggle Pop", "ROCKCUT", "SKIING", "Marshmallow", "Air", "WorkSans-BlkIt", "Monument-Blk", "BarlowCondensed", "Hoodie", "Prism", "Chunky Block", "GizmoBlack", "Knightly", "Lava Flow", "MECHA", "Razor", "Pillar", "Gooey", "Blobby", "Lava Lamp", "BowlbyOne", "BOWLBYONESC", "Rammetto One", "Pudsy", "GOOEY", "Rioole", "Dead Chain", "Grimoire", "Gummy", "Highrise", "Puffy Block", "Grimoire", "CC-Bake", "CC-Semicircle", "CC-Whiffletree", "Soboform", "SeymourOne", "CC-Charcoal", "CC-Smartcircle"];
+registerFontCatalog(FONT_BO,"0111111110111111111111010001101111111110001011110011111110101111010001111111111110001000111111110000111101111111110001111111110111110001111111111110100101111110001000","bo");
+FONT_CATALOGS["Bold"]={names:FONT_BO,prefix:"bo"};
+var FONT_HW=["SYSTEM", "Rough Hand", "SchoolBook", "Brush", "Northwell", "Autumn", "Constane", "Easy Hand", "The Miracle", "Whatever", "Terror", "Handwriting", "Night Crawl", "Ice Dance", "Messy", "Sosro", "Brunch", "ROUNDMARK", "Rhythm", "Scribble Hand", "Without", "Casual Doodle", "Torn", "Sylvaur", "Curly Script", "Snippets", "Helotte", "Italianno", "Bubble Hand", "Solitreo", "Pencil Script", "Fluent", "Mozart", "Right", "Pacifico", "Scribble Hand", "TeaTime", "Round Marker", "Lines", "Handy Marker", "Letter", "Painting", "Swirl", "Scribble Hand", "CASUAL SCRIBBLE", "Brush", "Cookie", "Fredoka One", "SCREAM VOCALS", "Rough Sketch", "Rose", "Vox", "Thorn", "Whisper", "Casual Scribble", "Pencil Scribble", "MrSmith", "CC-Guava", "Relaxed Marker", "Josephine", "Serein", "Bubble Dot", "Flow Script", "Kindle", "Winternote", "BLOOP", "Angst", "Shred", "StoryScript", "CC-Marker", "Chubby Knit", "Scribble Note", "Myrin", "Smooth", "Wobbly", "Plump Marker", "Chubby Hand", "Poetside", "Soft Distress", "Broadnote", "Slash", "Casual Jet", "Stream", "FOAMING", "AlexBrush", "Vignette", "Expresso", "BLOTTRA", "Vine", "Mozart", "CC-Romance", "Milk", "Jump", "Rough Sketch", "CC-DenScript", "Joy", "Letter", "DrukWide", "Vintage", "CC-Lover", "Freedom", "Elin", "Juno", "Woolly", "Relaxed Serif", "CC-Kiddo", "Ampersand", "PRIMAL", "Rounded", "Delicate Script", "Misty", "Gradoo", "Soft Scribble", "CC-Chisel", "Spella", "Print", "Hibernal", "CC-Syrup", "Chubby Marker", "CC-Scratchy", "CC-Blocky", "CC-Gouache", "DeScribe", "BBrub", "Puppet Show", "More", "Rampage", "CC-Diary", "Outline", "UNUTTERABLE", "KaushenScript", "Signature", "Rough Scribble", "CC-Cursive", "FreeLines", "without", "Casual Scribble", "Dawn", "IM FELL", "PLVNET", "LACQUER", "Innocence", "Swirly", "CC-Bold", "PERMANENTMARKER", "Gusto", "CC-Scratchy", "Grenze", "JMATI", "ShadowsIntoLightTwo", "SmallWhite Bd", "Gloss", "Gavoon", "CC-Halloween", "Lipstick Rouge", "SmallWhite Rg", "AlexBrush", "SHADOW BEAMER", "BARRIO", "GEL PEN", "CC-Slender", "CC-Centered", "Twirly", "Zitronenfalter", "CC-IndieInk"];
+registerFontCatalog(FONT_HW,"011111111111111111111111111010101111111111111100111111111111111111110111111111111111111111111111101111111111111111101111111111111011111111000110001000000000100000000","hw");
+FONT_CATALOGS["Handwriting"]={names:FONT_HW,prefix:"hw"};
+var FONT_CT=["SYSTEM", "CONCISE", "Melty Drip", "Rumble", "Jellybean", "Gummy Pop", "Dot Dot", "Gummy", "Comic Outline", "Fuzzy Edge", "Jukebox", "Jellybean", "BANGERS", "JELLY", "INFLATE", "Puffball", "Tumble", "Bubbly", "CC-TRANSISTOR", "Puffy Pop", "Frost Drip", "Wiggly", "Jiggly", "Daisy", "Gummy", "Jelly Pop", "Funhouse", "GUMMY", "Jellybean", "Chomp", "Gummy", "Bubble Hand", "Baloo", "Jelly", "Kapow", "Sticky", "BubbleTone", "Rumble", "DRAGONBALL", "Papercut", "Jukebox", "Rock Smash", "GUMMY", "Round Marker", "Gooey Pop", "Dot Hollow", "Pacifico", "Peekaboo", "Chomp", "Flame Edge", "Bubble Dot", "Jungle", "Chubby Hand", "Street Beat", "Swiss Cheese", "Chubby Knit", "Chompy", "Googly", "Jellybean", "Wobbly", "GOOEY", "Soft Outline", "Graffiti", "Kapow", "Shard", "Groovy", "FUNNY CUTE", "BOUNCE", "TypewriterITC", "Doughy", "Chomp", "Swell", "PUZZIS", "CC-Pickle", "Toy", "Gooey", "Gooey", "Chomp", "Gummy Pop", "Chubby Rounded", "Tiki Time", "Block Party", "Screwball", "Jellybean", "Fredoka One", "Gooey", "Serein", "Peeky", "SQUISHY", "Plump Marker", "Boo Crew", "Lava", "Groovy", "Gooey", "GOOEY", "Jigsaw", "Ready", "Patchwork", "Stardust", "Googly", "Boogie", "NewSpace", "Potion", "Love", "SIGMAR", "KNUCKLE", "Goo Drop", "Confetti Parade", "Amidul Hearts", "Jelly Jam", "Goblin", "Gooey", "Gooey", "StoneCut", "Puzzle Pop", "Bulb", "Lava Flow", "Chunky Jam", "Chunky Block", "Crack Bubble", "DrukWide", "Batty", "BOWLBYONESC", "Chubby Marker", "Reverse", "Fluff", "Bell Bottom", "Dotline", "Jigsaw", "Pudsy", "Gumbo Pop"];
+registerFontCatalog(FONT_CT,"01111111111100011111111111111111011111111111111111111111111111111111011111011111111101011111111111111100111111111111111100011111101","ct");
+FONT_CATALOGS["Cartoon"]={names:FONT_CT,prefix:"ct"};
+var FONT_CR=["SYSTEM", "Slime Drip", "Washed", "TEXTURE", "Rumble", "Stranger", "VENOM", "Streetview", "Rondo", "Caslon", "Easy Hand", "Terror", "HERVEN", "Typewriter", "Fuzzy Edge", "Jellybean", "SNOW ELVE", "Graffiti", "Odyssey", "Scribble Hand", "Strike", "Gothenburg", "CC-Bubble", "Comic Outline", "Drippy", "Curly Script", "VENOM", "SPEEDLINES", "Blossom", "Jukebox", "Snappata", "DYNAMO", "Starlight", "Hollow Serif", "Monogram", "Rune Stone", "CC-SnowCandles", "CC-Yap", "Crush", "Starburst", "Runway", "Eclipse", "Lira", "Woodblock", "Innocent", "Y2K", "Rye", "Flow Script", "Scribble Hand", "Sailor Moon", "Patch", "Pastel", "Squiggly", "BARBQUE", "Jelly Pop", "CAPSULE", "Juno", "Movement", "Graffiti", "Circuit", "Thornly", "Casual Scribble", "Lumdash", "Chomsky", "Angst", "DANCE!", "COACHELLA", "Aged Print", "Runestone", "Rift", "Festive", "Juno", "Scanline", "Rock&Roll", "Slasher", "Blade Cut", "Nightshade", "Pencil Scribble", "WearDot", "Swish", "Metro", "Avengeance", "Aura", "NOSIFER-RG", "Handy Marker", "Interlude", "Tidal", "Mythic", "Dot Dot", "Neo", "Cyber Pop", "HOUR", "Fleck", "Surge", "Old Press", "Genie", "Zebra", "PHANTOM", "Wicked", "WARGOD", "TradeWinds", "ECLECTIC", "Halfman", "MrSmith", "Thorn", "Carnival", "Lore", "Prism", "Galaxy", "Over Wide", "TangleNoir", "CC-WorkingSnow", "Tendril", "Circuit", "Starlight", "BLADE", "Bramble", "TYPER", "MONOTON", "Beast", "Luxetch", "Glimmer", "Scribble Note", "Specter", "Mythic", "CC-Scratchy", "CC-Clover", "Psyche", "Gelatin", "Mirage", "Genie", "Runeblade", "Contour", "Socian", "ETHNOCENTRIC", "LoveLetter", "MARVIN", "Talebook", "TOTEM", "Bramble", "CC-Dail", "Delicate Script", "Starmap", "Rough Stamp", "CC-Romance", "Rune", "Snowy Night", "Anson", "Muse", "Sigil", "CC-Radiation", "Groovy", "AVORA", "LOVE", "Spella", "Soft Distress", "CC-Contrast", "Saga", "CC-TRANSISTOR", "CC-Marker", "Festive", "EverDouglas", "MUCUSPIXEL", "GrungeSins", "ANSELSANS", "Soft Outline", "Caviar", "TRAPEZE", "Quirky", "Muse", "Graffiti", "UNUTTERABLE", "Playo", "Rimelet", "Dot Dot", "Blade", "CC-Stellate", "Radius", "Armor", "Fluffy", "CC-Twinkle", "Neva", "Vortex", "Speedway", "Jelly", "MECHA", "UGLY SWEATER", "Hoodie", "Graffiti", "TimeInk", "FROSTED", "Ruins", "LoveBug", "Capsule", "MYSTIC", "ROCKCUT", "Mirage", "Starspell", "Portal", "Sector"];
+registerFontCatalog(FONT_CR,"01111111101011111111111111111111111111111111100111111111111111111111111111111111111111111111111111111011111111111111100011111111111100010111111111111111001111111111111111100111111111111111111111111111","cr");
+FONT_CATALOGS["Creative"]={names:FONT_CR,prefix:"cr"};
+var FONT_BS=["SYSTEM", "Classic", "Montserrat", "ENERGY", "STAATLICHES", "VIGOROUS", "Indivisible", "Classic2", "Sequel", "Gotham", "Rubik", "Oswald", "Earnest", "VIGOROUS-MD", "Inter-SeBd", "SecularOne", "CC-ThawingSans", "BEBASNEUE", "Myriad", "Public Sans", "Ubuntu", "DMSans", "Futura", "OpenSans", "Corporative", "CC-Grotesk", "Prompt", "Shoika", "Ferrari", "Kabel", "SinkinSans", "Rubik", "POSTMODERN", "Kilig", "Quicksand", "Arimo", "Amble", "Frutiger", "JetBrainsMono", "YanoneKaffeesatz", "Raleway", "Cantarell", "JULIUS SANS", "SourceCode", "DouyinSans", "OpenSans", "Nobile", "Red Hat", "LexendMega", "Source Sans Pro", "StandardCT", "SpaceGrotesk", "Trebuchet", "PontanoSans", "Metropolis-Md", "UNICA ONE", "WorkSans-Md", "PublicSans-Rg", "FiraSans", "WorkSans-Rg"];
+registerFontCatalog(FONT_BS,"000111000000111110000000000000000000000000000000000000000000","bs");
+FONT_CATALOGS["Basic"]={names:FONT_BS,prefix:"bs"};
+var FONT_FE=["SYSTEM", "CC-Santa", "CC-Jolly", "Confetti Parade", "CC-Romance", "Kick Core", "indgSap", "CC-Lover", "CC-Jingle", "CC-Diary", "Festive", "Nova"];
+registerFontCatalog(FONT_FE,"011111011111","fe");
+FONT_CATALOGS["Festive"]={names:FONT_FE,prefix:"fe"};
+var FONT_H2=["SYSTEM", "Italic", "BANGERS", "Bulat Tebal", "Classic Serif", "Serif Klasik", "Classic Serif", "Serif Clásico", "Serif Klasik", "Dày Tròn", "HERVEN", "Serif Classico", "Serif Clássico", "Serif Clássico", "Boyers-It", "Montserrat", "Montserrat", "VOGUE", "Serif Classique", "Bulat Tebal", "НЛО", "Serif Classique", "CC-Mellow", "UFO", "CC-Pickle", "UFO", "Tangent", "CC-TRANSISTOR", "Serif Clásico", "UFO", "Angst", "Montserrat", "Montserrat", "UFO", "Tangent", "CC-Crust", "Aged Print", "Grueso Redondo", "Tangent", "CC-TRANSISTOR", "Tangent", "BARLOW", "Lalezar", "Montserrat", "Klobia Rund", "Grueso Redondo", "UFO", "CoreSans"];
+registerFontCatalog(FONT_H2,"000111111111111000111111111111100111111110001110","h2");
+FONT_CATALOGS["Headings#2"]={names:FONT_H2,prefix:"h2"};
 function fontCatalogList(cat){
-  var names=cat==="New Year"?FONT_NEWYEAR:cat==="Classic"?FONT_CLASSIC:FONT_TRENDING,
-      prefix=cat==="New Year"?"n":cat==="Classic"?"c":"f";
-  return names.map(function(name,i){return{key:prefix+i,name:name,def:TXT_FONTS[prefix+i]}});
+  var c=FONT_CATALOGS[cat]||FONT_CATALOGS.Trending;
+  return c.names.map(function(name,i){return{key:c.prefix+i,name:name,def:TXT_FONTS[c.prefix+i]}});
 }
 function fontSelectedKey(){
   var b=selTextBlock();
   if(b&&TXT_FONTS[b.style.font]&&TXT_FONTS[b.style.font].cat)return b.style.font;
-  var cat=state.fontCat||"Trending";
-  return (cat==="New Year"?"n":cat==="Classic"?"c":"f")+"0";
+  var c=FONT_CATALOGS[state.fontCat]||FONT_CATALOGS.Trending;
+  return c.prefix+"0";
 }
 function fontTileHTML(item){
   var d=item.def,sel=fontSelectedKey()===item.key;
@@ -16552,10 +16622,9 @@ function fontTileHTML(item){
 }
 function fontGridHTML(){
   var cat=state.fontCat||"Trending";
-  if(cat!=="Trending"&&cat!=="New Year"&&cat!=="Classic"){
-    var msg=cat==="My fonts"?"Fonts you upload will live here. Trending, New Year and Classic are ready now.":
-      cat==="Brand fonts"?"Your brand fonts will live here. Trending, New Year and Classic are ready now.":
-      cat+" fonts are coming next. Trending, New Year and Classic are ready now.";
+  if(!FONT_CATALOGS[cat]){
+    var msg=cat==="My fonts"?"Fonts you upload will live here. Every other category is ready now.":
+      "Your brand fonts will live here. Every other category is ready now.";
     return '<div class="txt-empty">'+esc(msg)+'</div>';
   }
   var q=(state.fontSearch||"").trim().toLowerCase();
@@ -16585,12 +16654,21 @@ function txtTemplate(i){
 function selTextBlock(){return textBlocks.filter(function(b){return b.id===selTextId})[0]||null}
 function txtLookStyle(st,scale){
   var f=TXT_FONTS[st.font]||TXT_FONTS.display;
-  var css="font-family:"+f.css+";font-weight:"+f.weight+";color:"+st.color+";"+
-    (f.italic?"font-style:italic;":"")+(f.spacing?"letter-spacing:"+f.spacing+"em;":"")+
-    (f.effect==="outline"?"color:transparent;-webkit-text-stroke:1.5px "+st.color+";":"");
+  var css="font-family:"+f.css+";font-weight:"+(st.bold?900:f.weight)+";color:"+st.color+";"+
+    ((f.italic||st.italic)?"font-style:italic;":"")+
+    "letter-spacing:"+(((f.spacing||0)+(st.charSpacing||0)))+"em;"+
+    (st.lineSpacing?"line-height:"+st.lineSpacing+";":"")+
+    (st.opacity!=null?"opacity:"+st.opacity+";":"")+
+    (st.underline?"text-decoration:underline;":"")+
+    (st.textCase==="upper"?"text-transform:uppercase;":st.textCase==="lower"?"text-transform:lowercase;":
+     st.textCase==="title"?"text-transform:capitalize;":"")+
+    (st.align?"text-align:"+st.align+";":"")+
+    (f.effect==="outline"?"color:transparent;-webkit-text-stroke:1.5px "+st.color+";":
+     st.strokeColor?"-webkit-text-stroke:"+Math.max(.5,(st.strokeWidth==null?3:st.strokeWidth)*.28)+"px "+st.strokeColor+";paint-order:stroke fill;":"");
   if(st.bg&&st.bg!=="none")css+="background:"+st.bgColor+";";
-  if(st.outline)css+="text-shadow:-1.5px 0 0 "+st.outline+",1.5px 0 0 "+st.outline+",0 -1.5px 0 "+st.outline+",0 1.5px 0 "+st.outline+",0 3px 10px rgba(0,0,0,.55);";
-  else if(st.glow)css+="text-shadow:0 0 7px "+st.glow+",0 0 18px "+st.glow+",0 2px 8px rgba(0,0,0,.6);";
+  if(st.glow)css+="text-shadow:0 0 7px "+st.glow+",0 0 18px "+st.glow+",0 2px 8px rgba(0,0,0,.6);";
+  else if(st.shadowColor)css+="text-shadow:"+(st.shadowX==null?3:st.shadowX)+"px "+(st.shadowY==null?3:st.shadowY)+"px "+(st.shadowBlur==null?6:st.shadowBlur)+"px "+st.shadowColor+";";
+  else if(st.outline)css+="text-shadow:-1.5px 0 0 "+st.outline+",1.5px 0 0 "+st.outline+",0 -1.5px 0 "+st.outline+",0 1.5px 0 "+st.outline+",0 3px 10px rgba(0,0,0,.55);";
   else css+="text-shadow:0 2px 9px rgba(0,0,0,.65);";
   return css;
 }
@@ -16671,10 +16749,12 @@ function txtPanelHTML(){
     html+='<div class="txt-cats" aria-label="Font categories">'+
      '<button type="button" class="txt-cat-icon'+(state.fontSearchOpen?" on":"")+'" id="fontSearchBtn" aria-label="Search fonts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button>'+
      FONT_CATS.map(function(c){
-       return '<button type="button" class="txt-cat'+(c===fcat?" on":"")+'" data-font-cat="'+c+'">'+c+
-        (c==="New Year"?'<span class="font-cat-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2 3m2-3l2 3M12 22l-2-3m2 3l2-3"/></svg></span>':"")+'</button>'}).join("")+'</div>';
+       return '<button type="button" class="txt-cat'+(c[0]===fcat?" on":"")+'" data-font-cat="'+c[0]+'">'+c[1]+
+        (c[0]==="New Year"?'<span class="font-cat-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2 3m2-3l2 3M12 22l-2-3m2 3l2-3"/></svg></span>':"")+'</button>'}).join("")+'</div>';
     if(state.fontSearchOpen)html+='<div class="txt-search-row"><input class="txt-search" id="fontSearch" type="search" placeholder="Search fonts" value="'+esc(state.fontSearch||"")+'" aria-label="Search fonts"></div>';
     html+='<div class="txt-scroll" id="txtScroll"><div class="font-grid" id="fontGrid">'+fontGridHTML()+'</div></div>';
+  }else if(tab==="Styles"){
+    html+='<div class="txt-scroll" id="txtScroll">'+stylesPanelHTML(b)+'</div>';
   }else{
     html+='<div class="txt-scroll" id="txtScroll">'+txtTabHTML(tab,b)+'</div>';
   }
@@ -16688,6 +16768,204 @@ function txtPanelHTML(){
   }else html+='<span class="grow">'+(tab==="Fonts"?"Tap a font to apply it to your text":"Press and hold to save or remove from Saved")+'</span>';
   html+='</div></div>';
   return html;
+}
+/* ---------- Text > Styles, from Isaac's recording ----------
+   Aa preset row on top, then sub-tabs: Text, Brand colors, Stroke,
+   Glow, Background, Shadow, Curve, Spacing, Bold italic, Case.
+   Every control writes to the selected text block's style and is
+   rendered the same in preview and export (drawTextBlocks). */
+var STY_SWATCHES=["#ffffff","#C9CCD3","#8A8F98","#4A4A52","#000000","#FDE047","#F97316","#EC4899","#A855F7","#3B82F6","#22C55E","#EF4444","#14B8A6","#F59E0B","#F9A8D4","#93C5FD"];
+var STY_PRESETS=[
+ null,
+ {color:"#ffffff"},{color:"#ffffff",stroke:"#000000",sw:3},{color:"#ffffff",shadow:"#000000"},
+ {color:"#111111"},{color:"#FDE047",stroke:"#000000",sw:3},{color:"#ffffff",stroke:"#EF4444",sw:3},
+ {color:"#ffffff",stroke:"#F97316",sw:3},{color:"#ffffff",stroke:"#3B82F6",sw:3},
+ {color:"#ffffff",stroke:"#22C55E",sw:3},{color:"#9CA3AF"},{color:"#E5E7EB"},
+ {color:"#111111",bg:"#FDE047"},{color:"#ffffff",bg:"#7C3AED"},{color:"#7C3AED",bg:"#ffffff"},
+ {color:"#111111",bg:"#ffffff"},{color:"#ffffff",bg:"#111111"},{color:"#22C55E",bg:"#111111"},
+ {color:"#111111",bg:"#22C55E"},{color:"#F97316",bg:"#111111"},{color:"#ffffff",bg:"#EF4444"},
+ {color:"#FDE047",bg:"#111111"},{color:"#ffffff",glow:"#22D3EE"},{color:"#ffffff",glow:"#EC4899"},
+ {color:"#FDE047",glow:"#F97316"},{color:"#ffffff",stroke:"#111111",sw:5}
+];
+var STY_SUBS=["Text","Brand colors","Stroke","Glow","Background","Shadow","Curve","Spacing","Bold italic","Case"];
+function styStyle(b){return b?b.style:txtStyleFor(0)}
+function stySwatchRow(kind,current,withNone){
+  var h='<div class="sty-swatches">';
+  if(withNone)h+='<button type="button" class="sty-sw none-sw'+(!current?" on":"")+'" data-sty-none="'+kind+'" aria-label="None">⊘</button>';
+  h+='<button type="button" class="sty-sw eye" data-sty-eye="'+kind+'" aria-label="Pick colour from your video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l6 6-9 9H3v-6z"/><path d="M14 5l5 5"/></svg></button>';
+  h+='<label class="sty-wheel" aria-label="Colour wheel"><input type="color" data-sty-wheel="'+kind+'" value="'+esc(current||"#ffffff")+'"></label>';
+  h+=STY_SWATCHES.map(function(c){
+    return '<button type="button" class="sty-sw'+(current===c?" on":"")+'" data-sty-color="'+kind+'" data-color="'+c+'" style="background:'+c+'" aria-label="Colour '+c+'"></button>';
+  }).join("");
+  return h+'</div>';
+}
+function stySlider(id,label,min,max,step,val){
+  return '<div class="sty-slider"><label for="'+id+'">'+label+'</label>'+
+   '<input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'" aria-label="'+label+'"></div>';
+}
+function stylesPanelHTML(b){
+  var st=styStyle(b),sub=state.styleSub||"Text",h="";
+  h+='<div class="sty-presets" aria-label="Text style presets">'+STY_PRESETS.map(function(pr,i){
+    if(!pr)return '<button type="button" class="sty-aa" data-sty-preset="0" aria-label="No style preset">⊘</button>';
+    var css="color:"+(pr.color||"#fff")+";"+(pr.bg?"background:"+pr.bg+";":"")+
+      (pr.stroke?"-webkit-text-stroke:1.2px "+pr.stroke+";":"")+
+      (pr.glow?"text-shadow:0 0 8px "+pr.glow+",0 0 14px "+pr.glow+";":pr.shadow?"text-shadow:2px 2px 0 "+pr.shadow+";":"");
+    return '<button type="button" class="sty-aa" data-sty-preset="'+i+'" style="'+css+'" aria-label="Style preset '+(i+1)+'">Aa</button>';
+  }).join("")+'</div>';
+  h+='<div class="sty-subs" aria-label="Style controls">'+STY_SUBS.map(function(t){
+    return '<button type="button" class="sty-sub'+(t===sub?" on":"")+'" data-sty-sub="'+t+'">'+t+'</button>';
+  }).join("")+'</div>';
+  if(sub==="Text"){
+    h+=stySwatchRow("color",st.color,false);
+    h+=stySlider("stySize","Size",16,110,1,st.size||50);
+    h+=stySlider("styOpacity","Opacity",5,100,1,Math.round((st.opacity==null?1:st.opacity)*100));
+  }else if(sub==="Brand colors"){
+    h+='<p class="sty-note">Your Zeecut brand colours — save the colours you use again and again, then tap one to apply it to your text.</p>';
+    h+='<div class="sty-swatches">'+(state.brandColors||[]).map(function(c,i){
+      return '<button type="button" class="sty-sw'+(st.color===c?" on":"")+'" data-sty-brand="'+i+'" style="background:'+c+'" aria-label="Brand colour '+c+'"></button>';
+    }).join("")+'<button type="button" class="sty-add" id="styBrandAdd">＋ Add current colour</button></div>';
+    h+=stySwatchRow("brandpick",st.color,false);
+  }else if(sub==="Stroke"){
+    h+=stySwatchRow("stroke",st.strokeColor||"",true);
+    h+=stySlider("styStrokeW","Width",0,14,.5,st.strokeWidth==null?3:st.strokeWidth);
+  }else if(sub==="Glow"){
+    var glows=["#ffffff","#22D3EE","#FDE047","#EC4899","#A855F7","#22C55E","#F97316","#EF4444"];
+    h+='<div class="sty-wide-row"><button type="button" class="sty-wide'+(!st.glow?" on":"")+'" data-sty-glow="" aria-label="No glow">⊘</button>'+
+      glows.slice(0,2).map(function(c,i){
+        return '<button type="button" class="sty-wide'+(st.glow===c?" on":"")+'" data-sty-glow="'+c+'" style="text-shadow:0 0 9px '+c+',0 0 16px '+c+'" aria-label="Glow '+c+'">Aa'+(i===0?'<span class="pro-dia">◆</span>':"")+'</button>';
+      }).join("")+'</div>';
+    h+='<div class="sty-wide-row">'+glows.slice(2,5).map(function(c){
+        return '<button type="button" class="sty-wide'+(st.glow===c?" on":"")+'" data-sty-glow="'+c+'" style="text-shadow:0 0 9px '+c+',0 0 16px '+c+'" aria-label="Glow '+c+'">Aa</button>';
+      }).join("")+'</div>';
+    h+='<div class="sty-wide-row">'+glows.slice(5).map(function(c){
+        return '<button type="button" class="sty-wide'+(st.glow===c?" on":"")+'" data-sty-glow="'+c+'" style="text-shadow:0 0 9px '+c+',0 0 16px '+c+'" aria-label="Glow '+c+'">Aa</button>';
+      }).join("")+'</div>';
+  }else if(sub==="Background"){
+    var bgs=[["#3A3A42","pill"],["#3A3A42","bubble"],["#111111","pill"],["#ffffff","pill"],
+             ["#D90429","pill"],["#FDE047","bubble"],["#14D3DE","pill"],["#7C3AED","bubble"]];
+    h+='<div class="sty-wide-row"><button type="button" class="sty-wide'+(!st.bg||st.bg==="none"?" on":"")+'" data-sty-bg="" aria-label="No background">⊘</button>'+
+      bgs.slice(0,2).map(function(x){
+        return '<button type="button" class="sty-wide'+(st.bg===x[1]&&st.bgColor===x[0]?" on":"")+'" data-sty-bg="'+x[0]+'|'+x[1]+'" aria-label="Background '+x[0]+'"><span style="background:'+x[0]+';border-radius:'+(x[1]==="pill"?"999px":"7px")+';padding:3px 10px;font-size:12px;line-height:1.25">AB<br>ABC</span></button>';
+      }).join("")+'</div>';
+    for(var r=0;r<2;r++){
+      h+='<div class="sty-wide-row">'+bgs.slice(2+r*3,5+r*3).map(function(x){
+        return '<button type="button" class="sty-wide'+(st.bg===x[1]&&st.bgColor===x[0]?" on":"")+'" data-sty-bg="'+x[0]+'|'+x[1]+'" aria-label="Background '+x[0]+'"><span style="background:'+x[0]+';color:'+(x[0]==="#ffffff"||x[0]==="#FDE047"||x[0]==="#14D3DE"?"#111":"#fff")+';border-radius:'+(x[1]==="pill"?"999px":"7px")+';padding:3px 10px;font-size:12px;line-height:1.25">AB<br>ABC</span></button>';
+      }).join("")+'</div>';
+    }
+  }else if(sub==="Shadow"){
+    h+=stySwatchRow("shadow",st.shadowColor||"",true);
+    h+=stySlider("styShadowX","Offset X",-20,20,1,st.shadowX==null?3:st.shadowX);
+    h+=stySlider("styShadowY","Offset Y",-20,20,1,st.shadowY==null?3:st.shadowY);
+    h+=stySlider("styShadowBlur","Blur",0,30,1,st.shadowBlur==null?6:st.shadowBlur);
+  }else if(sub==="Curve"){
+    h+='<div class="sty-wide-row"><button type="button" class="sty-wide'+(!st.curve?" on":"")+'" data-sty-curve="0" aria-label="No curve">⊘</button>'+
+       '<button type="button" class="sty-wide'+(st.curve?" on":"")+'" data-sty-curve="45" aria-label="Curved text"><span style="display:inline-block;transform:rotate(-4deg);letter-spacing:2px">A<span style="display:inline-block;transform:translateY(-4px)">B</span><span style="display:inline-block;transform:translateY(-6px)">C</span><span style="display:inline-block;transform:translateY(-4px)">D</span>E</span></button>'+
+       '<button type="button" class="sty-wide" data-sty-curve="-45" aria-label="Curved down text"><span style="display:inline-block;transform:rotate(4deg);letter-spacing:2px">A<span style="display:inline-block;transform:translateY(4px)">B</span><span style="display:inline-block;transform:translateY(6px)">C</span><span style="display:inline-block;transform:translateY(4px)">D</span>E</span></button></div>';
+    h+=stySlider("styCurve","Amount",-100,100,1,st.curve||0);
+  }else if(sub==="Spacing"){
+    var aligns=[["left","Align left","M4 6h16M4 12h10M4 18h13"],["center","Align centre","M4 6h16M7 12h10M5.5 18h13"],
+      ["right","Align right","M4 6h16M10 12h10M7 18h13"],["top","Align top","M6 4v16M12 4v10M18 4v13"],
+      ["middle","Align middle","M6 4v16M12 7v10M18 5.5v13"],["bottom","Align bottom","M6 4v16M12 10v10M18 7v13"]];
+    h+='<div class="sty-align-row">'+aligns.map(function(a){
+      var on=(a[0]==="left"||a[0]==="center"||a[0]==="right")?(st.align||"center")===a[0]:(st.valign||"middle")===a[0];
+      return '<button type="button" class="sty-wide'+(on?" on":"")+'" data-sty-align="'+a[0]+'" aria-label="'+a[1]+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="'+a[2]+'"/></svg></button>';
+    }).join("")+'</div>';
+    h+=stySlider("styScale","Scale",40,220,1,Math.round((st.scaleX||1)*100));
+    h+=stySlider("styChar","Character",-10,40,1,Math.round((st.charSpacing||0)*100));
+    h+=stySlider("styLine","Line",60,220,1,Math.round((st.lineSpacing||1.12)*100));
+  }else if(sub==="Bold italic"){
+    h+='<div class="sty-wide-row">'+
+      '<button type="button" class="sty-wide'+(st.bold?" on":"")+'" data-sty-toggle="bold" style="font-weight:900" aria-label="Bold">B</button>'+
+      '<button type="button" class="sty-wide'+(st.italic?" on":"")+'" data-sty-toggle="italic" style="font-style:italic" aria-label="Italic">I</button>'+
+      '<button type="button" class="sty-wide'+(st.underline?" on":"")+'" data-sty-toggle="underline" style="text-decoration:underline" aria-label="Underline">U</button></div>';
+  }else if(sub==="Case"){
+    h+='<div class="sty-wide-row">'+
+      '<button type="button" class="sty-wide'+(st.textCase==="upper"?" on":"")+'" data-sty-case="upper" aria-label="Uppercase">TT</button>'+
+      '<button type="button" class="sty-wide'+(st.textCase==="lower"?" on":"")+'" data-sty-case="lower" aria-label="Lowercase">tt</button>'+
+      '<button type="button" class="sty-wide'+(st.textCase==="title"?" on":"")+'" data-sty-case="title" aria-label="Title case">Tt</button></div>';
+  }
+  return h;
+}
+function styApplyColor(kind,c){
+  var b=txtEnsureBlock();
+  if(kind==="color"||kind==="brandpick")b.style.color=c;
+  else if(kind==="stroke"){b.style.strokeColor=c;if(b.style.strokeWidth==null)b.style.strokeWidth=3}
+  else if(kind==="shadow")b.style.shadowColor=c;
+  renderLanes();buildPanels();
+}
+function wireStylesPanel(){
+  document.querySelectorAll("[data-sty-sub]").forEach(function(btn){
+    btn.onclick=function(){state.styleSub=btn.dataset.stySub;buildPanels();
+      var on=document.querySelector("[data-sty-sub].on");
+      if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest",inline:"center"})};});
+  document.querySelectorAll("[data-sty-preset]").forEach(function(btn){
+    btn.onclick=function(){
+      var pr=STY_PRESETS[parseInt(btn.dataset.styPreset,10)],b=txtEnsureBlock();
+      b.style.color="#ffffff";b.style.bg="none";b.style.strokeColor="";b.style.glow="";b.style.shadowColor="";
+      if(pr){if(pr.color)b.style.color=pr.color;
+        if(pr.bg){b.style.bg="bubble";b.style.bgColor=pr.bg}
+        if(pr.stroke){b.style.strokeColor=pr.stroke;b.style.strokeWidth=pr.sw||3}
+        if(pr.glow)b.style.glow=pr.glow;
+        if(pr.shadow)b.style.shadowColor=pr.shadow;}
+      renderLanes();buildPanels();toast("Style applied to your text");};});
+  document.querySelectorAll("[data-sty-color]").forEach(function(btn){
+    btn.onclick=function(){styApplyColor(btn.dataset.styColor,btn.dataset.color)};});
+  document.querySelectorAll("[data-sty-wheel]").forEach(function(inp){
+    inp.addEventListener("input",function(){styApplyColor(inp.dataset.styWheel,inp.value)});});
+  document.querySelectorAll("[data-sty-none]").forEach(function(btn){
+    btn.onclick=function(){var b=txtEnsureBlock();
+      if(btn.dataset.styNone==="stroke")b.style.strokeColor="";
+      if(btn.dataset.styNone==="shadow")b.style.shadowColor="";
+      renderLanes();buildPanels()};});
+  document.querySelectorAll("[data-sty-eye]").forEach(function(btn){
+    btn.onclick=function(){
+      var kind=btn.dataset.styEye;
+      if(window.EyeDropper){new window.EyeDropper().open().then(function(r){styApplyColor(kind,r.sRGBHex)}).catch(function(){})}
+      else toast("Use the colour wheel to pick any colour");};});
+  var add=$("styBrandAdd");
+  if(add)add.onclick=function(){
+    var b=txtEnsureBlock(),c=b.style.color||"#ffffff";
+    state.brandColors=state.brandColors||[];
+    if(state.brandColors.indexOf(c)<0)state.brandColors.push(c);
+    buildPanels();toast("Brand colour saved");};
+  document.querySelectorAll("[data-sty-brand]").forEach(function(btn){
+    btn.onclick=function(){var c=(state.brandColors||[])[parseInt(btn.dataset.styBrand,10)];
+      if(c)styApplyColor("color",c)};});
+  document.querySelectorAll("[data-sty-glow]").forEach(function(btn){
+    btn.onclick=function(){var b=txtEnsureBlock();b.style.glow=btn.dataset.styGlow;
+      renderLanes();buildPanels()};});
+  document.querySelectorAll("[data-sty-bg]").forEach(function(btn){
+    btn.onclick=function(){var b=txtEnsureBlock(),v=btn.dataset.styBg;
+      if(!v)b.style.bg="none";
+      else{var parts=v.split("|");b.style.bgColor=parts[0];b.style.bg=parts[1]}
+      renderLanes();buildPanels()};});
+  document.querySelectorAll("[data-sty-curve]").forEach(function(btn){
+    btn.onclick=function(){var b=txtEnsureBlock();b.style.curve=parseInt(btn.dataset.styCurve,10);
+      renderLanes();buildPanels()};});
+  document.querySelectorAll("[data-sty-align]").forEach(function(btn){
+    btn.onclick=function(){var b=txtEnsureBlock(),v=btn.dataset.styAlign;
+      if(v==="left"||v==="center"||v==="right")b.style.align=v;
+      else{b.style.valign=v;b.y=v==="top"?.18:v==="bottom"?.82:.5}
+      renderLanes();buildPanels()};});
+  document.querySelectorAll("[data-sty-toggle]").forEach(function(btn){
+    btn.onclick=function(){var b=txtEnsureBlock(),k=btn.dataset.styToggle;
+      b.style[k]=!b.style[k];renderLanes();buildPanels()};});
+  document.querySelectorAll("[data-sty-case]").forEach(function(btn){
+    btn.onclick=function(){var b=txtEnsureBlock();
+      b.style.textCase=b.style.textCase===btn.dataset.styCase?"":btn.dataset.styCase;
+      renderLanes();buildPanels()};});
+  function slider(id,fn){var el=$(id);if(el)el.addEventListener("input",function(){
+    var b=txtEnsureBlock();fn(b,parseFloat(el.value));renderLanes()});}
+  slider("stySize",function(b,v){b.style.size=v});
+  slider("styOpacity",function(b,v){b.style.opacity=v/100});
+  slider("styStrokeW",function(b,v){b.style.strokeWidth=v;if(v>0&&!b.style.strokeColor)b.style.strokeColor="#000000"});
+  slider("styShadowX",function(b,v){b.style.shadowX=v;if(!b.style.shadowColor)b.style.shadowColor="#000000"});
+  slider("styShadowY",function(b,v){b.style.shadowY=v;if(!b.style.shadowColor)b.style.shadowColor="#000000"});
+  slider("styShadowBlur",function(b,v){b.style.shadowBlur=v;if(!b.style.shadowColor)b.style.shadowColor="#000000"});
+  slider("styCurve",function(b,v){b.style.curve=v});
+  slider("styScale",function(b,v){b.style.scaleX=v/100});
+  slider("styChar",function(b,v){b.style.charSpacing=v/100});
+  slider("styLine",function(b,v){b.style.lineSpacing=v/100});
 }
 function txtTabHTML(tab,b){
   var st=b?b.style:txtStyleFor(0),html="";
@@ -16792,6 +17070,7 @@ function wireTextPanel(){
     grid.innerHTML=fontGridHTML();wireFontTiles();
   });
   wireFontTiles();
+  wireStylesPanel();
   var dur=$("txtDur");if(dur)dur.addEventListener("input",function(){
     var b=selTextBlock();if(!b)return;b.dur=parseFloat(dur.value);
     var o=$("txtDurOut");if(o)o.textContent=b.dur.toFixed(1)+"s";renderLanes();
@@ -16898,16 +17177,20 @@ function drawTextBlocks(g,W,H,U,now){
     if(st.anim==="zoom")sc=.7+.3*p;
     if(st.anim==="pulse")sc=1+Math.sin(now/220)*.035;
     if(st.anim==="glitch")dx=Math.sin(now/45)*3;
-    g.save();g.globalAlpha=a;g.textAlign="center";g.textBaseline="middle";
-    g.font=(f.italic?"italic ":"")+f.weight+" "+Math.round(fs)+"px "+f.canvas;
-    try{g.letterSpacing=((f.spacing||0)*fs)+"px"}catch(e){}
-    var lines=wrapText(String(b.text||""),W*.88,g),lh=fs*1.12;
+    g.save();g.globalAlpha=a*(st.opacity==null?1:st.opacity);g.textAlign="center";g.textBaseline="middle";
+    g.font=((f.italic||st.italic)?"italic ":"")+(st.bold?900:f.weight)+" "+Math.round(fs)+"px "+f.canvas;
+    try{g.letterSpacing=(((f.spacing||0)+(st.charSpacing||0))*fs)+"px"}catch(e){}
+    var rawText=String(b.text||"");
+    if(st.textCase==="upper")rawText=rawText.toUpperCase();
+    else if(st.textCase==="lower")rawText=rawText.toLowerCase();
+    else if(st.textCase==="title")rawText=rawText.replace(/\b\w/g,function(ch){return ch.toUpperCase()});
+    var lines=wrapText(rawText,W*.88,g),lh=fs*(st.lineSpacing||1.12);
     if(st.anim==="type"){
       var total=String(b.text||"").length,shown=Math.max(1,Math.floor(total*Math.min(1,local/.9)));
-      lines=wrapText(String(b.text||"").slice(0,shown),W*.88,g);
+      lines=wrapText(rawText.slice(0,shown),W*.88,g);
     }
     var maxLW=0;lines.forEach(function(line){maxLW=Math.max(maxLW,g.measureText(line).width)});
-    g.translate(b.x*W+dx,b.y*H+dy);g.scale(sc,sc);
+    g.translate(b.x*W+dx,b.y*H+dy);g.scale(sc*(st.scaleX||1),sc);
     if(st.bg&&st.bg!=="none"){
       var bw=maxLW+fs*.8,bh=lines.length*lh+fs*.55;
       g.shadowBlur=0;g.fillStyle=st.bgColor||"rgba(0,0,0,.82)";
@@ -16917,16 +17200,40 @@ function drawTextBlocks(g,W,H,U,now){
       g.fill();
       if(st.bg==="frame"){g.strokeStyle=st.color;g.lineWidth=Math.max(2,fs*.06);g.stroke()}
     }
-    if(st.glow){g.shadowColor=st.glow;g.shadowBlur=fs*.55}
-    else{g.shadowColor="rgba(0,0,0,.65)";g.shadowBlur=fs*.22}
+    if(st.glow){g.shadowColor=st.glow;g.shadowBlur=fs*.55;g.shadowOffsetX=0;g.shadowOffsetY=0}
+    else if(st.shadowColor){g.shadowColor=st.shadowColor;
+      g.shadowBlur=(st.shadowBlur==null?6:st.shadowBlur)*(U/540);
+      g.shadowOffsetX=(st.shadowX==null?3:st.shadowX)*(U/540);
+      g.shadowOffsetY=(st.shadowY==null?3:st.shadowY)*(U/540)}
+    else{g.shadowColor="rgba(0,0,0,.65)";g.shadowBlur=fs*.22;g.shadowOffsetX=0;g.shadowOffsetY=0}
+    function paintLine(line,x,y){
+      if(f.effect==="outline"){
+        g.lineWidth=Math.max(1.5,fs*.045);g.strokeStyle=st.color;g.strokeText(line,x,y);
+      }else{
+        if(st.strokeColor){g.lineWidth=Math.max(1,(st.strokeWidth==null?3:st.strokeWidth)*fs/16);
+          g.strokeStyle=st.strokeColor;g.lineJoin="round";g.strokeText(line,x,y)}
+        else if(st.outline){g.lineWidth=Math.max(2,fs*.11);g.strokeStyle=st.outline;g.strokeText(line,x,y)}
+        g.fillStyle=st.color;g.fillText(line,x,y);
+      }
+      if(st.underline){var uw=g.measureText(line).width;
+        g.shadowBlur=0;g.fillStyle=st.color;
+        g.fillRect(x-uw/2,y+fs*.42,uw,Math.max(1.5,fs*.06))}
+    }
     lines.forEach(function(line,i){
       var y=(i-(lines.length-1)/2)*lh;
-      if(f.effect==="outline"){
-        g.lineWidth=Math.max(1.5,fs*.045);g.strokeStyle=st.color;g.strokeText(line,0,y);
-      }else{
-        if(st.outline){g.lineWidth=Math.max(2,fs*.11);g.strokeStyle=st.outline;g.strokeText(line,0,y)}
-        g.fillStyle=st.color;g.fillText(line,0,y);
-      }
+      var alignOff=st.align==="left"?-(maxLW-g.measureText(line).width)/2:
+                   st.align==="right"?(maxLW-g.measureText(line).width)/2:0;
+      if(st.curve){
+        var chars=line.split(""),totalW=g.measureText(line).width,cx=-totalW/2+alignOff;
+        var bend=(st.curve||0)/100;
+        chars.forEach(function(ch){
+          var cw=g.measureText(ch).width,mid=cx+cw/2;
+          var t=totalW?mid/(totalW/2):0;
+          var cy=y-bend*fs*.9*(1-t*t),ang=-bend*.55*t;
+          g.save();g.translate(mid,cy);g.rotate(ang);paintLine(ch,0,0);g.restore();
+          cx+=cw;
+        });
+      }else paintLine(line,alignOff,y);
     });
     try{g.letterSpacing="0px"}catch(e){}
     if(b.id===selTextId&&state.tool==="text"&&!(typeof exporting!=="undefined"&&exporting)){
