@@ -2998,9 +2998,37 @@ var VFX_NEWYEAR=[
 "Snowflake Twirl|snowtwirl|0","Smooth Scroll|smoothscroll|0","Gift Circle Pop|giftcircle|1","Firework Sparks|fireworksparks|1",
 "Ice Vortex|icevortex|1","Mistletoe Frame|mistletoe|1","Photo Ornament|ornament|1","Xmas Player|xmasplayer|0",
 "Bokeh Border|bokehborder|0"];
+/* ---------- Video effects · Classic (from Isaac's screen recording) ----------
+   Every tile in his recording, in order, duplicates and Pro diamonds
+   kept, ending at Three Screens / Six Screens where his recording
+   ends. Same renderer (drawVideoFx) as Trending and New Year: tile
+   sample, editor preview and export all paint the same thing. */
+var VFX_CLASSIC=[
+"None|none|0","Colors Off|colorsoff|1","Mini Zoom|minizoom|1","Blink|blink|1",
+"To Color|tocolor|1","Vertical Open|vertopen|1","360 Shimmer|shimmer360|1","Halo Blur|haloblur|1",
+"Diamond Zoom|diamondzoom|1","Landscape Close|landscapeclose|1","Blur|blur|1","Strong Sharpen|sharpenstrong|1",
+"Low Exposure|lowexposure|1","Zoom Lens|zoomlens|0","Fade In|fadein|0","Blur|blur|0",
+"Portrait Open|portraitopen|0","Cinema|cinema|1","Fade Out|fadeout|0","Vignette|vignetteclassic|0",
+"Dynamic Blur|dynblur|0","The End|theend|0","White Flash|whiteflash|0","Camera Focus 2|camfocus2|0",
+"Blurry Focus|blurryfocus|0","White Out|whiteout|0","Horizontal Close|horizclose|0","Vertical Close|vertclose|0",
+"Motion Blur|motionblur|0","Mirror|mirrorfx|0","Swing|swingfx|1","Vertical Blur|vertblur|0",
+"Lazy|lazyfx|0","Four Screens|screens4|0","Nine Screens|screens9|0","Dual Screens|screens2|0",
+"Three Screens|screens3|0","Six Screens|screens6|1"];
+/* ---------- Video effects · Magic cutout (from Isaac's recording) ----------
+   Every tile in his recording, in order, Pro diamonds kept (all Pro
+   except None). Cutout-style rendering: the frame is lifted out as a
+   white-outlined card over a blurred, darkened copy of itself. Same
+   renderer (drawVideoFx) as the other categories. */
+var VFX_MAGIC=[
+"None|none|0","Warp Fit|warpfit|1","Vogue Sweep|voguesweep|1","Dynamic Cut|dynamiccut|1",
+"Time Collage|timecollage|1","3D Pop-out|popout3d|1","Split Snap|splitsnap|1","Grid Assembly|gridassembly|1",
+"Spotlight Swap|spotlightswap|1","Focus Swap|focusswap|1","Paper Tear|papertear|1","3D Flip|flip3d|1",
+"Rising Up|risingup|1","Layer Build|layerbuild|1","Flashback|flashback|1"];
 var VFX_KIND={};
 VFX_TRENDING.forEach(function(s,i){VFX_KIND["vfx"+i]=s.split("|")[1]});
 VFX_NEWYEAR.forEach(function(s,i){VFX_KIND["nyfx"+i]=s.split("|")[1]});
+VFX_CLASSIC.forEach(function(s,i){VFX_KIND["clfx"+i]=s.split("|")[1]});
+VFX_MAGIC.forEach(function(s,i){VFX_KIND["mcfx"+i]=s.split("|")[1]});
 var vfxTmp=document.createElement("canvas"),vfxTmp2=document.createElement("canvas");
 function vfxBell(p){return Math.sin(Math.min(1,Math.max(0,p))*Math.PI)}
 function drawVideoFx(g,W,H,kind,p,k,seed,base,src){
@@ -3039,6 +3067,31 @@ function drawVideoFx(g,W,H,kind,p,k,seed,base,src){
       else{g.translate(px,py);g.rotate(rnd()*3+p*4);g.fillRect(-s,-s*.45,s*2,s*.9)}
       g.restore();
     }
+  }
+  /* Magic cutout: the frame lifted out as a white-outlined card with a
+     drop shadow, centre-cropped from the snapshot so it never squashes. */
+  function cutoutCard(cx,cy,cw,ch,rot,alpha,filter){
+    g.save();
+    if(alpha!=null)g.globalAlpha=Math.max(0,Math.min(1,alpha));
+    g.translate(cx,cy);if(rot)g.rotate(rot);
+    g.shadowColor="rgba(0,0,0,.65)";g.shadowBlur=U*.07;g.shadowOffsetY=U*.03;
+    g.fillStyle="#fff";g.fillRect(-cw/2-5,-ch/2-5,cw+10,ch+10);
+    g.shadowBlur=0;g.shadowOffsetY=0;
+    g.beginPath();g.rect(-cw/2,-ch/2,cw,ch);g.clip();
+    if(filter){try{g.filter=filter}catch(e){}}
+    if(src){
+      var ca=cw/ch,sa=W/H,sw2,sh2;
+      if(sa>ca){sh2=H;sw2=H*ca}else{sw2=W;sh2=W/ca}
+      g.drawImage(src,(W-sw2)/2,(H-sh2)/2,sw2,sh2,-cw/2,-ch/2,cw,ch);
+    }else{
+      g.translate(-cx,-cy);base({scale:1.15});
+    }
+    try{g.filter="none"}catch(e){}
+    g.restore();
+  }
+  function cutoutBg(filter){
+    base({scale:1.18,filter:filter||"blur(14px) brightness(.55) saturate(1.3)"});
+    ov("#0B0618",.25);
   }
   function bolt(x,col,wdt){
     g.save();g.strokeStyle=col;g.lineWidth=wdt;g.lineJoin="round";
@@ -4175,6 +4228,244 @@ function drawVideoFx(g,W,H,kind,p,k,seed,base,src){
       g.beginPath();g.arc(W/2,H*.46,U*.34,0,6.29);g.stroke();
       g.fillStyle="#FDE68A";g.fillRect(W/2-U*.07,H*.46-U*.4,U*.14,U*.07);g.restore();
       hollyFrame(true);break;
+    /* ----- Classic kinds (Isaac's Classic recording) ----- */
+    case "colorsoff":
+      base({scale:1.1,filter:"grayscale("+Math.min(1,p*1.5).toFixed(2)+") contrast(1.3) brightness(.92) blur(1.5px)"});
+      vig(.7);break;
+    case "tocolor":
+      base({scale:1.16-p*.1,filter:"grayscale("+Math.max(0,1-p*1.4).toFixed(2)+") saturate(1.7) contrast(1.2)"});
+      break;
+    case "shimmer360":
+      ov("#0B0618",.95);
+      base({rot:p*Math.PI*2*k,scale:1.3,filter:"saturate(1.5) brightness(1.08)"});
+      gradOv([[0,"rgba(255,255,255,0)"],[.5,"rgba(255,255,255,.4)"],[1,"rgba(255,255,255,0)"]],bell,false);
+      parts("spark",26,["#fff","#FDE68A","#F9A8D4"],U*.03,false);break;
+    case "diamondzoom":{
+      ov("#050208",1);
+      var dw=W*(.18+bell*.95),dh=H*(.18+bell*.95);
+      g.save();g.beginPath();
+      g.moveTo(W/2,H/2-dh/2);g.lineTo(W/2+dw/2,H/2);g.lineTo(W/2,H/2+dh/2);g.lineTo(W/2-dw/2,H/2);
+      g.closePath();g.clip();base({scale:1.45-bell*.4});g.restore();
+      g.save();g.strokeStyle="rgba(255,255,255,.95)";g.lineWidth=5;g.beginPath();
+      g.moveTo(W/2,H/2-dh/2);g.lineTo(W/2+dw/2,H/2);g.lineTo(W/2,H/2+dh/2);g.lineTo(W/2-dw/2,H/2);
+      g.closePath();g.stroke();g.restore();break}
+    case "landscapeclose":
+      base({scale:1.08});
+      g.save();g.fillStyle="#000";g.beginPath();
+      g.moveTo(0,0);g.lineTo(W,0);g.lineTo(W,H*(.06+bell*.42));g.lineTo(0,H*bell*.42);
+      g.closePath();g.fill();g.beginPath();
+      g.moveTo(0,H);g.lineTo(W,H);g.lineTo(W,H-H*bell*.42);g.lineTo(0,H-H*(.06+bell*.42));
+      g.closePath();g.fill();g.restore();break;
+    case "sharpenstrong":
+      base({scale:1.06,filter:"contrast(1.75) saturate(1.55) brightness(1.05)"});
+      frameCorners("rgba(255,255,255,.85)",U*.045,4);break;
+    case "lowexposure":
+      base({scale:1.08,filter:"brightness(.42) contrast(1.35) saturate(.7)"});
+      ov("#000",.3*k);vig(.9);break;
+    case "portraitopen":{
+      ov("#000",1);
+      var pw2=W*(.05+.95*p);
+      g.save();g.beginPath();g.rect(W/2-pw2/2,0,pw2,H);g.clip();
+      base({scale:1.18-p*.14});g.restore();
+      g.fillStyle="rgba(255,255,255,.9)";
+      g.fillRect(W/2-pw2/2-2,0,4,H);g.fillRect(W/2+pw2/2-2,0,4,H);break}
+    case "cinema":{
+      base({scale:1.08,filter:"sepia(.28) contrast(1.22) saturate(1.1)"});
+      var bar=H*.17*Math.min(1,p*3.5);
+      g.fillStyle="#000";g.fillRect(0,0,W,bar);g.fillRect(0,H-bar,W,bar);
+      vig(.55);break}
+    case "fadeout":
+      base({scale:1.14-p*.1});ov("#000",p*.97*k);break;
+    case "vignetteclassic":
+      base({scale:1.06,filter:"saturate(1.25) contrast(1.18)"});vig(.98);break;
+    case "theend":{
+      ov("#000",1);
+      var er=Math.max(U*.02,(1-p)*Math.max(W,H)*.72);
+      g.save();g.beginPath();g.arc(W/2,H*.44,er,0,6.29);g.clip();
+      base({scale:1.15});g.restore();
+      if(p>.45)yearText("THE END","#fff",U*.13,H*.86,true);
+      break}
+    case "whiteflash":
+      base({scale:1.08});ov("#ffffff",bell*.93*k);break;
+    case "camfocus2":
+      base({scale:1.14,filter:"blur("+(bell*9*k).toFixed(1)+"px) saturate(1.3)"});
+      frameCorners("rgba(255,255,255,.95)",U*(.16-bell*.07),5);
+      g.save();g.strokeStyle="rgba(255,255,255,.9)";g.lineWidth=3;
+      g.beginPath();g.arc(W/2,H/2,U*(.3-bell*.12),0,6.29);g.stroke();g.restore();break;
+    case "blurryfocus":
+      base({scale:1.16,filter:"blur("+(7*k).toFixed(1)+"px) saturate(1.35) brightness(1.06)"});
+      gradOv([[0,"rgba(255,255,255,.28)"],[1,"rgba(255,255,255,0)"]],.9,true);break;
+    case "whiteout":
+      base({scale:1.1+p*.08});ov("#ffffff",p*.97*k);break;
+    case "horizclose":
+      base({scale:1.08});
+      g.fillStyle="#000";
+      g.fillRect(0,0,W,H*.5*p);g.fillRect(0,H-H*.5*p,W,H*.5*p);break;
+    case "vertclose":
+      base({scale:1.08});
+      g.fillStyle="#000";
+      g.fillRect(0,0,W*.5*p,H);g.fillRect(W-W*.5*p,0,W*.5*p,H);break;
+    case "mirrorfx":
+      if(src){
+        g.save();g.beginPath();g.rect(0,0,W/2,H);g.clip();
+        g.drawImage(src,0,0,W,H);g.restore();
+        g.save();g.beginPath();g.rect(W/2,0,W/2,H);g.clip();
+        g.translate(W,0);g.scale(-1,1);g.drawImage(src,0,0,W,H);g.restore();
+        g.fillStyle="rgba(255,255,255,.85)";g.fillRect(W/2-2,0,4,H);
+      }else base({flip:true});
+      break;
+    case "swingfx":
+      ov("#0B0618",.9);
+      base({rot:Math.sin(p*Math.PI*2)*.24*k,dx:Math.sin(p*Math.PI*2)*W*.07*k,scale:1.22,
+        filter:"saturate(1.4)"});break;
+    case "vertblur":
+      base({scale:1.12,sy:1.3,filter:"blur("+(6*k).toFixed(1)+"px) saturate(1.35)"});
+      base({scale:1.12,sy:1.3,dy:H*.05,alpha:.45,filter:"blur("+(9*k).toFixed(1)+"px)"});
+      base({scale:1.12,sy:1.3,dy:-H*.05,alpha:.45,filter:"blur("+(9*k).toFixed(1)+"px)"});
+      break;
+    case "lazyfx":
+      base({dx:(p-.5)*W*.1*k,dy:Math.sin(p*Math.PI*2)*H*.025,scale:1.14+p*.08,
+        filter:"sepia(.18) saturate(1.25) brightness(1.05)"});break;
+    case "screens2":case "screens3":case "screens4":case "screens6":case "screens9":{
+      var sc=kind==="screens9"||kind==="screens6"?3:kind==="screens4"?2:1,
+          sr=kind==="screens9"?3:kind==="screens3"?3:2;
+      ov("#000",1);
+      if(src){
+        for(var sy2=0;sy2<sr;sy2++)for(var sx2=0;sx2<sc;sx2++)
+          g.drawImage(src,sx2*W/sc+2,sy2*H/sr+2,W/sc-4,H/sr-4);
+      }else base();
+      g.strokeStyle="rgba(255,255,255,.8)";g.lineWidth=3;
+      for(i=1;i<sc;i++){g.beginPath();g.moveTo(W*i/sc,0);g.lineTo(W*i/sc,H);g.stroke()}
+      for(i=1;i<sr;i++){g.beginPath();g.moveTo(0,H*i/sr);g.lineTo(W,H*i/sr);g.stroke()}
+      break}
+    /* ----- Magic cutout kinds (Isaac's Magic cutout recording) ----- */
+    case "warpfit":
+      cutoutBg();
+      cutoutCard(W/2,H/2,W*(.62+.24*Math.abs(Math.cos(p*Math.PI*2)))*k+W*.1,H*.8,
+        Math.sin(p*Math.PI*2)*.05,1,"saturate(1.35)");
+      break;
+    case "voguesweep":
+      cutoutBg("blur(12px) brightness(.5) hue-rotate(40deg) saturate(1.6)");
+      gradOv([[0,"rgba(236,72,153,.35)"],[1,"rgba(124,58,237,.35)"]],.9,false);
+      cutoutCard(W/2+Math.sin(p*Math.PI*2)*W*.14*k,H/2,W*.66,H*.82,
+        Math.sin(p*Math.PI*2)*.1,1,"saturate(1.5) contrast(1.15)");
+      parts("spark",22,["#fff","#F9A8D4","#FDE68A"],U*.03,false);break;
+    case "dynamiccut":{
+      ov("#050208",1);
+      for(var dc=0;dc<3;dc++){
+        g.save();g.beginPath();
+        var dy0=H*dc/3,off=(dc%2?1:-1)*bell*W*.09*k;
+        g.moveTo(0,dy0+H*.07);g.lineTo(W,dy0-H*.05);g.lineTo(W,dy0+H/3-H*.05);
+        g.lineTo(0,dy0+H/3+H*.07);g.closePath();g.clip();
+        base({dx:off,scale:1.16,filter:dc===1?"saturate(1.6)":"saturate(1.25) brightness(.92)"});
+        g.restore();
+        g.save();g.strokeStyle="#fff";g.lineWidth=5;g.beginPath();
+        g.moveTo(0,dy0+H*.07);g.lineTo(W,dy0-H*.05);g.stroke();g.restore();
+      }
+      break}
+    case "timecollage":{
+      ov("#0B0618",1);
+      for(var tc=0;tc<9;tc++){
+        var tcx=tc%3,tcy=Math.floor(tc/3),
+            tp=Math.max(0,Math.min(1,p*1.7-tc*.09)),
+            tsc=.3+.7*(1-Math.pow(1-tp,3));
+        if(src)g.drawImage(src,tcx*W/3+3,tcy*H/3+3,W/3-6,H/3-6);
+        cutoutCard(W*(tcx+.5)/3,H*(tcy+.5)/3,(W/3-14)*tsc,(H/3-14)*tsc,
+          (tc%2?1:-1)*.03,tp,tc%2?"sepia(.35) saturate(1.4)":"saturate(1.35)");
+      }
+      break}
+    case "popout3d":
+      cutoutBg();
+      for(i=4;i>=1;i--)
+        cutoutCard(W/2+i*U*.018,H/2+i*U*.024,W*(.6+bell*.24),H*(.68+bell*.2),
+          -.04,0.35,"brightness(.6) saturate(1.2)");
+      cutoutCard(W/2,H/2,W*(.6+bell*.24)*k+W*.06,H*(.68+bell*.2),-.04,1,
+        "saturate(1.45) contrast(1.15)");
+      parts("spark",16,["#fff","#FDE68A"],U*.026,false);break;
+    case "splitsnap":{
+      ov("#050208",1);
+      var snap=bell*W*.13*k;
+      g.save();g.beginPath();g.rect(0,0,W/2,H);g.clip();
+      base({dx:-snap,scale:1.12,filter:"saturate(1.4)"});g.restore();
+      g.save();g.beginPath();g.rect(W/2,0,W/2,H);g.clip();
+      base({dx:snap,scale:1.12,filter:"saturate(1.4) hue-rotate(-18deg)"});g.restore();
+      g.fillStyle="#fff";g.fillRect(W/2-3,0,6,H);
+      ov("#ffffff",Math.max(0,bell-.82)*3.2*k);break}
+    case "gridassembly":{
+      ov("#0B0618",1);
+      for(var ga=0;ga<6;ga++){
+        var gax=ga%2,gay=Math.floor(ga/2),
+            gp=Math.max(0,Math.min(1,p*1.8-ga*.13)),
+            ge=1-Math.pow(1-gp,3),
+            fromX=(ga%2?W*1.2:-W*.2),fromY=H*(gay+.5)/3;
+        cutoutCard(fromX+(W*(gax+.5)/2-fromX)*ge,fromY,
+          W/2-16,H/3-16,(1-ge)*(ga%2?.35:-.35),gp,
+          ga%2?"saturate(1.45)":"sepia(.25) saturate(1.35)");
+      }
+      break}
+    case "spotlightswap":
+      base({scale:1.1,filter:"brightness(.38) saturate(.85)"});
+      g.save();g.beginPath();
+      g.arc(W*(.3+.4*bell),H*.46,U*.4,0,6.29);g.clip();
+      base({scale:1.28,filter:"saturate(1.55) brightness(1.12)"});g.restore();
+      g.save();g.strokeStyle="rgba(255,244,200,.95)";g.lineWidth=6;
+      g.shadowColor="#FDE68A";g.shadowBlur=30;
+      g.beginPath();g.arc(W*(.3+.4*bell),H*.46,U*.4,0,6.29);g.stroke();g.restore();
+      cutoutCard(W*(.72-.44*bell),H*.78,W*.34,H*.3,.06,.92,"saturate(1.4)");
+      break;
+    case "focusswap":
+      cutoutBg("blur(16px) brightness(.5) saturate(1.2)");
+      cutoutCard(W*.27,H/2,W*.44,H*.72,-.03,1,
+        "blur("+(bell*9*k).toFixed(1)+"px) saturate(1.35)");
+      cutoutCard(W*.73,H/2,W*.44,H*.72,.03,1,
+        "blur("+((1-bell)*9*k).toFixed(1)+"px) saturate(1.35)");
+      break;
+    case "papertear":{
+      ov("#111827",1);
+      var tear=bell*W*.16*k;
+      for(var pt=0;pt<2;pt++){
+        g.save();g.beginPath();
+        var dir=pt?1:-1;
+        g.moveTo(pt?W:0,0);
+        for(var ty=0;ty<=8;ty++)
+          g.lineTo(W/2+dir*tear+((ty*37)%23-11),H*ty/8);
+        g.lineTo(pt?W:0,H);g.closePath();g.clip();
+        base({dx:dir*tear,scale:1.14,filter:"saturate(1.4)"});
+        g.restore();
+      }
+      g.save();g.strokeStyle="#fff";g.lineWidth=6;g.lineJoin="round";g.beginPath();
+      for(var ty2=0;ty2<=8;ty2++){
+        var tx2=W/2+((ty2*37)%23-11);
+        if(ty2===0)g.moveTo(tx2,0);else g.lineTo(tx2,H*ty2/8);
+      }
+      g.stroke();g.restore();break}
+    case "flip3d":
+      cutoutBg("blur(12px) brightness(.5) hue-rotate(-30deg) saturate(1.5)");
+      cutoutCard(W/2,H/2,Math.max(W*.07,W*.7*Math.abs(Math.cos(p*Math.PI*2))),H*.8,
+        Math.sin(p*Math.PI*2)*.06,1,"saturate(1.5) contrast(1.15)");
+      break;
+    case "risingup":{
+      cutoutBg();
+      var rise=1-Math.pow(1-Math.min(1,p*1.25),3);
+      cutoutCard(W/2,H*(1.25-.75*rise),W*.68,H*.8,Math.sin(p*Math.PI)*-.04,1,
+        "saturate(1.45)");
+      parts("spark",24,["#fff","#FDE68A","#A78BFA"],U*.03,true);break}
+    case "layerbuild":
+      cutoutBg("blur(14px) brightness(.48) saturate(1.25)");
+      for(i=0;i<4;i++){
+        var lp=Math.max(0,Math.min(1,p*1.9-i*.22)),
+            le=1-Math.pow(1-lp,3);
+        cutoutCard(W/2+(i-1.5)*W*.09*le,H/2+(1.5-i)*H*.055*le+(1-le)*H*.3,
+          W*.58,H*.68,(i-1.5)*.07*le,lp,
+          i===3?"saturate(1.55) contrast(1.15)":"saturate(1.2) brightness(.85)");
+      }
+      break;
+    case "flashback":
+      base({dx:Math.sin(p*26)*W*.015,scale:1.14,
+        filter:"sepia(.65) contrast(1.25) saturate(.85) brightness(.95)"});
+      base({dx:W*.06,alpha:.35*bell,scale:1.2,filter:"sepia(.8) brightness(1.2)"});
+      ov("#FFF7E0",bell*.45*k);
+      grain(900,.5*k);vig(.9);break;
     default:base({filter:"saturate(1.45) contrast(1.15)"});
       gradOv([[0,"rgba(124,58,237,.4)"],[1,"rgba(236,72,153,.3)"]],.8,false);
       parts("spark",18,["#fff","#FDE68A"],U*.026,false);break;
@@ -4840,7 +5131,7 @@ function wireTransPicker(){
   };
 }
 
-var EFFECT_CATS=["Trending","New Year","Classic","Magic cutout","Hits","B.Duck","Impact"]; /* Video effects tabs from Isaac's recording; Impact kept after them */
+var EFFECT_CATS=["Trending","New Year","Classic","Magic cutout","Hits","B.Duck","Intro & Outro","Wild Pics","Party","Impact"]; /* Video effects tabs from Isaac's recordings; Impact kept after them */
 var EFFECT_DEFS=[
  ["kenburns","Slow zoom","Gentle push-in while the block runs",false,"Video effects"],
  ["vignette","Vignette","Darkened cinema edges",false,"Video effects"],
@@ -4909,6 +5200,24 @@ VFX_NEWYEAR.forEach(function(s,i){
     parts[1]==="none"?"No effect — tap to clear effects at the playhead"
       :"New Year video effect — lands as a block on the EFFECTS track",
     parts[2]==="1","New Year"]);
+});
+/* Classic video effects from Isaac's recording, in his order —
+   duplicates and Pro diamonds preserved. */
+VFX_CLASSIC.forEach(function(s,i){
+  var parts=s.split("|");
+  EFFECT_DEFS.push(["clfx"+i,parts[0],
+    parts[1]==="none"?"No effect — tap to clear effects at the playhead"
+      :"Classic video effect — lands as a block on the EFFECTS track",
+    parts[2]==="1","Classic"]);
+});
+/* Magic cutout video effects from Isaac's recording, in his order —
+   Pro diamonds preserved. */
+VFX_MAGIC.forEach(function(s,i){
+  var parts=s.split("|");
+  EFFECT_DEFS.push(["mcfx"+i,parts[0],
+    parts[1]==="none"?"No effect — tap to clear effects at the playhead"
+      :"Magic cutout video effect — lands as a block on the EFFECTS track",
+    parts[2]==="1","Magic cutout"]);
 });
 var junctionTrans=[]; /* junctionTrans[i] = transition between clip i and i+1 */
 var fxBlocks=[];      /* {id,key,start,dur,intensity} on the EFFECTS track */
@@ -8889,10 +9198,10 @@ function buildPanels(){
        '<span class="fx-state" style="display:block">'+(n?"● ON TIMELINE ×"+n+" · TAP TO ADD ANOTHER":"+ ADD AT PLAYHEAD")+'</span></span></button>';
     };
     var fxSoonHTML=function(top){
-      return '<button class="fx-card fx-soon" data-fxsoon="'+top+'" aria-label="More '+top+' coming from your screenshots">'+
+      return '<button class="fx-card fx-soon" data-fxsoon="'+top+'" aria-label="More '+top+' coming from your recording">'+
        '<span class="fx-n">+ More '+top+'</span>'+
-       '<span class="fx-d" style="display:block">This row is ready for your '+top+' screenshots — send them and each effect gets built here with its own sample preview, like Transitions.</span>'+
-       '<span class="fx-state" style="display:block">READY FOR YOUR SCREENSHOTS</span></button>';
+       '<span class="fx-d" style="display:block">This row is ready for your '+top+' recording — send it and each effect gets built here with its own sample preview, like Classic.</span>'+
+       '<span class="fx-state" style="display:block">READY FOR YOUR RECORDING</span></button>';
     };
     if(selB){
       var sd=fxDef(selB.key), tot2=Math.max(.5,totalDur());
@@ -8921,6 +9230,10 @@ function buildPanels(){
          ?'<p class="sub">'+VFX_TRENDING.length+' Trending video effects, in the order from your recording. Tap one and it lands on the EFFECTS track at the playhead — strong in preview and export. Tap None to clear effects at the playhead.</p>'
          :state.fxCat==="New Year"
          ?'<p class="sub">'+VFX_NEWYEAR.length+' New Year video effects, in the order from your recording. Tap one and it lands on the EFFECTS track at the playhead — strong in preview and export. Tap None to clear effects at the playhead.</p>'
+         :state.fxCat==="Classic"
+         ?'<p class="sub">'+VFX_CLASSIC.length+' Classic video effects, in the order from your recording. Tap one and it lands on the EFFECTS track at the playhead — strong in preview and export. Tap None to clear effects at the playhead.</p>'
+         :state.fxCat==="Magic cutout"
+         ?'<p class="sub">'+VFX_MAGIC.length+' Magic cutout video effects, in the order from your recording. Select &amp; tap to apply — it lands on the EFFECTS track at the playhead, strong in preview and export. Tap None to clear effects at the playhead.</p>'
          :"")+
        '<div class="field"><div class="fx-grid">'+
        (EFFECT_DEFS.some(function(f){return f[4]===state.fxCat})
@@ -9213,7 +9526,7 @@ function wirePanels(){
   document.querySelectorAll("[data-addfx]").forEach(function(b){
     b.onclick=function(){
       var def=fxDef(b.dataset.addfx);if(!def)return;
-      if(def[0]==="vfx0"||def[0]==="nyfx0"){
+      if(def[0]==="vfx0"||def[0]==="nyfx0"||def[0]==="clfx0"||def[0]==="mcfx0"){
         var before=fxBlocks.length;
         fxBlocks=fxBlocks.filter(function(x){
           return !(state.time>=x.start&&state.time<x.start+x.dur)});
@@ -9233,7 +9546,7 @@ function wirePanels(){
   });
   document.querySelectorAll("[data-fxsoon]").forEach(function(b){
     b.onclick=function(){
-      toast("Send your "+b.dataset.fxsoon+" screenshots next — each one gets built right here, with a sample preview");
+      toast("Send your "+b.dataset.fxsoon+" recording next — each effect gets built right here, with a sample preview");
     };});
   document.querySelectorAll("[data-fxtool]").forEach(function(b){
     b.onclick=function(){
@@ -11412,7 +11725,8 @@ function render(now){
     ctx.fillStyle="#000";
     ctx.fillRect(0,0,W,H*.125*lvLetter);ctx.fillRect(0,H-H*.125*lvLetter,W,H*.125*lvLetter);
   }
-  /* Trending video-effect blocks — same renderer as the tiles, on the
+  /* Video-effect blocks (Trending / New Year / Classic) — same
+     renderer as the tiles, on the
      same canvas the export records, so they bake into the file. */
   fxBlocks.forEach(function(vb){
     var vkind=VFX_KIND[vb.key];
