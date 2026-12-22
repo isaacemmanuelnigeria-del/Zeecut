@@ -213,6 +213,11 @@ input[type=range]{accent-color:var(--lime);height:36px;cursor:pointer}
 .filter-card .thumb{height:52px;background:linear-gradient(120deg,#f59e0b,#EC4899 45%,#8b5cf6 75%,#22d3ee)}
 .filter-card .fname{padding:8px 9px;font-weight:700;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
 .filter-card.on{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime)}
+/* per-clip colour: which clip is being graded + copy/paste between clips */
+.grade-target b{color:var(--ink)}
+.grade-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.grade-actions .btn{flex:1 1 132px;min-height:44px;padding:9px 10px;font-size:13.5px;white-space:nowrap}
+.grade-copied{margin-top:6px}
 .upload-box{border:1.5px dashed #3a3a55;transition:border-color .15s,background .15s}
 .upload-box.drag{border-color:var(--lime);background:#221243}
 .upload-box{border-radius:14px;padding:20px 14px;text-align:center;color:var(--mut);font-size:13.5px;line-height:1.55}
@@ -2519,7 +2524,7 @@ var state={
   selTrans:-1, fxMode:"effects", transCat:"Trending", transSearch:"", transSaved:false, fxCat:"Trending", fxTop:"Video effects", selFx:0,
   grain:false, letterbox:false, sparkles:false, shake:false, kenburns:true,
   volume:80, muted:false, audioName:"", audioTrack:"none", beatSync:true, selAudio:null, audioFocus:false, extractMuteOrig:true, extractBusy:false, extractMsg:"", extractErr:false, warmth:0, exportRes:"720",
-  selClip:0, tool:"", freeExportsUsed:0, aiTrialsUsed:0, autocutUsed:0, clipperUsed:0, aigenUsed:0, captionMode:"captions", timedLines:[], enhanced:false, user:null, aiPrompt:"", aiPlan:[], removeBg:false, retouchSmooth:0, retouchSkin:0, retouchGlow:0, retouchTeeth:0, retouchBlemish:0, aiSample:null, aiMineName:"", aiAnalysing:false, aiSampleLink:"", aiLinkMsg:null,
+  selClip:0, copiedGrade:null, copiedGradeFrom:"", tool:"", freeExportsUsed:0, aiTrialsUsed:0, autocutUsed:0, clipperUsed:0, aigenUsed:0, captionMode:"captions", timedLines:[], enhanced:false, user:null, aiPrompt:"", aiPlan:[], removeBg:false, retouchSmooth:0, retouchSkin:0, retouchGlow:0, retouchTeeth:0, retouchBlemish:0, aiSample:null, aiMineName:"", aiAnalysing:false, aiSampleLink:"", aiLinkMsg:null,
   beatMarkers:null, musicSlot:""
 };
 var uid=1;
@@ -2528,8 +2533,103 @@ var sceneDefs=[
   {title:"THE STORY",sub:"smooth cuts, clean colour",h1:265,h2:325},
   {title:"THE PAYOFF",sub:"export. post. get booked.",h1:190,h2:265}
 ];
+/* ---------- per-clip colour grade ----------
+   Every clip carries its own grade {filter,brightness,contrast,
+   saturation,warmth}. state.filter/brightness/... mirror the SELECTED
+   clip (and act as the default a brand-new clip starts from), so older
+   flows that read them keep working, while Adjust/Filters edit only the
+   selected clip and the preview/export grade the clip at the playhead.
+   Whole-project looks (template, AI Edit, sample copy) deliberately
+   apply to every clip via applyGradeToAllClips. */
+function gradeFromState(){
+  return {filter:state.filter||"none",
+    brightness:state.brightness==null?100:state.brightness,
+    contrast:state.contrast==null?100:state.contrast,
+    saturation:state.saturation==null?100:state.saturation,
+    warmth:state.warmth==null?0:state.warmth};
+}
+function cloneGrade(g){
+  var d=gradeFromState();g=g||{};
+  return {filter:g.filter||d.filter,
+    brightness:g.brightness==null?d.brightness:g.brightness,
+    contrast:g.contrast==null?d.contrast:g.contrast,
+    saturation:g.saturation==null?d.saturation:g.saturation,
+    warmth:g.warmth==null?d.warmth:g.warmth};
+}
+function clipGrade(c){
+  if(!c)return gradeFromState();
+  if(!c.grade||typeof c.grade!=="object")c.grade=gradeFromState();
+  else c.grade=cloneGrade(c.grade);
+  return c.grade;
+}
+function selectedClip(){return (typeof clips!=="undefined"&&clips[state.selClip])||null}
+function syncGradeMirror(){
+  var c=selectedClip();if(!c)return;
+  var g=clipGrade(c);
+  state.filter=g.filter;state.brightness=g.brightness;state.contrast=g.contrast;
+  state.saturation=g.saturation;state.warmth=g.warmth;
+}
+function setClipGrade(c,g){
+  if(!c)return null;
+  c.grade=cloneGrade(g);
+  if(c===selectedClip())syncGradeMirror();
+  return c.grade;
+}
+function applyGradeToAllClips(g){
+  var gr=cloneGrade(g||gradeFromState());
+  state.filter=gr.filter;state.brightness=gr.brightness;state.contrast=gr.contrast;
+  state.saturation=gr.saturation;state.warmth=gr.warmth;
+  if(typeof clips!=="undefined")clips.forEach(function(c){c.grade=cloneGrade(gr)});
+  return (typeof clips!=="undefined")?clips.length:0;
+}
+function gradeTargetHTML(){
+  var c=selectedClip();
+  if(!c)return '<p class="sub grade-target">Add a clip first — colour is set per clip.</p>';
+  return '<p class="sub grade-target">Editing <b>Clip '+(state.selClip+1)+' · '+esc(c.name)+
+   '</b> — colour applies to this clip only. Tap Paste to all clips to match the rest.</p>';
+}
+function gradeActionsHTML(){
+  var c=selectedClip(),dis=c?"":" disabled",
+      pasteDis=(c&&state.copiedGrade)?"":" disabled";
+  return '<div class="grade-actions" role="group" aria-label="Copy colour between clips">'+
+   '<button type="button" class="btn btn-lime" data-grade-action="paste-all"'+dis+'>Paste to all clips</button>'+
+   '<button type="button" class="btn" data-grade-action="copy"'+dis+'>Copy colour</button>'+
+   '<button type="button" class="btn" data-grade-action="paste"'+pasteDis+'>Paste colour</button></div>'+
+   (state.copiedGrade?'<p class="sub grade-copied">Copied colour ready'+
+     (state.copiedGradeFrom?' from '+esc(state.copiedGradeFrom):'')+
+     ' — select another clip, then Paste colour.</p>':"");
+}
+function gradeHistory(){if(typeof pushHistory==="function"&&typeof undoStack!=="undefined"&&undoStack)pushHistory()}
+function copySelectedGrade(){
+  var c=selectedClip();
+  if(!c){toast("Add a clip first, then copy its colour");return}
+  state.copiedGrade=cloneGrade(clipGrade(c));
+  state.copiedGradeFrom="Clip "+(state.selClip+1)+" · "+c.name;
+  buildPanels();
+  toast("Colour copied from Clip "+(state.selClip+1)+" — select another clip and tap Paste colour");
+}
+function pasteCopiedGrade(){
+  var c=selectedClip();
+  if(!c){toast("Add a clip first, then paste colour onto it");return}
+  if(!state.copiedGrade){toast("Copy colour from a clip first");return}
+  gradeHistory();
+  setClipGrade(c,state.copiedGrade);state.presetLook=false;
+  buildPanels();
+  toast("Colour pasted to Clip "+(state.selClip+1)+" · "+c.name);
+}
+function pasteGradeToAll(){
+  var c=selectedClip();
+  if(!c){toast("Add a clip first, then paste its colour to all clips");return}
+  if(clips.length<2){toast("Only one clip on the timeline — add another clip to paste colour to");return}
+  gradeHistory();
+  var g=cloneGrade(clipGrade(c));
+  clips.forEach(function(x){x.grade=cloneGrade(g)});
+  syncGradeMirror();state.presetLook=false;
+  buildPanels();
+  toast("Colour pasted to all "+clips.length+" clips");
+}
 function makeScene(i){var d=sceneDefs[i%sceneDefs.length];
-  return {id:uid++,type:"scene",demo:true,name:"Demo · "+d.title,title:d.title,sub:d.sub,h1:d.h1,h2:d.h2,duration:3,trimStart:0,trimEnd:3};}
+  return {id:uid++,type:"scene",demo:true,name:"Demo · "+d.title,title:d.title,sub:d.sub,h1:d.h1,h2:d.h2,duration:3,trimStart:0,trimEnd:3,grade:gradeFromState()};}
 /* Preset/demo/template overlays are not the user's edit. The moment their own
    media lands, demo scenes and any preset headline, captions and look are
    cleared so preview and export show only their media. Anything the user
@@ -2542,6 +2642,7 @@ function clearPresetOverlays(){
   state.presetCaptions=false;
   if(state.presetLook){
     state.filter="none";state.brightness=state.contrast=state.saturation=100;state.warmth=0;
+    applyGradeToAllClips();
     state.transition="none";
     state.vignette=state.particles=state.glow=state.grain=state.letterbox=false;
     state.sparkles=state.shake=state.kenburns=state.removeBg=false;
@@ -13426,6 +13527,8 @@ function openFxTop(top){
 }
 function openTool(name){
   state.tool=name;
+  /* Colour panels must show the selected clip's grade, fresh on open */
+  if(name==="adjust"||name==="filters")buildPanels();
   document.querySelectorAll(".tool").forEach(function(x){x.classList.toggle("on",x.dataset.tool===name)});
   document.querySelectorAll(".panel").forEach(function(pn){pn.classList.toggle("on",pn.id==="panel-"+name)});
   $("sheetTitle").textContent=name==="effects"?fxSheetTitle():toolLabel(name);
@@ -13476,16 +13579,18 @@ var FILTER_PARAMS={
   neon:{sat:2,con:1.25,bri:1,sep:0,gray:0,hue:18},
   filmpro:{sat:1.15,con:1.22,bri:1.02,sep:.15,gray:0,hue:0}
 };
-function filterCSS(){
-  var f=FILTERS.filter(function(x){return x[0]===state.filter})[0];
-  return (f&&f[2]!=="none"?f[2]:"")+" brightness("+state.brightness+"%) contrast("+state.contrast+"%) saturate("+state.saturation+"%) hue-rotate("+state.warmth+"deg)";
+function filterCSS(grade){
+  var g=cloneGrade(grade||gradeFromState());
+  var f=FILTERS.filter(function(x){return x[0]===g.filter})[0];
+  return (f&&f[2]!=="none"?f[2]:"")+" brightness("+g.brightness+"%) contrast("+g.contrast+"%) saturate("+g.saturation+"%) hue-rotate("+g.warmth+"deg)";
 }
 var ctxFilterOK=(function(){try{var t=document.createElement("canvas").getContext("2d");t.filter="blur(2px)";return t.filter==="blur(2px)"}catch(e){return false}})();
 function matMul(a,b){var r=[0,0,0,0,0,0,0,0,0];for(var i=0;i<3;i++)for(var j=0;j<3;j++){var v=0;for(var k=0;k<3;k++)v+=a[i*3+k]*b[k*3+j];r[i*3+j]=v}return r}
-function gradeMatrix(){
-  var fp=FILTER_PARAMS[state.filter]||FILTER_PARAMS.none;
-  var sat=fp.sat*state.saturation/100, con=fp.con*state.contrast/100, bri=fp.bri*state.brightness/100;
-  var hue=(fp.hue+state.warmth)*Math.PI/180, cos=Math.cos(hue), sin=Math.sin(hue);
+function gradeMatrix(grade){
+  var g=cloneGrade(grade||gradeFromState());
+  var fp=FILTER_PARAMS[g.filter]||FILTER_PARAMS.none;
+  var sat=fp.sat*g.saturation/100, con=fp.con*g.contrast/100, bri=fp.bri*g.brightness/100;
+  var hue=(fp.hue+g.warmth)*Math.PI/180, cos=Math.cos(hue), sin=Math.sin(hue);
   var mHue=[.213+.787*cos-.213*sin,.715-.715*cos-.715*sin,.072-.072*cos+.928*sin,
             .213-.213*cos+.143*sin,.715+.285*cos+.140*sin,.072-.072*cos-.283*sin,
             .213-.213*cos-.787*sin,.715-.715*cos+.715*sin,.072+.928*cos+.072*sin];
@@ -13498,8 +13603,8 @@ function gradeMatrix(){
   var scale=con*bri, off=127.5*(1-con)*bri;
   return {m:m.map(function(v){return v*scale}),off:off};
 }
-function applyGradePixels(cnv){
-  var g=gradeMatrix(), m=g.m, off=g.off;
+function applyGradePixels(cnv,grade){
+  var g=gradeMatrix(grade), m=g.m, off=g.off;
   if(Math.abs(m[0]-1)<.001&&Math.abs(m[4]-1)<.001&&Math.abs(m[8]-1)<.001&&Math.abs(off)<.5&&
      Math.abs(m[1])<.001&&Math.abs(m[2])<.001&&Math.abs(m[3])<.001&&Math.abs(m[5])<.001&&Math.abs(m[6])<.001&&Math.abs(m[7])<.001)return;
   var c2=cnv.getContext("2d"), img=c2.getImageData(0,0,cnv.width,cnv.height), d=img.data;
@@ -16017,6 +16122,8 @@ function toggleRow(id,name,sub,on,pro){
 
 function buildPanels(){
   var sel=clips[state.selClip];
+  var selGrade=sel?clipGrade(sel):gradeFromState();
+  syncGradeMirror(); /* state colour fields always mirror the selected clip */
   var html="";
   /* MEDIA */
   html+='<div class="panel'+(state.tool==="media"?" on":"")+'" id="panel-media"><h3>Media</h3>'+
@@ -16057,9 +16164,10 @@ function buildPanels(){
    '<div class="field"><label>Animation</label>'+chipRow("textAnim",[["none","None"],["pop","Pop in"],["fade","Fade"],["rise","Rise up"]],state.textAnim)+'</div></div>';
   /* FILTERS */
   html+='<div class="panel'+(state.tool==="filters"?" on":"")+'" id="panel-filters"><h3>Filters</h3>'+
-   '<p class="sub">One-tap colour grades. Six free, the two loudest are Pro.</p><div class="filter-grid">'+
+   '<p class="sub">One-tap colour grades for the selected clip. Six free, the two loudest are Pro.</p>'+
+   gradeTargetHTML()+gradeActionsHTML()+'<div class="filter-grid">'+
    FILTERS.map(function(f){
-     return '<button class="filter-card'+(f[0]===state.filter?" on":"")+'" data-filter="'+f[0]+'">'+
+     return '<button class="filter-card'+(f[0]===selGrade.filter?" on":"")+'" data-filter="'+f[0]+'">'+
       '<div class="thumb"><canvas data-picker-thumb="filter" data-filter-thumb="'+f[0]+'" width="320" height="112" aria-hidden="true" style="filter:'+(f[2]==="none"?"none":f[2])+'"></canvas></div>'+
       '<div class="fname">'+f[1]+(f[3]?'<span class="pro-pill">PRO</span>':'<span class="free-pill">FREE</span>')+'</div></button>'}).join("")+
    '</div></div>';
@@ -16267,13 +16375,15 @@ function buildPanels(){
    toggleRow("muteToggle","Mute everything","Silence clip + track audio.",state.muted,false)+'</div>';
   /* ADJUST */
   html+='<div class="panel'+(state.tool==="adjust"?" on":"")+'" id="panel-adjust"><h3>Adjust</h3>'+
-   '<p class="sub">Fine-tune the grade on top of your filter.</p>'+
-   rangeField("Brightness","brightness",40,170,state.brightness,"%")+
-   rangeField("Contrast","contrast",40,180,state.contrast,"%")+
-   rangeField("Saturation","saturation",0,220,state.saturation,"%")+
-   rangeField("Warmth","warmth",-40,40,state.warmth,"°")+
+   '<p class="sub">Fine-tune the grade on top of your filter — selected clip only.</p>'+
+   gradeTargetHTML()+
+   rangeField("Brightness","brightness",40,170,selGrade.brightness,"%")+
+   rangeField("Contrast","contrast",40,180,selGrade.contrast,"%")+
+   rangeField("Saturation","saturation",0,220,selGrade.saturation,"%")+
+   rangeField("Warmth","warmth",-40,40,selGrade.warmth,"°")+
    '<div style="display:flex;gap:9px"><button class="btn btn-lime" id="autoEnhance" style="flex:1">✦ Auto enhance</button>'+
-   '<button class="btn" id="resetAdjust" style="flex:1">Reset</button></div></div>';
+   '<button class="btn" id="resetAdjust" style="flex:1">Reset</button></div>'+
+   gradeActionsHTML()+'</div>';
   /* RETOUCH */
   html+='<div class="panel'+(state.tool==="retouch"?" on":"")+'" id="panel-retouch"><h3>Retouch</h3>'+
    '<p class="sub">Beauty retouch for faces in your photos and video — every slider changes the preview live. Basic retouch is free; advanced options are Pro.</p>'+
@@ -16403,6 +16513,15 @@ function wireRange(id,key,unit,after){
     state[key]=parseFloat(el.value);
     var o=$(id+"Out");if(o)o.textContent=el.value+(unit||"");
     if(after)after();
+  });
+}
+function wireGradeRange(id,key,unit){
+  var el=$(id);if(!el)return;
+  el.addEventListener("input",function(){
+    var c=selectedClip();if(!c)return;
+    clipGrade(c)[key]=parseFloat(el.value);
+    syncGradeMirror();state.presetLook=false;
+    var o=$(id+"Out");if(o)o.textContent=el.value+(unit||"");
   });
 }
 function wireChips(id,key){
@@ -16550,8 +16669,17 @@ function wirePanels(){
   document.querySelectorAll("[data-filter]").forEach(function(b){
     b.onclick=function(){
       var f=FILTERS.filter(function(x){return x[0]===b.dataset.filter})[0];
+      var c=selectedClip();
+      if(!c){toast("Add a clip first — filters are set per clip");return}
       if(f[3]&&proGate(f[1]+" filter"))return;
-      state.filter=f[0];state.presetLook=false;buildPanels();toast(f[1]+" filter applied");
+      clipGrade(c).filter=f[0];syncGradeMirror();state.presetLook=false;buildPanels();
+      toast(f[1]+" filter applied to Clip "+(state.selClip+1)+" only");
+    };});
+  document.querySelectorAll("[data-grade-action]").forEach(function(b){
+    b.onclick=function(){
+      if(b.dataset.gradeAction==="paste-all")pasteGradeToAll();
+      else if(b.dataset.gradeAction==="copy")copySelectedGrade();
+      else if(b.dataset.gradeAction==="paste")pasteCopiedGrade();
     };});
   document.querySelectorAll("[data-sticker]").forEach(function(b){
     b.onclick=function(){state.sticker=(state.sticker===b.dataset.sticker?"":b.dataset.sticker);buildPanels();
@@ -16576,10 +16704,14 @@ function wirePanels(){
   wireExtractPanel();
   var mt=$("muteToggle");if(mt)mt.addEventListener("click",applyVolume);
   ["brightness","contrast","saturation"].forEach(function(id){
-    wireRange(id,id,"%",function(){state.presetLook=false});});
-  wireRange("warmth","warmth","°",function(){state.presetLook=false});
+    wireGradeRange(id,id,"%");});
+  wireGradeRange("warmth","warmth","°");
   var ae=$("autoEnhance");if(ae)ae.onclick=function(){autoEnhance();buildPanels()};
-  var ra=$("resetAdjust");if(ra)ra.onclick=function(){state.brightness=state.contrast=state.saturation=100;state.warmth=0;buildPanels();toast("Adjustments reset")};
+  var ra=$("resetAdjust");if(ra)ra.onclick=function(){
+    var c=selectedClip();if(!c){toast("Add a clip first — adjustments are per clip");return}
+    var g=clipGrade(c);g.brightness=g.contrast=g.saturation=100;g.warmth=0;
+    syncGradeMirror();buildPanels();
+    toast("Clip "+(state.selClip+1)+" adjustments reset")};
   ["retouchSmooth","retouchSkin","retouchGlow"].forEach(function(id){
     wireRange(id,id,id==="retouchSkin"?"":"%");
   });
@@ -16698,9 +16830,13 @@ function wirePanels(){
     };});
 }
 function autoEnhance(){
-  state.brightness=108;state.contrast=116;state.saturation=124;state.warmth=6;
+  var c=selectedClip();
+  if(!c){toast("Add a clip first — Auto enhance works per clip");return}
+  var g=clipGrade(c);
+  g.brightness=108;g.contrast=116;g.saturation=124;g.warmth=6;
+  syncGradeMirror();
   state.presetLook=false;state.enhanced=true;
-  toast("Auto enhance applied — brightness, contrast, colour and warmth lifted. Check the preview");
+  toast("Auto enhance applied to Clip "+(state.selClip+1)+" — brightness, contrast, colour and warmth lifted. Paste to all clips to match the rest");
 }
 function runAiEdit(){
   var prompt=(state.aiPrompt||"").trim();
@@ -16750,6 +16886,7 @@ function runAiEdit(){
   else if(exciting){state.saturation=128;state.contrast=114;state.brightness=104;plan.push("Colour and contrast boosted for energy")}
   else if(simple){state.saturation=100;state.brightness=103;state.contrast=105;plan.push("Balanced, natural colour levels")}
   else{state.saturation=112;state.contrast=108;state.brightness=104}
+  applyGradeToAllClips(); /* AI Edit grades the whole project, every clip */
   /* effects */
   if(simple){
     state.particles=state.sparkles=state.shake=state.glow=state.grain=state.letterbox=false;
@@ -17570,7 +17707,8 @@ function useTemplate(t,onUse){
       var sl=t.slots?t.slots[i]:null;
       var clip={id:uid++,type:"tplscene",demo:true,template:t,sceneIdx:i,sceneStart:acc,
         name:"Slot "+(i+1)+" · "+line,duration:durs[i],trimStart:0,trimEnd:durs[i],
-        tplMotion:sl?{zoom:sl.zoom,rot:sl.rot,flash:sl.flash,slotLabel:sl.label}:null};
+        tplMotion:sl?{zoom:sl.zoom,rot:sl.rot,flash:sl.flash,slotLabel:sl.label}:null,
+        grade:gradeFromState()};
       acc+=durs[i];return clip;
     });
     pendingTemplate={name:t.name.replace(" ★",""),sceneDurs:durs.slice(),total:tplTotalDur(t),
@@ -17587,6 +17725,7 @@ function useTemplate(t,onUse){
         text:nsl.transText||"WORK"});
     }
   }
+  applyGradeToAllClips(); /* template look lands on every clip/slot */
   state.selClip=0;state.time=0;
   $("projectName").value=t.name.replace(" ★","")+" template";
   setAspect(state.aspect);
@@ -17723,6 +17862,7 @@ function copySampleEdit(){
     while(t0<mine.trimEnd-.2&&chunks.length<8){
       var end=Math.min(mine.trimEnd,t0+seg);
       var ch=Object.assign({},mine);ch.id=uid++;ch.trimStart=t0;ch.trimEnd=end;
+      ch.grade=cloneGrade(clipGrade(mine));
       ch.name=mine.name.replace(/ \(\d+\)$/,"")+(chunks.length?" ("+(chunks.length+1)+")":"");
       chunks.push(ch);t0=end;
     }
@@ -17753,6 +17893,7 @@ function copySampleEdit(){
   state.warmth=Math.max(-25,Math.min(25,Math.round(smp.warm*130)));
   state.brightness=Math.max(92,Math.min(112,Math.round(100+(smp.bri-.5)*22)));
   state.contrast=smp.motion>.14?114:106;
+  applyGradeToAllClips(); /* sample grade lands on every clip */
   state.vignette=true;state.kenburns=true;
   /* text + captions */
   state.captionOn=true;
@@ -18220,7 +18361,8 @@ function addDemoClip(){
    so media elements and filmstrips survive a restore. */
 var undoStack=[],redoStack=[];
 function snapshotClips(){
-  return {clips:clips.map(function(c){return Object.assign({},c)}),
+  return {clips:clips.map(function(c){var o=Object.assign({},c);
+      o.grade=cloneGrade(clipGrade(c));return o}),
     selClip:state.selClip,time:state.time,
     junctionTrans:junctionTrans.map(function(j){return Object.assign({},j)}),
     fxBlocks:fxBlocks.map(function(b){return Object.assign({},b)}),
@@ -18234,6 +18376,7 @@ function pushHistory(){
 }
 function restoreClips(snap){
   clips=snap.clips;state.selClip=snap.selClip;state.time=snap.time;
+  syncGradeMirror();
   junctionTrans=snap.junctionTrans;fxBlocks=snap.fxBlocks;
   if(snap.audioClips){audioClips=snap.audioClips;state.selAudio=snap.selAudio;
     state.audioFocus=!!snap.audioFocus}
@@ -18298,6 +18441,7 @@ $("splitBtn").onclick=function(){
      marks a cut point, it never stops, restarts or silences the audio. */
   var right=Object.assign({},c);
   right.id=uid++;right.name=c.name+" (2)";right.trimStart=cut;right.trimEnd=c.trimEnd;
+  right.grade=cloneGrade(clipGrade(c)); /* split part inherits the grade */
   c.trimEnd=cut;
   clips.splice(idx+1,0,right);state.selClip=idx+1;
   renderTimeline();buildPanels();syncMedia(false);
@@ -18307,6 +18451,7 @@ $("dupBtn").onclick=function(){
   var c=clips[state.selClip];if(!c)return;
   pushHistory();
   var copy=Object.assign({},c);copy.id=uid++;copy.name=c.name+" copy";
+  copy.grade=cloneGrade(clipGrade(c)); /* duplicate inherits the grade */
   copy.el=cloneVideoEl(c);
   clips.splice(state.selClip+1,0,copy);state.selClip++;
   renderTimeline();buildPanels();syncMedia(false);toast("Clip duplicated");
@@ -18409,11 +18554,13 @@ function addMediaFiles(fileList){
             if(end-at<.2)return;
             var chunk=Object.assign({},src);
             chunk.id=uid++;chunk.trimStart=at;chunk.trimEnd=end;
+            chunk.grade=cloneGrade(clipGrade(src));
             incoming.push(chunk);at=end;
           });
           if(at<src.trimEnd-.2&&incoming.length>=remaining.length){
             var tail=Object.assign({},src);
             tail.id=uid++;tail.trimStart=at;tail.name=src.name+" (rest)";
+            tail.grade=cloneGrade(clipGrade(src));
             incoming.push(tail);
           }
         }
@@ -18425,6 +18572,7 @@ function addMediaFiles(fileList){
             else c.trimEnd=Math.min(c.trimEnd,c.trimStart+d);
             c.name="Slot "+(rc.sceneIdx+1)+" · "+(sl?sl.label:rc.name);
             if(sl)c.tplMotion={zoom:sl.zoom,rot:sl.rot,flash:sl.flash,slotLabel:sl.label};
+            c.grade=cloneGrade(clipGrade(rc)); /* filled slot keeps the slot grade */
             assign[rc.id]=c;filledNow++;
           }else extras.push(c);
         });
@@ -18480,7 +18628,7 @@ function addMediaFiles(fileList){
       v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";v.muted=false;
       v.onloadedmetadata=function(){
         var d=(isFinite(v.duration)&&v.duration>0)?Math.min(v.duration,120):5;
-        ok({id:uid++,type:"video",name:f.name.replace(/\.[^.]+$/,""),duration:d,trimStart:0,trimEnd:d,el:v,src:url});
+        ok({id:uid++,type:"video",name:f.name.replace(/\.[^.]+$/,""),duration:d,trimStart:0,trimEnd:d,el:v,src:url,grade:gradeFromState()});
         try{v.currentTime=Math.min(.05,d/2)}catch(e){}
         applyVolume();
       };
@@ -18490,7 +18638,7 @@ function addMediaFiles(fileList){
     }else{
       var img=new Image();
       img.onload=function(){
-        ok({id:uid++,type:"image",name:f.name.replace(/\.[^.]+$/,""),duration:3,trimStart:0,trimEnd:3,el:img,src:url});
+        ok({id:uid++,type:"image",name:f.name.replace(/\.[^.]+$/,""),duration:3,trimStart:0,trimEnd:3,el:img,src:url,grade:gradeFromState()});
       };
       img.onerror=bad;
       img.src=url;
@@ -18514,6 +18662,7 @@ $("replaceInput").addEventListener("change",function(){
   var url=URL.createObjectURL(f),slotLen=clipLen(old);
   function swap(clip){
     clip.tplMotion=old.tplMotion||null;
+    clip.grade=cloneGrade(clipGrade(old)); /* replacement keeps the clip grade */
     if(old.tplMotion)clip.name=old.name;
     if(clip.type==="image"){clip.duration=slotLen;clip.trimStart=0;clip.trimEnd=slotLen}
     else clip.trimEnd=Math.min(clip.trimEnd,clip.trimStart+slotLen);
@@ -18535,14 +18684,14 @@ $("replaceInput").addEventListener("change",function(){
     v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";
     v.onloadedmetadata=function(){
       var d=(isFinite(v.duration)&&v.duration>0)?Math.min(v.duration,120):5;
-      swap({id:uid++,type:"video",name:f.name.replace(/\.[^.]+$/,""),duration:d,trimStart:0,trimEnd:d,el:v,src:url});
+      swap({id:uid++,type:"video",name:f.name.replace(/\.[^.]+$/,""),duration:d,trimStart:0,trimEnd:d,el:v,src:url,grade:gradeFromState()});
       applyVolume();
     };
     v.onerror=function(){toast("Could not read that video — try MP4 or MOV")};
     v.src=url;if(v.load)v.load();
   }else{
     var img=new Image();
-    img.onload=function(){swap({id:uid++,type:"image",name:f.name.replace(/\.[^.]+$/,""),duration:3,trimStart:0,trimEnd:3,el:img,src:url})};
+    img.onload=function(){swap({id:uid++,type:"image",name:f.name.replace(/\.[^.]+$/,""),duration:3,trimStart:0,trimEnd:3,el:img,src:url,grade:gradeFromState()})};
     img.onerror=function(){toast("Could not read that photo — try JPG or PNG")};
     img.src=url;
   }
@@ -18797,7 +18946,7 @@ function drawClipLayer(layer,c,local,t){
   else if(c.type==="empty")drawEmpty(g);
   else if(c.el)drawCover(c.el,g);
   g.restore();
-  if(!ctxFilterOK)applyGradePixels(layer);
+  if(!ctxFilterOK)applyGradePixels(layer,clipGrade(c));
   return layer;
 }
 function render(now){
@@ -18874,11 +19023,11 @@ function render(now){
     var sa=(cur.local<.45?(1-cur.local/.45)*11+5:6)*lvShake;
     shakeX=(Math.random()-.5)*2*sa;shakeY=(Math.random()-.5)*2*sa;
   }
-  function composite(layer,a,sc,sx,r,blur){
+  function composite(layer,a,sc,sx,r,blur,gradeClip){
     ctx.save();
     ctx.globalAlpha=a;
     ctx.translate(W/2+sx+shakeX,H/2+shakeY);ctx.rotate(r);ctx.scale(sc,sc);ctx.translate(-W/2,-H/2);
-    if(ctxFilterOK){try{ctx.filter=filterCSS()+(blur>0.2?" blur("+blur.toFixed(1)+"px)":"")}catch(e){}}
+    if(ctxFilterOK){try{ctx.filter=filterCSS(clipGrade(gradeClip||c))+(blur>0.2?" blur("+blur.toFixed(1)+"px)":"")}catch(e){}}
     ctx.drawImage(layer,0,0,W,H);
     ctx.restore();
   }
@@ -18887,17 +19036,17 @@ function render(now){
   var coreTrans=!!coreSpec;
   if(inTrans&&!coreSpec&&["fade","zoom","blur","blurzoom","spin","slide","whip","dip","punch","tilt","glowfade","leak","flash","glitch","rgbtear"].indexOf(jt.type)>=0){
     var pc=clips[cur.index-1];
-    composite(drawClipLayer(prevLayer,pc,clipLen(pc),now/1000),1,1.1,0,0,0);
+    composite(drawClipLayer(prevLayer,pc,clipLen(pc),now/1000),1,1.1,0,0,0,pc);
   }
   if(coreTrans||impactTrans||recipeTrans){
     /* Impact/recipe cut: grade both frames, then the shared renderer.
        This is the same canvas the export records, so it bakes in. */
     var ipc=clips[cur.index-1];
     var pg2=impactLayer(impactPrev,W,H),ng2=impactLayer(impactNext,W,H);
-    [ [pg2,drawClipLayer(prevLayer,ipc,clipLen(ipc),now/1000)],
-      [ng2,drawClipLayer(clipLayer,c,cur.local,now/1000)] ].forEach(function(pair){
+    [ [pg2,drawClipLayer(prevLayer,ipc,clipLen(ipc),now/1000),ipc],
+      [ng2,drawClipLayer(clipLayer,c,cur.local,now/1000),c] ].forEach(function(pair){
       pair[0].save();pair[0].globalAlpha=1;
-      if(ctxFilterOK){try{pair[0].filter=filterCSS()}catch(e){}}
+      if(ctxFilterOK){try{pair[0].filter=filterCSS(clipGrade(pair[2]))}catch(e){}}
       pair[0].drawImage(pair[1],0,0,W,H);pair[0].restore();
       try{pair[0].filter="none"}catch(e){}
     });
@@ -18919,10 +19068,10 @@ function render(now){
     ctx.beginPath();
     if(ctx.roundRect)ctx.roundRect(W*.07,H*.07,W*.86,H*.86,28);else ctx.rect(W*.07,H*.07,W*.86,H*.86);
     ctx.clip();
-    composite(drawClipLayer(clipLayer,c,cur.local,now/1000),alpha,scale*1.02,slideX,rot,blurPx);
+    composite(drawClipLayer(clipLayer,c,cur.local,now/1000),alpha,scale*1.02,slideX,rot,blurPx,c);
     ctx.restore();
   }else{
-    composite(drawClipLayer(clipLayer,c,cur.local,now/1000),alpha,scale,slideX,rot,blurPx);
+    composite(drawClipLayer(clipLayer,c,cur.local,now/1000),alpha,scale,slideX,rot,blurPx,c);
   }
   if(glitch>0){
     ctx.save();ctx.globalAlpha=Math.min(1,.5*glitch);ctx.globalCompositeOperation="lighter";
@@ -20171,6 +20320,8 @@ function resetProject(aspect,mode){
   clips=demo?[makeScene(0),makeScene(1),makeScene(2)]:[];
   state.selClip=demo?0:-1;state.time=0;state.filter=demo?"vivid":"none";state.sticker="";
   state.brightness=state.contrast=state.saturation=100;state.warmth=0;
+  state.copiedGrade=null;state.copiedGradeFrom="";
+  applyGradeToAllClips();
   state.text=demo?"POV: your edit finally looks expensive":"";state.textStyle="classic";
   state.textColor="#ffffff";state.textPos="bottom";state.textAnim="pop";state.textBg=false;state.textGlow=false;
   state.captions=demo?"Demo captions — replace with your words\nAdd your photo or video to start clean":"";
@@ -21659,6 +21810,7 @@ function splitClipInto(c,seg,maxParts){
     var end=Math.min(c.trimEnd,t0+seg);
     if(c.trimEnd-end<.35)end=c.trimEnd;
     var ch=Object.assign({},c);ch.id=uid++;ch.trimStart=t0;ch.trimEnd=end;
+    ch.grade=cloneGrade(clipGrade(c));
     ch.name=c.name.replace(/ · cut \d+$/,"")+" · cut "+(parts.length+1);
     parts.push(ch);t0=end;
   }
@@ -21713,6 +21865,7 @@ function openAiClipper(){
         if(at<acc+L||i===clips.length-1){
           var src=clips[i],start=src.trimStart+Math.max(0,Math.min(at-acc,L-.4));
           var ch=Object.assign({},src);ch.id=uid++;
+          ch.grade=cloneGrade(clipGrade(src));
           ch.trimStart=start;ch.trimEnd=Math.min(src.trimEnd,start+2.2);
           if(ch.trimEnd-ch.trimStart<.4)ch.trimStart=Math.max(src.trimStart,ch.trimEnd-.4);
           ch.name="Highlight "+(hi+1)+" · "+src.name.replace(/ · cut \d+$/,"");
@@ -21853,8 +22006,10 @@ function openAiPhotoEditor(){
   if(!state.pro){proGate("AI photo editor");return}
   state.retouchSmooth=55;state.retouchSkin=25;state.retouchGlow=45;
   state.retouchTeeth=45;state.retouchBlemish=55;
-  state.brightness=107;state.contrast=112;state.saturation=118;state.warmth=6;
-  state.filter="warm";state.presetLook=false;state.enhanced=true;
+  var pc=selectedClip();
+  if(pc)setClipGrade(pc,{filter:"warm",brightness:107,contrast:112,saturation:118,warmth:6});
+  else{state.brightness=107;state.contrast=112;state.saturation=118;state.warmth=6;state.filter="warm"}
+  state.presetLook=false;state.enhanced=true;
   gotoTool("retouch","AI photo editor ★ Pro applied — glow-up retouch and warm grade on your photo. Fine-tune any slider");
   logHistory("AI photo editor run","Glow-up retouch + warm grade applied · Pro");
 }
