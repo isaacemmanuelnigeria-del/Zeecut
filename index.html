@@ -2225,6 +2225,23 @@ body[data-view="editor"] .toast.show{transform:translate(-50%,0)}
    diamond top-right. */
 .txfx-tile{padding:4px}
 .txfx-canvas{display:block;width:100%;height:auto;pointer-events:none}
+/* Text > Animations — Isaac's recordings: In/Out/Loop sub-tabs, then a
+   4-column grid of ABC123 tiles, name underneath, cyan Pro diamond. */
+.anim-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px;max-width:840px;margin:0 auto}
+.anim-tile{position:relative;border:0;background:transparent;color:#fff;padding:0;text-align:center;
+  min-height:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.anim-box{position:relative;display:block;border-radius:9px;background:#232327;overflow:hidden}
+.anim-tile.sel .anim-box{box-shadow:inset 0 0 0 2px #fff}
+.anim-tile .pro-dia{position:absolute;top:6px;right:7px;color:var(--cyan);font-size:13px;line-height:1;
+  text-shadow:0 0 8px rgba(23,214,224,.8);pointer-events:none;z-index:1}
+.anim-tile .saved-dot{position:absolute;top:7px;left:8px;color:#FBBF24;font-size:12px;pointer-events:none;z-index:1}
+.anim-canvas{display:block;width:100%;height:auto;pointer-events:none}
+.anim-name{display:block;padding:5px 1px 0;font-size:11.5px;font-weight:600;color:#C9CCD3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.anim-dur{flex:none;display:flex;align-items:center;gap:10px;padding:9px 8px 2px;
+  color:#8A8F98;font-size:12.5px;font-weight:600}
+.anim-dur input[type=range]{flex:1;accent-color:var(--cyan);min-width:0}
+@media (prefers-reduced-motion:reduce){.anim-canvas{animation:none}}
 /* Fonts inside Text — Isaac's recording: category row, then a
    4-column grid of dark pills, each font name written in its own
    style, download mark top-left, cyan Pro diamond top-right. */
@@ -17149,6 +17166,278 @@ function wireTxFxTilesOnly(){
     });
   });
 }
+/* ---------- Text > Animations, from Isaac's recordings ----------
+   Sub-tabs In / Out / Loop, 4-column ABC123 tiles, name underneath,
+   cyan Pro diamond top-right, None first. Every tile loops a preview
+   of its own motion; tapping applies it to the selected text — In at
+   the text start, Out at the text end, Loop throughout — rendered the
+   same in preview and export (drawTextBlocks). */
+var ANIM_DATA={In:"None|0,Typewriter|0,Fade In|0,Bold Shadows|0,Unfurl In|0,Dark Rose Smoke|1,Rocket Dust|1,Spring|1,Butterfly Double|1,Cross Glitter|1,Wisp Orbit|1,Popup Queue|1,Graffiti Brush|1,Drag Select|1,Bouncing In|1,Heat Neon Sign|1,VHS Print|1,Sparkler Fuse|1,Colorful Heap-In|1,Fiery Script|1,Blazing Shots|1,Slam In Echo|1,Pink Heat In|1,Barbecue In|1,Red Hues Emerging|1,Hot Push|1,Energy Dust|1,Fly Up Line|1,Gradient Type|1,Skipping Sun|1,Angel's Descent|0,Gemstone Wave|1,Snowflaking In|0,Leap Forth|0,Letter Fade-in|0,Pink Butterfly|1,Magenta Circle|1,Signal Tear|1,Glow Wipe|1,Comet Dust|1,Mana Beams-In|1,Wispy Quantum|1,Phantom Neon|1,Phantom Slot|1,Butterfly Burst|1,Neon Fault|1,Light Traction|1,Pastel Typing|1,Charcoal Veil|1,Metal Static|1,Glitter Burst|1,Streamer Paths|1,Shadow Wrap|1,Green Fairy|1,Glitch Drizzle|1,Laser Wipe-In|1,Projection 2x|1,Cyber Shadow|1,Neon Rave Slam|1,Light Fray|1,Fade-In Reveal|0,Zoom Out|0,Minions Run|0,Pounding Gold|0,Rapid Unfurl|0,Energy Flow|1,Boom Poof|1,Lagoon Dust|1,Neon Jump-In|1,Dust Gale|1,Gem Confetti|1,Smoky Jellyfish|1,Phantom Smoke|1,Shard Gush|1,Stellar Strings|1,Dust Blown-In|1,Techno Smear|1,Hand Stamp-In|1,Metallic Wisp|1,Light Morph|1,Spotlight In|1,Neon Rise|1,Wiggle Pop|1,Stellar Slide|1,LED Text BG|1,Drastic Heartbeat|1,Neon Unfurl|1,Ember Slam|1,Shiny Slide-In|1,Hot Slide-In|1,Blur Cinematic|0,KABOOM|0,Springy Falls|1,Zoom In|0,Step Up|0,Zoom Out|0,Wisp Unfurls|1,Butter Text|1,Red Pumpkin-In|1,Mirror Flower|1,Dust Gush|1,Flip Projection|1,Magic Dust|1,Opalite Water|1,Chalk Grain-In|1,Dynamic Cosmo|1,Static Ascent|1,Jitter Blur|1,Floral Dust|1,Golden Petals|1,Melodic Wave|0,Letter Reveal|0,Cyberpunk Rave|0,Swirl Converge|0,Drive In|0,RGB Flex|1,Stutter FX|1,Shiny Text|1,Speed Spark-In|1,Lens Flare-In|1,Feather Veins|1,Star Splat|1,Displacement|1,Water Split|1,Chroma Crawl|1,Soda Heart|0,Spin In 1|0,Hazy Drop|0,Box Typing|0,Green Shell|0,Magenta Poof|1,Yellow Font|1,Giggly Ghost|1,Hotpink Tech|1,Gold Spread|1,Corp Heat-In|1,Candle Rite|1,Data Slash|1,Snappy Action|1,Emoji Tap|1,Text Selection|1,Sunset Paste-In|1,Swish Fade|1,Three Hops|1,Neon GPS Pin|1,Neon Shot-In|1,Gem Bubbles|1,Whirl Splatter|1,Ghost Goo-In|1,Roll Buzz|1,Glitch Sweep|1,Project 2x|0,Unfold Slide|0,Funny Pop-In|0,Projected|0,Hover In|0,Shaky Down|0,Pumpkin Pop-In|0,Fly Off|0,Spit-roast Turn|0,Fly In|1,Quantum Unfurl|1,Crooked Error|1,Parallel Scan|1,Sunset Neon|1,Stellar Flow-In|0,Frost Dust|0,Digital Rumble|0,Voltage Glow|0,Slush Dash|0,Petal Storm|1,Sparkle Current|1,Fuzzy Drop-In|1,Glitch Outs|1,Pool Water Gel|1,Double Bump|0,Quick Return|0,8bit LED-In|0,Bubble Bursts|0,Nudges In|0,LED Projection|0,Alternate Slots|0,Tumble Queue|0,Scale Frame|0,Tentative Merge|0,Unfurl Drop|0,Low-Res In|0,Twisted Apparition|0,Glitch Projection|0,Bulbs On|0,Glow Merge|0,Rotate Lineup|0,Unbroken|0,Spin Entry 2|0,Glitch Entry|0,Pull Back|1,Stellar Thread|1,Crown Burst|1,Cyber Horizon|1,Spin Project|1,Enlarge TextBox|0",Out:"None|0,Fade Out|0,Slow Fade-Out|0,Rose Gold Scatter|0,Fade Away|0,Shot Fire-Out|1,Grain Dust Wipe|1,Echo Zoom|1,Thunder Strike-Out|1,Rocket Fly Out|1,Fire Sweep|1,Fire Wisp-Out|1,Broken Apart|1,Ghost Out|1,Slide Right|1,Slide Up|0,Typewriter|0,Text Fade|0,Fading|0,Blur Fade|0,Fire Spell|1,Firework Sweep|1,Matrix Blur|1,Smoke Rush-Out|1,Ember Burn-Out|1,Slide Bar-Out|1,Bold Warp-Out|1,Scatter Fade|1,Storm Smear|1,Dust Spill|1,Letter Toss Out|1,Low Res Click|1,Projected Wave|1,Dissolve|1,Dot Wipeout|1,Bokeh Nebula|1,Spark Erase|1,Chroma Blur-Out|1,Gold Snow Out|1,Snowflaking Out|0,Text Fly Out|0,Blur|0,Unsplice Away|0,Gold Particle Scatter|0,Gummy Outro|1,Comet Flare-Out|1,Apple Erase|1,Wind Blown|1,Flicker Vanish|1,Glitchy Dissolution|1,Sakura Swirl|0,Gold Comet Curl|0,Gradual Retreat|0,Dilute|0,Text Pop Out|0,Fluid Dissolve|0,Dissolve Fade|0,Purple Star Scatter|0,Suck Away|0,Abstract Spin|0,Neon Dust-Out|0,Yellow Love|0,Upside Down|0,Ring Scatter|0,Ember Drift Out|0,Soul Leaves|1,Sparkle Hop Out|0,Rearrange|0,Slice Dissolve|0,Type 3|0,Whip Scatter|0,Spark Drift Out|0,Pink Text Burst|0,Faulty Text|0,Star Vortex Out|0,Rose Gold Drip|0,Cinema Defocus|0,Suitcase Pull|0,Swift Delete|0,Mint Sparkle Out|0,Shrink Away|0,Poof Out|0,Snowflake Burst|0,Glitter Scatter|0,Echo Fade-Out|0,Wipe Down|0,Cyan Spark Fade|0,Sparkler Fade|0,Silver Scatter|0,Hurl Away|0,Slowly Manifest|0,Wraith Fade|0,Green Shake|0,Tilted Scatter|0,Letter Pop Exit|0,Dilated Ring|0,Blue Star Spray|0,Star Sparkle Out|0,Sharp Launch|1,Sparkle Wipe|0,Collapse Out|0,Cartoonish Launch|0,Glitch Out|0,Sparkly Quirk-Out|0,Projector Prism-Out|1,Roll Out|0,Lean Collapse|0,Gold Spark Scatter|0,Rocket Scatter|0,Close-In Fade|0,Confetti Twirl|0,Twinkle Fade|0,Funnel Collapse|0,Light Leak Exit|0,Alarm Ring Exit|0,Fans Cheer-Out|0,Gold Sweep Out|0,Glitter Dissolve|0,Gold Dust Out|0,Character Bounce|0,Ghost Blur-Out|0,Star Wipe Out|0,Flip Verbatim|0,Gold Spark Burst|0,Blue Wave Out|0,Water Angel Out|0,Star Halo Glow|0,Ice Burst|0,Starry Text Out|0,Cold Glow Break|0,Furry Aura|0,Starlight Dissolve|0,Ash Scatter|0,Ribbon Climb|0,Gold Particle Fall|0,Spinning Exit|0,Disco Ball Exit|0,Split Exit|0,Luggage Push Out|0,Star Sweep Out|0,Electric Spasm|0,RGB Star Wipe|0,Color Star Scatter|0,Glitter Scatter|0,Icy Glow Melt|0,Steel Wiggle|0,Snowfall Scatter|0,Power Pump Out|0,Star Storm-Out|1,Spark Fuse|0,Balloon Exit|0,Candy Rush-Out|0,Gold Spark Exit|0,Crystal Text Shrink|0,Glow Trace Out|0,Amethyst Scatter|0,Mercury Pop-Out|0,Chroma Focus-Out|0,Ball Pop Out|0,Bang Snap|0,Bling Space-Out|0,Star Twirl Out|0,Radial Spin Out|0,Blur Dissolve|0,Glitter Out|0,Holiday Float Out|0,Meeting Ends|0,Rice Scatter Out|0,Comet Dust Exit|0,Spark Burst|0,Golden Weave|1,Dust Sweep Out|0,Split Spin|0,Glow Scatter|0,Festive Scatter|0,Gold Spark Out|0,Lilac Star Fade|0,Noodle Bowl Pop|0,Gold Star Crash|0,Fluid Wash|1,Collide In|0,Volume Pulse|0,Snow Scatter|0,Liquid Spurt|0,Purple Ejection|0,Star Erase Out|0,Voltage Zap-Out|1,Sparkle Burst Out|0,Color Scatter|0,Light Erode-Out|0,Light Door Slam|0,Rapid Exit|0,Gold Spark Peel|0,Whip Out|0,Heart Star Wipe|0,Chroma Erase|0,Violet Spark Scatter|0,Size Down-Out|0",Loop:"None|0,Small Jumps|0,Tiny Bounce|0,Beating|0,Steady Hops|0,Rotate|1,Fire Pumps|1,Lineup Jam|1,Ring Text|1,Text Rotation|1,Steady Beats|0,Random Teetering|0,Endless Scroll|0,Bullet Screen|0,Shake 1|0,Character Swirl|1,Production Line|1,Spiral Letters|1,Ring Rotation|1,Wiper|0,Cylinder Rotate|0,Panic Beats|0,Cylindrical Slide|0,Cross Scroll|0,Shuttle Drift|1,Asteroid Orbit|1,Roller Coaster|1,Text Bowl|1,Letter Swirl|0,Fire Cube|1,Love Thrill|1,Dizzy Stars|1,Burning Fuzz|1,Gold Glint Pass|1,Text Flow|1,Yellow Fade|1,Heart Monitor|1,News Roll|1,Liquid Pulse|1,Double Outline|0,Jitter|0,Concert Haze|0,Tiny Orbit|0,Top Arch|0,Pink Letter Hop|0,RGB Letter Ring|0,Spaceship Glide|0,Throw Down|0,Split Relay|0,Circle Swing|0,Watery Hop|0,Gold Spark Exit|0,Retro Tech|0,Pinwheel Spin|0,Agitated|0,Tilted Beats|0,Type & Erase|0,Nursery Rhyme|0,Heart Flow|0,Slow Blink|0,Strong Tremble 2|0,Fiery Shivers|0,Text Flash|0,Heat Pudding|1,Streamer Pop|1,Cube Twist|1,Welding Glow|1,Hasty Launch|1,Pulse|0,Text Flicker|0,Snow Trail|0,Minions Drop|0,Spark Orbit|0,Pointer Slide|0,Xray Jitter|0,Comet Duo Orbit|0,Coloring Up|0,Wavy Letters|0,Infinity Spiral|0,Sink Loop|0,Flash|0,Rapid Blink|0,Flame Breath|0,Twister Glob|1,Wavy Shadow|1,String Along|1,Flickering Echo|1,Spectrum Run|1,Alien Message|0,Slo-mo Run|0,Skin Stretch|0,Chroma Taps|0,Gold Spin|0,Popout Queue|1,Wiggly Surprise|0,Shy Glow|0,Trembling|0,Mild Flashing|0,Dudu Jump Loop|0,Neon Build|0,Glow Roll|0,Fast Slither|0,Anxious Pulse|0,Wave Echo|0,Cyber Anxiety|0,Flying Merge|0,Dudu Jumping|0,Shake|0,Wobbly Projector 2|1,Font Reel|1,Intense Rave|1,Prism Bounce|1,Stretch Twist|1,Dynamic Flip|0,Resize|0,Electric Merge|0,Text Float|0,Shiver|0,Weight Shift|0,Propel Out|0,Wiggle Hop|0,Jumping Jack|0,Spectrum Flow|0,Scream|1,Festive Pixels|1,Sunny Day|1,Text Ghosting|1,LED Strobe|0,Retro Jumps|0,Donut Twist|0,Beat Wave|0,Sparkle Focus|0,Tail Run|0,Typeface Change|0,2 Way Projector|0,Rising Embers|0,RGB Text Glitch|0,Radiant Panic|0,Spinning Text Ring|0,Flip-flap Loop|0,Disco Dance|0,Flicker Mirror|0,Push In|0,LCD Error|0,Color Blur Loop|0,Juggling Sparks|0,Blue UFO|0,Neon Reflection|1,Heart Glow Spin|1,Radiant Shadow|1,Fly To Queue|1,3D Text Flip|0,Fluid Glitch|0,Retro Glow|0,Arrow Swipe|0,Shrink Away|0,Smear Swing|0,Dew Ring Ripple|0,Star Sparkle|0,Blink Blink|0,Red Projection|0,Neon Summer|0,Pearl Shine|0,Loving Flowers|0,Star Sparkle|0,Scatter Fade|0,Brain Riot|0,Scatter Merge|0,Typeface Switch|0,Emotional Loading|1,Jubilant Loop|0,Tear Shake|0,Sparkle Topper|0,Rocket Sweep|0,Blue Text Sweep|0,Seaweed Dance|0,Shadow Color Change|1,Elastic Spacing|1,Glitch Tug|1,Warning Crashout|1,Lilac Shift|1,Neon Star Trace|0,Light Paint Glow|0,Squeeze Shadow|0,Bouncy Neon|0,Fast Friction|0,Wade Sway|0,Random Flicker|0,Selected Tweak|0,Guideline Fold|0,Sparkle Loop|0,Persistent Stretch|0"};
+var animSaved={};
+function animList(mode){return ANIM_DATA[mode].split(",").map(function(s){
+  var p=s.lastIndexOf("|");return{name:s.slice(0,p),pro:s.slice(p+1)==="1"}})}
+function animHash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function animColor(name){
+  var n=name.toLowerCase();
+  if(/gold|golden|sunny|amber/.test(n))return"#F5C542";
+  if(/pink|magenta|rose|sakura|hotpink/.test(n))return"#FF5CA8";
+  if(/red|ember|fire|flame|heat|hot|burn|barbecue|blazing|pumpkin/.test(n))return"#FF6A3D";
+  if(/blue|cyan|ice|frost|lagoon|pool|water|ocean|mint|teal/.test(n))return"#4DD8FF";
+  if(/green|emerald|fairy/.test(n))return"#4ADE80";
+  if(/purple|violet|lilac|amethyst|cyberpunk/.test(n))return"#B78CFF";
+  if(/yellow|lemon/.test(n))return"#FDE047";
+  if(/silver|metal|chrome|steel|pearl|diamond|gem|crystal/.test(n))return"#D7DEE8";
+  if(/neon|laser|electric|voltage|glow|light|beam|flare|spark/.test(n))return"#37E6F0";
+  return null;
+}
+function animKind(name){
+  var n=name.toLowerCase();
+  if(/typewriter|typing|type &|type 3|box typing|drag select|text selection|swift delete/.test(n))return"type";
+  if(/letter|character|queue|popup|popout|step up|reveal|toss|hop|letters/.test(n))return"chars";
+  if(/scatter|burst|poof|confetti|splat|explode|kaboom|boom|shatter|broken|apart/.test(n))return"scatter";
+  if(/spin|rotate|rotation|twirl|swirl|roll|tumble|flip|pinwheel|orbit|ring|circle|spiral|vortex|swing|twist/.test(n))return"spin";
+  if(/glitch|shake|jitter|trembl|shiver|rumble|spasm|stutter|faulty|error|static|signal|data|rgb|vhs|pixel|displacement|warp|distort|wobbly|agitated|panic|anxious|friction|scream/.test(n))return"glitch";
+  if(/blur|haze|defocus|dilute|ghost|phantom|smoke|wisp|fog|hazy|smear|fuzzy|feather|veil/.test(n))return"blur";
+  if(/wipe|sweep|scan|unfurl|unfold|reveal|curtain|bar-|slide bar|laser|beam/.test(n))return"wipe";
+  if(/zoom|pop|bounce|bouncing|spring|pound|heartbeat|beating|pulse|beat|bump|slam|stamp|drop|falls|jump|leap|hover|rise|float|sink|shrink|enlarge|resize|scale|size|project/.test(n))return"pop";
+  if(/slide|fly|drive|dash|rush|launch|push|pull|throw|hurl|rocket|comet|meteor|swift|speed|traction|glide|drift|scroll|marquee|bullet|production|lineup|queue|relay|swipe|exit|away|off|out$/.test(n))return"slide";
+  if(/fade|fading|dissolve|vanish|erase|melt|evaporate|disappear/.test(n))return"fade";
+  if(/wave|wiggle|wobble|teeter|sway|wavy|seaweed|jelly|gummy|butter|liquid|fluid|ripple/.test(n))return"wave";
+  if(/stretch|squeeze|elastic|spacing|expand|contract|persistent/.test(n))return"stretch";
+  if(/color|spectrum|rainbow|chroma|hue|gradient|prism|colorful|coloring/.test(n))return"color";
+  if(/spark|glitter|star|dust|particle|snow|petal|bubble|heart|flower|ember|flame|fire|neon|glow|light|shine|shiny|glint|twinkle|flare/.test(n))return"sparkle";
+  if(/blink|flash|flicker|strobe/.test(n))return"blink";
+  return"rise";
+}
+/* Motion state for one animation. mode In: p 0->1 entering.
+   Out: p 0->1 leaving. Loop: p = cycle phase 0->1, t seconds in. */
+function txAnimState(name,mode,p,t,seed){
+  var kind=animKind(name),col=animColor(name),h=animHash(name+seed);
+  var s={a:1,dx:0,dy:0,sc:1,sx:1,sy:1,rot:0,blur:0,clip:1,chars:-1,charMode:"",col:col,glow:col,parts:0,partCol:col||"#ffffff",kind:kind,seed:h};
+  var e=mode==="Loop"?0:(mode==="In"?1-p:p); /* 1 = fully away, 0 = settled */
+  var ph=p*Math.PI*2,dir=(h%2)?1:-1;
+  function ease(x){return 1-Math.pow(1-x,3)}
+  if(kind==="fade"){s.a=mode==="Loop"?.35+.65*Math.abs(Math.sin(ph/2)):1-e}
+  else if(kind==="type"){s.chars=mode==="Loop"?(p<.7?p/.7:1-(p-.7)/.3):(mode==="In"?ease(p):1-ease(p));s.charMode="type"}
+  else if(kind==="chars"){s.charMode="pop";s.chars=mode==="Loop"?1:(mode==="In"?p:1-p);
+    if(mode==="Loop")s.dy=-Math.abs(Math.sin(ph))*10}
+  else if(kind==="scatter"){s.charMode="scatter";s.chars=mode==="Loop"?1:(mode==="In"?p:1-p);
+    s.a=mode==="Loop"?1:1-e*.85;s.parts=mode==="Loop"?14:Math.round(26*e);s.sc=1+e*.25}
+  else if(kind==="spin"){
+    if(mode==="Loop"){s.rot=Math.sin(ph)*.28*dir;s.dx=Math.cos(ph)*10*dir;s.dy=Math.sin(ph*2)*5}
+    else{s.rot=e*2.4*dir;s.sc=1-e*.75;s.a=1-e*.9;s.sx=Math.max(.08,Math.abs(Math.cos(e*Math.PI*1.5)))}}
+  else if(kind==="glitch"){
+    var amp=mode==="Loop"?3.2:e*14;
+    s.dx=(Math.sin(t*47+h)-.5)*amp*2;s.dy=(Math.cos(t*39+h)-.5)*amp;
+    s.a=mode==="Loop"?(Math.sin(t*23+h)>.92?.35:1):1-e*.75;s.rgb=amp>1.5}
+  else if(kind==="blur"){s.blur=mode==="Loop"?2.5+2.5*Math.sin(ph):e*14;s.a=mode==="Loop"?.75+.25*Math.sin(ph):1-e*.92;s.dy=e*16*dir}
+  else if(kind==="wipe"){s.clip=mode==="Loop"?.25+.75*Math.abs(Math.sin(ph/2)):1-e;s.a=1;s.glow=col||"#37E6F0"}
+  else if(kind==="pop"){
+    if(mode==="Loop"){var b=Math.abs(Math.sin(ph));s.sc=.92+.14*b;s.dy=-b*12}
+    else{var ov=mode==="In"?1+Math.sin(Math.min(1,p)*Math.PI)*.18*(1-p):1;
+      s.sc=Math.max(.05,(1-e*.9))*ov;s.a=1-e*.85;s.dy=e*26}}
+  else if(kind==="slide"){
+    if(mode==="Loop"){s.dx=Math.sin(ph)*34*dir;s.dy=Math.cos(ph)*4}
+    else{s.dx=e*190*dir;s.a=1-e*.9;s.sc=1-e*.15}}
+  else if(kind==="wave"){
+    s.charMode="wave";s.rot=Math.sin(ph)*.05*dir;
+    if(mode!=="Loop"){s.a=1-e*.9;s.dy=e*30}}
+  else if(kind==="stretch"){
+    s.sx=mode==="Loop"?1+.28*Math.sin(ph):1+e*1.1;s.sy=mode==="Loop"?1-.12*Math.sin(ph):1-e*.5;
+    s.a=mode==="Loop"?1:1-e*.9}
+  else if(kind==="color"){
+    s.col="hsl("+Math.round((t*140+h)%360)+",95%,68%)";s.glow=s.col;
+    if(mode!=="Loop"){s.a=1-e*.9;s.sc=1-e*.3}}
+  else if(kind==="sparkle"){
+    s.parts=mode==="Loop"?18:Math.round(30*(mode==="In"?1-p:p)+8);
+    s.glow=col||"#FFE9A8";if(!s.col&&/gold|star|spark/.test(name.toLowerCase()))s.col="#FFE9A8";
+    if(mode!=="Loop"){s.a=1-e*.9;s.sc=1-e*.35;s.dy=e*14}}
+  else if(kind==="blink"){
+    s.a=mode==="Loop"?(Math.sin(ph*3)>0?1:.15):(e>.5?.15:1-e);
+    s.glow=col||"#ffffff"}
+  else{ /* rise */
+    if(mode==="Loop"){s.dy=Math.sin(ph)*9;s.sc=1+.04*Math.sin(ph)}
+    else{s.dy=e*44;s.a=1-e;s.sc=1-e*.25}}
+  if(/shadow/.test(name.toLowerCase()))s.shadow=true;
+  if(/outline/.test(name.toLowerCase()))s.outline=true;
+  if(/script|hand|graffiti|brush/.test(name.toLowerCase()))s.script=true;
+  return s;
+}
+function txAnimParticles(g,s,w,hgt,fs){
+  if(!s.parts)return;
+  g.save();g.fillStyle=s.partCol;
+  for(var i=0;i<s.parts;i++){
+    var r1=Math.sin(s.seed+i*127.1)*43758.5453,r2=Math.sin(s.seed+i*311.7)*12543.123;
+    var fx=r1-Math.floor(r1),fy=r2-Math.floor(r2);
+    var tw=.35+.65*Math.abs(Math.sin(performance.now()/280+i*1.7));
+    g.globalAlpha=.75*tw;
+    var px=(fx-.5)*w*1.25,py=(fy-.5)*hgt*1.6;
+    g.beginPath();g.arc(px,py,Math.max(1.2,fs*.035*(0.5+fx)),0,7);g.fill();
+  }
+  g.restore();
+}
+function animPanelHTML(b){
+  var mode=state.animMode||"In",list=animList(mode);
+  var selIdx=b&&b.style?(mode==="In"?b.style.animIn:mode==="Out"?b.style.animOut:b.style.animLoop):null;
+  var html='<div class="txt-cats" aria-label="Animation type">'+
+   '<button type="button" class="txt-cat-icon'+(state.animSearchOpen?" on":"")+'" id="animSearchBtn" aria-label="Search animations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button>'+
+   '<button type="button" class="txt-cat-icon'+(state.animFavOnly?" on":"")+'" id="animFavBtn" aria-label="Show favourite animations" aria-pressed="'+!!state.animFavOnly+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12V21l-6-4.2L6 21z"/></svg></button>'+
+   ["In","Out","Loop"].map(function(m){
+     return '<button type="button" class="txt-cat'+(m===mode?" on":"")+'" data-anim-mode="'+m+'" aria-pressed="'+(m===mode)+'">'+m+'</button>'}).join("")+'</div>';
+  if(state.animSearchOpen)html+='<div class="txt-search-row"><input class="txt-search" id="animSearch" type="search" placeholder="Search '+mode.toLowerCase()+' animations — fade, bounce, neon…" value="'+esc(state.animSearch||"")+'" aria-label="Search animations"></div>';
+  var dur=b&&b.style?(mode==="In"?(b.style.animInDur||.5):mode==="Out"?(b.style.animOutDur||.5):(b.style.animLoopDur||1.2)):(mode==="Loop"?1.2:.5);
+  html+='<div class="anim-dur"><span>'+(mode==="Loop"?"Loop length":"Duration")+'</span>'+
+   '<input type="range" id="animDur" min="0.1" max="3" step="0.1" value="'+dur+'" aria-label="Animation duration">'+
+   '<span id="animDurOut">'+Number(dur).toFixed(1)+'s</span></div>';
+  var q=(state.animSearch||"").trim().toLowerCase(),tiles="";
+  for(var i=0;i<list.length;i++){
+    var d=list[i],favKey=mode+":"+i;
+    if(state.animFavOnly&&!animSaved[favKey])continue;
+    if(q&&d.name.toLowerCase().indexOf(q)<0)continue;
+    var isSel=i===0?selIdx==null:selIdx===i;
+    tiles+='<button type="button" class="anim-tile'+(isSel?" sel":"")+'" data-anim="'+i+'" aria-label="'+
+      esc(d.name)+(d.pro?", Pro":"")+' '+mode.toLowerCase()+' animation. Tap to apply to your text. Press and hold to favourite.">'+
+      '<span class="anim-box">'+(animSaved[favKey]?'<span class="saved-dot">★</span>':"")+
+      (d.pro?'<span class="pro-dia" aria-hidden="true">◆</span>':"")+
+      '<canvas class="anim-canvas" data-anim-canvas="'+i+'" width="176" height="150" aria-hidden="true"></canvas></span>'+
+      '<span class="anim-name">'+esc(d.name)+'</span></button>';
+  }
+  html+='<div class="txt-scroll" id="txtScroll"><div class="anim-grid">'+
+    (tiles||'<div class="txt-empty">No '+mode.toLowerCase()+' animations match that search.<br>Press and hold an animation to favourite it.</div>')+
+    '</div></div>';
+  return html;
+}
+var animTileRaf=0,animTileVisible={};
+function drawAnimTile(cv,now){
+  var mode=state.animMode||"In",i=parseInt(cv.dataset.animCanvas,10),d=animList(mode)[i];
+  if(!d)return;
+  var g=cv.getContext("2d");g.clearRect(0,0,cv.width,cv.height);
+  if(i===0){
+    g.strokeStyle="#C9CCD3";g.lineWidth=3;g.beginPath();
+    g.arc(88,75,17,0,7);g.moveTo(76,87);g.lineTo(100,63);g.stroke();return;
+  }
+  var cycle=1.6,t=(now/1000+(i%12)*.13)%cycle,p;
+  if(mode==="Loop")p=t/cycle;
+  else p=Math.min(1,t/1.05);
+  var s=txAnimState(d.name,mode,p,now/1000,i*7+mode.length);
+  g.save();g.translate(88+s.dx*.55,75+s.dy*.55);g.rotate(s.rot);g.scale(s.sc*s.sx,s.sc*s.sy);
+  g.globalAlpha=Math.max(0,Math.min(1,s.a));
+  if(s.blur>0.4){try{g.filter="blur("+Math.min(9,s.blur*.7)+"px)"}catch(e){}}
+  if(s.clip<1){g.beginPath();g.rect(-86,-70,172*s.clip,140);g.clip()}
+  g.font=(s.script?"italic ":"")+"800 30px Inter, sans-serif";
+  g.textAlign="center";g.textBaseline="middle";
+  if(s.glow){g.shadowColor=s.glow;g.shadowBlur=16}
+  else if(s.shadow){g.shadowColor="rgba(0,0,0,.9)";g.shadowBlur=0;g.shadowOffsetX=4;g.shadowOffsetY=4}
+  var txt="ABC123";
+  function paint(str,x,y,col){
+    g.fillStyle=col||s.col||"#ffffff";
+    if(s.outline){g.lineWidth=1.6;g.strokeStyle=g.fillStyle;g.strokeText(str,x,y)}
+    else g.fillText(str,x,y);
+  }
+  if(s.rgb){paint(txt,-3,0,"rgba(255,60,90,.75)");paint(txt,3,0,"rgba(60,220,255,.75)")}
+  if(s.charMode&&s.chars>=0){
+    var chars=txt.split(""),cw=chars.map(function(c){return g.measureText(c).width});
+    var tot=cw.reduce(function(a,b){return a+b},0),x=-tot/2;
+    chars.forEach(function(c,ci){
+      var frac=s.charMode==="wave"?1:Math.max(0,Math.min(1,s.chars*chars.length-ci));
+      if(frac>0){
+        g.save();g.globalAlpha*=frac;
+        var oy=0,ox=0,rot=0,cs=1;
+        if(s.charMode==="wave")oy=Math.sin(now/240+ci*1.1)*7;
+        if(s.charMode==="pop"){cs=.4+.6*frac;oy=(1-frac)*-16}
+        if(s.charMode==="scatter"){var a1=animHash(d.name+ci)%628/100;
+          ox=Math.cos(a1)*(1-frac)*46;oy=Math.sin(a1)*(1-frac)*34- (1-frac)*10;rot=(1-frac)*.9}
+        if(s.charMode==="type"&&frac<1)g.globalAlpha=0;
+        g.translate(x+cw[ci]/2+ox,oy);g.rotate(rot);g.scale(cs,cs);
+        paint(c,0,0);g.restore();
+      }
+      x+=cw[ci];
+    });
+    if(s.charMode==="type"){
+      var shown=Math.floor(s.chars*chars.length);
+      g.fillStyle="#ffffff";g.fillRect(-tot/2+cw.slice(0,shown).reduce(function(a,b){return a+b},0)+2,-15,2.5,30);
+    }
+  }else paint(txt,0,0);
+  try{g.filter="none"}catch(e){}
+  txAnimParticles(g,s,150,90,30);
+  g.restore();
+}
+function animTileLoop(now){
+  animTileRaf=0;
+  var cvs=document.querySelectorAll("[data-anim-canvas]");
+  if(!cvs.length)return;
+  cvs.forEach(function(cv){
+    var r=cv.getBoundingClientRect();
+    if(r.bottom>0&&r.top<innerHeight)drawAnimTile(cv,now);
+  });
+  animTileRaf=requestAnimationFrame(animTileLoop);
+}
+function startAnimTiles(){
+  if(!animTileRaf&&document.querySelector("[data-anim-canvas]"))
+    animTileRaf=requestAnimationFrame(animTileLoop);
+}
+function wireAnimPanel(){
+  if(state.textTab!=="Animations")return;
+  startAnimTiles();
+  document.querySelectorAll("[data-anim-mode]").forEach(function(btn){
+    btn.onclick=function(){state.animMode=btn.dataset.animMode;state.animSearch="";buildPanels()}});
+  var sb=$("animSearchBtn");if(sb)sb.onclick=function(){
+    state.animSearchOpen=!state.animSearchOpen;buildPanels();
+    var f=$("animSearch");if(f)f.focus();};
+  var fb=$("animFavBtn");if(fb)fb.onclick=function(){state.animFavOnly=!state.animFavOnly;buildPanels()};
+  var search=$("animSearch");if(search)search.addEventListener("input",function(){
+    state.animSearch=search.value;
+    var sc=$("txtScroll");if(!sc)return;
+    var tmp=document.createElement("div");tmp.innerHTML=animPanelHTML(selTextBlock());
+    var fresh=tmp.querySelector("#txtScroll");
+    if(fresh){sc.innerHTML=fresh.innerHTML;wireAnimTilesOnly()}
+  });
+  var dur=$("animDur");if(dur)dur.addEventListener("input",function(){
+    var b=txtEnsureBlock(),mode=state.animMode||"In",v=parseFloat(dur.value);
+    if(mode==="In")b.style.animInDur=v;else if(mode==="Out")b.style.animOutDur=v;else b.style.animLoopDur=v;
+    var o=$("animDurOut");if(o)o.textContent=v.toFixed(1)+"s";
+  });
+  wireAnimTilesOnly();
+}
+function wireAnimTilesOnly(){
+  startAnimTiles();
+  document.querySelectorAll("[data-anim]").forEach(function(tile){
+    if(tile._animWired)return;tile._animWired=true;
+    var idx=parseInt(tile.dataset.anim,10),timer=null,held=false;
+    tile.addEventListener("pointerdown",function(){
+      held=false;
+      timer=setTimeout(function(){
+        held=true;
+        var favKey=(state.animMode||"In")+":"+idx;
+        if(animSaved[favKey])delete animSaved[favKey];else animSaved[favKey]=true;
+        toast(animSaved[favKey]?"Saved to Favourites":"Removed from Favourites");
+        buildPanels();
+      },560);
+    });
+    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+      tile.addEventListener(ev,function(){if(timer)clearTimeout(timer)})});
+    tile.addEventListener("click",function(){
+      if(held){held=false;return}
+      var mode=state.animMode||"In",d=animList(mode)[idx];if(!d)return;
+      if(d.pro&&typeof proGate==="function"&&proGate(d.name+" animation"))return;
+      var b=txtEnsureBlock();
+      if(mode==="In"){if(idx===0)delete b.style.animIn;else b.style.animIn=idx;
+        if(!b.style.animInDur)b.style.animInDur=.5}
+      else if(mode==="Out"){if(idx===0)delete b.style.animOut;else b.style.animOut=idx;
+        if(!b.style.animOutDur)b.style.animOutDur=.5}
+      else{if(idx===0)delete b.style.animLoop;else b.style.animLoop=idx;
+        if(!b.style.animLoopDur)b.style.animLoopDur=1.2}
+      document.querySelectorAll("[data-anim]").forEach(function(t){
+        t.classList.toggle("sel",parseInt(t.dataset.anim,10)===idx)});
+      renderLanes();
+      /* Replay the moment the animation plays so Isaac sees it land. */
+      if(mode==="Out")state.time=Math.max(b.start,b.start+b.dur-(b.style.animOutDur||.5)-.15);
+      else state.time=b.start;
+      if(typeof setPlaying==="function")setPlaying(true);
+      toast(idx===0?mode+" animation removed":d.name+" "+mode.toLowerCase()+" animation applied");
+    });
+  });
+}
 function txtPanelHTML(){
   var b=selTextBlock(),tab=state.textTab||"Templates";
   var enterVal=b?b.text:(state.textPending||"");
@@ -17186,6 +17475,8 @@ function txtPanelHTML(){
     html+='<div class="txt-scroll" id="txtScroll"><div class="font-grid" id="fontGrid">'+fontGridHTML()+'</div></div>';
   }else if(tab==="Effects"){
     html+=txFxPanelHTML(b);
+  }else if(tab==="Animations"){
+    html+=animPanelHTML(b);
   }else if(tab==="Styles"){
     html+='<div class="txt-scroll" id="txtScroll">'+stylesPanelHTML(b)+'</div>';
   }else{
@@ -17194,6 +17485,8 @@ function txtPanelHTML(){
   html+='<div class="txt-foot">';
   if(tab==="Effects"){
     html+='<span class="grow" style="display:block">Press and hold a material to add to Favorites</span>';
+  }else if(tab==="Animations"){
+    html+='<span class="grow" style="display:block">Tap an animation to apply it — press and hold to favourite</span>';
   }else if(b){
     html+='<span>'+fmt(b.start)+' → '+fmt(b.start+b.dur)+'</span>'+
      '<input type="range" id="txtDur" min="0.3" max="'+Math.max(.3,(totalDur()||9)-b.start).toFixed(1)+'" step="0.1" value="'+b.dur.toFixed(1)+'" aria-label="Text duration">'+
@@ -17506,6 +17799,7 @@ function wireTextPanel(){
   });
   wireFontTiles();
   wireTxFx();
+  wireAnimPanel();
   wireStylesPanel();
   var dur=$("txtDur");if(dur)dur.addEventListener("input",function(){
     var b=selTextBlock();if(!b)return;b.dur=parseFloat(dur.value);
@@ -17613,6 +17907,29 @@ function drawTextBlocks(g,W,H,U,now){
     if(st.anim==="zoom")sc=.7+.3*p;
     if(st.anim==="pulse")sc=1+Math.sin(now/220)*.035;
     if(st.anim==="glitch")dx=Math.sin(now/45)*3;
+    var animS=null,animSx=1,animSy=1,animRot=0;
+    (function(){
+      var parts=[];
+      if(st.animIn!=null){var dIn=st.animInDur||.5;
+        if(local<dIn)parts.push(txAnimState(animList("In")[st.animIn].name,"In",Math.min(1,local/dIn),local,st.animIn))}
+      if(st.animOut!=null){var dOut=st.animOutDur||.5,remain=b.dur-local;
+        if(remain<dOut)parts.push(txAnimState(animList("Out")[st.animOut].name,"Out",Math.min(1,Math.max(0,1-remain/dOut)),local,st.animOut))}
+      if(st.animLoop!=null){var per=st.animLoopDur||1.2;
+        parts.push(txAnimState(animList("Loop")[st.animLoop].name,"Loop",(local%per)/per,local,st.animLoop))}
+      if(!parts.length)return;
+      animS={a:1,blur:0,clip:1,chars:-1,charMode:"",col:null,glow:null,parts:0,partCol:"#ffffff",seed:7,rgb:false,shadow:false,outline:false,script:false,name:""};
+      parts.forEach(function(q){
+        animS.a*=q.a;a*=q.a;sc*=q.sc;animSx*=q.sx;animSy*=q.sy;animRot+=q.rot;
+        dx+=q.dx*(U/540);dy+=q.dy*(U/540);
+        animS.blur=Math.max(animS.blur,q.blur);animS.clip=Math.min(animS.clip,q.clip);
+        if(q.charMode&&!animS.charMode){animS.charMode=q.charMode;animS.chars=q.chars}
+        if(q.col)animS.col=q.col;if(q.glow)animS.glow=q.glow;
+        animS.parts+=q.parts;if(q.parts)animS.partCol=q.partCol;
+        animS.seed=q.seed;animS.rgb=animS.rgb||q.rgb;
+        animS.shadow=animS.shadow||q.shadow;animS.outline=animS.outline||q.outline;
+        animS.script=animS.script||q.script;animS.name=q.name||animS.name;
+      });
+    })();
     g.save();g.globalAlpha=a*(st.opacity==null?1:st.opacity);g.textAlign="center";g.textBaseline="middle";
     g.font=((f.italic||st.italic)?"italic ":"")+(st.bold?900:f.weight)+" "+Math.round(fs)+"px "+f.canvas;
     try{g.letterSpacing=(((f.spacing||0)+(st.charSpacing||0))*fs)+"px"}catch(e){}
@@ -17626,7 +17943,10 @@ function drawTextBlocks(g,W,H,U,now){
       lines=wrapText(rawText.slice(0,shown),W*.88,g);
     }
     var maxLW=0;lines.forEach(function(line){maxLW=Math.max(maxLW,g.measureText(line).width)});
-    g.translate(b.x*W+dx,b.y*H+dy);g.scale(sc*(st.scaleX||1),sc);
+    g.translate(b.x*W+dx,b.y*H+dy);g.rotate(animRot);g.scale(sc*(st.scaleX||1)*animSx,sc*animSy);
+    if(animS&&animS.blur>0.4){try{g.filter="blur("+Math.min(18,animS.blur*(U/540))+"px)"}catch(e){}}
+    if(animS&&animS.clip<1){g.beginPath();
+      g.rect(-maxLW/2-fs*.4,-lines.length*lh/2-fs*.4,(maxLW+fs*.8)*animS.clip,lines.length*lh+fs*.8);g.clip()}
     if(st.fx==null&&st.bg&&st.bg!=="none"){
       var bw=maxLW+fs*.8,bh=lines.length*lh+fs*.55;
       g.shadowBlur=0;g.fillStyle=st.bgColor||"rgba(0,0,0,.82)";
@@ -17636,7 +17956,8 @@ function drawTextBlocks(g,W,H,U,now){
       g.fill();
       if(st.bg==="frame"){g.strokeStyle=st.color;g.lineWidth=Math.max(2,fs*.06);g.stroke()}
     }
-    if(st.glow){g.shadowColor=st.glow;g.shadowBlur=fs*.55;g.shadowOffsetX=0;g.shadowOffsetY=0}
+    if(animS&&animS.glow){g.shadowColor=animS.glow;g.shadowBlur=fs*.55;g.shadowOffsetX=0;g.shadowOffsetY=0}
+    else if(st.glow){g.shadowColor=st.glow;g.shadowBlur=fs*.55;g.shadowOffsetX=0;g.shadowOffsetY=0}
     else if(st.shadowColor){g.shadowColor=st.shadowColor;
       g.shadowBlur=(st.shadowBlur==null?6:st.shadowBlur)*(U/540);
       g.shadowOffsetX=(st.shadowX==null?3:st.shadowX)*(U/540);
@@ -17652,7 +17973,10 @@ function drawTextBlocks(g,W,H,U,now){
         if(st.strokeColor){g.lineWidth=Math.max(1,(st.strokeWidth==null?3:st.strokeWidth)*fs/16);
           g.strokeStyle=st.strokeColor;g.lineJoin="round";g.strokeText(line,x,y)}
         else if(st.outline){g.lineWidth=Math.max(2,fs*.11);g.strokeStyle=st.outline;g.strokeText(line,x,y)}
-        g.fillStyle=st.color;g.fillText(line,x,y);
+        if(animS&&animS.rgb&&st.fx==null){
+          g.fillStyle="rgba(255,60,90,.7)";g.fillText(line,x-fs*.05,y);
+          g.fillStyle="rgba(60,220,255,.7)";g.fillText(line,x+fs*.05,y);}
+        g.fillStyle=(animS&&animS.col)?animS.col:st.color;g.fillText(line,x,y);
       }
       if(st.underline){var uw=g.measureText(line).width;
         g.shadowBlur=0;g.fillStyle=st.color;
@@ -17672,8 +17996,27 @@ function drawTextBlocks(g,W,H,U,now){
           g.save();g.translate(mid,cy);g.rotate(ang);paintLine(ch,0,0);g.restore();
           cx+=cw;
         });
+      }else if(animS&&animS.charMode&&animS.chars>=0){
+        var chars=line.split(""),cws=chars.map(function(c){return g.measureText(c).width});
+        var totW=cws.reduce(function(a2,b2){return a2+b2},0),cx2=-totW/2+alignOff;
+        chars.forEach(function(c,ci){
+          var frac=animS.charMode==="wave"?1:Math.max(0,Math.min(1,animS.chars*chars.length-ci));
+          if(frac>0&&!(animS.charMode==="type"&&frac<1)){
+            g.save();g.globalAlpha*=frac;
+            var oy=0,ox=0,rot2=0,cs=1;
+            if(animS.charMode==="wave")oy=Math.sin(local*7+ci*1.1)*fs*.16;
+            if(animS.charMode==="pop"){cs=.4+.6*frac;oy=(1-frac)*-fs*.4}
+            if(animS.charMode==="scatter"){var a1=animHash(animS.name+ci)%628/100;
+              ox=Math.cos(a1)*(1-frac)*fs*1.3;oy=Math.sin(a1)*(1-frac)*fs*.9-(1-frac)*fs*.3;rot2=(1-frac)*.9}
+            g.translate(cx2+cws[ci]/2+ox,y+oy);g.rotate(rot2);g.scale(cs,cs);
+            paintLine(c,0,0);g.restore();
+          }
+          cx2+=cws[ci];
+        });
       }else paintLine(line,alignOff,y);
     });
+    if(animS&&animS.parts)txAnimParticles(g,animS,maxLW,lines.length*lh,fs);
+    try{g.filter="none"}catch(e){}
     try{g.letterSpacing="0px"}catch(e){}
     if(b.id===selTextId&&state.tool==="text"&&!(typeof exporting!=="undefined"&&exporting)){
       g.shadowBlur=0;g.strokeStyle="#17D6E0";g.lineWidth=2;
