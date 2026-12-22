@@ -3326,6 +3326,106 @@ var VFX_GLITCH=[
 "RGB Peel|glrgbpeel|1","Dissonant Shake|gldissonantshake|1","Modeling Error|glmodelingerror|1","Blue Pixel Fade|glbluepixelfade|1",
 "Glitch Warp|glglitchwarp|1","Small Error|glsmallerror|1","Video Glitch|glvideoglitch|0","Signal Breakup|glsignalbreakup|0",
 "Glitch Strobe|glglitchstrobe|0"];
+/* ---------- Video effects - Distortion (from Isaac's recording) ----------
+   Every tile in his recording, in order, duplicates and Pro diamonds
+   kept, ending at Mirror Arc Rise where his recording ends. Warp,
+   swirl, stretch and slice rendering, strong in tile, preview and
+   export alike. */
+var VFX_DISTORTION=[
+"None|none|0","Wave Twist|dswavetwist|1","Ripple Warp|dsripplewarp|1","Zooming Pulse|dszoomingpulse|1",
+"Motion BG|dsmotionbg|1","Reindeer Blur|dsreindeerblur|1","Warp Spin|dswarpspin|1","Zigzag Warp|dszigzagwarp|1",
+"Parallax Shake|dsparallaxshake|1","Soul-Shaking|dssoulshaking|1","Gasoline Boom|dsgasolineboom|1","Partial Sketch|dspartialsketch|1",
+"Darkness Warp|dsdarknesswarp|1","Blur Absorption|dsblurabsorption|1","Heavy Heartbeat|dsheavyheartbeat|1","Rainbow Wave|dsrainbowwave|1",
+"Double Vision Flip|dsdoublevisionflip|1","Fuzzy Star|dsfuzzystar|1","Zombie's Head|dszombieshead|1","Fuzz Slam|dsfuzzslam|1",
+"Phantom Overlap|dsphantomoverlap|1","Turn Twist|dsturntwist|1","Floral Warp|dsfloralwarp|1","Light Wave|dslightwave|1",
+"Shockwave Flash|dsshockwaveflash|0","Elastic Tear|dselastictear|0","Stretch Squeeze|dsstretchsqueeze|0","Distorted|dsdistorted|0",
+"Liquid Chair|dsliquidchair|1","Spinning Blur|dsspinningblur|1","Liquid Ripple|dsliquidripple|1","Fractured Steps|dsfracturedsteps|1",
+"Dynamic Tunnel|dsdynamictunnel|1","Skull Panic|dsskullpanic|1","Stretch Zoom|dsstretchzoom|1","Breathing Ring|dsbreathingring|1",
+"Body Shiver|dsbodyshiver|1","Disco Anxiety|dsdiscoanxiety|1","Swirl Zooms|dsswirlzooms|1","Liquid Rainbow|dsliquidrainbow|1",
+"Neon Blob Drift|dsneonblobdrift|1","Wavering Steam|dswaveringsteam|1","Crimson Thunder|dscrimsonthunder|1","Chroma Diamond|dschromadiamond|1",
+"Marble Warp|dsmarblewarp|1","Photo Spin|dsphotospin|1","Autumn View|dsautumnview|1","BW Smear|dsbwsmear|1",
+"Radial Blur|dsradialblur|0","Jelly Warp|dsjellywarp|0","Wavering Warp|dswaveringwarp|0","Width Pulse|dswidthpulse|1",
+"Wavy Fish|dswavyfish|1","Rubber Wobble|dsrubberwobble|1","Big Head|dsbighead|1","Spiral Lens|dsspirallens|1",
+"Wave Distortion|dswavedistortion|1","Freeze Frame|dsfreezeframe|1","Water Twist 4|dswatertwist4|1","Warp Wave|dswarpwave|1",
+"Vortex Weave|dsvortexweave|1","Glitch Flip|dsglitchflip|1","Flip Echoes|dsflipechoes|1","Fire Typhoon|dsfiretyphoon|1",
+"Sea Waves|dsseawaves|1","Whirlpool Out|dswhirlpoolout|1","Concave Vision|dsconcavevision|1","Gelatin Swirl|dsgelatinswirl|1",
+"Year Twist|dsyeartwist|1","Glass Tablet|dsglasstablet|1","Shutter Spin|dsshutterspin|0","Violet Swirl|dsvioletswirl|1",
+"Ripple Warp|dsripplewarp2|1","Wave Spiral|dswavespiral|0","Ghost Split|dsghostsplit|0","Gold Ring Burst|dsgoldringburst|0",
+"Swirl Distort|dsswirldistort|0","Flash Distortion|dsflashdistortion|0","Fuzzy Blur|dsfuzzyblur|1","Falling Hearts|dsfallinghearts|1",
+"Cutout Paste|dscutoutpaste|1","Sakura Surf|dssakurasurf|1","Ultra Exposure|dsultraexposure|1","Beat Echo|dsbeatecho|1",
+"Bubblewrap Prism|dsbubblewrapprism|1","Abyss Fall|dsabyssfall|1","Rippling Glass|dsripplingglass|1","Delusion|dsdelusion|1",
+"Signal Smudge|dssignalsmudge|1","Chroma Aurora|dschromaaurora|1","Tilts Fly In|dstiltsflyin|1","Flip Copy Echo|dsflipcopyecho|1",
+"Bloom Ripple|dsbloomripple|1","Laser Outline|dslaseroutline|1","Petal Vortex|dspetalvortex|1","Spark Swirl|dssparkswirl|1",
+"Cloud Shape|dscloudshape|1","Gravity Reverse|dsgravityreverse|1","Storm Eye-in|dsstormeyein|0","Lens Unwarping|dslensunwarping|0",
+"Motion Echo|dsmotionecho|0","Whirlpool Wipe|dswhirlpoolwipe|1","Sine Wave Warp|dssinewavewarp|1","Intense Spin|dsintensespin|0",
+"Cardiac Pulse|dscardiacpulse|1","Orb Lens|dsorblens|1","Skeleton Palm|dsskeletonpalm|0","Underwater|dsunderwater|1",
+"Hard Snaps|dshardsnaps|1","Heat Rise|dsheatrise|1","Echo Stretch|dsechostretch|1","Oni Golden|dsonigolden|1",
+"Heart Lift|dsheartlift|1","Blue Ring Spin|dsblueringspin|1","Nightmare Wood|dsnightmarewood|1","Tiltz Wave|dstiltzwave|1",
+"Mist Ripple|dsmistripple|1","Acrobatic Spin|dsacrobaticspin|1","Fisheye Shift|dsfisheyeshift|1","Grid Punch|dsgridpunch|0",
+"Dark Ray Fade|dsdarkrayfade|1","Snowy Mirror|dssnowymirror|1","Vibrant Fluid|dsvibrantfluid|1","Dotted Blur|dsdottedblur|0",
+"Blazing Fire|dsblazingfire|0","Drum Flash|dsdrumflash|0","Roll Zoom|dsrollzoom|0","Stutter Stretch|dsstutterstretch|0",
+"Ripple Shadow|dsrippleshadow|1","Merfolk Morph|dsmerfolkmorph|1","Rainbow Oval|dsrainbowoval|1","Radial Heart|dsradialheart|1",
+"Pattern Flip|dspatternflip|1","Grid Pulse|dsgridpulse|1","Cracked Heart|dscrackedheart|0","Mirrorworlds Zoom|dsmirrorworldszoom|1",
+"Iris Dilation|dsirisdilation|1","Heart Merge|dsheartmerge|1","Wavy Glass|dswavyglass|1","Desert Whirl|dsdesertwhirl|1",
+"Lava Rain|dslavarain|1","Watery Wobble|dswaterywobble|1","Twilight Blur|dstwilightblur|1","Chromatic Blur|dschromaticblur|1",
+"Twin Arm Spiral|dstwinarmspiral|0","Image Wobble|dsimagewobble|0","Wobbly Vision|dswobblyvision|0","Heat Wave Twist|dsheatwavetwist|1",
+"Motion Smear|dsmotionsmear|1","Ghost Claws|dsghostclaws|1","Anime Flame|dsanimeflame|1","Kinetic Prism|dskineticprism|0",
+"Dark Witch|dsdarkwitch|1","Trippy Love|dstrippylove|1","Screen Pulse|dsscreenpulse|0","Cloud Universe-In|dsclouduniversein|0",
+"Optical Bend|dsopticalbend|0","Digital Scatter|dsdigitalscatter|0","Slo-mo Spin|dsslomospin|1","Heatmap Motion|dsheatmapmotion|0",
+"Brick Tornado|dsbricktornado|1","Violet Ripple|dsvioletripple|1","Inverted Sweep|dsinvertedsweep|1","Swirling Rays|dsswirlingrays|1",
+"Red Haze Sweep|dsredhazesweep|1","Aura Lines|dsauralines|1","Flare Mirror|dsflaremirror|1","Smoky Swirl|dssmokyswirl|1",
+"Oily Colors|dsoilycolors|1","Wavy Frame Zoom|dswavyframezoom|1","Blur Zoom|dsblurzoom|1","Ghostly Echoes|dsghostlyechoes|1",
+"Heart Zoom|dsheartzoom|1","Color Ink Splash|dscolorinksplash|1","Half Sway|dshalfsway|0","Pet Outline|dspetoutline|0",
+"Tilt Selection|dstiltselection|1","Inverted Arrow|dsinvertedarrow|1","Antique Reel|dsantiquereel|0","Drum Pulse|dsdrumpulse|0",
+"Bouncy Focus|dsbouncyfocus|0","Arc Trail|dsarctrail|0","Dynamic Ribbon|dsdynamicribbon|1","Stretchy Preview|dsstretchypreview|1",
+"Mirror Kinesis|dsmirrorkinesis|1","Distort Signal|dsdistortsignal|1","Rainbow Spiral|dsrainbowspiral|1","Ripple Overlay|dsrippleoverlay|1",
+"Chalk Scrawl|dschalkscrawl|1","Blob Spread|dsblobspread|1","Circle Focus|dscirclefocus|1","Radial Blur|dsradialblur2|1",
+"Spidersilk Rip|dsspidersilkrip|1","Floating Piece|dsfloatingpiece|1","Vintage Ripple|dsvintageripple|1","Plastic Wrap|dsplasticwrap|1",
+"Beat Echoes|dsbeatechoes|1","Balloon Stretch|dsballoonstretch|1","Error Quake|dserrorquake|0","Glitch Ripple|dsglitchripple|1",
+"Line Stretch|dslinestretch|1","Hypnotic Trip|dshypnotictrip|1","Radial Smear|dsradialsmear|1","Chain Twist|dschaintwist|1",
+"Ethereal Spiral|dsetherealspiral|1","Green Ring Zoom|dsgreenringzoom|1","Oblique Blur|dsobliqueblur|1","Jitter Spin|dsjitterspin|1",
+"Linear Jitter|dslinearjitter|1","Blob Expands|dsblobexpands|1","Mirage Warp|dsmiragewarp|1","Twist Burst|dstwistburst|1",
+"Glass Ripple|dsglassripple|1","Sequin Turn|dssequinturn|1","Spiderweb Lines|dsspiderweblines|1","Melting|dsmelting|1",
+"Ripple Flow|dsrippleflow|0","Vintage Grain|dsvintagegrain|0","Gloomy Shake|dsgloomyshake|0","Gentle Ripple|dsgentleripple|0",
+"Flashy Zoom|dsflashyzoom|0","Chrome Cobra|dschromecobra|0","Shake Blur|dsshakeblur|0","Mutation Flicker|dsmutationflicker|0",
+"Badge Spin|dsbadgespin|0","Wobble Blur|dswobbleblur|0","Lava Flow|dslavaflow|0","Ripple Warp|dsripplewarp3|0",
+"Bizarre Vibration|dsbizarrevibration|1","Glass Stream|dsglassstream|1","Chromatic Echo|dschromaticecho|1","Dotted Compress|dsdottedcompress|1",
+"Endless Stretch|dsendlessstretch|0","Pulse Vignette|dspulsevignette|0","Reel Terror|dsreelterror|0","Rubber Pull|dsrubberpull|0",
+"Parallax Slide|dsparallaxslide|0","Drip Bloom|dsdripbloom|1","Speed Echo|dsspeedecho|1","Relief Glow|dsreliefglow|1",
+"Wavering Twist|dswaveringtwist|0","Prism Wobble|dsprismwobble|0","Velvet Twist|dsvelvettwist|0","Gold Warp|dsgoldwarp|0",
+"Cat UFO|dscatufo|0","Blood Rain|dsbloodrain|0","Gravity Spin|dsgravityspin|0","Grim Focus|dsgrimfocus|0",
+"Barong|dsbarong|1","Blue Lens Glow|dsbluelensglow|1","Drop Bloom|dsdropbloom|1","Wiggle Lines|dswigglelines|1",
+"Spinning Shards|dsspinningshards|1","Ripple Twirl|dsrippletwirl|1","Dazzled Water|dsdazzledwater|1","Digital Ripple|dsdigitalripple|1",
+"Echo Swag|dsechoswag|1","Gravity Wave|dsgravitywave|1","Tortilla Tear|dstortillatear|1","Rainbow Tornado|dsrainbowtornado|1",
+"Color Mosaic|dscolormosaic|1","Blurred Aura|dsblurredaura|1","8bit Clarity|ds8bitclarity|1","Reality Pulse|dsrealitypulse|0",
+"Angle Party|dsangleparty|1","Disco Drift|dsdiscodrift|1","Prismatic Wobble|dsprismaticwobble|0","Blurry Prism|dsblurryprism|1",
+"Drifting Focus|dsdriftingfocus|1","Dimension Undone|dsdimensionundone|0","Bouncy Ripple|dsbouncyripple|0","Shaky Outline|dsshakyoutline|0",
+"Panic Frequency|dspanicfrequency|0","Psyche Echo|dspsycheecho|0","Faint Crack|dsfaintcrack|1","Ball Mirror|dsballmirror|0",
+"Prism Blur|dsprismblur|0","Twist Snap|dstwistsnap|0","Flag Movement|dsflagmovement|0","Neon Peephole|dsneonpeephole|0",
+"Swirl Bend|dsswirlbend|0","Drop Sway|dsdropsway|0","Slow Shutter|dsslowshutter|0","Prism Bubbly Love|dsprismbubblylove|0",
+"Tilt Open|dstiltopen|0","Stretch Wide|dsstretchwide|0","Flow Lines|dsflowlines|0","Lightning Kink|dslightningkink|0",
+"Astral Projection|dsastralprojection|0","Chromatic Frequency|dschromaticfrequency|0","Glowing Drift|dsglowingdrift|0","Haunted Static|dshauntedstatic|0",
+"Stretch Glam|dsstretchglam|1","Wavy Teeter|dswavyteeter|0","Water Blend|dswaterblend|0","Dislocation|dsdislocation|1",
+"Mirror Arc Rise|dsmirrorarcrise|0"];
+/* ---------- Video effects - Decor (from Isaac's recording) ----------
+   Every tile in his recording, in order, duplicates and Pro diamonds
+   kept, ending at Question Mark Orbit where his recording ends.
+   Falling hearts, petals, confetti and particle overlays, strong in
+   tile, preview and export alike. */
+var VFX_DECOR=[
+"None|none|0","Mystery|dcmystery|1","Mushroom Garden|dcmushroomgarden|1","Falling Hearts|dcfallinghearts|1",
+"Lots of Likes|dclotsoflikes|1","Spotted Mushrooms|dcspottedmushrooms|1","Vasiliev|dcvasiliev|1","Heart Sequins|dcheartsequins|1",
+"Blowing Snow|dcblowingsnow|1","Red Heart Rain|dcredheartrain|1","Love Blinks|dcloveblinks|1","Heart Space|dcheartspace|1",
+"Flower Confetti|dcflowerconfetti|1","Love In The Air|dcloveintheair|1","Blooming Roses|dcbloomingroses|1","Neon Heartbeats|dcneonheartbeats|1",
+"Cheering|dccheering|1","Bright Valentine|dcbrightvalentine|1","Chroma Poof|dcchromapoof|1","Soft Dust|dcsoftdust|1",
+"Heart Bokeh|dcheartbokeh|1","Lemon Mint|dclemonmint|1","Petal Puff|dcpetalpuff|1","Falling Hearts|dcfallinghearts2|1",
+"Endless Love|dcendlesslove|0","Money Wind|dcmoneywind|0","Cool Emoji Rise|dccoolemojirise|0","Magic Frame 2|dcmagicframe2|0",
+"Grainy Love|dcgrainylove|1","Heart Sprinkle|dcheartsprinkle|1","Rain Shower|dcrainshower|1","Blob Kitty|dcblobkitty|1",
+"Tropical Whisper|dctropicalwhisper|1","Pink Neon Flow|dcpinkneonflow|0","Petal Heart|dcpetalheart|0","Rainbow Bubble|dcrainbowbubble|1",
+"Fairy Hearts|dcfairyhearts|1","Snowfall Overlay|dcsnowfalloverlay|1","Pink Shower|dcpinkshower|1","Bubbles Rise|dcbubblesrise|1",
+"Money Burst|dcmoneyburst|1","Flower Sprout|dcflowersprout|1","Fancy Frame|dcfancyframe|1","Flowering Bushes|dcfloweringbushes|1",
+"Disco Romance|dcdiscoromance|1","Bloom Flurry|dcbloomflurry|1","Flower Fall|dcflowerfall|0","CMYK Sparks|dccmyksparks|0",
+"Questioning|dcquestioning|0","Bubbling Love|dcbubblinglove|0","Question Mark Orbit|dcquestionmarkorbit|0"];
 var VFX_KIND={};
 VFX_TRENDING.forEach(function(s,i){VFX_KIND["vfx"+i]=s.split("|")[1]});
 VFX_NEWYEAR.forEach(function(s,i){VFX_KIND["nyfx"+i]=s.split("|")[1]});
@@ -3341,6 +3441,8 @@ VFX_3D.forEach(function(s,i){VFX_KIND["tdfx"+i]=s.split("|")[1]});
 VFX_LIGHT.forEach(function(s,i){VFX_KIND["ltfx"+i]=s.split("|")[1]});
 VFX_RETRO.forEach(function(s,i){VFX_KIND["rtfx"+i]=s.split("|")[1]});
 VFX_GLITCH.forEach(function(s,i){VFX_KIND["glfx"+i]=s.split("|")[1]});
+VFX_DISTORTION.forEach(function(s,i){VFX_KIND["dsfx"+i]=s.split("|")[1]});
+VFX_DECOR.forEach(function(s,i){VFX_KIND["dcfx"+i]=s.split("|")[1]});
 var vfxTmp=document.createElement("canvas"),vfxTmp2=document.createElement("canvas");
 function vfxBell(p){return Math.sin(Math.min(1,Math.max(0,p))*Math.PI)}
 function drawVideoFx(g,W,H,kind,p,k,seed,base,src){
@@ -4360,6 +4462,218 @@ function drawVideoFx(g,W,H,kind,p,k,seed,base,src){
   function glLook(filter,tint,tintA){
     glRGB(filter,.038);if(tint)ov(tint,tintA==null?.3:tintA);
     glScan("#22D3EE",.24,5);grain(900,.4);}
+  /* ---- Distortion painters: warp / swirl / stretch slices ----
+     Every Distortion tile (kind ds*) renders through dsPaint: a real
+     slice-warp of the frame (horizontal or vertical strips displaced
+     on a sine), a ring-swirl, a stretch/squeeze, a spin or a mirror,
+     chosen from the effect's own name, plus its colour/particle
+     dressing. Same renderer for tile, preview and export. */
+  function dsStrip(vert,n,amp,freq,filter,zig){
+    if(!src){base({scale:1.16,filter:filter});return}
+    var sw=src.width,sh=src.height;
+    g.save();
+    if(filter&&typeof ctxFilterOK!=="undefined"&&ctxFilterOK){try{g.filter=filter}catch(e){}}
+    for(var j=0;j<n;j++){
+      var t=j/n,off=(zig?(j%2?1:-1):Math.sin(t*freq+p*12.56))*amp*k*(0.45+bell);
+      if(vert)g.drawImage(src,sw*t,0,sw/n+1,sh,W*t+off*.55,-H*.03,W/n+1,H*1.06);
+      else g.drawImage(src,0,sh*t,sw,sh/n+1,off-W*.04,H*t,W*1.08,H/n+1);
+    }
+    g.restore();try{g.filter="none"}catch(e){}
+  }
+  function dsSwirl(turns,filter,col){
+    ov("#0B0618",1);
+    for(var j=9;j>=1;j--){
+      g.save();g.beginPath();g.arc(W/2,H*.47,U*.075*j,0,6.29);g.clip();
+      base({rot:(p*turns+(9-j)*.16)*k,scale:1.28,filter:filter});g.restore();
+    }
+    g.save();g.strokeStyle=col;g.lineWidth=U*.016;g.shadowColor=col;g.shadowBlur=22;
+    g.globalAlpha=.75;g.beginPath();g.arc(W/2,H*.47,U*.66,0,6.29);g.stroke();g.restore();
+    vig(.72);
+  }
+  function dsStretch(sx,sy,filter){
+    var b=.55+.45*Math.sin(p*12.56);
+    base({scale:1.14,sx:1+(sx-1)*b*k,sy:1+(sy-1)*b*k,filter:filter});
+    dsStrip(false,16,W*.028,9,filter,false);
+  }
+  function dsMirror(filter,col){
+    if(src){g.save();
+      if(filter&&typeof ctxFilterOK!=="undefined"&&ctxFilterOK){try{g.filter=filter}catch(e){}}
+      g.drawImage(src,0,0,src.width/2,src.height,0,0,W/2,H);
+      g.translate(W,0);g.scale(-1,1);
+      g.drawImage(src,0,0,src.width/2,src.height,0,0,W/2,H);
+      g.restore();try{g.filter="none"}catch(e){}}
+    else{base({dx:-W*.16,scale:1.2,filter:filter});base({dx:W*.16,flip:true,scale:1.2,filter:filter});}
+    g.save();g.fillStyle=col;g.shadowColor=col;g.shadowBlur=18;
+    g.fillRect(W/2-2,0,4,H);g.restore();
+    dsStrip(false,12,W*.02,11,null,false);
+  }
+  function dsTint(kind){
+    var map=[["rainbow","#EC4899"],["neon","#22D3EE"],["violet","#7C3AED"],["purple","#7C3AED"],
+      ["pink","#EC4899"],["crimson","#DC2626"],["red","#EF4444"],["blood","#991B1B"],
+      ["gold","#F59E0B"],["green","#22C55E"],["blue","#38BDF8"],["fire","#F97316"],
+      ["lava","#EA580C"],["heat","#FB923C"],["heart","#EC4899"],["sakura","#F9A8D4"],
+      ["dark","#111827"],["nightmare","#312E81"],["zombie","#365314"],["witch","#581C87"],
+      ["skeleton","#A3E635"],["underwater","#0284C7"],["sea","#0EA5E9"],["water","#38BDF8"],
+      ["snow","#E0F2FE"],["glass","#BAE6FD"],["chrome","#E5E7EB"],["disco","#D946EF"],
+      ["twilight","#6366F1"],["autumn","#D97706"],["desert","#F59E0B"],["laser","#F472B6"]];
+    for(var j=0;j<map.length;j++)if(kind.indexOf(map[j][0])>=0)return map[j][1];
+    return "hsl("+(pickerHash(kind)%360)+",92%,62%)";
+  }
+  function dsPaint(kind){
+    var col=dsTint(kind),hue=pickerHash(kind)%360;
+    var filter="hue-rotate("+((hue%70)-35)+"deg) saturate(1.75) contrast(1.3)";
+    function has(){for(var j=0;j<arguments.length;j++)if(kind.indexOf(arguments[j])>=0)return true;return false}
+    if(has("swirl","vortex","whirlpool","tornado","spiral","twirl","typhoon","stormeye","desertwhirl","barong"))
+      dsSwirl(has("tornado","typhoon")?1.6:.9,filter,col);
+    else if(has("mirror","kinesis","flip","pattern","gridpunch","ballmirror"))
+      dsMirror(filter,col);
+    else if(has("stretch","squeeze","elastic","rubber","jelly","gelatin","balloon","width","bighead","endless","line","tortilla","drip","melting","wavyteeter","dislocation"))
+      dsStretch(has("width","stretchwide","balloon")?1.55:.72,has("width","stretchwide")?.78:1.5,filter);
+    else if(has("spin","turn","rotate","shutter","acrobatic","gravityspin","badge","photo"))
+      {ov("#0B0618",1);base({rot:Math.sin(p*6.28)*.85*k,scale:1.42,filter:filter});
+       dsStrip(false,14,W*.03,10,null,false);}
+    else if(has("zoom","tunnel","lens","fisheye","orb","iris","concave","peephole","circle","ring","pulse","heartbeat","cardiac","breathing","dilation","focus"))
+      {base({scale:1.12+bell*.55*k,filter:filter});
+       g.save();g.beginPath();g.arc(W/2,H*.47,U*(.3+.2*bell),0,6.29);g.clip();
+       base({scale:1.75,filter:filter});g.restore();
+       g.save();g.strokeStyle=col;g.lineWidth=U*.02;g.shadowColor=col;g.shadowBlur=26;
+       g.beginPath();g.arc(W/2,H*.47,U*(.3+.2*bell),0,6.29);g.stroke();g.restore();
+       dsStrip(false,10,W*.022,12,null,false);}
+    else if(has("pixel","mosaic","8bit","digital","signal","glitch","error","static","scatter","dotted","freeze","fractured","brick","pattern"))
+      {glPixel(has("freeze","mosaic")?30:17,filter);glBlocks([col,"#FF0055","#00E5FF","#fff"],34,.6,true);
+       dsStrip(false,12,W*.04,14,null,true);}
+    else if(has("chroma","rgb","prism","rainbow","cmyk","oily","heatmap","thermal","frequency"))
+      {glRGB(filter,.06);dsStrip(false,18,W*.035,11,null,false);
+       gradOv([[0,"rgba(236,72,153,.4)"],[.5,"rgba(250,204,21,.28)"],[1,"rgba(34,211,238,.4)"]],.85,false);}
+    else if(has("blur","fuzzy","fuzz","smear","ghost","phantom","echo","vision","delusion","mirage","steam","mist","smoky","haze","aura","drift","wavering","shutter"))
+      {base({dx:-W*.05*k,alpha:.55,scale:1.18,filter:"blur(6px) "+filter});
+       base({dx:W*.05*k,alpha:.55,scale:1.18,filter:"blur(6px) hue-rotate(90deg) saturate(2)"});
+       dsStrip(false,20,W*.032,13,"blur(2px) "+filter,false);}
+    else if(has("shake","shiver","vibration","jitter","quake","panic","anxiety","stutter","bizarre","mutation","flicker","drum","beat","bouncy","teeter","wobble","wobbly"))
+      {mtCam(1.22,.05,.04,.07,27,filter);dsStrip(false,16,W*.045,16,null,true);}
+    else if(has("zigzag","sine","wave","ripple","wavy","liquid","water","sea","glass","wobble","flow","stream","bend","arc","twist","warp","distort","soul","body","tilt","angle","oblique","gravity","fall","abyss","drop","sway","teeter"))
+      dsStrip(has("tilt","angle","oblique","vertical"),26,W*.075,15,filter,has("zigzag"));
+    else dsStrip(false,22,W*.06,13,filter,false);
+    /* dressing from the name */
+    if(has("rainbow","prism","chroma","oily","disco","party","anime","trippy","hypnotic"))
+      gradOv([[0,col],[1,"rgba(34,211,238,.55)"]],.5,false);
+    else if(has("dark","nightmare","zombie","witch","skeleton","grim","haunted","abyss","shadow","gloomy","velvet","terror"))
+      {ov("#05030D",.42*k);vig(.94);}
+    else if(has("flash","strobe","shockwave","explosion","boom","burst","dazzled","glowing","spark","flare","light","relief","ultra","exposure"))
+      {if(mtBeat(4)>.55)ov("#FFFFFF",Math.min(1,(mtBeat(4)-.55)*2.4)*k);
+       gradOv([[0,"rgba(255,255,255,.8)"],[1,"rgba(255,255,255,0)"]],.75,true);}
+    else gradOv([[0,col],[1,"rgba(0,0,0,0)"]],.42,true);
+    if(has("heart","love","sakura","petal","floral","bloom"))parts("heart",30,["#EC4899","#F472B6","#fff"],U*.03,false);
+    else if(has("fire","lava","heat","blazing","gasoline","anime"))parts("ball",38,["#F97316","#FACC15","#DC2626"],U*.026,true);
+    else if(has("snow","winter","frost"))parts("ball",44,["#fff","#E0F2FE"],U*.02,false);
+    else if(has("rain","blood","drip","water","sea","liquid"))glRain(col,filter);
+    else if(has("bubble","bubbly","bubblewrap"))parts("bubble",26,[col,"#fff","#F9A8D4"],U*.04,true);
+    else if(has("spark","sequin","glitter","star","dazzled","ethereal","astral","cosmic","universe"))parts("spark",34,[col,"#fff","#FDE68A"],U*.028,false);
+    else if(has("crack","lightning","thunder","spiderweb","skeleton"))glCrack(col,filter);
+    else if(has("cat","pet","kitty")){g.save();g.fillStyle=col;g.shadowColor=col;g.shadowBlur=18;
+      [-1,1].forEach(function(sd){g.beginPath();
+        g.moveTo(W/2+sd*U*.16,H*.2);g.lineTo(W/2+sd*U*.3,H*.04);g.lineTo(W/2+sd*U*.34,H*.24);
+        g.closePath();g.fill()});g.restore();parts("spark",16,[col,"#fff"],U*.024,false);}
+    if(has("vignette","dark","tunnel","peephole","concave"))vig(.9);
+    if(has("grain","vintage","retro","static","film","reel"))grain(1100,.42);
+  }
+  /* ---- Decor painters: falling hearts / petals / confetti ----
+     Every Decor tile (kind dc*) renders through dcPaint: the frame
+     dressed with a strong particle overlay chosen from the effect's
+     own name. Same renderer for tile, preview and export. */
+  function dcFall(type,n,cols,size,up){
+    for(var j=0;j<n;j++){
+      var px=rnd()*W,py=((rnd()+(up?-p*.6:p*.55))%1+1)%1*H,s=size*(0.55+rnd()*.9);
+      g.save();g.globalAlpha=.65+.35*rnd();g.fillStyle=cols[j%cols.length];
+      g.translate(px,py);g.rotate(Math.sin(p*6.28+j)*.7);
+      if(type==="heart")pickerHeart(g,0,0,s);
+      else if(type==="petal"){g.beginPath();g.ellipse(0,0,s*.55,s,0,0,6.29);g.fill();
+        g.globalAlpha*=.6;g.fillStyle="#fff";g.beginPath();g.ellipse(-s*.15,-s*.2,s*.22,s*.45,0,0,6.29);g.fill();}
+      else if(type==="flower"){for(var q=0;q<5;q++){var a=q/5*6.283;
+          g.beginPath();g.arc(Math.cos(a)*s*.62,Math.sin(a)*s*.62,s*.5,0,6.29);g.fill();}
+        g.fillStyle="#FACC15";g.beginPath();g.arc(0,0,s*.42,0,6.29);g.fill();}
+      else if(type==="bubble"){g.strokeStyle=cols[j%cols.length];g.lineWidth=3;
+        g.beginPath();g.arc(0,0,s,0,6.29);g.stroke();
+        g.fillStyle="rgba(255,255,255,.8)";g.beginPath();g.arc(-s*.35,-s*.35,s*.22,0,6.29);g.fill();}
+      else if(type==="snow"){g.beginPath();g.arc(0,0,s*.5,0,6.29);g.fill();}
+      else if(type==="spark")pickerSparkle(g,0,0,s);
+      else if(type==="money"){g.fillRect(-s,-s*.55,s*2,s*1.1);
+        g.fillStyle="#14532D";g.font="900 "+Math.round(s*1.1)+"px Archivo, sans-serif";
+        g.textAlign="center";g.textBaseline="middle";g.fillText("$",0,1);}
+      else if(type==="emoji"){g.beginPath();g.arc(0,0,s,0,6.29);g.fill();
+        g.fillStyle="#111827";g.beginPath();g.arc(-s*.35,-s*.2,s*.13,0,6.29);g.fill();
+        g.beginPath();g.arc(s*.35,-s*.2,s*.13,0,6.29);g.fill();
+        g.strokeStyle="#111827";g.lineWidth=Math.max(2,s*.12);g.beginPath();
+        g.arc(0,s*.08,s*.52,.25,2.89);g.stroke();}
+      else if(type==="mushroom"){g.beginPath();g.arc(0,0,s,Math.PI,0);g.closePath();g.fill();
+        g.fillStyle="#FFF7ED";g.fillRect(-s*.34,0,s*.68,s*.85);
+        g.fillStyle="#fff";g.beginPath();g.arc(-s*.4,-s*.42,s*.18,0,6.29);g.fill();
+        g.beginPath();g.arc(s*.35,-s*.55,s*.14,0,6.29);g.fill();}
+      else if(type==="like"){g.beginPath();g.arc(0,0,s,0,6.29);g.fill();
+        g.fillStyle="#fff";pickerHeart(g,0,0,s*.55);}
+      else g.fillRect(-s,-s*.42,s*2,s*.84);
+      g.restore();
+    }
+  }
+  function dcPaint(kind){
+    function has(){for(var j=0;j<arguments.length;j++)if(kind.indexOf(arguments[j])>=0)return true;return false}
+    var pink=["#EC4899","#F472B6","#F9A8D4","#fff"];
+    base({scale:1.09,filter:has("neon","disco","cmyk","chroma","rainbow")
+      ?"saturate(1.9) contrast(1.25)":"saturate(1.45) contrast(1.12) brightness(1.05)"});
+    if(has("mystery","neon","pink","valentine","love","heart","romance"))
+      gradOv([[0,"rgba(236,72,153,.5)"],[1,"rgba(124,58,237,.28)"]],.8,false);
+    else if(has("lemon","tropical","garden","bush","sprout","flowering"))
+      gradOv([[0,"rgba(163,230,53,.4)"],[1,"rgba(34,197,94,.3)"]],.75,false);
+    else if(has("snow","winter","blowing"))gradOv([[0,"rgba(224,242,254,.55)"],[1,"rgba(255,255,255,0)"]],.8,true);
+    else if(has("rainbow","cmyk","disco","chroma"))
+      gradOv([[0,"rgba(236,72,153,.42)"],[.5,"rgba(250,204,21,.3)"],[1,"rgba(34,211,238,.42)"]],.85,false);
+    if(has("mushroom"))dcFall("mushroom",26,["#DC2626","#EC4899","#7C3AED","#F97316"],U*.045,false);
+    else if(has("money"))dcFall("money",30,["#22C55E","#A3E635","#FACC15"],U*.042,false);
+    else if(has("emoji"))dcFall("emoji",24,["#FACC15","#FDE68A"],U*.045,true);
+    else if(has("like"))dcFall("like",30,["#2563EB","#EC4899","#F43F5E"],U*.04,true);
+    else if(has("snow","blowing"))dcFall("snow",70,["#fff","#E0F2FE"],U*.026,false);
+    else if(has("bubble","bubbling"))dcFall("bubble",30,["#F9A8D4","#BAE6FD","#fff"],U*.05,true);
+    else if(has("flower","bloom","petal","rose","sakura","garden","bush","sprout","tropical","fancy"))
+      {dcFall("flower",26,["#EC4899","#F472B6","#fff","#FACC15"],U*.04,false);
+       dcFall("petal",30,pink,U*.036,false);}
+    else if(has("heart","love","valentine","romance","sequin","bokeh","sprinkle","fairy","endless","grainy","blink","space","shower","neon","mystery","vasiliev"))
+      {dcFall("heart",42,pink.concat(["#DC2626"]),U*.04,false);
+       dcFall("spark",22,["#fff","#FDE68A"],U*.026,false);}
+    else if(has("confetti","cmyk","disco","chroma","poof","spark","dust","bright"))
+      {dcFall("confetti",52,["#EC4899","#22D3EE","#FACC15","#A3E635","#7C3AED"],U*.032,false);
+       dcFall("spark",24,["#fff","#FDE68A"],U*.028,false);}
+    else if(has("rain"))glRain("#7DD3FC","saturate(1.5) contrast(1.15)");
+    else dcFall("spark",36,["#fff","#FDE68A","#F9A8D4"],U*.03,false);
+    if(has("question")){g.save();g.font="900 "+Math.round(U*.13)+"px Archivo, sans-serif";
+      g.textAlign="center";g.textBaseline="middle";
+      for(var j=0;j<7;j++){var a=p*6.28+j/7*6.283;
+        g.fillStyle=j%2?"#7C3AED":"#EC4899";g.shadowColor=g.fillStyle;g.shadowBlur=16;
+        g.fillText("?",W/2+Math.cos(a)*W*.34,H*.42+Math.sin(a)*H*.26);}
+      g.restore();}
+    if(has("frame","magic","fancy","lemon")){g.save();
+      g.strokeStyle=has("lemon")?"#A3E635":"#22D3EE";g.lineWidth=U*.026;
+      g.shadowColor=g.strokeStyle;g.shadowBlur=24;
+      g.strokeRect(U*.045,U*.045,W-U*.09,H-U*.09);g.restore();
+      dcFall("spark",18,["#fff","#FDE68A"],U*.026,false);}
+    if(has("rose","blooming","bush")){for(var r=0;r<9;r++){
+      g.save();g.translate(W*(r+.5)/9,H*.94);g.fillStyle=r%2?"#BE123C":"#E11D48";
+      for(var q=0;q<5;q++){g.beginPath();
+        g.arc(Math.cos(q*1.257)*U*.035,Math.sin(q*1.257)*U*.035,U*.045,0,6.29);g.fill();}
+      g.fillStyle="#881337";g.beginPath();g.arc(0,0,U*.032,0,6.29);g.fill();g.restore();}}
+    if(has("cheering")){g.save();g.fillStyle="rgba(5,3,13,.92)";
+      g.fillRect(0,H*.86,W,H*.14);
+      for(var c=0;c<10;c++){var cx=W*(c+.5)/10,cy=H*(.84+.05*Math.abs(Math.sin(p*9+c)));
+        g.beginPath();g.arc(cx,cy,U*.045,0,6.29);g.fill();
+        g.fillRect(cx-U*.012,cy-U*.17,U*.024,U*.13);}
+      g.restore();dcFall("confetti",30,["#FACC15","#EC4899","#22D3EE"],U*.028,false);}
+    if(has("kitty","cat","blob")){g.save();g.fillStyle="#F472B6";g.shadowColor="#EC4899";g.shadowBlur=16;
+      [-1,1].forEach(function(sd){g.beginPath();
+        g.moveTo(W/2+sd*U*.17,H*.2);g.lineTo(W/2+sd*U*.31,H*.03);g.lineTo(W/2+sd*U*.35,H*.24);
+        g.closePath();g.fill()});g.restore();}
+    if(has("grainy"))grain(1300,.4);
+  }
+  if(kind.slice(0,2)==="ds"){dsPaint(kind);return}
+  if(kind.slice(0,2)==="dc"){dcPaint(kind);return}
   switch(kind){
     case "none":base();break;
     case "rgbghost":
@@ -8633,7 +8947,7 @@ function wireTransPicker(){
   };
 }
 
-var EFFECT_CATS=["Trending","New Year","Classic","Magic cutout","Hits","B.Duck","Intro & Outro","Wild Pics","Party","Motion","3D","Light","Motion","Retro","Edits","Glitch","Distortion","Decor","Pet","Screen","Sparkle","Texture","Impact"]; /* Video effects tabs from Isaac's recordings; Impact kept after them */
+var EFFECT_CATS=["Trending","New Year","Classic","Magic cutout","Hits","B.Duck","Intro & Outro","Wild Pics","Party","Motion","3D","Light","Motion","Retro","Edits","Glitch","Distortion","Decor","Pet","Screen","Sparkle","Texture","Comics","Split","Impact"]; /* Video effects tabs from Isaac's recordings; Impact kept after them */
 var EFFECT_DEFS=[
  ["kenburns","Slow zoom","Gentle push-in while the block runs",false,"Video effects"],
  ["vignette","Vignette","Darkened cinema edges",false,"Video effects"],
@@ -8810,6 +9124,24 @@ VFX_GLITCH.forEach(function(s,i){
     parts[1]==="none"?"No effect — tap to clear effects at the playhead"
       :"Glitch video effect — lands as a block on the EFFECTS track",
     parts[2]==="1","Glitch"]);
+});
+/* Distortion video effects from Isaac's recording, in his order —
+   duplicates and Pro diamonds preserved. */
+VFX_DISTORTION.forEach(function(s,i){
+  var parts=s.split("|");
+  EFFECT_DEFS.push(["dsfx"+i,parts[0],
+    parts[1]==="none"?"No effect — tap to clear effects at the playhead"
+      :"Distortion video effect — lands as a block on the EFFECTS track",
+    parts[2]==="1","Distortion"]);
+});
+/* Decor video effects from Isaac's recording, in his order —
+   duplicates and Pro diamonds preserved. */
+VFX_DECOR.forEach(function(s,i){
+  var parts=s.split("|");
+  EFFECT_DEFS.push(["dcfx"+i,parts[0],
+    parts[1]==="none"?"No effect — tap to clear effects at the playhead"
+      :"Decor video effect — lands as a block on the EFFECTS track",
+    parts[2]==="1","Decor"]);
 });
 var junctionTrans=[]; /* junctionTrans[i] = transition between clip i and i+1 */
 var fxBlocks=[];      /* {id,key,start,dur,intensity} on the EFFECTS track */
@@ -12839,6 +13171,10 @@ function buildPanels(){
          ?'<p class="sub">'+VFX_PARTY.length+' Party video effects, in the order from your recording. Strobe, shake, bounce and cycling colour, strong in preview and export — tap one and it lands on the EFFECTS track at the playhead. Tap None to clear effects at the playhead.</p>'
          :state.fxCat==="Glitch"
          ?'<p class="sub">'+VFX_GLITCH.length+' Glitch video effects, in the order from your recording. RGB split, torn slices and pixel blocks, strong in preview and export — tap one and it lands on the EFFECTS track at the playhead. Tap None to clear effects at the playhead.</p>'
+         :state.fxCat==="Distortion"
+         ?'<p class="sub">'+VFX_DISTORTION.length+' Distortion video effects, in the order from your recording. Warp, swirl, stretch and torn slices, strong in preview and export — tap one and it lands on the EFFECTS track at the playhead. Tap None to clear effects at the playhead.</p>'
+         :state.fxCat==="Decor"
+         ?'<p class="sub">'+VFX_DECOR.length+' Decor video effects, in the order from your recording. Falling hearts, petals, confetti and sparkle overlays, strong in preview and export — tap one and it lands on the EFFECTS track at the playhead. Tap None to clear effects at the playhead.</p>'
          :state.fxCat==="Retro"
          ?'<p class="sub">'+VFX_RETRO.length+' Retro video effects, in the order from your recording. Film grain, VHS tracking, sepia, noir and heavy vignette, strong in preview and export — tap one and it lands on the EFFECTS track at the playhead. Tap None to clear effects at the playhead.</p>'
          :state.fxCat==="Light"
@@ -15343,7 +15679,7 @@ function render(now){
     ctx.fillRect(0,0,W,H*.125*lvLetter);ctx.fillRect(0,H-H*.125*lvLetter,W,H*.125*lvLetter);
   }
   /* Video-effect blocks (Trending / New Year / Classic / Magic cutout /
-     Hits / B.Duck / Intro & Outro / Wild Pics / Party / Motion / 3D / Light / Retro / Glitch) — same
+     Hits / B.Duck / Intro & Outro / Wild Pics / Party / Motion / 3D / Light / Retro / Glitch / Distortion / Decor) — same
      renderer as the tiles, on the
      same canvas the export records, so they bake into the file. */
   fxBlocks.forEach(function(vb){
